@@ -127,7 +127,8 @@ def cram_page(u, syl, built, exams_built):
 <section class="section noprint" id="plan"><div class="wrap"><p class="kicker">Two hours out</p><h2>The 2-hour plan</h2>
 <p class="muted">Testing yourself beats re-reading, saying it out loud beats reading it silently, and finding gaps first means no minute is wasted on what you already know. Follow the blocks in order.</p>
 <div class="cr-clock"><button class="btn" id="cr-start">Start the clock</button><span class="small muted">The timer stays at the bottom of the screen while you study.</span></div>
-<ol class="cr-plan" id="cr-plan">{plan}</ol></div></section>
+<details class="cr-more cr-plan-box" id="cr-plan-box" open><summary>The plan, block by block<span class="cr-n">{len(PLAN)} blocks · 2 hours</span></summary>
+<div class="cr-more-in"><ol class="cr-plan" id="cr-plan">{plan}</ol></div></details></div></section>
 <section class="section noprint" id="crq"><div class="wrap"><p class="kicker">1 · Cram quiz</p><h2>Find the gaps first</h2>
 <p class="muted">Mixed from every Unit {u} practice question, spread across topics. Feedback after each answer; every miss links to the part that teaches it.</p>
 <div class="cr-quiz" id="cr-quiz"><button class="btn" data-n="15">Quick 15</button><button class="btn ghost" data-n="30">Cram 30</button><button class="btn ghost" data-n="0">Every question</button><span class="small muted" id="cr-qn"></span></div>

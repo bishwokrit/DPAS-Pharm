@@ -90,3 +90,11 @@
   b.addEventListener("click", () => { const on = t.classList.toggle("hide"); t.querySelectorAll("tr.show").forEach((r) => r.classList.remove("show")); b.textContent = on ? "Show all" : "Cover the answers"; });
   t.addEventListener("click", (e) => { const r = e.target.closest("tbody tr"); if (r && t.classList.contains("hide")) r.classList.toggle("show"); });
 })();
+
+// ---- the plan list folds away; your choice is remembered (once the clock runs, the bottom timer shows where you are)
+(function () {
+  const box = document.getElementById("cr-plan-box"); if (!box) return;
+  const K = "cram:planOpen";
+  try { const v = localStorage.getItem(K); if (v !== null) box.open = v === "1"; } catch {}
+  box.addEventListener("toggle", () => { try { localStorage.setItem(K, box.open ? "1" : "0"); } catch {} });
+})();

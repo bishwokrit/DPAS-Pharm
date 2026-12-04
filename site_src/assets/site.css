@@ -2462,3 +2462,5 @@ html:has(.cr-dock.on) .sk-fab { bottom: 84px; }
 .cr-dt.hide tbody tr:not(.show) td:not(:first-child) { filter: blur(6px); }
 .cr-dt td { transition: filter .25s; }
 @media print { .cr-dt.hide tbody td { filter: none !important; } }
+.cr-plan-box { background: transparent; box-shadow: none; } .cr-plan-box > summary { padding: 10px 0; }
+.cr-plan-box > .cr-more-in { padding: 4px 0 0; }
