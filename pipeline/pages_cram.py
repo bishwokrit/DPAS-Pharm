@@ -84,8 +84,18 @@ def cram_page(u, syl, built, exams_built):
         from datetime import date
         d = date.fromisoformat(exam["date"])
         when = f'{d.strftime("%a, %b")} {d.day} · {html.escape(exam.get("time", ""))}'
-    data = json.dumps({"pools": pools, "unit": str(u), "exam": exam.get("date", "")}).replace("</", "<\\/")
-    nav = '<a href="#crq">Cram quiz</a><a href="#know">Know it cold</a><a href="#sheet">Cram sheet</a><a href="#apart">Tell them apart</a>' + ('<a href="#traps">Traps</a>' if traps else "")
+    data = json.dumps({"pools": pools, "unit": str(u), "exam": exam.get("date", ""), "time": exam.get("time", "")}).replace("</", "<\\/")
+    # the 2-hour plan: test first, then active recall, then the tables, then test again (minutes from the start)
+    PLAN = [(0, 10, "#crq", "Quick 15 quiz", "Cold, no notes. It shows you where the gaps are, so the next 100 minutes go to them."),
+            (10, 35, "#know", "Know it cold", "Read each must-know once, cover it, say it out loud. Can't say it? Read it again."),
+            (35, 65, "#sheet", "Cram sheet, two passes", "Hide the answers. Say each one, tap to check. Second pass: only the ones you missed."),
+            (65, 85, "#apart", "Tell them apart", "Open the tables for the topics you missed in the quiz. Cover a column, recall it."),
+            (85, 95, "#traps", "Traps", "These are where questions catch people. One read, out loud."),
+            (95, 115, "#crq", "Cram 30 quiz", "Mixed again. Read every explanation, even the ones you got right."),
+            (115, 120, "#know", "Last look, then stop", "Skim the must-knows one last time. Water, bathroom, walk in calm.")]
+    plan = "".join(f'<li class="cr-pl" data-a="{a}" data-b="{b}"><a href="{href}"><span class="cr-pt">{a // 60}:{a % 60:02d}–{b // 60}:{b % 60:02d}</span>'
+                   f'<span class="cr-pw"><strong>{t}</strong><small>{d}</small></span><span class="cr-pm">{b - a} min</span></a></li>' for a, b, href, t, d in PLAN)
+    nav = '<a href="#plan">2-hour plan</a><a href="#crq">Cram quiz</a><a href="#know">Know it cold</a><a href="#sheet">Cram sheet</a><a href="#apart">Tell them apart</a>' + ('<a href="#traps">Traps</a>' if traps else "")
     body = f"""<header class="hero wrap cr-hero"><p class="eyebrow appear">Unit {u} · {html.escape(name)}{f" · exam {when}" if when else ""}</p>
 <h1 class="appear" style="--d:.05s">Exam {u} cram</h1>
 <p class="lede appear" style="--d:.1s">The whole unit on one page, in the order to study it the day of the exam: quiz first to find the gaps, then the must-knows, the cram sheet, the tables that tell drugs apart, and the traps.</p>
@@ -96,6 +106,10 @@ def cram_page(u, syl, built, exams_built):
 <a href="#apart"><b>4</b><span>Tell them apart</span><small>{n_tab} tables</small></a>
 {f'<a href="#traps"><b>5</b><span>Traps</span><small>{sum(len(cl.get("sections", {}).get("traps", [])) for _, _, c in lecs for cl in c["classes"])} traps</small></a>' if traps else ""}
 </div></header>
+<section class="section noprint" id="plan"><div class="wrap"><p class="kicker">Two hours out</p><h2>The 2-hour plan</h2>
+<p class="muted">Testing yourself beats re-reading, saying it out loud beats reading it silently, and finding gaps first means no minute is wasted on what you already know. Follow the blocks in order.</p>
+<div class="cr-clock"><button class="btn" id="cr-start">Start the clock</button><span class="cr-cd" id="cr-cd"></span><span class="cr-now small muted" id="cr-now"></span></div>
+<ol class="cr-plan" id="cr-plan">{plan}</ol></div></section>
 <section class="section noprint" id="crq"><div class="wrap"><p class="kicker">1 · Cram quiz</p><h2>Find the gaps first</h2>
 <p class="muted">Mixed from every Unit {u} practice question, spread across topics. Feedback after each answer; every miss links to the part that teaches it.</p>
 <div class="cr-quiz" id="cr-quiz"><button class="btn" data-n="15">Quick 15</button><button class="btn ghost" data-n="30">Cram 30</button><button class="btn ghost" data-n="0">Every question</button><span class="small muted" id="cr-qn"></span></div>

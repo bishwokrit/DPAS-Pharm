@@ -136,6 +136,15 @@ def home_page(syl, built, exams_built):
 <h1 class="hero-title"><span class="line">Study smarter.</span><span class="line accent-text">Remember longer.</span></h1>
 <p class="lede hero-teaser" id="home-teaser">{html.escape(teasers[-1]["text"]) if teasers else ""}</p>
 <script type="application/json" id="teaser-data">{json.dumps(teasers).replace("</", "<\\/")}</script>
+<div class="xd" id="exam-day" hidden></div>
+<script>(function(){{var E={json.dumps([e for e in syl.get("exams", []) if e.get("unit")])};var n=new Date(),t=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+var e=E.find(function(x){{return x.date===t}});if(!e)return;var m=/(\d+):(\d+)(?:\s*([ap]m))?[^\d]*(\d+):(\d+)\s*([ap]m)/i.exec(e.time||"");if(!m)return;
+var h=function(H,M,ap){{H=+H%12+(/p/i.test(ap)?12:0);var d=new Date();d.setHours(H,+M,0,0);return d}};var s=h(m[1],m[2],m[3]||m[6]),f=h(m[4],m[5],m[6]);if(n>=f)return;
+var T=document.querySelector(".home-hero .hero-title");if(T)T.innerHTML='<span class="line">Didn\u2019t study?</span><span class="line accent-text">Neither did anyone.</span>';
+var L=document.getElementById("home-teaser");if(L)L.textContent="Exam "+e.unit+" is today at "+(e.time||"").split(/[\u2013-]/)[0].trim()+". Deep breath: two focused hours beat two panicked days. One page, one plan, timed to the minute.";
+var X=document.getElementById("exam-day");X.hidden=false;var mins=Math.max(0,Math.round((s-n)/6e4));
+X.innerHTML='<a class="xd-go" href="cram/u'+e.unit+'/index.html#plan"><span class="xd-k">'+(n<s?(mins>=60?Math.floor(mins/60)+" h "+(mins%60)+" min":mins+" min")+" until the exam":"Exam in progress \u2014 good luck")+'</span><strong>Start the 2-hour cram plan \u2192</strong><small>Quiz \u00b7 must-knows \u00b7 cram sheet \u00b7 tell-them-apart \u00b7 traps</small></a>';
+document.documentElement.classList.add("exam-day")}})();</script>
 </header>
 <div class="wrap"><div class="up3" id="home-up"></div>
 <script type="application/json" id="home-data">{upnext}</script></div>

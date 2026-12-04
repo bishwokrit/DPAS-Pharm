@@ -45,3 +45,27 @@
     const t = td.closest("table"); if (!t.classList.contains("hide")) return; td.parentElement.lastElementChild.classList.add("show"); paint(); });
   paint();
 })();
+
+// ---- the 2-hour plan: a countdown to the exam, and a clock that lights the block you should be on
+(function () {
+  const D = JSON.parse(document.getElementById("cr-data")?.textContent || "null"), plan = document.getElementById("cr-plan");
+  if (!D || !plan) return;
+  const cd = document.getElementById("cr-cd"), now = document.getElementById("cr-now"), btn = document.getElementById("cr-start"), KEY = `cram:start:${D.unit}:${D.exam}`;
+  const m = /(\d+):(\d+)\s*([ap]m)?/i.exec(D.time || ""), ap = /([ap]m)/i.exec(D.time || "")?.[1] || "";
+  let examAt = null;
+  if (D.exam && m) { const [y, mo, d] = D.exam.split("-").map(Number); examAt = new Date(y, mo - 1, d, (+m[1] % 12) + (/p/i.test(m[3] || ap) ? 12 : 0), +m[2]); }
+  let start = null; try { start = +localStorage.getItem(KEY) || null; } catch {}
+  const items = [...plan.querySelectorAll(".cr-pl")];
+  const tick = () => {
+    const t = Date.now();
+    if (examAt) { const left = Math.round((examAt - t) / 6e4); cd.textContent = left > 0 ? `${left >= 60 ? `${Math.floor(left / 60)} h ` : ""}${left % 60} min until the exam` : left > -60 ? "Exam in progress — good luck" : ""; }
+    if (!start) { now.textContent = ""; return; }
+    const min = (t - start) / 6e4;
+    let cur = null;
+    items.forEach((li) => { const a = +li.dataset.a, b = +li.dataset.b, on = min >= a && min < b; li.classList.toggle("on", on); li.classList.toggle("done", min >= b); if (on) cur = { li, left: Math.ceil(b - min) }; });
+    now.textContent = cur ? `Now: ${cur.li.querySelector("strong").textContent} · ${cur.left} min left in this block` : min >= 120 ? "Plan done. Go get it." : "";
+    btn.textContent = "Restart the clock";
+  };
+  btn.addEventListener("click", () => { start = Date.now(); try { localStorage.setItem(KEY, String(start)); } catch {} tick(); items[0].scrollIntoView({ block: "center", behavior: "smooth" }); });
+  tick(); setInterval(tick, 15000);
+})();

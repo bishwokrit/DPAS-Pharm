@@ -297,7 +297,7 @@
   }
 
   // home teaser: the pitch of that same closest lecture (switches by itself, no rebuild needed)
-  const td = document.getElementById("teaser-data"), tp = document.getElementById("home-teaser");
+  const td = document.getElementById("teaser-data"), tp = document.documentElement.classList.contains("exam-day") ? null : document.getElementById("home-teaser");  // exam day keeps its own line
   if (td && tp) {
     const list = JSON.parse(td.textContent);
     const pick = list.length ? list[closest(list.map((x) => x.date))] : null;
