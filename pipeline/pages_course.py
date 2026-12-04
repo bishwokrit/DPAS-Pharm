@@ -40,6 +40,9 @@ def unit_tiles(u, syl, built, exams_built, up="", full=False):
     lecs = [(lid, b) for lid, b in built.items() if str(b["unit"]) == u]
     exs = [e for e in exams_built if str(e.get("unit")) == u]
     tiles = []
+    if lecs:
+        tiles.append(f'<a class="tile appear" href="{up}cram/u{u}/index.html"><span class="tile-ic">{icon("check")}</span><div><div class="tile-k">Unit {u} · exam day</div>'
+                     f'<h3>Exam {u} cram</h3><p>Cram quiz, must-knows, the cram sheet, tell-them-apart tables and traps, on one page.</p></div><span class="tile-go">Cram →</span></a>')
     if lecs or exs:
         tiles.append(f'<a class="tile appear" href="{up}review/index.html?scope=unit"><span class="tile-ic">{icon("review")}</span><div><div class="tile-k">Unit {u} · everything in one place</div>'
                      f'<h3>Unit {u} review</h3><p>Daily 10, your misses, and a timed mix, from Unit {u} only.</p></div><span class="tile-go">Open →</span></a>')

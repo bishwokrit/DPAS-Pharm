@@ -424,7 +424,8 @@ def make_pdf(html_path, pdf_path):
     script = f"""
 const pw = (() => {{ try {{ return require('playwright'); }} catch {{ return require('/opt/node22/lib/node_modules/playwright'); }} }})();
 (async () => {{
-  const b = await pw.chromium.launch();
+  const fs = require('fs'), exe = ['/opt/pw-browsers/chromium'].find((x) => fs.existsSync(x));  // the machine's own Chromium when there is one
+  const b = await pw.chromium.launch(exe ? {{ executablePath: exe }} : {{}});
   const p = await b.newPage();
   await p.goto('file://{html_path}', {{ waitUntil: 'load' }});
   await p.emulateMedia({{ media: 'print', colorScheme: 'light' }});
@@ -565,6 +566,8 @@ def main(pdf=True):
     anki_page(built, exams)
     (DOCS / "practice").mkdir(exist_ok=True)
     (DOCS / "practice" / "index.html").write_text(practice_page(syl, built, exams))
+    from pages_cram import cram_pages
+    cram_pages(syl, built, exams)
     print(f"  site: home page ({len(built)} lectures, {len(exams)} practice exams) -> docs/")
     from pages_sketch import sketch_page
     sketch_page(page, SITE_NAME)
