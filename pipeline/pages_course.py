@@ -138,7 +138,7 @@ def home_page(syl, built, exams_built):
 <script type="application/json" id="teaser-data">{json.dumps(teasers).replace("</", "<\\/")}</script>
 <div class="xd" id="exam-day" hidden></div>
 <script>(function(){{var E={json.dumps([e for e in syl.get("exams", []) if e.get("unit")])};var n=new Date(),t=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
-var e=E.find(function(x){{return x.date===t}});if(!e)return;var m=/(\d+):(\d+)(?:\s*([ap]m))?[^\d]*(\d+):(\d+)\s*([ap]m)/i.exec(e.time||"");if(!m)return;
+var e=E.find(function(x){{return x.date===t}});if(!e)return;var m=/(\\d+):(\\d+)(?:\\s*([ap]m))?[^\\d]*(\\d+):(\\d+)\\s*([ap]m)/i.exec(e.time||"");if(!m)return;
 var h=function(H,M,ap){{H=+H%12+(/p/i.test(ap)?12:0);var d=new Date();d.setHours(H,+M,0,0);return d}};var s=h(m[1],m[2],m[3]||m[6]),f=h(m[4],m[5],m[6]);if(n>=f)return;
 var T=document.querySelector(".home-hero .hero-title");if(T)T.innerHTML='<span class="line">Didn\u2019t study?</span><span class="line accent-text">Neither did anyone.</span>';
 var L=document.getElementById("home-teaser");if(L)L.textContent="Exam "+e.unit+" is today at "+(e.time||"").split(/[\u2013-]/)[0].trim()+". Deep breath: two focused hours beat two panicked days. One page, one plan, timed to the minute.";

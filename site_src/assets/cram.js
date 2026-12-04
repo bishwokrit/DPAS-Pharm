@@ -54,18 +54,39 @@
   const m = /(\d+):(\d+)\s*([ap]m)?/i.exec(D.time || ""), ap = /([ap]m)/i.exec(D.time || "")?.[1] || "";
   let examAt = null;
   if (D.exam && m) { const [y, mo, d] = D.exam.split("-").map(Number); examAt = new Date(y, mo - 1, d, (+m[1] % 12) + (/p/i.test(m[3] || ap) ? 12 : 0), +m[2]); }
-  let start = null; try { start = +localStorage.getItem(KEY) || null; } catch {}
+  let start = null, scale = 1; try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v) { start = v.at || +v || null; scale = v.k || 1; } } catch {}
   const items = [...plan.querySelectorAll(".cr-pl")];
+  // less than two hours left when the clock starts: every block shrinks in proportion, so the plan ends 10 minutes before the exam
+  const hm = (x) => `${Math.floor(x / 60)}:${String(Math.round(x % 60)).padStart(2, "0")}`;
+  const relabel = () => items.forEach((li) => { const a = +li.dataset.a * scale, b = +li.dataset.b * scale;
+    li.querySelector(".cr-pt").textContent = `${hm(a)}–${hm(b)}`; li.querySelector(".cr-pm").textContent = `${Math.max(1, Math.round(b - a))} min`; });
+  const dock = document.getElementById("cr-dock");
   const tick = () => {
     const t = Date.now();
+    if (dock) dock.classList.toggle("on", !!(start || (examAt && examAt - t > -36e5 && examAt - t < 864e5)));  // shows on exam day, or once the clock runs
     if (examAt) { const left = Math.round((examAt - t) / 6e4); cd.textContent = left > 0 ? `${left >= 60 ? `${Math.floor(left / 60)} h ` : ""}${left % 60} min until the exam` : left > -60 ? "Exam in progress — good luck" : ""; }
     if (!start) { now.textContent = ""; return; }
-    const min = (t - start) / 6e4;
+    const min = (t - start) / 6e4 / scale;
     let cur = null;
-    items.forEach((li) => { const a = +li.dataset.a, b = +li.dataset.b, on = min >= a && min < b; li.classList.toggle("on", on); li.classList.toggle("done", min >= b); if (on) cur = { li, left: Math.ceil(b - min) }; });
-    now.textContent = cur ? `Now: ${cur.li.querySelector("strong").textContent} · ${cur.left} min left in this block` : min >= 120 ? "Plan done. Go get it." : "";
+    items.forEach((li) => { const a = +li.dataset.a, b = +li.dataset.b, on = min >= a && min < b; li.classList.toggle("on", on); li.classList.toggle("done", min >= b); if (on) cur = { li, left: Math.max(1, Math.round((b - min) * scale)) }; });
+    now.textContent = (cur ? `Now: ${cur.li.querySelector("strong").textContent} · ${cur.left} min left in this block` : min >= 120 ? "Plan done. Go get it." : "")
+      + (scale < 1 && min < 120 ? ` · squeezed to ${Math.round(120 * scale)} min to fit before the exam` : "");
     btn.textContent = "Restart the clock";
   };
-  btn.addEventListener("click", () => { start = Date.now(); try { localStorage.setItem(KEY, String(start)); } catch {} tick(); items[0].scrollIntoView({ block: "center", behavior: "smooth" }); });
-  tick(); setInterval(tick, 15000);
+  btn.addEventListener("click", () => {
+    start = Date.now();
+    const avail = examAt ? (examAt - start) / 6e4 - 10 : 120;
+    scale = avail >= 120 || avail < 20 ? 1 : avail / 120;
+    try { localStorage.setItem(KEY, JSON.stringify({ at: start, k: scale })); } catch {}
+    relabel(); tick();
+    items[0].scrollIntoView({ block: "center", behavior: "smooth" }); });
+  relabel(); tick(); setInterval(tick, 15000);
+})();
+
+// ---- every drug at a glance: cover the right side, recall, tap a row to check it
+(function () {
+  const t = document.querySelector(".cr-dt"), b = document.getElementById("cr-dhide");
+  if (!t || !b) return;
+  b.addEventListener("click", () => { const on = t.classList.toggle("hide"); t.querySelectorAll("tr.show").forEach((r) => r.classList.remove("show")); b.textContent = on ? "Show all" : "Cover the answers"; });
+  t.addEventListener("click", (e) => { const r = e.target.closest("tbody tr"); if (r && t.classList.contains("hide")) r.classList.toggle("show"); });
 })();

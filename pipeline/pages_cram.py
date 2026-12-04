@@ -79,6 +79,22 @@ def cram_page(u, syl, built, exams_built):
                 traps.append(f'<div class="cr-hy"><a class="cr-part" href="{up}{lid}/index.html#{slug(cl["name"])}"><span class="cr-lid">{lid}</span>Part {i} · {html.escape(cl["name"])}</a>'
                              f'<ul>{"".join(fact(f) for f in fs)}</ul></div>')
 
+    # every drug the unit teaches, one row each: the facts on its drug card that this unit's lectures cite, word for word
+    import re as _re, sys as _sys
+    _sys.path.insert(0, str(ROOT / "work"))
+    import drugs as _DR
+    lids = [lid for lid, _, _ in lecs]
+    own = lambda f: any(_re.search(rf"\b{l}\b", f.get("src", "")) for l in lids) or f"SG U{u}-" in f.get("src", "")
+    first = lambda d, sec, n=1: [f for f in d["facts"] if f["sec"] == sec and own(f) and not f.get("tb")][:n]
+    # a mechanism is the same in every unit: when this unit's lectures don't restate it, use the card's own cited one
+    mech = lambda d: first(d, "moa") or [f for f in d["facts"] if f["sec"] == "moa" and not f.get("tb")][:1] or [f for f in d["facts"] if f["sec"] == "moa"][:1]
+    cell = lambda fs: "".join(f'<div class="cr-dc">{"<span class=\'tag tb\'>TB</span>" if f.get("tb") else ""}{md(f["text"])}{cite(f["src"])}</div>' for f in fs) or '<span class="muted">—</span>'
+    order = lambda d: min([lids.index(m) for f in d["facts"] for m in lids if _re.search(rf"\b{m}\b", f.get("src", ""))] or [99])
+    dl = sorted([d for d in _DR.DRUGS if any(own(f) for f in d["facts"])], key=order)
+    drows = "".join(f'<tr><td><strong>{html.escape(d["name"])}</strong><div class="cr-dcls">{html.escape(d.get("cls", ""))}</div></td>'
+                    f'<td>{cell(mech(d))}</td><td>{cell(first(d, "ind"))}</td><td>{cell(first(d, "ae", 2))}</td><td>{cell(first(d, "contra") + first(d, "ix"))}</td></tr>' for d in dl)
+    drugs_html = (f'<div class="table-wrap cr-dg" tabindex="0" role="region" aria-label="Every drug at a glance"><table class="cr-dt"><thead><tr><th>Drug</th><th>How it works</th><th>Use</th><th>Watch for</th><th>Avoid · interactions</th></tr></thead>'
+                  f'<tbody>{drows}</tbody></table></div>') if dl else ""
     when = ""
     if exam:
         from datetime import date
@@ -87,15 +103,16 @@ def cram_page(u, syl, built, exams_built):
     data = json.dumps({"pools": pools, "unit": str(u), "exam": exam.get("date", ""), "time": exam.get("time", "")}).replace("</", "<\\/")
     # the 2-hour plan: test first, then active recall, then the tables, then test again (minutes from the start)
     PLAN = [(0, 10, "#crq", "Quick 15 quiz", "Cold, no notes. It shows you where the gaps are, so the next 100 minutes go to them."),
-            (10, 35, "#know", "Know it cold", "Read each must-know once, cover it, say it out loud. Can't say it? Read it again."),
-            (35, 65, "#sheet", "Cram sheet, two passes", "Hide the answers. Say each one, tap to check. Second pass: only the ones you missed."),
-            (65, 85, "#apart", "Tell them apart", "Open the tables for the topics you missed in the quiz. Cover a column, recall it."),
-            (85, 95, "#traps", "Traps", "These are where questions catch people. One read, out loud."),
+            (10, 30, "#know", "Know it cold", "Read each must-know once, cover it, say it out loud. Can't say it? Read it again."),
+            (30, 55, "#sheet", "Cram sheet, two passes", "Hide the answers. Say each one, tap to check. Second pass: only the ones you missed."),
+            (55, 75, "#drugs", "Every drug at a glance", "One row per drug. Cover the right side, name the mechanism and the side effect, then check."),
+            (75, 88, "#apart", "Tell them apart", "Open the tables for the topics you missed in the quiz. Cover a column, recall it."),
+            (88, 95, "#traps", "Traps", "These are where questions catch people. One read, out loud."),
             (95, 115, "#crq", "Cram 30 quiz", "Mixed again. Read every explanation, even the ones you got right."),
             (115, 120, "#know", "Last look, then stop", "Skim the must-knows one last time. Water, bathroom, walk in calm.")]
     plan = "".join(f'<li class="cr-pl" data-a="{a}" data-b="{b}"><a href="{href}"><span class="cr-pt">{a // 60}:{a % 60:02d}–{b // 60}:{b % 60:02d}</span>'
                    f'<span class="cr-pw"><strong>{t}</strong><small>{d}</small></span><span class="cr-pm">{b - a} min</span></a></li>' for a, b, href, t, d in PLAN)
-    nav = '<a href="#plan">2-hour plan</a><a href="#crq">Cram quiz</a><a href="#know">Know it cold</a><a href="#sheet">Cram sheet</a><a href="#apart">Tell them apart</a>' + ('<a href="#traps">Traps</a>' if traps else "")
+    nav = '<a href="#plan">2-hour plan</a><a href="#crq">Cram quiz</a><a href="#know">Know it cold</a><a href="#sheet">Cram sheet</a><a href="#drugs">Every drug</a><a href="#apart">Tell them apart</a>' + ('<a href="#traps">Traps</a>' if traps else "")
     body = f"""<header class="hero wrap cr-hero"><p class="eyebrow appear">Unit {u} · {html.escape(name)}{f" · exam {when}" if when else ""}</p>
 <h1 class="appear" style="--d:.05s">Exam {u} cram</h1>
 <p class="lede appear" style="--d:.1s">The whole unit on one page, in the order to study it the day of the exam: quiz first to find the gaps, then the must-knows, the cram sheet, the tables that tell drugs apart, and the traps.</p>
@@ -103,12 +120,13 @@ def cram_page(u, syl, built, exams_built):
 <a href="#crq"><b>1</b><span>Cram quiz</span><small>find the gaps</small></a>
 <a href="#know"><b>2</b><span>Know it cold</span><small>{sum(len(c.get("guide", {}).get("summary", [])) + sum(len(cl.get("high_yield", [])) for cl in c["classes"]) for _, _, c in lecs)} must-knows</small></a>
 <a href="#sheet"><b>3</b><span>Cram sheet</span><small>{n_rows} rows</small></a>
-<a href="#apart"><b>4</b><span>Tell them apart</span><small>{n_tab} tables</small></a>
-{f'<a href="#traps"><b>5</b><span>Traps</span><small>{sum(len(cl.get("sections", {}).get("traps", [])) for _, _, c in lecs for cl in c["classes"])} traps</small></a>' if traps else ""}
+<a href="#drugs"><b>4</b><span>Every drug</span><small>{len(dl)} drugs</small></a>
+<a href="#apart"><b>5</b><span>Tell them apart</span><small>{n_tab} tables</small></a>
+{f'<a href="#traps"><b>6</b><span>Traps</span><small>{sum(len(cl.get("sections", {}).get("traps", [])) for _, _, c in lecs for cl in c["classes"])} traps</small></a>' if traps else ""}
 </div></header>
 <section class="section noprint" id="plan"><div class="wrap"><p class="kicker">Two hours out</p><h2>The 2-hour plan</h2>
 <p class="muted">Testing yourself beats re-reading, saying it out loud beats reading it silently, and finding gaps first means no minute is wasted on what you already know. Follow the blocks in order.</p>
-<div class="cr-clock"><button class="btn" id="cr-start">Start the clock</button><span class="cr-cd" id="cr-cd"></span><span class="cr-now small muted" id="cr-now"></span></div>
+<div class="cr-clock"><button class="btn" id="cr-start">Start the clock</button><span class="small muted">The timer stays at the bottom of the screen while you study.</span></div>
 <ol class="cr-plan" id="cr-plan">{plan}</ol></div></section>
 <section class="section noprint" id="crq"><div class="wrap"><p class="kicker">1 · Cram quiz</p><h2>Find the gaps first</h2>
 <p class="muted">Mixed from every Unit {u} practice question, spread across topics. Feedback after each answer; every miss links to the part that teaches it.</p>
@@ -122,10 +140,15 @@ def cram_page(u, syl, built, exams_built):
 <p class="muted">Hide the answers, say each one, then tap to check. The counter tracks how many you have checked.</p>
 <div class="cr-bar noprint"><button class="btn ghost" id="cr-hide">Hide answers (quiz yourself)</button><span class="small muted" id="cr-count"></span></div>
 <div class="cr-sheet" id="cr-sheet">{"".join(groups)}</div></div></section>
-<section class="section" id="apart"><div class="wrap"><p class="kicker">4 · Tell them apart</p><h2>Discriminator tables</h2>
+<section class="section" id="drugs"><div class="wrap"><p class="kicker">4 · Every drug at a glance</p><h2>{len(dl)} drugs, one row each</h2>
+<p class="muted">Straight from each drug card, only what this unit's lectures teach. Cover everything right of the name and recall it; open a drug's full card in <a href="{up}drugs/index.html">Drugs</a>.</p>
+<div class="cr-bar noprint"><button class="btn ghost" id="cr-dhide">Cover the answers</button></div>
+{drugs_html}</div></section>
+<section class="section" id="apart"><div class="wrap"><p class="kicker">5 · Tell them apart</p><h2>Discriminator tables</h2>
 <p class="muted">The tables from each part, the fastest way to separate look-alike drugs. Open the ones you are shaky on.</p>
 <div class="cr-apart">{"".join(apart)}</div></div></section>
-{f'<section class="section" id="traps"><div class="wrap"><p class="kicker">5 · Traps</p><h2>Where exam questions catch people</h2><div class="cr-know">{"".join(traps)}</div></div></section>' if traps else ""}
+{f'<section class="section" id="traps"><div class="wrap"><p class="kicker">6 · Traps</p><h2>Where exam questions catch people</h2><div class="cr-know">{"".join(traps)}</div></div></section>' if traps else ""}
+<div class="cr-dock noprint" id="cr-dock" aria-live="polite"><span class="cr-cd" id="cr-cd"></span><span class="cr-now" id="cr-now"></span><a class="cr-dock-go" href="#plan" id="cr-dock-go">Plan</a></div>
 <script src="{up}assets/cram.js"></script>"""
     return page(f"Exam {u} cram · {SITE_NAME}", body, depth=2, nav_links=nav, active="practice", subtitle=f"Exam {u} cram")
 

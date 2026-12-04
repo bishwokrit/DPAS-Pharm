@@ -2441,3 +2441,24 @@ html[data-pmotion="off"] .vz-ch { animation: none; opacity: 1; }
 .cr-pl.on a { box-shadow: var(--shadow), 0 0 0 2px var(--accent); }
 .cr-pl.done a { opacity: .5; }
 @media (max-width: 560px) { .cr-pl a { grid-template-columns: 1fr auto; } .cr-pt { grid-column: 1 / -1; } }
+/* the plan's timer, pinned to the bottom of the screen while studying */
+.cr-dock { position: fixed; left: 50%; bottom: 18px; z-index: 40; display: none; align-items: center; gap: 14px; max-width: calc(100vw - 32px); transform: translateX(-50%);
+  padding: 10px 12px 10px 18px; border-radius: 980px; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 0 0 1px var(--hair); font-size: 14px; }
+.cr-dock.on { display: flex; }
+.cr-dock .cr-cd { font-size: 14.5px; white-space: nowrap; }
+.cr-dock .cr-now { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.cr-dock .cr-now:empty { display: none; }
+.cr-dock-go { flex: none; font-weight: 600; font-size: 13px; padding: 5px 12px; border-radius: 980px; background: var(--accent-soft); }
+.cr-dock-go:hover { text-decoration: none; }
+html:has(.cr-dock.on) .sk-fab { bottom: 84px; }
+@media (max-width: 760px) { .cr-dock { bottom: calc(74px + env(safe-area-inset-bottom)); gap: 10px; padding: 8px 10px 8px 14px; font-size: 12.5px; } }
+/* every drug at a glance */
+.cr-dt { font-size: 14px; } .cr-dt td { vertical-align: top; } .cr-dt td:first-child { min-width: 150px; }
+.cr-dt th:not(:first-child), .cr-dt td:not(:first-child) { min-width: 190px; }
+.cr-dcls { font-size: 12.5px; color: var(--text-2); font-weight: 500; margin-top: 2px; }
+.cr-dc + .cr-dc { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--hair); }
+.cr-dt.hide tbody tr { cursor: pointer; }
+.cr-dt.hide tbody tr:not(.show) td:not(:first-child) { filter: blur(6px); }
+.cr-dt td { transition: filter .25s; }
+@media print { .cr-dt.hide tbody td { filter: none !important; } }
