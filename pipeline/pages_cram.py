@@ -11,7 +11,7 @@ only regroups the same text), with its citation."""
 import html
 import json
 
-from build_site import ROOT, DOCS, SITE_NAME, md, cite, fact, table_html, slug, part_finder, page
+from build_site import ROOT, DOCS, SITE_NAME, md, cite, fact, table_html, slug, part_finder, page, viz_attrs
 
 
 def _lectures(u, built):
@@ -95,6 +95,22 @@ def cram_page(u, syl, built, exams_built):
                     f'<td>{cell(mech(d))}</td><td>{cell(first(d, "ind"))}</td><td>{cell(first(d, "ae", 2))}</td><td>{cell(first(d, "contra") + first(d, "ix"))}</td></tr>' for d in dl)
     drugs_html = (f'<div class="table-wrap cr-dg" tabindex="0" role="region" aria-label="Every drug at a glance"><table class="cr-dt"><thead><tr><th>Drug</th><th>How it works</th><th>Use</th><th>Watch for</th><th>Avoid · interactions</th></tr></thead>'
                   f'<tbody>{drows}</tbody></table></div>') if dl else ""
+    # 7. every diagram from the unit's lectures, interactive, in lecture order (the same figures the study guides show)
+    from PIL import Image
+    figs, n_fig = [], 0
+    for lid, b, c in lecs:
+        for i, cl in enumerate(c["classes"], 1):
+            fs = cl.get("figures", [])
+            if not fs:
+                continue
+            n_fig += len(fs)
+            items = []
+            for fig in fs:
+                img = DOCS / lid / fig["image"]
+                w, h = Image.open(img).size if img.exists() else (800, 500)
+                items.append(f'<figure {viz_attrs(fig, lid)}><img src="{up}{lid}/{fig["image"]}" width="{w}" height="{h}" style="height:auto" alt="{html.escape(fig.get("title", ""))}" loading="lazy">'
+                             f'<figcaption>{"<span class=\"tag tb\">TB</span>" if fig.get("tb") else ""}<strong>{md(fig.get("title", ""))}.</strong> {md(fig["caption"])}{cite(fig.get("src", ""))}</figcaption></figure>')
+            figs.append(f'<h3 class="cr-gh"><span class="cr-lid">{lid}</span>Part {i} · {html.escape(cl["name"])}<span class="cr-n">{len(fs)}</span></h3>{"".join(items)}')
     when = ""
     if exam:
         from datetime import date
@@ -112,7 +128,7 @@ def cram_page(u, syl, built, exams_built):
             (115, 120, "#know", "Last look, then stop", "Skim the must-knows one last time. Water, bathroom, walk in calm.")]
     plan = "".join(f'<li class="cr-pl" data-a="{a}" data-b="{b}"><a href="{href}"><span class="cr-pt">{a // 60}:{a % 60:02d}–{b // 60}:{b % 60:02d}</span>'
                    f'<span class="cr-pw"><strong>{t}</strong><small>{d}</small></span><span class="cr-pm">{b - a} min</span></a></li>' for a, b, href, t, d in PLAN)
-    nav = '<a href="#plan">2-hour plan</a><a href="#crq">Cram quiz</a><a href="#know">Know it cold</a><a href="#sheet">Cram sheet</a><a href="#drugs">Every drug</a><a href="#apart">Tell them apart</a>' + ('<a href="#traps">Traps</a>' if traps else "")
+    nav = '<a href="#plan">2-hour plan</a><a href="#crq">Cram quiz</a><a href="#know">Know it cold</a><a href="#sheet">Cram sheet</a><a href="#drugs">Every drug</a><a href="#apart">Tell them apart</a>' + ('<a href="#traps">Traps</a>' if traps else "") + '<a href="#figs">Diagrams</a>'
     body = f"""<header class="hero wrap cr-hero"><p class="eyebrow appear">Unit {u} · {html.escape(name)}{f" · exam {when}" if when else ""}</p>
 <h1 class="appear" style="--d:.05s">Exam {u} cram</h1>
 <p class="lede appear" style="--d:.1s">The whole unit on one page, in the order to study it the day of the exam: quiz first to find the gaps, then the must-knows, the cram sheet, the tables that tell drugs apart, and the traps.</p>
@@ -123,6 +139,7 @@ def cram_page(u, syl, built, exams_built):
 <a href="#drugs"><b>4</b><span>Every drug</span><small>{len(dl)} drugs</small></a>
 <a href="#apart"><b>5</b><span>Tell them apart</span><small>{n_tab} tables</small></a>
 {f'<a href="#traps"><b>6</b><span>Traps</span><small>{sum(len(cl.get("sections", {}).get("traps", [])) for _, _, c in lecs for cl in c["classes"])} traps</small></a>' if traps else ""}
+{f'<a href="#figs"><b>{7 if traps else 6}</b><span>Diagrams</span><small>{n_fig} figures</small></a>' if n_fig else ""}
 </div></header>
 <section class="section noprint" id="plan"><div class="wrap"><p class="kicker">Two hours out</p><h2>The 2-hour plan</h2>
 <p class="muted">Testing yourself beats re-reading, saying it out loud beats reading it silently, and finding gaps first means no minute is wasted on what you already know. Follow the blocks in order.</p>
@@ -150,6 +167,7 @@ def cram_page(u, syl, built, exams_built):
 <div class="cr-apart">{"".join(apart)}</div></div></section>
 {f'<section class="section" id="traps"><div class="wrap"><p class="kicker">6 · Traps</p><h2>Where exam questions catch people</h2><div class="cr-know">{"".join(traps)}</div></div></section>' if traps else ""}
 <div class="cr-dock noprint" id="cr-dock" aria-live="polite"><span class="cr-cd" id="cr-cd"></span><span class="cr-now" id="cr-now"></span><a class="cr-dock-go" href="#plan" id="cr-dock-go">Plan</a></div>
+{f'<section class="section" id="figs"><div class="wrap"><p class="kicker">{7 if traps else 6} · Diagrams</p><h2>Every diagram, {n_fig} in all</h2><p class="muted">The interactive figures from both lectures, in order. Add a drug to each and say what happens next before you look.</p>{"".join(figs)}</div></section>' if figs else ""}
 <script src="{up}assets/cram.js"></script>"""
     return page(f"Exam {u} cram · {SITE_NAME}", body, depth=2, nav_links=nav, active="practice", subtitle=f"Exam {u} cram")
 
