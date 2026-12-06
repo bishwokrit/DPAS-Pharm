@@ -568,6 +568,8 @@ def main(pdf=True):
     (DOCS / "practice" / "index.html").write_text(practice_page(syl, built, exams))
     from pages_cram import cram_pages
     cram_pages(syl, built, exams)
+    from pages_final import final_pages
+    final_pages(syl, built, exams)
     print(f"  site: home page ({len(built)} lectures, {len(exams)} practice exams) -> docs/")
     from pages_sketch import sketch_page
     sketch_page(page, SITE_NAME)

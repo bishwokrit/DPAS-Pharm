@@ -297,7 +297,7 @@
   }
 
   // home teaser: the pitch of that same closest lecture (switches by itself, no rebuild needed)
-  const td = document.getElementById("teaser-data"), tp = document.documentElement.classList.contains("exam-day") ? null : document.getElementById("home-teaser");  // exam day keeps its own line
+  const td = document.getElementById("teaser-data"), tp = document.documentElement.matches(".exam-day, .final-mode") ? null : document.getElementById("home-teaser");  // exam day keeps its own line
   if (td && tp) {
     const list = JSON.parse(td.textContent);
     const pick = list.length ? list[closest(list.map((x) => x.date))] : null;
@@ -371,7 +371,7 @@
       const ex = D.exams.find((e) => ahead(e.date, e.time));
       const due = D.due.find((d) => ahead(d.date, d.label) && !["exam", "final"].includes(d.kind));
       const out = [];
-      if (ex) { const l = T.left(ex.date, ex.time); out.push(card(ex.unit ? `cram/u${ex.unit}/index.html` : "syllabus/index.html#schedule", l.n, l.unit, "Next exam", ex.label, `${fmt(ex.date)} · ${ex.time}`, "var(--bad)")); }
+      if (ex) { const l = T.left(ex.date, ex.time); out.push(card(ex.unit ? `cram/u${ex.unit}/index.html` : "cram/final/index.html", l.n, l.unit, "Next exam", ex.label, `${fmt(ex.date)} · ${ex.time}`, "var(--bad)")); }
       if (due) { const l = T.left(due.date, due.label), tm = due.label.split(" · ")[1]; out.push(card("syllabus/index.html#schedule", l.n, l.unit, "Next deadline", due.label.split(" · ")[0], `${fmt(due.date)} · ${/\d:\d{2}/.test(tm || "") ? tm : T.timeOf(due.label)}`, "var(--warn)")); }
       const done = dl[ymd(now)];
       out.push(card("review/index.html", done ? "✓" : "10", done ? "done" : "questions", "Today", done ? `Daily 10: ${done.score}/${done.of}` : "Daily 10", streak ? `${streak}-day streak — keep it going` : "A quick, weighted daily set", "var(--good)"));

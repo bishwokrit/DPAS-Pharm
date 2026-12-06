@@ -120,7 +120,7 @@ def practice_page(syl, built, exams_built):
 <script type="application/json" id="qp-data">{qp_json}</script>
 <section class="section" id="tools"><div class="wrap"><p class="kicker">Tools</p><h2>Cards and quick sets</h2><div class="bento bento-2">{tools}</div></div></section>
 <div id="pr-units">{secs}</div>
-<section class="section" id="final"><div class="wrap"><p class="kicker">Cumulative</p><h2>Final prep</h2><div class="bento bento-2">{final_tile("../")}{final_exam_tile("../")}</div></div></section>
+<section class="section" id="final"><div class="wrap"><p class="kicker">Cumulative</p><h2>Final prep</h2><div class="bento bento-2"><a class="tile appear" href="../cram/final/index.html"><span class="tile-ic">{icon("timer")}</span><div><div class="tile-k">Countdown · plan · predicted final</div><h3>Final prep</h3><p>What the final will likely look like, a day-by-day plan, a predicted 50-question final and a pass-level study guide.</p></div><span class="tile-go">Open →</span></a>{final_tile("../")}{final_exam_tile("../")}</div></div></section>
 <script type="application/json" id="practice-data">{upnext}</script>
 <script src="../assets/mol3d.js"></script><script src="../assets/dotd.js"></script><script src="../assets/quizprep.js"></script>"""
     return page(f"Prepare · {SITE_NAME}", body, depth=1, active="practice")
@@ -145,6 +145,14 @@ var L=document.getElementById("home-teaser");if(L)L.textContent="Exam "+e.unit+"
 var X=document.getElementById("exam-day");X.hidden=false;var mins=Math.max(0,Math.round((s-n)/6e4));
 X.innerHTML='<a class="xd-go" href="cram/u'+e.unit+'/index.html#plan"><span class="xd-k">'+(n<s?(mins>=60?Math.floor(mins/60)+" h "+(mins%60)+" min":mins+" min")+" until the exam":"Exam in progress \u2014 good luck")+'</span><strong>Start the 2-hour cram plan \u2192</strong><small>Quiz \u00b7 must-knows \u00b7 cram sheet \u00b7 tell-them-apart \u00b7 traps</small></a>';
 document.documentElement.classList.add("exam-day")}})();</script>
+<div class="fd" id="final-doom" hidden></div>
+<script>(function(){{var F={json.dumps(next((e for e in syl.get("exams", []) if e.get("unit") == 0), None))};if(!F)return;var p=F.date.split("-").map(Number),m=/(\\d+):(\\d+)\\s*([ap]m)?[^\\d]*(\\d+):(\\d+)\\s*([ap]m)/i.exec(F.time||"");if(!m)return;
+var H=function(h,mi,ap){{return +h%12+(/p/i.test(ap)?12:0)}};var s=new Date(Date.UTC(p[0],p[1]-1,p[2],H(m[1],m[2],m[3]||m[6])+5,+m[2])),f=new Date(Date.UTC(p[0],p[1]-1,p[2],H(m[4],m[5],m[6])+5,+m[5])),n=new Date();
+if(n>=f||s-n>21*864e5)return;var R=document.documentElement;R.classList.add("final-mode");if(R.classList.contains("exam-day"))return;
+var T=document.querySelector(".home-hero .hero-title");if(T)T.innerHTML='<span class="line">One exam left.</span><span class="line accent-text">Then freedom.</span>';
+var L=document.getElementById("home-teaser");if(L)L.textContent="The comprehensive final is "+s.toLocaleDateString("en-US",{{weekday:"long",month:"long",day:"numeric",timeZone:"America/New_York"}})+" at "+(F.time||"").split(/[\\u2013-]/)[0].trim()+" ET. You need 75% to pass. Not 100%. Seventy-five. The plan below gets you there in about an hour a day.";
+var X=document.getElementById("final-doom");X.hidden=false;X.innerHTML='<a class="fd-go" href="cram/final/index.html"><span class="fd-k">Doomsday clock</span><span class="fd-t" id="fd-t"></span><strong>Open final prep \\u2192</strong><small>Predicted final \\u00b7 day-by-day plan \\u00b7 pass-level study guide</small></a>';
+var t=document.getElementById("fd-t"),z=function(v){{return String(v).padStart(2,"0")}},k=function(){{var x=Math.max(0,Math.floor((s-new Date())/1e3));t.innerHTML=(x>=86400?"<b>"+Math.floor(x/86400)+"</b>d ":"")+"<b>"+z(Math.floor(x/3600)%24)+"</b>h <b>"+z(Math.floor(x/60)%60)+"</b>m <b>"+z(x%60)+"</b>s"}};k();setInterval(k,1000)}})();</script>
 </header>
 <div class="wrap"><div class="up3" id="home-up"></div>
 <script type="application/json" id="home-data">{upnext}</script></div>
@@ -188,7 +196,17 @@ document.documentElement.classList.add("exam-day")}})();</script>
                     f'<span class="unit-badge"{"" if badge else " hidden"}>{badge}</span><span class="unit-exam small">{("Exam " + date.fromisoformat(ex["date"]).strftime("%a, %b %-d")) if ex else ""}</span><span class="unit-chev" aria-hidden="true"></span></summary>'
                     f'<div class="grid unit-cards">{"".join(cards)}</div></details>')
     study = f'<section class="section" id="study"><div class="wrap"><p class="kicker appear">Study</p><h2 class="appear">Your course, one unit at a time.</h2><div class="roadmap">{"".join(rows)}</div></div></section>'
-    return page(f"{SITE_NAME} · {COURSE}", hero + now_section(syl, built, sched) + study + practice
+    final_panel = (f'''<section class="section fh" id="final-home" hidden><div class="wrap"><p class="kicker">Final prep</p><h2>Everything for the final, in one place</h2>
+<div class="bento bento-2">
+<a class="tile appear" href="cram/final/index.html#mock"><span class="tile-ic">{icon("timer")}</span><div><div class="tile-k">Predicted final · 50 Q · 60 min</div><h3>Take the predicted final</h3><p>Weighted to the lectures' quick checks and spread across all six units, built the way the unit exams were.</p></div><span class="tile-go">Start →</span></a>
+<a class="tile appear" style="--d:.04s" href="cram/final/index.html#units"><span class="tile-ic">{icon("check")}</span><div><div class="tile-k">Pass-level study guide</div><h3>Must-knows and study-guide items</h3><p>Every lecture in a few sentences, plus the course study-guide items with the answer key, unit by unit.</p></div><span class="tile-go">Study →</span></a>
+<a class="tile appear" style="--d:.08s" href="cram/final/index.html#days"><span class="tile-ic">{icon("calendar")}</span><div><div class="tile-k">About an hour a day</div><h3>Day-by-day plan</h3><p>Two units a day, then the mock, then a calm exam morning.</p></div><span class="tile-go">See the plan →</span></a>
+<a class="tile appear" style="--d:.12s" href="review/index.html?scope=all"><span class="tile-ic">{icon("review")}</span><div><div class="tile-k">Cumulative</div><h3>Final review in Insight</h3><p>Daily 10 and your misses from every unit, weighted to what you get wrong.</p></div><span class="tile-go">Open →</span></a>
+</div>
+<div class="fh-units">{"".join(f'<a href="cram/u{u}/index.html"><b>Unit {u}</b><span>{html.escape(syl["units"][u])}</span></a>' for u in syl["units"] if any(str(b["unit"]) == u for b in built.values()))}</div>
+</div></section>
+''')
+    return page(f"{SITE_NAME} · {COURSE}", hero + final_panel + now_section(syl, built, sched) + study + practice
                 + '<script src="assets/mol3d.js"></script><script src="assets/dotd.js"></script>')
 
 

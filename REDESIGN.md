@@ -44,6 +44,15 @@ A running record of the design overhaul, so any session can pick it up.
 1. Tissue (body-map), nephron, glomerulus, parietal and colon scenes: same cascade and state styling as the anatomy figures.
 2. Units 1–2 figures: the same pass Units 3–6 had.
 
+## Exam cram and final prep (Dec 2026)
+- `pipeline/pages_cram.py` builds `docs/cram/u<N>/` for every unit: a timed 2-hour plan with a bottom timer, cram quiz,
+  must-knows, cram sheet by topic, every drug at a glance, tell-them-apart tables, traps, and every diagram.
+- `pipeline/pages_final.py` builds `docs/cram/final/`: countdown, the predicted format (from the private STYLE.md analysis;
+  only the pattern is published), a day-by-day plan, a predicted 50-question mock (lecture quick checks + every unit's
+  practice questions, even across units) and a pass-level study guide (lecture summaries + course study-guide items).
+- Home page: exam-day mode on a unit exam day; final mode (doomsday clock, final prep panel) from three weeks before the
+  final until it ends. Both switch themselves off.
+
 ## Rules of the road
 - Diagram facts come only from the slide the figure cites. Never infer a downstream effect: list it in `work/scenes.py`.
 - `./run.sh site`, then `./run.sh check` before every commit.

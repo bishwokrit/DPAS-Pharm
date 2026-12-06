@@ -712,9 +712,10 @@
   {
    "unit": 0,
    "label": "Comprehensive Final",
-   "date": "2026-12-11",
-   "time": "1:00–2:00 pm",
-   "where": "In person, Rm NAB2243"
+   "date": "2026-12-10",
+   "time": "9:00–10:00 am",
+   "where": "In person, Rm NAB2243",
+   "note": "Moved from Fri Dec 11, 1:00 pm (owner, Dec 5). End time assumed: one hour like the unit exams."
   }
  ],
  "quizzes": [

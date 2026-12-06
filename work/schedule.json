@@ -50,7 +50,7 @@
   {"date": "2026-12-03", "kind": "quiz", "label": "Quiz 6 (Unit 6) · 8:35–8:45 am · Lockdown Browser"},
   {"date": "2026-12-04", "kind": "exam", "label": "Unit 6 Exam · 1:00–2:00 pm · Rm NAB2243"},
   {"date": "2026-12-09", "kind": "checkpoint", "label": "Checkpoint 8 (bonus)"},
-  {"date": "2026-12-11", "kind": "final", "label": "Comprehensive Final · 1:00–2:00 pm · Rm NAB2243"}
+  {"date": "2026-12-10", "kind": "final", "label": "Comprehensive Final · 9:00 am ET"}
  ],
  "readings": {
   "1": "Katzung Ch. 1–5",
