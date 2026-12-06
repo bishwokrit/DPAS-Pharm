@@ -2515,7 +2515,8 @@ button.fp-m { font: inherit; text-align: left; border: 0; cursor: pointer; color
 
 /* final week · special event: the first screen only. Countdown to the right of the title, glowing red, no box. */
 html.final-mode .first-screen > * { position: relative; z-index: 1; }
-html.final-mode .first-screen::before { content: ""; position: absolute; inset: -10% -10% 0 30%; z-index: 0; pointer-events: none;
+html.final-mode .first-screen { overflow-x: clip; }
+html.final-mode .first-screen::before { content: ""; position: absolute; inset: -10% 0 0 30%; z-index: 0; pointer-events: none;
   background: radial-gradient(42% 52% at 68% 38%, rgba(255, 40, 60, .20), transparent 70%), radial-gradient(30% 40% at 90% 70%, rgba(255, 120, 40, .12), transparent 70%);
   animation: fx-ambient 4.8s ease-in-out infinite; }
 @keyframes fx-ambient { 0%, 100% { opacity: .65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
@@ -2543,7 +2544,25 @@ html.final-mode #final-doom.fd { margin: 26px 0 0; }
 @media screen and (min-width: 900px) {
   html.final-mode .home-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(32px, 5vw, 96px); align-items: center; }
   html.final-mode .home-hero > * { grid-column: 1; }
-  html.final-mode .home-hero > #final-doom { grid-column: 2; grid-row: 1 / span 3; margin: 0; text-align: center; display: grid; justify-items: center; }
+  html.final-mode .home-hero > #final-doom { grid-column: 2; grid-row: 1 / span 4; margin: 0; text-align: center; display: grid; justify-items: center; }
 }
 @media (prefers-reduced-motion: reduce) { html.final-mode .first-screen::before, .fx-live, .fx-u b, .fx-go, html.final-mode .home-hero .accent-text { animation: none; } }
 html[data-pmotion="off"].final-mode .first-screen::before, html[data-pmotion="off"] .fx-live, html[data-pmotion="off"] .fx-u b, html[data-pmotion="off"] .fx-go { animation: none; }
+
+/* home stretch: six unit exams cleared, the final waiting at the finish line */
+.fx-track { margin-top: 28px; max-width: 620px; }
+.fx-track-k { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; font-weight: 650; color: var(--text-2); margin-bottom: 16px; }
+.fx-track-k span:first-child { letter-spacing: .12em; text-transform: uppercase; color: #d0303f; }
+.fx-rail { position: relative; height: 6px; border-radius: 6px; background: var(--surface-2); margin: 0 14px 30px; }
+.fx-fill { position: absolute; inset: 0 auto 0 0; width: var(--fill, 0%); border-radius: 6px; background: linear-gradient(90deg, var(--good), #ffb020 70%, #ff2238); animation: fx-fill 1.6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes fx-fill { from { width: 0; } }
+.fx-pip { position: absolute; left: var(--x); top: 50%; transform: translate(-50%, -50%); display: grid; justify-items: center; }
+.fx-pip b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--surface); color: var(--text-2); box-shadow: 0 0 0 2px var(--hair), var(--shadow); }
+.fx-pip.done b { background: var(--good); color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 25%, transparent); }
+.fx-pip em { position: absolute; top: 32px; font-style: normal; font-size: 11px; font-weight: 650; color: var(--text-2); white-space: nowrap; }
+.fx-fin b { width: 34px; height: 34px; font-size: 16px; background: #ff2238; color: #fff; box-shadow: 0 0 0 0 rgba(255, 34, 56, .6); animation: fx-live 1.6s ease-out infinite; }
+.fx-fin em { color: #e0102a; font-weight: 800; top: 38px; }
+@media (prefers-reduced-motion: reduce) { .fx-fill, .fx-fin b { animation: none; } }
+html[data-pmotion="off"] .fx-fill, html[data-pmotion="off"] .fx-fin b { animation: none; }
+html.final-mode .home-hero .hero-title .line { text-wrap: balance; }
+@media (max-width: 899px) { html.final-mode #final-doom.fd { margin-top: 40px; } }

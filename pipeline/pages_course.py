@@ -127,9 +127,9 @@ def practice_page(syl, built, exams_built):
 
 
 # Final week on the home page: headline (two lines) and the line under it. Shown only from three weeks before the final until it ends.
-FINAL_HEADLINE = ["Six exams of A\u2019s.", "Your transcript only reads the ending.",
-                  "Nobody\u2019s transcript says \u201chad an A through Exam 6.\u201d It says how you finished. Lock in for {days}, or watch a whole "
-                  "semester of work go down the drain. You need 75% to pass, and you\u2019re a lot better than 75%."]
+FINAL_HEADLINE = ["Lock in for {days},", "or fumble the whole semester.",
+                  "Nobody\u2019s transcript says \u201chad an A through Exam 6.\u201d It says how you finished. "
+                  "You need 75% to pass, and you\u2019re a lot better than 75%."]
 
 
 def home_page(syl, built, exams_built):
@@ -151,14 +151,18 @@ var L=document.getElementById("home-teaser");if(L)L.textContent="Exam "+e.unit+"
 var X=document.getElementById("exam-day");X.hidden=false;var mins=Math.max(0,Math.round((s-n)/6e4));
 X.innerHTML='<a class="xd-go" href="cram/u'+e.unit+'/index.html#plan"><span class="xd-k">'+(n<s?(mins>=60?Math.floor(mins/60)+" h "+(mins%60)+" min":mins+" min")+" until the exam":"Exam in progress \u2014 good luck")+'</span><strong>Start the 2-hour cram plan \u2192</strong><small>Quiz \u00b7 must-knows \u00b7 cram sheet \u00b7 tell-them-apart \u00b7 traps</small></a>';
 document.documentElement.classList.add("exam-day")}})();</script>
+<div class="fx-track" id="final-track" role="img" hidden></div>
 <div class="fd" id="final-doom" hidden></div>
 <script>(function(){{var F={json.dumps(next((e for e in syl.get("exams", []) if e.get("unit") == 0), None))},FH={json.dumps(FINAL_HEADLINE, ensure_ascii=False)};if(!F)return;var p=F.date.split("-").map(Number),m=/(\\d+):(\\d+)\\s*([ap]m)?[^\\d]*(\\d+):(\\d+)\\s*([ap]m)/i.exec(F.time||"");if(!m)return;
 var H=function(h,mi,ap){{return +h%12+(/p/i.test(ap)?12:0)}};var s=new Date(Date.UTC(p[0],p[1]-1,p[2],H(m[1],m[2],m[3]||m[6])+5,+m[2])),f=new Date(Date.UTC(p[0],p[1]-1,p[2],H(m[4],m[5],m[6])+5,+m[5])),n=new Date();
 if(n>=f||s-n>21*864e5)return;var R=document.documentElement;R.classList.add("final-mode");if(R.classList.contains("exam-day"))return;
-var T=document.querySelector(".home-hero .hero-title");if(T)T.innerHTML='<span class="line">'+FH[0]+'</span><span class="line accent-text">'+FH[1]+'</span>';
-var E=document.querySelector(".home-hero .eyebrow");if(E)E.innerHTML='<span class="fx-live"></span>Final week \\u00b7 special event';
 var dl=Math.round((s-n)/864e5),W=["zero","one","two","three","four","five","six","seven","eight","nine","ten"],dw=dl<=0?"a few more hours":dl===1?"one more day":(W[dl]||dl)+" more days";
-var L=document.getElementById("home-teaser");if(L)L.textContent=FH[2].replace("{{days}}",dw);
+var T=document.querySelector(".home-hero .hero-title");if(T)T.innerHTML='<span class="line">'+FH[0].replace("{{days}}",dw)+'</span><span class="line accent-text">'+FH[1]+'</span>';
+var E=document.querySelector(".home-hero .eyebrow");if(E)E.innerHTML='<span class="fx-live"></span>Final week \\u00b7 special event';
+var L=document.getElementById("home-teaser");if(L)L.textContent=FH[2];
+var G=document.getElementById("final-track"),EX={json.dumps([{"u": e.get("unit"), "d": e["date"]} for e in syl.get("exams", [])])};if(G){{var td=new Date().toLocaleDateString("en-CA",{{timeZone:"America/New_York"}}),done=EX.filter(function(e){{return e.u&&e.d<td}}).length,tot=EX.filter(function(e){{return e.u}}).length;
+G.hidden=false;G.style.setProperty("--fill",(done/tot*100)+"%");G.setAttribute("aria-label",done+" of "+tot+" unit exams done; the final is next");
+G.innerHTML='<div class="fx-track-k"><span>Home stretch</span><span>'+done+' of '+tot+' exams down \u00b7 one to go</span></div><div class="fx-rail"><i class="fx-fill"></i>'+EX.filter(function(e){{return e.u}}).map(function(e,i){{return '<span class="fx-pip'+(e.d<td?' done':'')+'" style="--x:'+(i/tot*100)+'%"><b>'+(e.d<td?'\u2713':e.u)+'</b><em>U'+e.u+'</em></span>'}}).join("")+'<span class="fx-pip fx-fin" style="--x:100%"><b>\u2691</b><em>Final</em></span></div>'}}
 var X=document.getElementById("final-doom");X.hidden=false;X.innerHTML='<div class="fx-clock" id="fx-clock" role="timer" aria-label="Time until the final"></div><p class="fx-when">until the final \\u00b7 '+s.toLocaleDateString("en-US",{{weekday:"long",month:"short",day:"numeric",timeZone:"America/New_York"}})+' \\u00b7 '+(F.time||"").split(/[\\u2013-]/)[0].trim()+' ET</p><a class="fx-go" href="cram/final/index.html">Open final prep \\u2192</a><p class="fx-sub">Predicted final \\u00b7 day-by-day plan \\u00b7 pass-level study guide</p>';
 var t=document.getElementById("fx-clock"),z=function(v){{return String(v).padStart(2,"0")}},u=function(v,l){{return '<span class="fx-u"><b>'+v+'</b><i>'+l+'</i></span>'}},k=function(){{var x=Math.max(0,Math.floor((s-new Date())/1e3));t.innerHTML=(x>=86400?u(Math.floor(x/86400),"days"):"")+u(z(Math.floor(x/3600)%24),"hrs")+u(z(Math.floor(x/60)%60),"min")+u(z(x%60),"sec")}};k();setInterval(k,1000)}})();</script>
 </header>
