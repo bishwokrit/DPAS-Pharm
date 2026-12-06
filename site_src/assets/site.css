@@ -2566,3 +2566,15 @@ html[data-pmotion="off"].final-mode .first-screen::before, html[data-pmotion="of
 html[data-pmotion="off"] .fx-fill, html[data-pmotion="off"] .fx-fin b { animation: none; }
 html.final-mode .home-hero .hero-title .line { text-wrap: balance; }
 @media (max-width: 899px) { html.final-mode #final-doom.fd { margin-top: 40px; } }
+
+/* final week: every pulse breathes together, 3 s in and 3 s out on a sine curve (no snap back) */
+@keyframes fx-breathe-text { from { text-shadow: 0 0 10px rgba(255, 34, 56, .35), 0 0 26px rgba(255, 34, 56, .14); } to { text-shadow: 0 0 26px rgba(255, 34, 56, .95), 0 0 70px rgba(255, 34, 56, .5); } }
+@keyframes fx-breathe-dot { from { box-shadow: 0 0 0 1px rgba(255, 45, 61, .25), 0 0 4px rgba(255, 45, 61, .35); } to { box-shadow: 0 0 0 7px rgba(255, 45, 61, .16), 0 0 18px rgba(255, 45, 61, .7); } }
+@keyframes fx-breathe-btn { from { box-shadow: 0 6px 16px rgba(255, 34, 56, .25); } to { box-shadow: 0 10px 40px rgba(255, 34, 56, .65); } }
+@keyframes fx-breathe-glow { from { opacity: .55; } to { opacity: 1; } }
+.fx-u b { animation: fx-breathe-text 3s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+.fx-live, .fx-fin b { animation: fx-breathe-dot 3s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+.fx-go { animation: fx-breathe-btn 3s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+html.final-mode .first-screen::before { animation: fx-breathe-glow 3s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .fx-u b, .fx-live, .fx-fin b, .fx-go, html.final-mode .first-screen::before { animation: none; } }
+html[data-pmotion="off"] .fx-u b, html[data-pmotion="off"] .fx-live, html[data-pmotion="off"] .fx-fin b, html[data-pmotion="off"] .fx-go, html[data-pmotion="off"].final-mode .first-screen::before { animation: none; }
