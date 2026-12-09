@@ -9,6 +9,15 @@
   const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   const L5 = "ABCDE";
+  // ---- size: the quiz grows with the screen (big and curved monitors), times the reader's own A−/A+ choice (remembered)
+  const ZK = "qm:zoom";
+  const userZ = () => { try { return Math.min(1.8, Math.max(0.6, +localStorage.getItem(ZK) || 1)); } catch { return 1; } };
+  const fitAll = () => document.querySelectorAll(".qm").forEach((q) => q.style.setProperty("--qz", (Math.max(1, Math.min(innerWidth / 1180, innerHeight / 780, 2.2)) * userZ()).toFixed(3)));
+  addEventListener("resize", fitAll);
+  new MutationObserver(fitAll).observe(document.body, { childList: true });
+  document.addEventListener("click", (e) => { const b = e.target.closest?.(".qm [data-z]"); if (!b) return;
+    const z = Math.min(1.8, Math.max(0.6, userZ() * (+b.dataset.z > 0 ? 1.1 : 1 / 1.1))); try { localStorage.setItem(ZK, z.toFixed(3)); } catch {} fitAll(); });
+  const sizeBtns = '<span class="qm-zs" role="group" aria-label="Text size"><button class="qm-z" data-z="-1" type="button" aria-label="Smaller text" title="Smaller">A\u2212</button><button class="qm-z" data-z="1" type="button" aria-label="Larger text" title="Larger">A+</button></span>';
   // ---- resume: a quiz in progress is saved after every change, so leaving to study and coming back picks up where you were
   const RK = "qm:resume", DAY = 864e5;
   const saved = () => { try { const all = JSON.parse(localStorage.getItem(RK) || "{}"); for (const k in all) if (Date.now() - all[k].at > 7 * DAY) delete all[k]; return all; } catch { return {}; } };
@@ -56,17 +65,17 @@
       if (saved()[rkey]) return askResume(rkey, (s) => start(s.qs, { ...opts, ...s.opts, _resume: s.st }), () => start(questions, { ...opts, _resume: false }));
     }
     const feedback = opts.feedback || (opts.timed ? "end" : "each");
-    const st = { i: 0, hi: 0, chosen: {}, secs: {}, flags: new Set(), t0: Date.now(), qStart: Date.now(), done: false, hints: {} };
+    const st = { i: 0, hi: 0, chosen: {}, secs: {}, flags: new Set(), t0: Date.now(), qStart: Date.now(), done: false, hints: {}, struck: {} };
     if (opts._resume) {
       const r = opts._resume;
-      Object.assign(st, { i: r.i, chosen: r.chosen, secs: r.secs, flags: new Set(r.flags), hints: r.hints || {}, t0: Date.now() - r.el * 1000 });
+      Object.assign(st, { i: r.i, chosen: r.chosen, secs: r.secs, flags: new Set(r.flags), hints: r.hints || {}, struck: r.struck || {}, t0: Date.now() - r.el * 1000 });
       st.hi = Math.max(0, Object.keys(questions[st.i].options).indexOf(st.chosen[questions[st.i].id]));
     }
     const keep = { title: opts.title, timed: opts.timed, feedback: opts.feedback, secondsPer: opts.secondsPer, resumeKey: opts.resumeKey };
     function persist() {
       if (st.done) return putSaved(rkey, null);
-      if (!Object.keys(st.chosen).length && !Object.keys(st.hints).length && st.i === 0) return;
-      putSaved(rkey, { at: Date.now(), qs: questions, opts: keep, st: { i: st.i, chosen: st.chosen, secs: st.secs, flags: [...st.flags], hints: st.hints, el: elapsed() } });
+      if (!Object.keys(st.chosen).length && !Object.keys(st.hints).length && !Object.keys(st.struck).length && st.i === 0) return;
+      putSaved(rkey, { at: Date.now(), qs: questions, opts: keep, st: { i: st.i, chosen: st.chosen, secs: st.secs, flags: [...st.flags], hints: st.hints, struck: st.struck, el: elapsed() } });
     }
     const total = opts.timed ? questions.length * (opts.secondsPer || 60) : 0;
     const prevOverflow = document.documentElement.style.overflow;
@@ -108,7 +117,7 @@
         <div class="qm-top"><button class="qm-x" data-exit aria-label="Exit">✕</button>
           <div class="qm-count">${st.i + 1} <span>/ ${questions.length}</span></div>
           ${opts.timed ? `<div class="qm-time" title="Time left">${fmt(Math.max(0, total - elapsed()))}</div>` : `<div class="qm-title">${esc(opts.title || "")}</div>`}
-          <button class="qm-flag ${st.flags.has(x.id) ? "on" : ""}" data-flag title="Flag (F)">⚑</button></div>
+          ${sizeBtns}<button class="qm-flag ${st.flags.has(x.id) ? "on" : ""}" data-flag title="Flag (F)">⚑</button></div>
         <div class="qm-dots">${dots}</div>
         <div class="qm-scroll"><div class="qm-card">
           <div class="qm-meta">${x.topic ? `<span class="chip">${md(x.topic)}</span>` : ""}${x.kind ? `<span class="chip ${x.kind === "vignette" ? "warn" : ""}">${x.kind === "vignette" ? "Patient case" : "Recall"}</span>` : ""}</div>
@@ -120,14 +129,19 @@
             else if ((st.hints[x.id] || 0) >= 2 && L === ruleOut(x, ch)) c += " out";
             else if (ch === L) c += " picked";
             if (!show && k === st.hi) c += " hi";
-            return `<button class="${c}" data-l="${L}"><span class="L">${L}</span><span>${md(x.options[L])}</span></button>`;
+            const out = !show && (st.struck[x.id] || []).includes(L);
+            if (out) c += " struck";
+            return `<div class="qm-optrow"><button class="${c}" data-l="${L}"><span class="L">${L}</span><span>${md(x.options[L])}</span></button>`
+              + (show ? "" : `<button class="qm-strike${out ? " on" : ""}" data-s="${L}" type="button" aria-pressed="${out}" aria-label="${out ? "Restore" : "Strike out"} option ${L}" title="${out ? "Restore" : "Strike out"} (or right-click the option, or press X)"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">abc</text><path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`)
+              + "</div>";
           }).join("")}</div>
           ${show ? explain(x, ch) : ""}
         </div></div>
         <div class="qm-bottom"><button class="qm-nav" data-prev ${st.i === 0 ? "disabled" : ""}>←</button>
-          <div class="qm-hint">${show || (ch && feedback === "end") ? "<kbd>Enter</kbd> / <kbd>→</kbd> next" : `<kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> lock in · or <kbd>A</kbd>–<kbd>${letters[letters.length - 1]}</kbd>`}</div>
+          <div class="qm-hint">${show || (ch && feedback === "end") ? "<kbd>Enter</kbd> / <kbd>→</kbd> next" : `<kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> lock in · or <kbd>A</kbd>–<kbd>${letters[letters.length - 1]}</kbd> · <kbd>X</kbd> strike out`}</div>
           <button class="qm-nav primary" data-next>${st.i === questions.length - 1 ? (st.done ? "Debrief" : "Finish") : "→"}</button></div>`;
-      el.querySelectorAll("[data-l]").forEach((b) => b.addEventListener("click", () => pick(b.dataset.l)));
+      el.querySelectorAll("[data-l]").forEach((b) => { b.addEventListener("click", () => pick(b.dataset.l)); b.addEventListener("contextmenu", (e) => { if (reveal(q())) return; e.preventDefault(); strike(b.dataset.l); }); });
+      el.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => strike(b.dataset.s)));
       el.querySelector("[data-exit]").addEventListener("click", exit);
       el.querySelector("[data-flag]").addEventListener("click", flag);
       el.querySelector("[data-hint]")?.addEventListener("click", hint);
@@ -159,6 +173,7 @@
       const x = q();
       if (st.done || (answered(x) && feedback === "each")) return;
       st.chosen[x.id] = L;
+      if (st.struck[x.id]?.includes(L)) { st.struck[x.id] = st.struck[x.id].filter((y) => y !== L); if (!st.struck[x.id].length) delete st.struck[x.id]; }
       st.secs[x.id] = (st.secs[x.id] || 0) + (Date.now() - st.qStart) / 1000;
       st.qStart = Date.now();
       if (feedback === "each") { opts.onAnswer?.(x, L, L === x.answer, st.secs[x.id]); window.dpasLog?.(x, L === x.answer, st.secs[x.id]); }  // timed mode reports at the end (answers can change)
@@ -173,6 +188,14 @@
       st.qStart = Date.now();
       draw();
       el.querySelector(".qm-scroll").scrollTop = 0;
+    }
+    // strike out an option (or bring it back); picking a struck option brings it back too
+    function strike(L) {
+      const x = q(); if (st.done && feedback !== "each" || reveal(x)) return;
+      const a = st.struck[x.id] || [], i = a.indexOf(L);
+      i >= 0 ? a.splice(i, 1) : a.push(L);
+      if (a.length) st.struck[x.id] = a; else delete st.struck[x.id];
+      draw();
     }
     function flag() { const id = q().id; st.flags.has(id) ? st.flags.delete(id) : st.flags.add(id); draw(); }
     function finish(timeUp) {
@@ -214,7 +237,7 @@
       if (r.hints) tips.push(`You used hints on ${r.hints} question${r.hints > 1 ? "s" : ""} — redo ${r.hints > 1 ? "them" : "it"} tomorrow without a hint to make sure it stuck.`);
       if (r.flags.length) tips.push(`You flagged ${r.flags.length} question${r.flags.length > 1 ? "s" : ""} — review those explanations even if you got them right.`);
       if (!tips.length) tips.push(pct >= 85 ? "Excellent — move on to a timed mixed set, then revisit in 2–3 days to lock it in." : "Retry your misses now, then do a fresh set tomorrow.");
-      el.innerHTML = `<div class="qm-top"><button class="qm-x" data-exit aria-label="Exit">✕</button><div class="qm-title">Debrief${timeUp ? " · time's up" : ""}</div><span></span></div>
+      el.innerHTML = `<div class="qm-top"><button class="qm-x" data-exit aria-label="Exit">✕</button><div class="qm-title">Debrief${timeUp ? " · time's up" : ""}</div>${sizeBtns}</div>
         <div class="qm-scroll"><div class="qm-card qm-debrief">
           <div class="qm-big"><div class="qm-ring" style="--p:${pct}"><span>${pct}%</span></div>
             <div><div class="qm-score">${r.correct} of ${r.total} correct</div><div class="muted">${fmt(r.time)} total · ${Math.round(avg)} s per question${vig !== null && rec !== null ? ` · patient cases ${vig}% · recall ${rec}%` : ""}</div></div></div>
@@ -261,6 +284,7 @@
       else if (L5.includes(up) && up.length === 1 && x.options[up]) pick(up);
       else if ("12345".includes(k) && k.length === 1 && x.options[L5[+k - 1]]) pick(L5[+k - 1]);
       else if (up === "F") flag();
+      else if (up === "X" && el.querySelector(".qm-opts")) strike(Object.keys(q().options)[st.hi]);
       else if (up === "H" && hintsOn()) hint();
       else handled = false;
       if (handled) { e.preventDefault(); e.stopPropagation(); }
