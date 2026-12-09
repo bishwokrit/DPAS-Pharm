@@ -2601,3 +2601,12 @@ html[data-pmotion="off"] .fx-u b, html[data-pmotion="off"] .fx-live, html[data-p
 @media (hover: none) { .qm-strike { opacity: 1; } }
 .qm-toast:not(.fixed) { zoom: var(--qz, 1); }
 .qm-strike svg { width: 28px; height: 28px; }
+
+/* High-yield: only what the lecture emphasized (bold on the slides), plus each part's High-yield box; nothing is removed, just folded */
+html[data-pdepth="hy"] .rd-v li:not(:has(strong)), html[data-pdepth="hy"] .rd-v li:has(> .tag.tb) { display: none; }
+html[data-pdepth="hy"] .rd-row[data-hy="0"] { display: none; }
+html[data-pdepth="hy"] .rd-v .empty { display: none; }
+html[data-pdepth="hy"] .rd-n { visibility: hidden; }
+html[data-pdepth="hy"] .rd { border-top-color: var(--warn); }
+.rd-depth button[data-depth="hy"][aria-pressed="true"] { color: var(--warn); }
+@media print { html[data-pdepth="hy"] .rd-v li, html[data-pdepth="hy"] .rd-row { display: revert !important; } }

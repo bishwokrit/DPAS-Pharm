@@ -251,18 +251,18 @@ def part_html(c, cl, n, lec_dir, pending):
     kind = "Topic" if cl.get("template") == "concept" else "Drug class"
     empty = "Not covered in slides · textbook pending" if pending else "Not covered in materials"
     callout_keys = {"clinical": ("clin", "Clinical"), "traps": ("trap", "Trap"), "pearls": ("why", "Clinical pearl / why")}
-    cards, n_all, n_tb, jumps, pid = [], 0, 0, [], slug(cl["name"])
+    cards, n_all, n_tb, n_hy, jumps, pid = [], 0, 0, 0, [], slug(cl["name"])
     for key, label in secs.items():
         if key in callout_keys:
             continue
         facts = cl["sections"].get(key, [])
         body = f"<ul>{''.join(fact(f) for f in facts)}</ul>" if facts else f'<p class="empty">{empty}</p>'
         ntb = sum(1 for f in facts if f.get("tb"))
-        n_all += len(facts); n_tb += ntb
+        n_all += len(facts); n_tb += ntb; n_hy += sum(1 for f in facts if "**" in f["text"] and not f.get("tb"))
         # one labelled row per field (the same shape as a drug card): the label stays in view while its facts scroll
         if facts:
             jumps.append((f"{pid}-{key}", label, len(facts)))
-        cards.append(f'<div class="rd-row{"" if facts else " is-empty"}" id="{pid}-{key}" data-n="{len(facts)}" data-tb="{ntb}" style="--sc:#{STYLE.get(key, "4472C4")}">'
+        cards.append(f'<div class="rd-row{"" if facts else " is-empty"}" id="{pid}-{key}" data-n="{len(facts)}" data-tb="{ntb}" data-hy="{sum(1 for f in facts if '**' in f['text'] and not f.get('tb'))}" style="--sc:#{STYLE.get(key, "4472C4")}">'
                      f'<h3 class="rd-k"><span class="dot"></span><span>{html.escape(label)}</span>{f"<span class=rd-n>{len(facts)}</span>" if facts else ""}</h3>'
                      f'<div class="rd-v">{body}{f"<p class=rd-more>+{ntb} from the textbook</p>" if ntb else ""}</div></div>')
     # time-efficient order: what to know cold first, a jump bar to any field, then the full detail (nothing is dropped)
@@ -276,9 +276,10 @@ def part_html(c, cl, n, lec_dir, pending):
            hy,
            f'<nav class="rd-jump noprint" aria-label="Jump within this part">{jump}</nav>' if jump else "",
            deeper_html(cl.get("deeper")),
-           (f'<div class="rd-bar noprint"><span class="rd-sum">{n_all} facts · {n_all - n_tb} from the lecture · {n_tb} textbook-only</span>'
+           (f'<div class="rd-bar noprint"><span class="rd-sum">{n_all} facts · {n_all - n_tb} from the lecture{f" · {n_tb} textbook-only" if n_tb else ""} · {n_hy} high-yield</span>'
             '<span class="seg rd-depth" role="group" aria-label="How much to show"><button type="button" data-depth="all" aria-pressed="true">Everything</button>'
-            '<button type="button" data-depth="core" aria-pressed="false">Lecture only</button></span></div>' if n_tb else ""),
+            + ('<button type="button" data-depth="core" aria-pressed="false">Lecture only</button>' if n_tb else "")
+            + '<button type="button" data-depth="hy" aria-pressed="false">High-yield</button></span></div>'),
            f'<div class="rd">{"".join(cards)}</div>']
     for key, (cls, label) in callout_keys.items():
         if key in secs:
