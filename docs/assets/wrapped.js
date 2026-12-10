@@ -18,7 +18,7 @@
   const pct = (Math.floor(total + 1e-7) / 10).toFixed(1), ex = S.exam.map(Number), exAvg = (Math.round((10 * ex.reduce((a, b) => a + b, 0)) / ex.length) / 10).toFixed(1);
   const cls = big.innerHTML;
   const you = `<b>${pct}<small>%</small></b><span>your course grade · <strong class="sd-L" data-l="${L}">${L}</strong></span>` +
-    `<div class="sd-vs"><span><em>Your exams</em>${exAvg}%</span><span><em>Class exams</em>${D.avg}%</span><span><em>Your final</em>${fin}%</span></div>`;
+    `<div class="sd-vs"><span><em>Your exams</em>${exAvg}%</span><span><em>Class exams</em>${D.avg}%</span><span><em>Your final</em>${fin}%</span>${D.final ? `<span><em>Class final</em>${D.final}%</span>` : ""}</div>`;
   big.insertAdjacentHTML("beforebegin", '<div class="sd-seg" role="group" aria-label="Show the class or your own numbers"><button type="button" data-v="you">You</button><button type="button" data-v="class">Class</button></div>');
   const seg = big.previousElementSibling;
   const set = (v) => {
@@ -76,9 +76,9 @@
     if (me.lec) C("w-violet", `<p class="w-k">Your lecture on repeat</p><p class="w-tag">${esc(me.lec.id)}</p><h3 class="w-l">${esc(me.lec.title)}</h3><p class="w-s">${fmt(me.lec.n)} questions. You two had a thing.</p>`, `Lecture on repeat: ${me.lec.title}`);
   }
   const ex = D.exams;
-  const lo0 = Math.floor(Math.min(...ex.map((e) => e.mean)) - 3);
-  C("w-gold", `<p class="w-k">The class, ${word(ex.length)} unit exams</p><b class="w-num" data-to="${D.avg}" data-dec="1">${D.avg}</b><p class="w-m">percent average</p>
-    <div class="w-bars" aria-hidden="true">${ex.map((e) => `<span style="--h:${Math.max(8, ((e.mean - lo0) / (100 - lo0)) * 100)}%"><i>${e.mean.toFixed(1)}</i><em>${esc(e.short)}</em></span>`).join("")}</div>`,
+  const exb = D.final ? ex.concat([{ short: "Final", mean: D.final, fin: 1 }]) : ex, lo0 = Math.floor(Math.min(...exb.map((e) => e.mean)) - 3);
+  C("w-gold", `<p class="w-k">The class, ${word(ex.length)} unit exams${D.final ? " + the final" : ""}</p><b class="w-num" data-to="${D.avg}" data-dec="1">${D.avg}</b><p class="w-m">percent unit-exam average${D.final ? `, then ${D.final}% on the final` : ""}</p>
+    <div class="w-bars" aria-hidden="true">${exb.map((e) => `<span${e.fin ? ' class="w-fin"' : ""} style="--h:${Math.max(8, ((e.mean - lo0) / (100 - lo0)) * 100)}%"><i>${e.mean.toFixed(1)}</i><em>${esc(e.short)}</em></span>`).join("")}</div>`,
   `Class average ${D.avg} percent across ${ex.length} unit exams`);
   C("w-outro", `<p class="w-k">That's a wrap</p><h3 class="w-xl">See you next semester.</h3><p class="w-s">${cap(word(D.lectures_n))} lectures, ${fmt(D.drugs)} drug cards and ${fmt(D.questions)} practice questions, all still here for PANCE. Rest up. Same place, same plan, harder drugs.</p>
     <div class="w-acts"><button type="button" class="w-share" data-share>Share my wrap</button><button type="button" class="w-again" data-again>Watch again</button></div>`, "See you next semester");
@@ -129,7 +129,7 @@
   stage.addEventListener("click", (e) => { if (e.target.closest("button")) return; const r = stage.getBoundingClientRect(); show(e.clientX - r.left < r.width / 3 ? cur - 1 : cur + 1); });
   host.querySelector("[data-again]")?.addEventListener("click", () => { show(0); setPaused(still); });
   host.querySelector("[data-share]")?.addEventListener("click", async (e) => {
-    const txt = `My Fall 2026 pharm, wrapped: ${hasMe ? `${fmt(me.n)} questions answered, ${me.acc}% right, ${me.days} study days, longest streak ${me.streak} days. ` : ""}Class average across ${ex.length} unit exams: ${D.avg}%. Semester cleared.`;
+    const txt = `My Fall 2026 pharm, wrapped: ${hasMe ? `${fmt(me.n)} questions answered, ${me.acc}% right, ${me.days} study days, longest streak ${me.streak} days. ` : ""}Class average across ${ex.length} unit exams: ${D.avg}%${D.final ? `, final: ${D.final}%` : ""}. Semester cleared.`;
     try { if (navigator.share) await navigator.share({ title: "Semester wrapped", text: txt }); else { await navigator.clipboard.writeText(txt); e.target.textContent = "Copied"; } } catch { /* cancelled */ }
   });
   dlg.addEventListener("close", () => { seen = false; });

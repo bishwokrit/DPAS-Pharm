@@ -143,7 +143,7 @@ def _class_avg():
     if not p.exists():
         return None
     d = json.loads(p.read_text())
-    xs = [a["mean"] for a in (d["assessments"] if isinstance(d, dict) else d) if a.get("type") == "exam" and a.get("mean") is not None]
+    xs = [a["mean"] for a in (d["assessments"] if isinstance(d, dict) else d) if a.get("type") == "exam" and a["id"] != "fin" and a.get("mean") is not None]
     return round(sum(xs) / len(xs), 1) if xs else None
 
 
@@ -155,7 +155,7 @@ def _wrapped(syl, built, exams_built):
         return ""
     d = json.loads(p.read_text())
     ex = [{"label": f'{a.get("short") or a["label"]} exam', "short": a.get("short") or a["label"], "mean": a["mean"]} for a in (d["assessments"] if isinstance(d, dict) else d)
-          if a.get("type") == "exam" and a.get("mean") is not None]
+          if a.get("type") == "exam" and a["id"] != "fin" and a.get("mean") is not None]
     if not ex:
         return ""
     _sys.path.insert(0, str(ROOT / "work"))
@@ -164,7 +164,7 @@ def _wrapped(syl, built, exams_built):
     qs = sum(len(json.loads((DOCS / lid / "kb.json").read_text()).get("quiz", [])) for lid in built if (DOCS / lid / "kb.json").exists())
     qs += sum(len(json.loads(f.read_text())) for f in (DOCS / "exams").glob("*/quiz.json"))
     data = {"exams": ex, "avg": _class_avg(), "lectures_n": len(built), "lectures": {lid: b["title"] for lid, b in built.items()},
-            "drugs": len(_DR.DRUGS), "figures": figs, "questions": qs}
+            "drugs": len(_DR.DRUGS), "figures": figs, "questions": qs, "final": _class_final()}
     g = json.loads((ROOT / "work" / "schedule.json").read_text()).get("grading")
     if g:
         data["grading"] = {"items": g["items"], "bonus": g["bonus"], "scale": g["scale"]}
@@ -173,6 +173,14 @@ def _wrapped(syl, built, exams_built):
 <script type="application/json" id="wrapped-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="assets/wrapped.js" defer></script>
 ''')
+
+
+def _class_final():
+    p = ROOT / "work" / "class_stats.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    return next((a["mean"] for a in (d["assessments"] if isinstance(d, dict) else d) if a["id"] == "fin" and a.get("mean") is not None), None)
 
 
 def home_page(syl, built, exams_built):
@@ -210,7 +218,7 @@ var X=document.getElementById("final-doom");X.hidden=false;X.innerHTML='<div cla
 var t=document.getElementById("fx-clock"),z=function(v){{return String(v).padStart(2,"0")}},u=function(v,l){{return '<span class="fx-u"><b>'+v+'</b><i>'+l+'</i></span>'}},k=function(){{var x=Math.max(0,Math.floor((s-new Date())/1e3)),V=(x>=86400?[[Math.floor(x/86400),"days"]]:[]).concat([[z(Math.floor(x/3600)%24),"hrs"],[z(Math.floor(x/60)%60),"min"],[z(x%60),"sec"]]);
 if(t.children.length!==V.length){{t.innerHTML=V.map(function(a){{return u(a[0],a[1])}}).join("")}}else{{V.forEach(function(a,i){{var b=t.children[i].firstChild,v=String(a[0]);if(b.textContent!==v)b.textContent=v}})}}}};k();setInterval(k,1000)}})();</script>
 <div class="sd" id="sem-done" hidden></div>
-<script>(function(){{var F={json.dumps(next((e for e in syl.get("exams", []) if e.get("unit") == 0), None))},DH={json.dumps(DONE_HEADLINE, ensure_ascii=False)},AV={json.dumps(_class_avg())},NX={json.dumps(sum(1 for e in syl.get("exams", []) if e.get("unit")))};if(!F)return;
+<script>(function(){{var F={json.dumps(next((e for e in syl.get("exams", []) if e.get("unit") == 0), None))},DH={json.dumps(DONE_HEADLINE, ensure_ascii=False)},AV={json.dumps(_class_avg())},FM={json.dumps(_class_final())},NX={json.dumps(sum(1 for e in syl.get("exams", []) if e.get("unit")))};if(!F)return;
 var p=F.date.split("-").map(Number),m=/(\\d+):(\\d+)\\s*([ap]m)?[^\\d]*(\\d+):(\\d+)\\s*([ap]m)/i.exec(F.time||"");if(!m)return;var f=new Date(Date.UTC(p[0],p[1]-1,p[2],+m[4]%12+(/p/i.test(m[6])?12:0)+5,+m[5])),n=new Date();
 if(!/[?&]done\\b/.test(location.search)&&(n<f||n>=new Date(Date.UTC(p[0],p[1]-1,p[2]+6,5,0))))return;var R=document.documentElement;R.classList.remove("final-mode");R.classList.add("sem-done");
 var T=document.querySelector(".home-hero .hero-title");if(T){{T.innerHTML='<span class="line">'+DH[0]+'</span><span class="line accent-text">'+DH[1]+'</span>';T.insertAdjacentHTML("afterend",'<p class="sd-fine">(till next semester)</p>')}}
@@ -219,7 +227,7 @@ var L=document.getElementById("home-teaser");if(L)L.textContent=DH[2];
 var G=document.getElementById("final-track");if(G){{G.hidden=false;G.style.setProperty("--fill","100%");G.setAttribute("aria-label","All "+NX+" unit exams and the final are done");var pips="";for(var i=0;i<NX;i++)pips+='<span class="fx-pip done" style="--x:'+(i/NX*100)+'%"><b>\\u2713</b><em>U'+(i+1)+'</em></span>';
 G.innerHTML='<div class="fx-track-k"><span>The semester</span><span>'+(NX+1)+' of '+(NX+1)+' exams down \\u00b7 cleared</span></div><div class="fx-rail"><i class="fx-fill"></i>'+pips+'<span class="fx-pip done sd-fin" style="--x:100%"><b>\\u2713</b><em>Final</em></span></div>'}}
 var X=document.getElementById("sem-done");X.hidden=false;var sp="";for(var j=0;j<14;j++)sp+='<i style="--a:'+(j*25.7)+'deg;--dl:'+(j%5*.12)+'s;--r:'+(70+j%4*22)+'px"></i>';
-X.innerHTML='<div class="sd-burst" aria-hidden="true">'+sp+'</div>'+(AV?'<div class="sd-big"><b>'+AV+'<small>%</small></b><span>class average across all '+(["zero","one","two","three","four","five","six","seven","eight","nine"][NX]||NX)+' unit exams</span></div>':'<div class="sd-big"><b>'+(NX+1)+'<small>/'+(NX+1)+'</small></b><span>exams cleared</span></div>')+'<p class="sd-see">See you next semester.</p><button type="button" class="sd-go" data-wrapped>Your semester, wrapped \\u25b8</button><p class="fx-sub">Limited time \\u00b7 until Tue, Dec 15 \\u00b7 1 minute</p>'}})();</script>
+X.innerHTML='<div class="sd-burst" aria-hidden="true">'+sp+'</div>'+(AV?'<div class="sd-big"><b>'+AV+'<small>%</small></b><span>class average across all '+(["zero","one","two","three","four","five","six","seven","eight","nine"][NX]||NX)+' unit exams</span>'+(FM?'<div class="sd-vs"><span><em>Class final</em>'+FM+'%</span></div>':'')+'</div>':'<div class="sd-big"><b>'+(NX+1)+'<small>/'+(NX+1)+'</small></b><span>exams cleared</span></div>')+'<p class="sd-see">See you next semester.</p><button type="button" class="sd-go" data-wrapped>Your semester, wrapped \\u25b8</button><p class="fx-sub">Limited time \\u00b7 until Tue, Dec 15 \\u00b7 1 minute</p>'}})();</script>
 </header>
 <div class="wrap"><div class="up3" id="home-up"></div>
 <script type="application/json" id="home-data">{upnext}</script></div>
