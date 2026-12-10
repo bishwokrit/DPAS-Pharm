@@ -57,6 +57,8 @@ A running record of the design overhaul, so any session can pick it up.
 - After the final ends, through Dec 15 (5 days, limited time): semester-complete hero ("Job finished? / Yes, job finished." with "(till next
   semester)" fine print, `DONE_HEADLINE` in `pipeline/pages_course.py`), gold instead of red, every exam ticked, the class
   average across the unit exams from `work/class_stats.json`, one soft sparkle burst. Preview any time with `index.html?done`.
+- Class | You switch on that hero: only when every box in the syllabus grade calculator is filled (`grades:v1`), computed
+  the calculator's way (course %, letter, exam average vs class, final). Hidden if the result would be an F.
 - "Your semester, wrapped" (`site_src/assets/wrapped.js`): opens only from the hero button, in a dialog. Six short cards
   (intro, questions + accuracy, study days + streak, lecture on repeat, class average by exam, see you next semester),
   auto-advancing, tap/arrow keys. Personal cards come only from this browser's `act:log`; without it, 3 cards.

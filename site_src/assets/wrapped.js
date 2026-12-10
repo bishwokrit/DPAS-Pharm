@@ -14,9 +14,10 @@
   const earned = (S.cpb || []).slice(0, G.bonus.count).filter((v) => has(v) && +v >= 90).length;
   const total = Math.min(1000, req + Math.min(G.bonus.max, earned * G.bonus.points_each)), fin = +S.final[0];
   const L = fin < 75 || total < 750 ? "F" : (G.scale.find(([, min]) => total >= min) || G.scale[G.scale.length - 1])[0];
+  if (L === "F") return;  // a celebration screen is no place to break that news; the calculator still shows it
   const pct = (Math.floor(total + 1e-7) / 10).toFixed(1), ex = S.exam.map(Number), exAvg = (Math.round((10 * ex.reduce((a, b) => a + b, 0)) / ex.length) / 10).toFixed(1);
   const cls = big.innerHTML;
-  const you = `<b>${pct}<small>%</small></b><span>your course grade · <strong class="sd-L">${L}</strong></span>` +
+  const you = `<b>${pct}<small>%</small></b><span>your course grade · <strong class="sd-L" data-l="${L}">${L}</strong></span>` +
     `<div class="sd-vs"><span><em>Your exams</em>${exAvg}%</span><span><em>Class exams</em>${D.avg}%</span><span><em>Your final</em>${fin}%</span></div>`;
   big.insertAdjacentHTML("beforebegin", '<div class="sd-seg" role="group" aria-label="Show the class or your own numbers"><button type="button" data-v="you">You</button><button type="button" data-v="class">Class</button></div>');
   const seg = big.previousElementSibling;

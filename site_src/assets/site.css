@@ -2799,3 +2799,10 @@ html[data-pmotion="off"] .wr-card.is-on .wr-in > *, html[data-pmotion="off"] .wr
 .sd-vs em { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
 @media (prefers-reduced-motion: reduce) { .sd-big b, .sd-big > span, .sd-vs { animation: none; } }
 html[data-pmotion="off"] .sd-big b, html[data-pmotion="off"] .sd-big > span, html[data-pmotion="off"] .sd-vs { animation: none; }
+html.sem-done .hero-title + .sd-fine { margin-top: -14px; margin-bottom: 0; }
+.sd-big .sd-vs span { letter-spacing: 0; text-transform: none; margin: 0; max-width: none; }
+.sd-big .sd-vs em { letter-spacing: .1em; }
+.sd-L[data-l="A"] { color: var(--good); } .sd-L[data-l="B"] { color: var(--accent); } .sd-L[data-l="C"] { color: var(--warn); } .sd-L[data-l="F"] { color: var(--bad); }
+.sd-big b { animation: wr-rise .45s cubic-bezier(.2, .8, .2, 1) both, sd-breathe-text 1.5s cubic-bezier(.37, 0, .63, 1) .45s infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .sd-big b { animation: none; } }
+html[data-pmotion="off"] .sd-big b { animation: none; }

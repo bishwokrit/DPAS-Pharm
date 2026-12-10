@@ -133,7 +133,7 @@ FINAL_HEADLINE = ["Lock in for {days},", "or fumble the whole semester.",
 
 # After the final ends (through the fifth day after it): the semester-complete hero. Same voice as final week, gold instead of red.
 DONE_HEADLINE = ["Job finished?", "Yes, job finished.",
-                 "Six unit exams, four quizzes, twelve lectures, and one final that called itself the last boss. "
+                 "Six unit exams, six quizzes, twelve lectures, and one final that called itself the last boss. "
                  "Your transcript gets to say how you finished, and you finished. Go sleep. You\u2019ve earned every hour of it."]
 
 
