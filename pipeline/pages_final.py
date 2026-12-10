@@ -75,7 +75,7 @@ def final_page(syl, built, exams_built):
                     f'<div class="fp-w"><strong>{t}</strong><small>{why}</small><div class="fp-links">{steps}</div></div><span class="fp-tm">60–90 min</span></li>')
     plan.append(f'<li class="fp-day fp-exam" data-date="{d.isoformat()}"><div class="fp-d"><strong>{d.strftime("%a")}</strong><span>{d.strftime("%b")} {d.day}</span></div>'
                 f'<div class="fp-w"><strong>Exam morning</strong><small>Skim the must-knows for each unit once (not the details), eat, and walk in early. The exam is at {fin.get("time", "").split("–")[0]}.</small>'
-                f'<div class="fp-links"><a href="#units">Must-knows</a></div></div><span class="fp-tm">20 min</span></li>')
+                f'<div class="fp-links"><a href="morning/index.html">Morning sweep</a><a href="#units">Must-knows</a></div></div><span class="fp-tm">15 min</span></li>')
 
     # pass-level study guide, unit by unit: lecture summaries + the course study-guide items (question and answer key)
     secs = []
@@ -101,7 +101,8 @@ def final_page(syl, built, exams_built):
 <h1 class="appear" style="--d:.05s">The last boss.</h1>
 <p class="lede appear" style="--d:.1s">One hour, six units, and one rule that matters: <strong>75% on the final to pass the course</strong>. You don't need to ace it. You need to clear it without drama. Here is the shortest path.</p>
 <div class="fp-doom appear" style="--d:.15s" id="fp-doom" aria-live="off"><div><b data-k="d">–</b><span>days</span></div><div><b data-k="h">–</b><span>hours</span></div><div><b data-k="m">–</b><span>minutes</span></div><div><b data-k="s">–</b><span>seconds</span></div></div>
-<p class="small muted appear" style="--d:.2s" id="fp-doom-t">until the final</p></header>
+<p class="small muted appear" style="--d:.2s" id="fp-doom-t">until the final</p>
+<p class="appear" style="--d:.25s"><a class="btn" href="morning/index.html">Exam morning? Do the 15-minute sweep →</a></p></header>
 <section class="section" id="expect"><div class="wrap"><p class="kicker">What to expect</p><h2>The final, predicted</h2>
 <p class="muted">From how every quiz, checkpoint and unit exam this semester has been written. An estimate, not an announcement; it will be updated if the course says more.</p>
 <div class="fp-cards">
@@ -136,3 +137,67 @@ def final_pages(syl, built, exams_built):
     if h:
         (DOCS / "cram" / "final" / "index.html").write_text(h)
         print("  final: final prep page -> docs/cram/final/")
+    m = morning_page(syl, built)
+    if m:
+        (DOCS / "cram" / "final" / "morning").mkdir(parents=True, exist_ok=True)
+        (DOCS / "cram" / "final" / "morning" / "index.html").write_text(m)
+        print("  final: morning sweep -> docs/cram/final/morning/")
+
+
+def morning_page(syl, built):
+    """Exam-morning sweep (docs/cram/final/morning/): every part's high-yield box, every lecture, in course order. Nothing
+    new is written here: each line is the lecture guide's own cited high-yield point, so the sweep matches what was studied."""
+    from build_site import fact, slug
+    fin = next((e for e in syl.get("exams", []) if e.get("unit") == 0), None)
+    if not fin:
+        return None
+    up = "../../../"
+    d = date.fromisoformat(fin["date"])
+    t0 = fin.get("time", "").split("–")[0]
+    units = [u for u in syl["units"] if any(str(b["unit"]) == u for b in built.values())]
+    secs, chips, n_pts, n_lec = [], [], 0, 0
+    for u in units:
+        lecs = sorted(((lid, b) for lid, b in built.items() if str(b["unit"]) == u), key=lambda t: t[0])
+        cards = []
+        for lid, b in lecs:
+            c = json.loads((ROOT / "work" / lid / "content.json").read_text())
+            parts = [(i, cl) for i, cl in enumerate(c["classes"], 1) if cl.get("high_yield")]
+            if not parts:
+                continue
+            n = sum(len(cl["high_yield"]) for _, cl in parts)
+            n_pts += n
+            n_lec += 1
+            body = "".join(f'<div class="ms-part"><a class="ms-pn" href="{up}{lid}/index.html#{slug(cl["name"])}">{html.escape(cl["name"])}</a>'
+                           f'<ul>{"".join(fact(f) for f in cl["high_yield"])}</ul></div>' for _, cl in parts)
+            cards.append(f'<article class="ms-lec" data-lec="{lid}"><header><span class="cr-lid">{lid}</span><h3>{html.escape(b["title"])}</h3>'
+                         f'<button type="button" class="ms-done" aria-pressed="false" data-lec="{lid}"><span class="ms-tick" aria-hidden="true"></span><span class="ms-dl">Swept</span></button></header>{body}</article>')
+        if cards:
+            chips.append(f'<a href="#mu{u}" data-u="{u}" aria-label="Unit {u}"><span class="ms-cl">Unit </span>{u}</a>')
+            secs.append(f'<section class="ms-unit" id="mu{u}"><h2><span class="cr-lid">Unit {u}</span>{html.escape(syl["units"][u])}</h2>{"".join(cards)}</section>')
+    mins = max(10, round(n_pts * 22 / 200))  # ~22 words a line at ~200 words a minute
+    script = """(function(){var K="final:swept",S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+var bs=[].slice.call(document.querySelectorAll(".ms-done")),out=document.getElementById("ms-count"),tot=bs.length;
+function draw(){var n=0;bs.forEach(function(b){var on=!!S[b.dataset.lec];if(on)n++;b.setAttribute("aria-pressed",on);b.closest(".ms-lec").classList.toggle("is-done",on)});
+if(out)out.textContent=n+"/"+tot+" swept";document.querySelectorAll(".ms-chips a[data-u]").forEach(function(a){var sec=document.getElementById("mu"+a.dataset.u);
+a.classList.toggle("is-done",!!sec&&!sec.querySelector(".ms-done[aria-pressed=false]"))});var end=document.getElementById("ms-end");if(end)end.classList.toggle("is-all",n===tot)}
+bs.forEach(function(b){b.addEventListener("click",function(){S[b.dataset.lec]=!S[b.dataset.lec];try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}draw();
+if(S[b.dataset.lec]){var nx=b.closest(".ms-lec");do{nx=nx.nextElementSibling||(nx.parentNode.nextElementSibling&&nx.parentNode.nextElementSibling.querySelector(".ms-lec"))}while(nx&&!nx.classList.contains("ms-lec"));
+if(nx)nx.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}})});
+var r=document.getElementById("ms-reset");if(r)r.addEventListener("click",function(){S={};try{localStorage.removeItem(K)}catch(e){}draw()});draw()})();"""
+    body = f"""<header class="hero wrap ms-hero"><p class="eyebrow appear">Exam morning · {d.strftime("%A, %B")} {d.day} · {html.escape(t0)} ET</p>
+<h1 class="appear" style="--d:.05s">One last sweep.</h1>
+<p class="lede appear" style="--d:.1s">Every lecture's high-yield points, start to finish: {n_pts} lines across {n_lec} lectures, about <strong>{mins} minutes</strong>. Read, don't study. Nothing new here, just what you already know, back on top of your mind.</p></header>
+<section class="section ms-top"><div class="wrap">
+<div class="ms-rules">
+<div><b>38 of 50</b><span>75% on the final passes the course. You don't need perfect.</span></div>
+<div><b>Read every word</b><span>Watch reversed pairs (inhibitor vs inducer, potency vs efficacy) and absolutes: only, always, never.</span></div>
+<div><b>Unit 1 is everywhere</b><span>CYP inhibitors and inducers, kidney and liver dosing, and routes get applied to every unit's drugs.</span></div>
+<div><b>Don't get stuck</b><span>About a minute a question. Flag it, move on, come back.</span></div>
+</div>
+<nav class="ms-chips noprint" aria-label="Jump to a unit">{"".join(chips)}<span class="ms-count" id="ms-count" aria-live="polite"></span></nav>
+{"".join(secs)}
+<div class="ms-end" id="ms-end"><h2>That's the whole semester.</h2><p>Close the laptop. Eat something, drink water, and walk in early. You've done this six times already; this is the seventh.</p>
+<p class="noprint"><a class="btn ghost" href="../index.html">Back to final prep</a> <button type="button" class="btn ghost" id="ms-reset">Clear my ticks</button></p></div>
+</div></section>
+<script>{script}</script>"""
+    return page(f"Morning sweep · {SITE_NAME}", body, depth=3, active="practice", subtitle="Morning sweep")

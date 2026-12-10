@@ -50,6 +50,8 @@ A running record of the design overhaul, so any session can pick it up.
 - `pipeline/pages_final.py` builds `docs/cram/final/`: countdown, the predicted format (from the private STYLE.md analysis;
   only the pattern is published), a day-by-day plan, a predicted 50-question mock (lecture quick checks + every unit's
   practice questions, even across units) and a pass-level study guide (lecture summaries + course study-guide items).
+  It also builds `docs/cram/final/morning/`, the exam-morning sweep: every part's own cited high-yield box, all lectures in
+  course order (~15 min), with per-lecture "Swept" ticks kept in the browser. Nothing new is written there.
 - Home page: exam-day mode on a unit exam day; final mode (doomsday clock, final prep panel) from three weeks before the
   final until it ends. Both switch themselves off.
 
