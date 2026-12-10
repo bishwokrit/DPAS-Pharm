@@ -165,6 +165,9 @@ def _wrapped(syl, built, exams_built):
     qs += sum(len(json.loads(f.read_text())) for f in (DOCS / "exams").glob("*/quiz.json"))
     data = {"exams": ex, "avg": _class_avg(), "lectures_n": len(built), "lectures": {lid: b["title"] for lid, b in built.items()},
             "drugs": len(_DR.DRUGS), "figures": figs, "questions": qs}
+    g = json.loads((ROOT / "work" / "schedule.json").read_text()).get("grading")
+    if g:
+        data["grading"] = {"items": g["items"], "bonus": g["bonus"], "scale": g["scale"]}
     return (f'''<dialog class="wr-dlg" id="wrapped" aria-label="Your semester, wrapped"><button type="button" class="wr-x" data-close aria-label="Close">\u00d7</button>
 <div class="wr-host" id="wrapped-host"></div><p class="wr-note">Your stats come from this browser only and never leave it.</p></dialog>
 <script type="application/json" id="wrapped-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>

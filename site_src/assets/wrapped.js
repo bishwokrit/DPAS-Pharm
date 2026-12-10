@@ -1,3 +1,35 @@
+// Congrats hero: a Class | You switch, only for students whose grade calculator (syllabus page) is completely filled in.
+// "You" is worked out exactly the way the calculator does it, from this browser's saved scores.
+(function () {
+  const R = document.documentElement, dataEl = document.getElementById("wrapped-data"), big = document.querySelector("#sem-done .sd-big");
+  if (!dataEl || !big || !R.classList.contains("sem-done")) return;
+  const D = JSON.parse(dataEl.textContent), G = D.grading;
+  let S = {}; try { S = JSON.parse(localStorage.getItem("grades:v1")) || {}; } catch { /* private mode */ }
+  if (!G) return;
+  const has = (v) => v !== null && v !== undefined && v !== "" && !isNaN(v);
+  if (!G.items.every((it) => Array.from({ length: it.count }, (_, i) => S[it.key]?.[i]).every(has))) return;
+  let req = 0;
+  G.items.forEach((it) => { for (let i = 0; i < it.count; i++) req += (+S[it.key][i] / 100) * (it.key === "final" ? it.points_each : (it.weight * 10) / it.count); });
+  req = Math.round(req * 1e6) / 1e6;
+  const earned = (S.cpb || []).slice(0, G.bonus.count).filter((v) => has(v) && +v >= 90).length;
+  const total = Math.min(1000, req + Math.min(G.bonus.max, earned * G.bonus.points_each)), fin = +S.final[0];
+  const L = fin < 75 || total < 750 ? "F" : (G.scale.find(([, min]) => total >= min) || G.scale[G.scale.length - 1])[0];
+  const pct = (Math.floor(total + 1e-7) / 10).toFixed(1), ex = S.exam.map(Number), exAvg = (Math.round((10 * ex.reduce((a, b) => a + b, 0)) / ex.length) / 10).toFixed(1);
+  const cls = big.innerHTML;
+  const you = `<b>${pct}<small>%</small></b><span>your course grade · <strong class="sd-L">${L}</strong></span>` +
+    `<div class="sd-vs"><span><em>Your exams</em>${exAvg}%</span><span><em>Class exams</em>${D.avg}%</span><span><em>Your final</em>${fin}%</span></div>`;
+  big.insertAdjacentHTML("beforebegin", '<div class="sd-seg" role="group" aria-label="Show the class or your own numbers"><button type="button" data-v="you">You</button><button type="button" data-v="class">Class</button></div>');
+  const seg = big.previousElementSibling;
+  const set = (v) => {
+    big.innerHTML = v === "you" ? you : cls; big.classList.toggle("is-you", v === "you");
+    seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
+    try { localStorage.setItem("semdone:view", v); } catch { /* private mode */ }
+  };
+  seg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) set(b.dataset.v); });
+  let v0 = "you"; try { v0 = localStorage.getItem("semdone:view") || "you"; } catch { /* default */ }
+  set(v0);
+})();
+
 // Semester Wrapped (home page, after the final): a story of bold cards. The class cards come from the posted class
 // stats; the personal cards come only from this browser's own activity log and never leave it. Opens only on request.
 (function () {
