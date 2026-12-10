@@ -54,6 +54,12 @@ A running record of the design overhaul, so any session can pick it up.
   course order (~15 min), with per-lecture "Swept" ticks kept in the browser. Nothing new is written there.
 - Home page: exam-day mode on a unit exam day; final mode (doomsday clock, final prep panel) from three weeks before the
   final until it ends. Both switch themselves off.
+- After the final ends, through Dec 15 (5 days, limited time): semester-complete hero ("Job finished? / Yes, job finished." with "(till next
+  semester)" fine print, `DONE_HEADLINE` in `pipeline/pages_course.py`), gold instead of red, every exam ticked, the class
+  average across the unit exams from `work/class_stats.json`, one soft sparkle burst. Preview any time with `index.html?done`.
+- "Your semester, wrapped" (`site_src/assets/wrapped.js`): opens only from the hero button, in a dialog. Six short cards
+  (intro, questions + accuracy, study days + streak, lecture on repeat, class average by exam, see you next semester),
+  auto-advancing, tap/arrow keys. Personal cards come only from this browser's `act:log`; without it, 3 cards.
 
 ## Rules of the road
 - Diagram facts come only from the slide the figure cites. Never infer a downstream effect: list it in `work/scenes.py`.

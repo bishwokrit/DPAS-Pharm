@@ -4,7 +4,7 @@ import json
 import re
 from datetime import date
 
-from build_site import ROOT, SITE_NAME, COURSE, md, page  # shared helpers
+from build_site import ROOT, DOCS, SITE_NAME, COURSE, md, page  # shared helpers
 
 
 # ---------------------------------------------------------------- home
@@ -131,6 +131,46 @@ FINAL_HEADLINE = ["Lock in for {days},", "or fumble the whole semester.",
                   "Nobody\u2019s transcript says \u201chad an A through Exam 6.\u201d It says how you finished. "
                   "You need 75% to pass, and you\u2019re a lot better than 75%."]
 
+# After the final ends (through the fifth day after it): the semester-complete hero. Same voice as final week, gold instead of red.
+DONE_HEADLINE = ["Job finished?", "Yes, job finished.",
+                 "Six unit exams, four quizzes, twelve lectures, and one final that called itself the last boss. "
+                 "Your transcript gets to say how you finished, and you finished. Go sleep. You\u2019ve earned every hour of it."]
+
+
+def _class_avg():
+    """Mean of the class averages across the unit exams, for the semester-complete hero (None if none are posted)."""
+    p = ROOT / "work" / "class_stats.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    xs = [a["mean"] for a in (d["assessments"] if isinstance(d, dict) else d) if a.get("type") == "exam" and a.get("mean") is not None]
+    return round(sum(xs) / len(xs), 1) if xs else None
+
+
+def _wrapped(syl, built, exams_built):
+    """Semester Wrapped (home, after the final): the story's class numbers. Personal numbers are read in the browser."""
+    import sys as _sys
+    p = ROOT / "work" / "class_stats.json"
+    if not p.exists():
+        return ""
+    d = json.loads(p.read_text())
+    ex = [{"label": f'{a.get("short") or a["label"]} exam', "short": a.get("short") or a["label"], "mean": a["mean"]} for a in (d["assessments"] if isinstance(d, dict) else d)
+          if a.get("type") == "exam" and a.get("mean") is not None]
+    if not ex:
+        return ""
+    _sys.path.insert(0, str(ROOT / "work"))
+    import drugs as _DR
+    figs = sum(len(cl.get("figures", [])) for lid in built for cl in json.loads((ROOT / "work" / lid / "content.json").read_text())["classes"])
+    qs = sum(len(json.loads((DOCS / lid / "kb.json").read_text()).get("quiz", [])) for lid in built if (DOCS / lid / "kb.json").exists())
+    qs += sum(len(json.loads(f.read_text())) for f in (DOCS / "exams").glob("*/quiz.json"))
+    data = {"exams": ex, "avg": _class_avg(), "lectures_n": len(built), "lectures": {lid: b["title"] for lid, b in built.items()},
+            "drugs": len(_DR.DRUGS), "figures": figs, "questions": qs}
+    return (f'''<dialog class="wr-dlg" id="wrapped" aria-label="Your semester, wrapped"><button type="button" class="wr-x" data-close aria-label="Close">\u00d7</button>
+<div class="wr-host" id="wrapped-host"></div><p class="wr-note">Your stats come from this browser only and never leave it.</p></dialog>
+<script type="application/json" id="wrapped-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="assets/wrapped.js" defer></script>
+''')
+
 
 def home_page(syl, built, exams_built):
     sched = json.loads((ROOT / "work" / "schedule.json").read_text())
@@ -166,6 +206,17 @@ G.innerHTML='<div class="fx-track-k"><span>Home stretch</span><span>'+done+' of 
 var X=document.getElementById("final-doom");X.hidden=false;X.innerHTML='<div class="fx-clock" id="fx-clock" role="timer" aria-label="Time until the final"></div><p class="fx-when">until the final \\u00b7 '+s.toLocaleDateString("en-US",{{weekday:"long",month:"short",day:"numeric",timeZone:"America/New_York"}})+' \\u00b7 '+(F.time||"").split(/[\\u2013-]/)[0].trim()+' ET</p><a class="fx-go" href="cram/final/index.html">Open final prep \\u2192</a><p class="fx-sub"><a href="cram/final/morning/index.html">Exam morning: the 15-minute sweep</a> \\u00b7 predicted final \\u00b7 study guide</p>';
 var t=document.getElementById("fx-clock"),z=function(v){{return String(v).padStart(2,"0")}},u=function(v,l){{return '<span class="fx-u"><b>'+v+'</b><i>'+l+'</i></span>'}},k=function(){{var x=Math.max(0,Math.floor((s-new Date())/1e3)),V=(x>=86400?[[Math.floor(x/86400),"days"]]:[]).concat([[z(Math.floor(x/3600)%24),"hrs"],[z(Math.floor(x/60)%60),"min"],[z(x%60),"sec"]]);
 if(t.children.length!==V.length){{t.innerHTML=V.map(function(a){{return u(a[0],a[1])}}).join("")}}else{{V.forEach(function(a,i){{var b=t.children[i].firstChild,v=String(a[0]);if(b.textContent!==v)b.textContent=v}})}}}};k();setInterval(k,1000)}})();</script>
+<div class="sd" id="sem-done" hidden></div>
+<script>(function(){{var F={json.dumps(next((e for e in syl.get("exams", []) if e.get("unit") == 0), None))},DH={json.dumps(DONE_HEADLINE, ensure_ascii=False)},AV={json.dumps(_class_avg())},NX={json.dumps(sum(1 for e in syl.get("exams", []) if e.get("unit")))};if(!F)return;
+var p=F.date.split("-").map(Number),m=/(\\d+):(\\d+)\\s*([ap]m)?[^\\d]*(\\d+):(\\d+)\\s*([ap]m)/i.exec(F.time||"");if(!m)return;var f=new Date(Date.UTC(p[0],p[1]-1,p[2],+m[4]%12+(/p/i.test(m[6])?12:0)+5,+m[5])),n=new Date();
+if(!/[?&]done\\b/.test(location.search)&&(n<f||n>=new Date(Date.UTC(p[0],p[1]-1,p[2]+6,5,0))))return;var R=document.documentElement;R.classList.remove("final-mode");R.classList.add("sem-done");
+var T=document.querySelector(".home-hero .hero-title");if(T){{T.innerHTML='<span class="line">'+DH[0]+'</span><span class="line accent-text">'+DH[1]+'</span>';T.insertAdjacentHTML("afterend",'<p class="sd-fine">(till next semester)</p>')}}
+var E=document.querySelector(".home-hero .eyebrow");if(E)E.innerHTML='<span class="sd-dot"></span>Fall 2026 \\u00b7 complete';
+var L=document.getElementById("home-teaser");if(L)L.textContent=DH[2];
+var G=document.getElementById("final-track");if(G){{G.hidden=false;G.style.setProperty("--fill","100%");G.setAttribute("aria-label","All "+NX+" unit exams and the final are done");var pips="";for(var i=0;i<NX;i++)pips+='<span class="fx-pip done" style="--x:'+(i/NX*100)+'%"><b>\\u2713</b><em>U'+(i+1)+'</em></span>';
+G.innerHTML='<div class="fx-track-k"><span>The semester</span><span>'+(NX+1)+' of '+(NX+1)+' exams down \\u00b7 cleared</span></div><div class="fx-rail"><i class="fx-fill"></i>'+pips+'<span class="fx-pip done sd-fin" style="--x:100%"><b>\\u2713</b><em>Final</em></span></div>'}}
+var X=document.getElementById("sem-done");X.hidden=false;var sp="";for(var j=0;j<14;j++)sp+='<i style="--a:'+(j*25.7)+'deg;--dl:'+(j%5*.12)+'s;--r:'+(70+j%4*22)+'px"></i>';
+X.innerHTML='<div class="sd-burst" aria-hidden="true">'+sp+'</div>'+(AV?'<div class="sd-big"><b>'+AV+'<small>%</small></b><span>class average across all '+(["zero","one","two","three","four","five","six","seven","eight","nine"][NX]||NX)+' unit exams</span></div>':'<div class="sd-big"><b>'+(NX+1)+'<small>/'+(NX+1)+'</small></b><span>exams cleared</span></div>')+'<p class="sd-see">See you next semester.</p><button type="button" class="sd-go" data-wrapped>Your semester, wrapped \\u25b8</button><p class="fx-sub">Limited time \\u00b7 until Tue, Dec 15 \\u00b7 1 minute</p>'}})();</script>
 </header>
 <div class="wrap"><div class="up3" id="home-up"></div>
 <script type="application/json" id="home-data">{upnext}</script></div>
@@ -220,7 +271,7 @@ if(t.children.length!==V.length){{t.innerHTML=V.map(function(a){{return u(a[0],a
 <div class="fh-units">{"".join(f'<a href="cram/u{u}/index.html"><b>Unit {u}</b><span>{html.escape(syl["units"][u])}</span></a>' for u in syl["units"] if any(str(b["unit"]) == u for b in built.values()))}</div>
 </div></section>
 ''')
-    return page(f"{SITE_NAME} · {COURSE}", hero + final_panel + now_section(syl, built, sched) + study + practice
+    return page(f"{SITE_NAME} · {COURSE}", hero + _wrapped(syl, built, exams_built) + final_panel + now_section(syl, built, sched) + study + practice
                 + '<script src="assets/mol3d.js"></script><script src="assets/dotd.js"></script>')
 
 
