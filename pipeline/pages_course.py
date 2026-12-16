@@ -16,6 +16,8 @@ ICONS = {  # simple line icons (inherit currentColor)
     "review": '<path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
     "exam": '<rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8h6M9 12h6M9 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     "timer": '<circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l2.5 2M10 2.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    "book": '<path d="M3 5.5c3-1.4 6-1.4 9 .6 3-2 6-2 9-.6V19c-3-1.4-6-1.4-9 .6-3-2-6-2-9-.6zM12 6.1v13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    "pill": '<g transform="rotate(-35 12 12)"><rect x="3" y="8.3" width="18" height="7.4" rx="3.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.3v7.4" stroke="currentColor" stroke-width="1.8"/></g>',
     "calendar": '<rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
 }
 
@@ -186,6 +188,10 @@ def _class_final():
 
 
 def home_page(syl, built, exams_built):
+    from sem import ARCHIVE
+    if ARCHIVE:  # a finished class: a reference home, not a live one (no latest lecture, countdowns or due dates)
+        from pages_archive import archive_home
+        return archive_home(syl, built, exams_built)
     sched = json.loads((WORK / "schedule.json").read_text())
     teasers = [{"date": l["date"], "text": built[l["id"]]["teaser"]} for l in syl["lectures"] if l["id"] in built and built[l["id"]].get("teaser")]
     upnext = json.dumps({"exams": syl.get("exams", []), "due": sched["due"]}).replace("</", "<\\/")
@@ -418,7 +424,7 @@ def syllabus_page(syl, sched, built):
 <p class="lede appear" style="--d:.12s">{html.escape(_SEM_LABEL)} · schedule, grading, a grade calculator and class stats in one place.</p>
 <div class="fact-pills appear" style="--d:.2s">{"".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in facts)}</div>
 <div class="btns noprint appear" style="--d:.28s"><a class="btn" href="#calc">Grade calculator</a><a class="btn ghost" href="#class">Class stats</a><a class="btn ghost" href="#schedule">Schedule</a></div></header>
-<section class="section" id="next"><div class="wrap"><p class="kicker">Coming up</p><h2>What's due next</h2><div class="upnext" id="upnext"></div></div></section>
+{"" if SEM["status"] == "archive" else '<section class="section" id="next"><div class="wrap"><p class="kicker">Coming up</p><h2>What' + "'" + 's due next</h2><div class="upnext" id="upnext"></div></div></section>'}
 <section class="section" id="schedule"><div class="wrap"><p class="kicker">Schedule</p><h2>Week by week</h2><p class="muted">From the course syllabus; subject to revision. Any material covered in lecture or assigned as reading is testable.</p>
 <div class="sch-chips noprint">{chips}</div>
 <div class="wk-list" id="sch-list">{"".join(wk_html)}</div>
@@ -450,7 +456,7 @@ def syllabus_page(syl, sched, built):
 <li>Religious observances: notify the course in the first week.</li><li>Accommodations: contact your disability services office first, then share your letter with the course.</li>
 <li>Grade concerns go to the course first. AI use: follow each assignment's instructions.</li><li>Class cancellations are announced through official email.</li></ul></div></section>
 <script src="../assets/grades.js"></script><script src="../assets/classstats.js"></script>"""
-    nav = '<a href="#next">Coming up</a><a href="#schedule">Schedule</a><a href="#grading">Grading</a><a href="#calc">Calculator</a><a href="#class">Class stats</a><a href="#units">Units</a><a href="#outcomes">Outcomes</a>'
+    nav = ("" if SEM["status"] == "archive" else '<a href="#next">Coming up</a>') + '<a href="#schedule">Schedule</a><a href="#grading">Grading</a><a href="#calc">Calculator</a><a href="#class">Class stats</a><a href="#units">Units</a><a href="#outcomes">Outcomes</a>'
     return page(f"Syllabus · {SITE_NAME}", body, depth=1, nav_links=nav, active="syllabus", subtitle="Syllabus")
 
 

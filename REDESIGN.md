@@ -73,6 +73,12 @@ A running record of the design overhaul, so any session can pick it up.
   Backups carry the semester and refuse to restore into the other one.
 - Exam pages now use the shared `page()` shell (they had their own, without the storage layer, skip link or legal footer).
 
+- Archive home (`pipeline/pages_archive.py`, used when the semester's status is archive): a finished class as a reference.
+  No latest lecture, countdowns, due dates or "current unit": "What brings you back?" tiles (foundations = Unit 1 recap,
+  the last unit, drug lookup, quick mixed review, whole-course morning sweep, flashcards), Unit 1's high-yield points
+  linked to their parts, and every unit with its recap, practice exams and lectures. The archive syllabus drops "Coming up".
+- Pharm 2 "starts soon" home: "Welcome back. Round two starts soon." with stay-warm tiles and a three-step "same site, new course".
+
 ## Protection and accessibility (Dec 16, 2026)
 - `docs/legal/` (`pipeline/pages_legal.py`): privacy, terms, medical disclaimer, academic honesty, AI notice, independence,
   copyright/takedown, accessibility statement, report a problem. Footer "Legal" row on every page; medical note on drug sheets.

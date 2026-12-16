@@ -15,21 +15,36 @@ def _archive():
 
 
 def home():
+    from pages_course import icon
     a = _archive()
     ap = a["path"]
-    cards = [(f"{ap}index.html", "Pharmacology 1 archive", "Every study guide, cram plan, practice exam and flashcard from last semester. Still works, nothing removed."),
-             (f"{ap}drugs/index.html", "Drug library", "Look up any drug from the lectures. It carries over into Pharmacology 2 and grows as new lectures arrive."),
-             (f"{ap}drugs/flashcards.html", "Drug flashcards", "Keep last semester’s drugs fresh. Your flashcard progress is shared across semesters.")]
-    tiles = "".join(f'<a class="card up-card appear" style="--d:{.08 + i * .07:.2f}s" href="{h}"><strong>{html.escape(t)}</strong><span>{html.escape(d)}</span>'
-                    f'<span class="up-go" aria-hidden="true">→</span></a>' for i, (h, t, d) in enumerate(cards))
     term = f" · {html.escape(SEM['term'])}" if SEM.get("term") else ""
+    tiles = [(f"{ap}cram/u1/index.html", "book", "Unit 1 recap", "Refresh the foundations",
+              "Half-life, steady state, CYP interactions, receptors: the Pharm 1 basics that every new drug class leans on."),
+             (f"{ap}drugs/flashcards.html", "card", "A few minutes a day", "Keep last semester’s drugs fresh",
+              "Spaced flashcards pick up where you left off. Your flashcard progress follows you into Pharm 2."),
+             (f"{ap}drugs/index.html", "pill", "Shared by both semesters", "Drug library",
+              "Every drug from the lectures. New Pharm 2 drugs join the same library as they’re taught."),
+             (f"{ap}index.html", "review", "Fall 2026", "Pharmacology 1 archive",
+              "Every study guide, practice exam and cram sheet, kept exactly as it was. Your progress there is safe.")]
+    bento = "".join(f'<a class="tile appear" style="--d:{.06 * i:.2f}s" href="{h}"><span class="tile-ic">{icon(ic)}</span><div><div class="tile-k">{k}</div>'
+                    f'<h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></div><span class="tile-go">Open →</span></a>' for i, (h, ic, k, t, d) in enumerate(tiles))
+    steps = [("Lectures", "A study guide for each one, usually soon after class."),
+             ("Practice", "Self-tests, practice exams and a cram page for every unit."),
+             ("Your progress", "Saved on this device, separate from Pharm 1. Nothing to sign up for.")]
+    how = "".join(f'<div class="up-step appear" style="--d:{.06 * i:.2f}s"><span class="up-n">{i + 1}</span><div><strong>{t}</strong><p>{d}</p></div></div>'
+                  for i, (t, d) in enumerate(steps))
     body = f"""<section class="first-screen"><header class="hero home-hero wrap">
 <p class="eyebrow appear">{html.escape(COURSE)}{term}</p>
-<h1 class="hero-title"><span class="line">{html.escape(SEM["name"])}</span><span class="line accent-text">starts soon.</span></h1>
-<p class="lede appear" style="--d:.1s">Lectures appear here as they are released: study guides, practice questions and cram plans, same as last semester.
-Your progress for this semester is saved separately, so nothing from Pharmacology 1 gets mixed in.</p>
+<h1 class="hero-title"><span class="line">Welcome back.</span><span class="line accent-text">Round two starts soon.</span></h1>
+<p class="lede appear" style="--d:.1s">You made it through Pharmacology 1. Enjoy the break. When {html.escape(SEM["name"])} begins, each lecture
+shows up here the same way as before. Want a head start? A short refresh of the basics goes a long way.</p>
+<div class="btns appear" style="--d:.18s"><a class="btn" href="{ap}cram/u1/index.html">Refresh the foundations</a><a class="btn ghost" href="{ap}index.html">Open Pharmacology 1</a></div>
 </header></section>
-<section class="wrap up-grid" id="study">{tiles}</section>"""
+<section class="section" id="study"><div class="wrap"><p class="kicker appear">Before it starts</p><h2 class="appear">Easy ways to stay warm.</h2>
+<div class="bento bento-2">{bento}</div></div></section>
+<section class="section"><div class="wrap"><p class="kicker appear">Once it starts</p><h2 class="appear">Same site, new course.</h2>
+<div class="up-steps">{how}</div></div></section>"""
     return page(f"{SEM['name']} · PA–S Rx", body)
 
 
