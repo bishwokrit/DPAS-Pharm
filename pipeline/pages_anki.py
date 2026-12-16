@@ -14,6 +14,7 @@ import re
 import sys
 
 from build_site import DOCS, ROOT, SITE_NAME, page, slug
+from sem import WORK, INPUTS, OUTPUTS, SHARED  # this semester's folders
 
 SECTION = {"definitions": ("Definition", 2), "clinical": ("Clinical pearl", 2), "traps": ("Exam trap", 2),
            "how": ("How it works", 3), "examples": ("Example", 3)}
@@ -87,10 +88,10 @@ def _cloze(t, drugs):
 
 
 def anki_data(built, exams):
-    sys.path.insert(0, str(ROOT / "work"))
+    sys.path.insert(0, str(SHARED))
     import drugs as DR
     drug_names = sorted({n for d in DR.DRUGS for n in [d["name"], *d["aliases"]] if len(n) > 3}, key=len, reverse=True)
-    syl = json.loads((ROOT / "work" / "syllabus.json").read_text())
+    syl = json.loads((WORK / "syllabus.json").read_text())
     items, lectures = [], []
     uid = lambda *p: hashlib.sha1("|".join(map(str, p)).encode()).hexdigest()[:12]
 
@@ -105,7 +106,7 @@ def anki_data(built, exams):
         lid = lec["id"]
         if lid not in built:
             continue
-        c = json.loads((ROOT / "work" / lid / "content.resolved.json").read_text())
+        c = json.loads((WORK / lid / "content.resolved.json").read_text())
         parts = [{"n": i, "name": cl["name"], "anchor": slug(cl["name"])} for i, cl in enumerate(c["classes"], 1)]
         lectures.append({"id": lid, "unit": int(lec["unit"]), "title": c["lecture"]["title"], "date": lec["date"], "parts": parts})
         base = dict(lid=lid, unit=int(lec["unit"]))

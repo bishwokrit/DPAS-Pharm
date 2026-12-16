@@ -9,7 +9,7 @@ const srv = http.createServer((q, r) => { let f = path.join(root, decodeURICompo
   fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { "content-type": T[path.extname(f)] || "application/octet-stream" }); r.end(d); } }); });
 await new Promise((ok) => srv.listen(0, ok));
 const base = `http://localhost:${srv.address().port}/`;
-const pages = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html")) pages.push(path.relative(root, p)); } })(root);
+const pages = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html") && !fs.readFileSync(p, "utf8").includes('http-equiv="refresh"')) pages.push(path.relative(root, p)); } })(root);
 const exe = ["/opt/pw-browsers/chromium"].find((p) => fs.existsSync(p));
 const b = await chromium.launch(exe ? { executablePath: exe } : {});
 let bad = 0;

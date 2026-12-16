@@ -41,7 +41,7 @@
 - phenytoin: 2 question(s) — found in sources ✅
 - thiopurine: 1 question(s) — found in sources ✅
 - warfarin: 4 question(s) — found in sources ✅
-- Other drug-like words not found in sources: anticipate (U3-003), inappropriate (U3-035), anticipate (U3-027), azithromycin (U3-036), azithromycin (U3-009), vaccinate (U3-024), ferritin (U3-026)
+- Other drug-like words not found in sources: anticipate (U3-003), inappropriate (U3-035), anticipate (U3-027), azithromycin (U3-036), ciprofloxacin (U3-049), azithromycin (U3-009), vaccinate (U3-024), ferritin (U3-026)
 
 ## Answer integrity
 - Every question: exactly 5 distinct options, one keyed answer, an explanation for each option, a takeaway, a discriminator, and a source ✅

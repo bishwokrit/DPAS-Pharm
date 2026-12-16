@@ -12,13 +12,14 @@ import html
 import json
 
 from build_site import ROOT, DOCS, SITE_NAME, md, cite, fact, table_html, slug, part_finder, page, viz_attrs
+from sem import WORK, INPUTS, OUTPUTS, SHARED  # this semester's folders
 
 
 def _lectures(u, built):
     out = []
     for lid, b in built.items():
         if str(b["unit"]) == str(u):
-            out.append((lid, b, json.loads((ROOT / "work" / lid / "content.json").read_text())))
+            out.append((lid, b, json.loads((WORK / lid / "content.json").read_text())))
     return sorted(out, key=lambda t: t[0])
 
 
@@ -81,7 +82,7 @@ def cram_page(u, syl, built, exams_built):
 
     # every drug the unit teaches, one row each: the facts on its drug card that this unit's lectures cite, word for word
     import re as _re, sys as _sys
-    _sys.path.insert(0, str(ROOT / "work"))
+    _sys.path.insert(0, str(SHARED))
     import drugs as _DR
     lids = [lid for lid, _, _ in lecs]
     own = lambda f: any(_re.search(rf"\b{l}\b", f.get("src", "")) for l in lids) or f"SG U{u}-" in f.get("src", "")

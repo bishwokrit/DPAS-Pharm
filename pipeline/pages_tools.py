@@ -7,6 +7,7 @@ import sys
 from urllib.parse import quote
 
 from build_site import DOCS, ROOT, SITE_NAME, slug, page, SEARCH_ICON  # shared helpers
+from sem import WORK, INPUTS, OUTPUTS, SHARED  # this semester's folders
 
 
 # ---------------------------------------------------------------- site-wide search index
@@ -83,7 +84,7 @@ def search_index(syl, sched, built, exams):
         if res.exists():
             for q in json.loads(res.read_text()):
                 out.append({"t": q["stem"], "g": f"{ex['title']}", "u": f"exams/{ex['id']}/index.html#q-{q['id']}", "s": q.get("src", "")})
-    sys.path.insert(0, str(ROOT / "work"))
+    sys.path.insert(0, str(SHARED))
     import drugs as DR
     for d in DR.DRUGS:
         out.append({"t": (d['name'] if d['cls'].startswith('Not covered') else f"{d['name']} — {d['cls']}"), "g": "Drug index", "u": f"drugs/index.html#{slug(d['name'])}"})
@@ -129,10 +130,10 @@ def review_page(syl, built, exams):
 # ---------------------------------------------------------------- cumulative drug index
 def drug_data(built):
     """work/drugs.py entries + every place each drug is mentioned in the study guides (auto-collected)."""
-    sys.path.insert(0, str(ROOT / "work"))
+    sys.path.insert(0, str(SHARED))
     import drugs as DR
     kbs = {lid: json.loads((DOCS / lid / "kb.json").read_text()) for lid in built}
-    sgp = ROOT / "work" / "study_guide.json"
+    sgp = WORK / "study_guide.json"
     sg = json.loads(sgp.read_text()) if sgp.exists() else {}
     out = []
     for d in DR.DRUGS:
@@ -160,13 +161,13 @@ def drugs_page(built, exams):
     cfg = json.dumps({"drugs": data, "lectures": list(built), "exams": [e["id"] for e in exams]}, ensure_ascii=False).replace("</", "<\\/")
     body = f"""<header class="hero wrap"><p class="eyebrow appear">Drug index · cumulative</p>
 <h1 class="appear" style="--d:.05s">Every drug, <span class="accent-text">one place.</span></h1>
-<p class="lede appear" style="--d:.12s">{len(data)} drugs from the lectures and assigned reading so far — each fact cited, every mention linked back to its lecture. It grows with every unit.</p></header>
+<p class="lede appear" style="--d:.12s">{sum(1 for d in data if any(not f.get("tb") for f in d["facts"]))} drugs from the lectures, each fact cited and every mention linked back to its lecture. Textbook-only drugs and facts are one switch away under Filter.</p></header>
 <section class="section" style="border-top:0;padding-top:0"><div class="wrap">
 <div class="dx-bar"><div class="dx-search">{SEARCH_ICON}<input id="dx-q" type="search" placeholder="Search drugs, classes, or facts…" autocomplete="off"></div>
 <div class="dx-tools"><button class="btn ghost small dx-filter" id="dx-filter" aria-expanded="false" aria-controls="dx-tags-wrap"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Filter</button><span id="dx-active"></span><label class="dx-sort"><span>Sort</span><select id="dx-sort" aria-label="Sort drugs">
 <option value="unit">Unit (course order)</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="class">Drug class</option>
 <option value="mentions">Most mentioned in lectures</option><option value="complete">Most complete card</option></select></label><a class="btn ghost small" id="dx-drill" href="flashcards.html">Flashcards</a><button class="btn ghost small" id="dx-cmp" disabled>Compare (0/2)</button></div></div>
-<div class="dx-tags-wrap" id="dx-tags-wrap"><div class="dx-tags-in"><div class="dx-opts"><label class="dx-check" title="Only drugs named in the course's Units 1–6 Cumulative Study Guide &amp; Worksheet"><input type="checkbox" id="dx-sgonly"><span>Study-guide drugs only <em id="dx-sgn"></em></span></label><label class="dx-check" title="Drugs that appear only in the assigned textbook reading, not on the lecture slides"><input type="checkbox" id="dx-tbonly" checked><span>Textbook-only drugs <em id="dx-tbn"></em></span></label></div><div class="dx-tags" id="dx-tags"><button class="sch-chip on" data-tag="">All</button>{"".join(f'<button class="sch-chip" data-tag="{html.escape(t)}">{html.escape(t)}</button>' for t in tags)}</div></div></div>
+<div class="dx-tags-wrap" id="dx-tags-wrap"><div class="dx-tags-in"><div class="dx-opts"><label class="dx-check" title="Only drugs named in the course's Units 1–6 Cumulative Study Guide &amp; Worksheet"><input type="checkbox" id="dx-sgonly"><span>Study-guide drugs only <em id="dx-sgn"></em></span></label><label class="dx-check" title="Off: only drugs and facts from the lecture slides. On: also the drugs and facts that come only from the assigned textbook reading."><input type="checkbox" id="dx-tbonly"><span>Include textbook drugs &amp; facts <em id="dx-tbn"></em></span></label></div><div class="dx-tags" id="dx-tags"><button class="sch-chip on" data-tag="">All</button>{"".join(f'<button class="sch-chip" data-tag="{html.escape(t)}">{html.escape(t)}</button>' for t in tags)}</div></div></div>
 <div class="dx-grid" id="dx-grid"></div><p class="muted" id="dx-empty" hidden>No drugs match. It may be <strong>not covered in materials</strong> yet.</p>
 </div></section>
 <aside class="dx-sheet" id="dx-sheet" aria-label="Drug details" hidden><div class="dx-sheet-in" id="dx-sheet-in"></div></aside><div class="dx-scrim" id="dx-scrim" hidden></div>
@@ -247,9 +248,9 @@ def flashcards_page(built, data):
     """docs/drugs/flashcards.html: pick drugs (unit, lecture, class, study guide) and what goes on each card, then study them
     with Anki-style spaced repetition (Again / Hard / Good / Easy). Works with keyboards, clickers and Bluetooth
     remote rings (page-turn, scroll/TikTok, tap or media modes). Progress stays in this browser."""
-    syl = json.loads((ROOT / "work" / "syllabus.json").read_text())
+    syl = json.loads((WORK / "syllabus.json").read_text())
     kbs = {lid: json.loads((DOCS / lid / "kb.json").read_text()) for lid in built}
-    lectures = [{"id": l["id"], "unit": int(l["unit"]), "title": json.loads((ROOT / "work" / l["id"] / "content.resolved.json").read_text())["lecture"]["title"]}
+    lectures = [{"id": l["id"], "unit": int(l["unit"]), "title": json.loads((WORK / l["id"] / "content.resolved.json").read_text())["lecture"]["title"]}
                 for l in syl["lectures"] if l["id"] in built]
     drugs = []
     for d in data:

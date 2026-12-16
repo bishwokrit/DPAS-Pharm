@@ -1626,7 +1626,7 @@
   "why_correct": "Leuprolide (a GnRH agonist) is used with antiandrogens in prostate cancer; bicalutamide is a receptor-level blocker.",
   "takeaway": "Leuprolide + bicalutamide: axis plus receptor.",
   "discriminator": "Two levels of the same pathway.",
-  "src": "S16; S45",
+  "src": "S15; S45",
   "id": "U6B-024",
   "answer": "B",
   "options": {

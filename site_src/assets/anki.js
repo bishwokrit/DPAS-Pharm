@@ -41,7 +41,7 @@
   ];
 
   const DEF = { lids: null, parts: {}, depth: 2, src: null, tb: true, types: ["cloze", "basic", "mcq"], every: false, clozeMode: "separate",
-    extra: { source: true, where: true, explain: true }, tags: { unit: true, lecture: true, part: true, kind: true }, deck: "PA–S Rx::Clinical Pharmacology I",
+    extra: { source: true, where: true, explain: true }, tags: { unit: true, lecture: true, part: true, kind: true }, deck: "PA–S Rx::" + (document.documentElement.dataset.course || "Clinical Pharmacology I"),
     split: "lecture", order: "course", q: "", missed: false, format: "apkg" };
   let S = { ...DEF, ...store.get("ak:cfg", {}) };
   const save = () => store.set("ak:cfg", { ...S, q: "" });
@@ -133,7 +133,7 @@
     const byType = B.notes.reduce((a, n) => ((a[n.model] = (a[n.model] || 0) + 1), a), {});
     const TN = { cloze: "Cloze", basic: "Basic", reversed: "Reversed", typein: "Type-in", mcq: "Multiple choice" };
     app.innerHTML = `<div class="ak-main">
-      <section class="ak-step"><div class="ak-sh"><span class="ak-n">1</span><div><h3>What to cover</h3><p>Whole lectures or single parts. Everything stays cited.</p></div>
+      <section class="ak-step"><div class="ak-sh"><span class="ak-n">1</span><div><h2 class="ak-h">What to cover</h2><p>Whole lectures or single parts. Everything stays cited.</p></div>
         <div class="ak-quick"><button data-all>All</button><button data-none>None</button></div></div>
         ${units.map((u) => `<div class="ak-unit"><div class="ak-uh">Unit ${u} · ${esc(D.units[u] || "")}</div>${D.lectures.filter((l) => l.unit === u).map((l) => {
           const on = lids.has(l.id), ps = S.parts[l.id] || [];
@@ -144,17 +144,17 @@
         <div class="ak-filter"><input type="search" id="ak-q" placeholder="Only cards about… (e.g. CYP3A4, half-life, warfarin)" value="${esc(S.q)}" aria-label="Filter by keyword">
         <button class="ak-tog${S.missed ? " on" : ""}" data-missed>${chk(S.missed)}Only questions I've missed</button></div></section>
 
-      <section class="ak-step"><div class="ak-sh"><span class="ak-n">2</span><div><h3>How deep</h3><p>Pick a level, then fine-tune the sources.</p></div></div>
+      <section class="ak-step"><div class="ak-sh"><span class="ak-n">2</span><div><h2 class="ak-h">How deep</h2><p>Pick a level, then fine-tune the sources.</p></div></div>
         <div class="ak-depth">${DEPTH.map(([d, t, s]) => `<button class="${S.depth === d ? "on" : ""}" data-depth="${d}"><strong>${t}</strong><span>${s}</span><i class="ak-bars">${"<b></b>".repeat(d)}${"<b class=off></b>".repeat(3 - d)}</i></button>`).join("")}</div>
         <div class="ak-srcs">${SRC.map(([k, t, s, lv]) => { const off = lv > S.depth; return `<button class="ak-src${S.src[k] && !off ? " on" : ""}" data-src="${k}" ${off ? "disabled title=\"Raise the depth to include\"" : ""}>${chk(S.src[k] && !off)}<span><strong>${t}</strong><small>${s} · ${countSrc(k)}</small></span></button>`; }).join("")}</div>
         <button class="ak-tog${S.tb ? " on" : ""}" data-tb>${chk(S.tb)}Include textbook-only detail (marked TB in the guides)</button></section>
 
-      <section class="ak-step"><div class="ak-sh"><span class="ak-n">3</span><div><h3>Card styles</h3><p>Each fact becomes the best style you allow, in this order.</p></div></div>
+      <section class="ak-step"><div class="ak-sh"><span class="ak-n">3</span><div><h2 class="ak-h">Card styles</h2><p>Each fact becomes the best style you allow, in this order.</p></div></div>
         <div class="ak-types">${TYPES.map(([k, t, s, ex]) => `<button class="ak-type${S.types.includes(k) ? " on" : ""}" data-type="${k}">${chk(S.types.includes(k))}<span><strong>${t}</strong><small>${s}</small><em class="ak-ex">${ex}</em></span></button>`).join("")}</div>
         <div class="ak-row"><button class="ak-tog${S.every ? " on" : ""}" data-every>${chk(S.every)}Make every allowed style for each fact (more cards)</button>
         <div class="seg ak-seg" data-k="clozeMode"><button data-v="separate" class="${S.clozeMode === "separate" ? "on" : ""}">Cloze: one card per blank</button><button data-v="together" class="${S.clozeMode === "together" ? "on" : ""}">All blanks on one card</button></div></div></section>
 
-      <section class="ak-step"><div class="ak-sh"><span class="ak-n">4</span><div><h3>On the back, and how it's filed</h3><p>Context makes cards stick; tags make them findable.</p></div></div>
+      <section class="ak-step"><div class="ak-sh"><span class="ak-n">4</span><div><h2 class="ak-h">On the back, and how it's filed</h2><p>Context makes cards stick; tags make them findable.</p></div></div>
         <div class="ak-row">${[["source", "Slide / page citation"], ["where", "Lecture and part"], ["explain", "Explanations and full sentence"]].map(([k, t]) => `<button class="ak-tog${S.extra[k] ? " on" : ""}" data-extra="${k}">${chk(S.extra[k])}${t}</button>`).join("")}</div>
         <div class="ak-row"><span class="ak-lab">Tags</span>${[["unit", "Unit"], ["lecture", "Lecture"], ["part", "Part"], ["kind", "Card source"]].map(([k, t]) => `<button class="ak-tog${S.tags[k] ? " on" : ""}" data-tag="${k}">${chk(S.tags[k])}${t}</button>`).join("")}</div>
         <div class="ak-row"><label class="ak-deck"><span class="ak-lab">Deck</span><input id="ak-deck" value="${esc(S.deck)}" aria-label="Deck name"></label>
@@ -162,7 +162,7 @@
         <div class="seg ak-seg" data-k="order"><button data-v="course" class="${S.order === "course" ? "on" : ""}">Course order</button><button data-v="shuffle" class="${S.order === "shuffle" ? "on" : ""}">Shuffled</button></div></div></section>
     </div>
 
-    <aside class="ak-side"><div class="ak-sum">
+    <div class="ak-side" role="group" aria-label="Your deck"><div class="ak-sum">
       <div class="ak-big"><strong>${B.notes.length.toLocaleString()}</strong><span>notes</span><strong>${B.cards.toLocaleString()}</strong><span>cards</span></div>
       <div class="ak-mix">${Object.entries(byType).map(([k, n]) => `<span class="ak-pill t-${k}">${TN[k]} ${n}</span>`).join("") || '<span class="muted small">Nothing selected yet.</span>'}</div>
       ${B.skipped ? `<p class="ak-note">${B.skipped} item${B.skipped === 1 ? "" : "s"} only fit a style you've turned off.${S.types.includes("cloze") ? "" : " Turning on Cloze includes most of them."}</p>` : ""}
@@ -176,7 +176,7 @@
     <div class="ak-mbar"><span><strong>${B.cards.toLocaleString()}</strong> cards · ${FORMATS.find((f) => f[0] === S.format)[1]}</span><button class="btn small" data-go2 ${B.notes.length ? "" : "disabled"}>${S.format === "print" ? "Print" : "Download"}</button></div>
     <div class="ak-prev"><div class="ak-ph"><strong>Preview</strong><span>${B.notes.length ? `${Math.min(B.notes.length, preview + 1)} of ${B.notes.length} · tap to flip` : ""}</span>
       <span class="ak-nav"><button data-pv="-1" aria-label="Previous card" ${preview <= 0 ? "disabled" : ""}>‹</button><button data-pv="1" aria-label="Next card" ${preview >= B.notes.length - 1 ? "disabled" : ""}>›</button></span></div>
-      ${B.notes.length ? cardHTML(B.notes[Math.min(preview, B.notes.length - 1)]) : '<div class="ak-card empty">Your cards appear here.</div>'}</div></aside>`;
+      ${B.notes.length ? cardHTML(B.notes[Math.min(preview, B.notes.length - 1)]) : '<div class="ak-card empty">Your cards appear here.</div>'}</div></div>`;
     wire(B);
   }
   function cardHTML(n) {
@@ -258,7 +258,7 @@
     return ["Front,Back,Tags", ...notes.map((n) => { const [a, b] = frontBack(n); return [q(flat(a)), q(flat(b) + (n.src ? ` (${flat(n.src)})` : "")), q(n.tags.join(" "))].join(","); })].join("\r\n");
   }
   function printSheet(notes) {
-    const box = document.getElementById("ak-print");
+    const box = document.getElementById("ak-print"); if (box.parentElement !== document.body) document.body.append(box);  // print hides every other top-level block
     box.innerHTML = `<h1>${esc(S.deck.split("::").pop())}</h1><p>${notes.length} cards · fold along the line, front on the left</p><table>${notes.map((n) => { const [a, b] = frontBack(n); return `<tr><td>${a}</td><td>${b}${n.src ? `<div class="ak-psrc">${n.src}</div>` : ""}</td></tr>`; }).join("")}</table>`;
     document.body.classList.add("ak-printing");
     const done = () => { document.body.classList.remove("ak-printing"); removeEventListener("afterprint", done); };

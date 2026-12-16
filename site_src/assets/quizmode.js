@@ -248,6 +248,7 @@
             <div class="small muted">${md(x.q.why)}</div>${x.q.link ? `<a class="jump" data-jump href="${esc(x.q.link.href)}">${esc(x.q.link.label)}</a>` : ""}</div>`).join("") : '<p class="muted">None — clean sweep.</p>'}
           <div class="btns">${misses.length ? '<button class="btn" data-retry>Retry my misses</button>' : ""}<button class="btn ghost" data-review>Review all answers</button><button class="btn ghost" data-exit2>Done</button></div>
         </div></div>`;
+      if (pct === 100 && r.total >= 5) setTimeout(() => window.dpasConfetti?.(), 350);  // a perfect run earns a moment
       el.querySelector("[data-exit]").addEventListener("click", () => exit(true));
       el.querySelector("[data-exit2]").addEventListener("click", () => exit(true));
       el.querySelector("[data-review]").addEventListener("click", () => { st.i = 0; draw(); });

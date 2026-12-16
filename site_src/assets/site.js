@@ -42,7 +42,7 @@
   tip("tip:welcome", `<strong>Welcome</strong><ul><li><b>Sidekick</b> (bottom right, or press <kbd>/</kbd>) answers questions from the course materials.</li>
     <li><b>Focus</b> on lecture pages hides everything but what you're reading.</li><li>Your progress saves <b>on this device</b>. Theme, text size and more are under the gear.</li></ul>`, 1800);
   let progress = 0;
-  try { progress = Object.keys(localStorage).filter((k) => /^(miss:|done:|exam:|grades:|sk:fc:|sk:notes:|check:)/.test(k)).length; } catch { /* blocked */ }
+  try { progress = (window.dpasKeys ? dpasKeys() : Object.keys(localStorage)).filter((k) => /^(miss:|done:|exam:|grades:|sk:fc:|sk:notes:|check:)/.test(k)).length; } catch { /* blocked */ }
   let welcomed = store.get("tip:welcome", false); try { welcomed ||= !!sessionStorage.getItem("tip:welcome"); } catch { /* blocked */ }
   // backup reminder: once there's progress, and again every 14 days since the last backup ("Don't remind me again" ends it)
   const lastBk = store.get("bk:last", null), bkAge = lastBk ? Math.floor((Date.now() - lastBk) / 864e5) : null;
@@ -99,7 +99,7 @@
           <div class="set-row"><span>Text size</span>${seg("text", [["s", "A"], ["m", "A"], ["l", "A"], ["xl", "A"]], prefs.text || "m")}</div></div>
         <div class="set-g"><div class="set-l">Comfort</div>${tog("motion", "Animations", prefs.motion !== "off")}${tog("glow", "Background glow", prefs.glow !== "off")}${tog("density", "Compact spacing", prefs.density === "compact")}</div>
         <div class="set-g"><div class="set-l">Show on pages</div>${tog("sk", "Sidekick button", prefs.sk !== "off")}${tog("cites", "Slide & page citations", prefs.cites !== "off")}${tog("prog", "Reading progress bar", prefs.prog !== "off")}${tog("ftimer", "Timer in Focus mode", prefs.ftimer === "on")}</div>
-        <div class="set-g"><div class="set-l">Your progress</div><div class="set-data"><button data-backup>Back up</button><button data-restore>Restore</button><button data-reset>Reset progress</button></div>
+        <div class="set-g"><div class="set-l">Your progress</div><div class="set-data"><button data-backup>Back up</button><button data-restore>Restore</button><button data-reset class="lg-hold" title="Erases this semester’s scores, misses, notes and grades on this device. Back up first."><span class="lg-hold-fill"></span><span class="lg-hold-t">Hold to reset</span></button></div>
           <div class="set-bk">${(() => { const t = store.get("bk:last", null); if (!t) return "Not backed up yet on this device"; const d = Math.floor((Date.now() - t) / 864e5); return `Last backup: ${d === 0 ? "today" : d === 1 ? "yesterday" : d + " days ago"}`; })()}</div></div>
         <div class="set-foot">Saved only in this browser · <kbd>/</kbd> Sidekick · <kbd>Esc</kbd> close</div>`;
       pop.querySelectorAll(".set-seg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.onclick = () => {
@@ -116,11 +116,11 @@
       });
       pop.querySelector("[data-backup]").onclick = () => { document.querySelector(".site-foot [data-backup]")?.click(); setTimeout(draw, 50); };
       pop.querySelector("[data-restore]").onclick = () => document.querySelector(".site-foot [data-restore]")?.click();
-      pop.querySelector("[data-reset]").onclick = () => {
-        if (!confirm("Erase all your saved progress on this device (scores, misses, flashcards, notes, grades)? Settings and your AI key stay. Back up first if you might want it.")) return;
-        try { Object.keys(localStorage).filter((k) => !["theme", "prefs", "sk:key", "sk:model"].includes(k)).forEach((k) => localStorage.removeItem(k)); } catch { /* blocked */ }
+      const rb = pop.querySelector("[data-reset]");
+      window.dpasHold?.(rb, () => {  // press and hold: no accidental wipes, no pop-up
+        try { (window.dpasKeys ? dpasKeys() : Object.keys(localStorage)).filter((k) => !["theme", "prefs", "sk:key", "sk:model"].includes(k) && !/^(dx:|fc:|tip:)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch { /* blocked */ }
         location.reload();
-      };
+      });
     };
     document.body.append(pop);
     pop.addEventListener("click", (e) => e.stopPropagation());  // clicks inside redraw the panel; don't treat them as "outside"
@@ -142,14 +142,14 @@
 
   // back up / restore: a private file of your progress that you keep (the AI key is never included).
   // Only this site's keys: other sites on the same github.io address share this browser storage.
-  const OURS = /^(act:|ak:|bk:|check:|daily:|done:|dotd|dx:|exam:|focus:|grades:|miss:|prefs$|quizprep:|rv:|sk:|sketch$|theme$|tip:)/;
+  const OURS = /^(act:|ak:|bk:|check:|daily:|done:|dotd|dx:|exam:|fc:|focus:|semdone:|grades:|miss:|prefs$|quizprep:|rv:|sk:|sketch$|theme$|tip:)/;
   document.querySelector("[data-backup]")?.addEventListener("click", () => {
     const data = {};
-    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k !== "sk:key" && OURS.test(k)) data[k] = localStorage.getItem(k); } } catch { /* storage blocked */ }
+    try { (window.dpasKeys ? dpasKeys() : Object.keys(localStorage)).forEach((k) => { if (k !== "sk:key" && OURS.test(k)) data[k] = localStorage.getItem(k); }); } catch { /* storage blocked */ }
     store.set("bk:last", Date.now());
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "clinical-pharmacology", saved: new Date().toISOString(), data }, null, 1)], { type: "application/json" }));
-    a.download = `my-study-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "clinical-pharmacology", sem: document.documentElement.dataset.sem || "pharm1", saved: new Date().toISOString(), data }, null, 1)], { type: "application/json" }));
+    a.download = `my-study-progress-${document.documentElement.dataset.semName ? document.documentElement.dataset.semName.replace(/\W+/g, "-").toLowerCase() + "-" : ""}${new Date().toISOString().slice(0, 10)}.json`;
     document.body.append(a); a.click(); a.remove();
   });
   document.querySelector("[data-restore]")?.addEventListener("click", () => {
@@ -158,6 +158,7 @@
       try {
         const f = JSON.parse(await inp.files[0].text());
         if (f.app !== "clinical-pharmacology" || typeof f.data !== "object") throw 0;
+        if ((f.sem || "pharm1") !== (document.documentElement.dataset.sem || "pharm1")) { alert("That backup is from the other semester. Open that semester (switcher at the top) and restore it there."); return; }
         if (!confirm(`Restore progress saved ${new Date(f.saved).toLocaleString()}? Anything in the backup replaces the same item in this browser.`)) return;
         Object.entries(f.data).forEach(([k, v]) => { if (k !== "sk:key" && OURS.test(k) && typeof v === "string") localStorage.setItem(k, v); });
         location.reload();
@@ -715,4 +716,38 @@
   }
   // e.code, not e.key: on a Mac, Option+S types "ß"
   document.addEventListener("keydown", (e) => { if (e.ctrlKey && e.altKey && e.code === "KeyS") { e.preventDefault(); gate(); } });
+
+  // ---- hold to confirm: destructive buttons ([data-wipe], [data-hold]) fire only after being held ~1.2 s (mouse, touch, or Space/Enter held)
+  window.dpasHold = (btn, onDone, ms = 1200) => {
+    let t0 = 0, raf = 0;
+    const label = btn.querySelector(".lg-hold-t") || btn, orig = label.textContent;
+    const stop = () => { cancelAnimationFrame(raf); t0 = 0; btn.style.setProperty("--h", 0); };
+    const tick = (n) => { const k = Math.min(1, (n - t0) / ms); btn.style.setProperty("--h", k); if (k >= 1) { stop(); onDone(); } else raf = requestAnimationFrame(tick); };
+    const go = (e) => { if (t0) return; e.preventDefault(); t0 = performance.now(); raf = requestAnimationFrame(tick); };
+    btn.addEventListener("pointerdown", go); ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => btn.addEventListener(ev, stop));
+    btn.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) go(e); });
+    btn.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") stop(); });
+    btn.addEventListener("click", (e) => { e.preventDefault(); if (!t0) { label.textContent = "Keep holding to confirm…"; setTimeout(() => (label.textContent = orig), 1600); } });
+    btn.setAttribute("aria-description", "Press and hold to confirm");
+  };
+  // turn any plain button into a press-and-hold one (used for every "erase" action instead of a pop-up)
+  window.dpasHoldify = (btn, onDone, label) => {
+    if (!btn || btn.dataset.held) return; btn.dataset.held = 1; btn.classList.add("lg-hold");
+    btn.innerHTML = `<span class="lg-hold-fill"></span><span class="lg-hold-t">${label || btn.textContent}</span>`;
+    window.dpasHold(btn, onDone);
+  };
+  document.querySelectorAll("[data-wipe]").forEach((b) => window.dpasHold(b, () => {
+    // only this site's keys (every semester): other sites on the same github.io address share this storage
+    try { const L = localStorage, ks = []; for (let i = 0; i < L.length; i++) ks.push(L.key(i));
+      ks.filter((k) => OURS.test(k.replace(/^p\d+:/, ""))).forEach((k) => (window.dpasRaw ? dpasRaw.remove(k) : L.removeItem(k))); sessionStorage.clear(); } catch { /* blocked */ }
+    b.classList.add("is-done"); (b.querySelector(".lg-hold-t") || b).textContent = "Deleted. Everything this site saved on this device is gone.";
+  }));
+
+  // ---- links to other sites: open in a new tab, marked with ↗ and a screen-reader note
+  document.querySelectorAll('a[href^="http"]').forEach((a) => {
+    let u; try { u = new URL(a.href); } catch { return; }
+    if (u.host === location.host) return;
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+    if (!a.querySelector(".sr-only")) { a.classList.add("ext-link"); a.insertAdjacentHTML("beforeend", '<span class="sr-only"> (opens an outside site)</span>'); }
+  });
 })();

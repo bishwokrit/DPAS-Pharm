@@ -2,6 +2,24 @@
 
 The owner is not a programmer: explain in plain language, keep replies short, and do the work end to end.
 
+## Semesters (read first)
+`semesters.json` lists them. **Pharmacology 2 is current** (site root, sources in `semesters/pharm2/`); **Pharmacology 1
+(Fall 2026) is the archive** (`docs/pharm-1/`, sources in the original `work/`, `inputs/`, `outputs/`). Every command builds
+the current semester; `./run.sh --sem pharm1 …` targets the archive; `./run.sh site all` rebuilds both (do this after
+changing shared code, CSS or JS). Paths below like `work/L05/` mean the semester's own work folder
+(`semesters/pharm2/work/L05/` for Pharm 2). Shared by all semesters: `work/drugs.py` (drug library), diagram engines,
+`work/textbook_meta.json`. Each semester saves student progress separately (Pharm 2 keys are prefixed `p2:` in the
+browser; settings, AI key, drug library and drug flashcards are shared). Lecture numbers restart at L01 each semester.
+- **First Pharm 2 upload:** put the syllabus in `semesters/pharm2/inputs/syllabus/` and build `syllabus.json`,
+  `schedule.json`, `class_stats.json` in `semesters/pharm2/work/` (copy the Pharm 1 shapes). Set the `term` in
+  `semesters.json`. Until a syllabus exists, the root shows a "starts soon" page and old addresses redirect to the archive.
+- Practice exams for Pharm 2 are listed in `semesters/pharm2/work/exams/catalog.json` (same fields as `EXAMS` in
+  `pipeline/build_exam.py`, which is Pharm 1's list). Drug cards still go in the shared `work/drugs.py`; cite Pharm 2
+  slides as `P2 L01 S12` so they never clash with Pharm 1's `L01 S12`. (To do once Pharm 2 has lectures: the drug
+  library's "mentioned in" links come only from the semester being built; merge in the archive's mentions.)
+- A new semester after that: add an entry to `semesters.json` (status current, new `ns` prefix), set the old one to
+  archive with a `path` like `pharm-2/`, and build both.
+
 ## When a new lecture is uploaded ("author L05", "new lecture is up")
 1. `./run.sh new L05` — extracts the slides and assigned reading and writes `work/L05/AUTHOR_BRIEF.md`
    (every slide, every reading section, every figure, and the standard). Read it first.
@@ -9,7 +27,7 @@ The owner is not a programmer: explain in plain language, keep replies short, an
    (copy the shape of the L02 files; Units 2–6 use the `drug_class` template). Run `python3 work/L05/author_L05.py`.
 3. Add every drug the lecture names to `work/drugs.py` as a full card (class, mechanism, indications, contraindications, adverse
    effects, interactions, distinguishing / patient-specific factors, extra — from the slides and assigned pages). Add the unit's practice questions to `work/exams/U?/`
-   (a new unit also needs an entry in `EXAMS` in `pipeline/build_exam.py`).
+   (a new unit also needs an entry in the semester's exam list: `semesters/pharm2/work/exams/catalog.json`).
 4. `./run.sh new L05` again until the report card is all PASS. Then commit and push (see Commits below).
 
 Never weaken a gate to make it pass. Fix the content. `audit_skip` / `READING_SKIP` only with a true reason

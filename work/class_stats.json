@@ -11,7 +11,6 @@
       "sd": 5.8,
       "min": 80,
       "max": 100,
-      "quote": "Congratulations on completing your first Unit 1 examination! I am very pleased to share that the class performed exceptionally well.",
       "calc": [
         "exam",
         0
@@ -27,7 +26,6 @@
       "min": 74,
       "max": 100,
       "date": "November 6, 2026",
-      "quote": "I am very pleased to share that the class continues to perform exceptionally well.",
       "calc": [
         "exam",
         1
@@ -87,7 +85,6 @@
       "min": null,
       "max": null,
       "date": "December 4, 2026",
-      "quote": "The class performed exceptionally well on the Unit 6 Exam.",
       "calc": [
         "exam",
         5
@@ -103,7 +100,6 @@
       "min": null,
       "max": null,
       "date": "December 10, 2026",
-      "quote": "Congratulations, PA Students! As we conclude our Clinical Pharmacology Course, I am pleased to share the results of your final comprehensive examination.",
       "calc": [
         "final",
         0
@@ -118,7 +114,6 @@
       "sd": null,
       "min": null,
       "max": null,
-      "quote": "Everyone is on track to maintain their 'A' grade in the course post Quiz 1.",
       "calc": [
         "quiz",
         0
@@ -148,7 +143,6 @@
       "min": 50,
       "max": 100,
       "date": "November 10, 2026",
-      "quote": "Overall, this is an encouraging performance, and I hope you take pride in the progress you are making!",
       "calc": [
         "quiz",
         2

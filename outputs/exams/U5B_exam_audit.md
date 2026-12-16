@@ -52,7 +52,7 @@
 - insulin: 1 question(s) — found in sources ✅
 - lithium: 3 question(s) — found in sources ✅
 - nitroglycerin: 2 question(s) — found in sources ✅
-- Other drug-like words not found in sources: antihistamine (U5B-013)
+- Other drug-like words not found in sources: antihistamine (U5B-013), gentamicin (U5B-004), sulfamethoxazole (U5B-010), sulfamethoxazole (U5B-010)
 
 ## Answer integrity
 - Every question: exactly 5 distinct options, one keyed answer, an explanation for each option, a takeaway, a discriminator, and a source ✅

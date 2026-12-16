@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from sem import WORK, INPUTS, OUTPUTS, SHARED, DOCS  # this semester's folders (semesters.json)
 
 
 def _load(path):
@@ -19,7 +20,7 @@ def _load(path):
 
 
 def check(lec):
-    lid, work = lec["id"], ROOT / "work" / lec["id"]
+    lid, work = lec["id"], WORK / lec["id"]
     bad = []
     c = json.loads((work / "content.resolved.json").read_text())
     g = work / f"guide_{lid}.py"
@@ -38,7 +39,7 @@ def check(lec):
                 bad.append(f"figure {fig['image']} has no caption")
             if not vt and f"V.{key} " not in vjs and f"V.{key}=" not in vjs:
                 bad.append(f"figure {fig['image']} has no interactive version (add \"viz\": {{\"type\": …}})")
-    sys.path.insert(0, str(ROOT / "work"))
+    sys.path.insert(0, str(SHARED))
     import drugs as DR
     cited = [d for d in DR.DRUGS if any(f["src"].startswith(lid + " ") or f" {lid} " in f" {f['src']} " for f in d["facts"])]
     if not cited:
@@ -58,7 +59,7 @@ def check(lec):
     for x in facts:
         if len(x["text"].replace("**", "").split()) > MAX_WORDS:
             bad.append(f"bullet over {MAX_WORDS} words ({x['src']}): split or tighten it — {x['text'][:60]}…")
-    deck = glob.glob(str(ROOT / "outputs" / lid / "*_study_deck.pptx"))
+    deck = glob.glob(str(OUTPUTS / lid / "*_study_deck.pptx"))
     n_lec = len(json.loads((work / "slides.json").read_text()))
     if deck:
         from pptx import Presentation

@@ -15,6 +15,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from sem import WORK, INPUTS, OUTPUTS, SHARED, DOCS  # this semester's folders (semesters.json)
 LETTERS = "ABCDE"
 EXAMS = {"U1": {"slug": "unit1", "title": "Unit 1 Practice Exam — Introduction to Pharmacology",
                 "short": "Unit 1 Practice Exam", "lectures": ["L01", "L02"], "seed": 625, "unit": 1,
@@ -58,12 +59,18 @@ EXAMS = {"U1": {"slug": "unit1", "title": "Unit 1 Practice Exam — Introduction
          "U6B": {"slug": "unit6b", "title": "Unit 6 Practice Exam B — Harder, Exam Conditions",
                  "short": "Unit 6 Practice Exam B · harder (30 Q · 36 min)", "lectures": ["L11", "L12"], "seed": 1200, "unit": 6, "minutes": 36,
                  "about": "30 harder questions: longer patient cases where two or three details matter, every option a real drug or plan from the lecture, and earlier-unit principles applied to reproductive and urologic drugs (CYP, anticholinergic burden, nitrates). Best taken timed: 36 minutes."}}
+# The list above is Pharmacology 1's. Every later semester lists its practice exams in <its work>/exams/catalog.json
+# (same fields: slug, title, short, lectures, seed, unit, about, optional minutes).
+from sem import ID as _SEM_ID
+if _SEM_ID != "pharm1":
+    _cat = WORK / "exams" / "catalog.json"
+    EXAMS = json.loads(_cat.read_text()) if _cat.exists() else {}
 
 
 def load_bank(exam_id):
     """Every BANK_* list from work/exams/<id>/bank*.py, in file order (loaded under unique names so exams don't collide)."""
     import importlib.util
-    d = ROOT / "work" / "exams" / exam_id
+    d = WORK / "exams" / exam_id
     sys.path.insert(0, str(d))
     bank = []
     for f in sorted(d.glob("bank*.py")):
@@ -218,16 +225,16 @@ DRUG_SUFFIX = re.compile(r"\b[a-z]+(?:ol|ine|in|ide|pril|sartan|statin|mab|cilli
 def source_text(lectures):
     parts = []
     for lid in lectures:
-        sj = ROOT / "work" / lid / "slides.json"
+        sj = WORK / lid / "slides.json"
         if not sj.exists():
             continue  # a unit's second lecture may not be uploaded yet
         for s in json.loads(sj.read_text()):
             parts += [it["text"] for it in s["items"]] + [s.get("notes", "")] + [" ".join(map(str, r)) for t in s["tables"] for r in t]
     for lid in lectures:
-        tb = ROOT / "work" / lid / "textbook.json"
+        tb = WORK / lid / "textbook.json"
         if tb.exists():
             parts += [p["text"] for p in json.loads(tb.read_text())]
-    sg = ROOT / "work" / "study_guide.json"
+    sg = WORK / "study_guide.json"
     if sg.exists():
         parts += [v["question"] + " " + v["answer"] for v in json.loads(sg.read_text()).values()]
     return " ".join(parts).lower()
@@ -266,7 +273,7 @@ def study_link(src, lectures):
     from build_site import part_finder
     m = re.match(r"\s*(L\d+)\s*(.*)", src)
     lid, rest = (m.group(1), m.group(2)) if m else (lectures[0], src)
-    resolved = ROOT / "work" / lid / "content.resolved.json"
+    resolved = WORK / lid / "content.resolved.json"
     if not resolved.exists():
         return None
     part = part_finder(json.loads(resolved.read_text()))(rest)
@@ -283,7 +290,7 @@ def study_link(src, lectures):
 
 def app_html(meta, data):
     sys.path.insert(0, str(ROOT / "pipeline"))
-    from build_site import nav_html, SECURITY_META
+    from build_site import page
     up = "../../"
     body = f"""<header class="hero wrap narrow" style="padding-bottom:0"><p class="eyebrow">Practice exam · {len(data['questions'])} questions</p>
 <h1 style="font-size:clamp(30px,5vw,44px)">{html.escape(meta['title'])}</h1>
@@ -305,13 +312,7 @@ def app_html(meta, data):
 </div></section>
 <script type="application/json" id="exam-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="{up}assets/exam.js"></script>"""
-    return f"""<!doctype html>
-<html lang="en" data-root="{up}" data-sk="global"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">{SECURITY_META}
-<title>{html.escape(meta['short'])}</title><link rel="stylesheet" href="{up}assets/site.css"><link rel="icon" type="image/svg+xml" href="{up}assets/logo-mark.svg"><script>(function(d){{d.classList.add("js");try{{var t=JSON.parse(localStorage.getItem("theme")||'"auto"');if(t!=="auto")d.setAttribute("data-theme",t);var p=JSON.parse(localStorage.getItem("prefs")||"{{}}");for(var k in p)d.setAttribute("data-p"+k,p[k])}}catch(e){{}}}})(document.documentElement)</script></head>
-<body>{nav_html(up, "practice")}
-{body}
-<footer class="wrap narrow">Progress and your wrong-answer log are saved in this browser.</footer>
-<script src="{up}assets/site.js"></script><script src="{up}assets/quizmode.js"></script><script type="module" src="{up}assets/sidekick.js"></script></body></html>"""
+    return page(meta["short"], body, depth=2, active="practice")
 
 
 # ---------------------------------------------------------------- main
@@ -366,7 +367,7 @@ def main(exam_id):
     lines += [f"- {d}: {n} question(s) — {'found in sources ✅' if verified[d] else 'NOT FOUND ❌'}" for d, n in sorted(tested.items())]
     lines.append("- Other drug-like words not found in sources: " + (", ".join(f"{w} ({i})" for i, w in unver) if unver else "none ✅"))
     lines.append("\n## Answer integrity\n- Every question: exactly 5 distinct options, one keyed answer, an explanation for each option, a takeaway, a discriminator, and a source ✅")
-    out = ROOT / "outputs" / "exams"
+    out = OUTPUTS / "exams"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{exam_id}_exam_audit.md").write_text("\n".join(lines) + "\n")
 
@@ -375,13 +376,13 @@ def main(exam_id):
         q["link"] = study_link(q["src"], meta["lectures"])
     data = {"slug": meta["slug"], "title": meta["short"], "topics": topics, "minutes": meta.get("minutes"),
             "questions": [{k: q[k] for k in ("id", "topic", "kind", "stem", "options", "answer", "takeaway", "discriminator", "src", "link")} for q in order]}
-    d = ROOT / "docs" / "exams" / meta["slug"]
+    d = DOCS / "exams" / meta["slug"]
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(app_html(meta, data))
     (d / "questions.json").write_text(json.dumps([{"id": q["id"], "stem": q["stem"], "src": q["src"]} for q in order], ensure_ascii=False))
     (d / "meta.json").write_text(json.dumps({"id": meta["slug"], "title": meta["short"], "count": len(order), "unit": meta.get("unit"), "minutes": meta.get("minutes")}))
     (d / "quiz.json").write_text(json.dumps([as_quiz(q) for q in order], ensure_ascii=False))
-    (ROOT / "work" / "exams" / exam_id / "resolved.json").write_text(json.dumps(order, indent=1, ensure_ascii=False))
+    (WORK / "exams" / exam_id / "resolved.json").write_text(json.dumps(order, indent=1, ensure_ascii=False))
     print(f"  exam {exam_id}: {len(order)} questions -> docs/exams/{meta['slug']}/ ; audit -> outputs/exams/{exam_id}_exam_audit.md")
     print(f"  letters {dict(c)} | length ranks {dict(sorted(ranks.items()))} | patterns {len(pp)} | max same-topic run {mx}")
 

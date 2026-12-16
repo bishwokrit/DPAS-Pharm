@@ -224,8 +224,11 @@
       : '<p class="rv-empty">Answer a few self-test or practice-exam questions and your weakest topics will rank here, each linked to the part of the study guide that covers it.</p>';
 
     const list = (qs) => `<ul class="rv-list">${qs.slice(0, 40).map((q) => `<li><span class="small muted">${esc(q.label)}</span><div>${md(q.stem.length > 140 ? q.stem.slice(0, 138) + "…" : q.stem)}</div>${q.link ? `<a class="jump" href="${esc(q.link.href)}">${esc(q.link.label)}</a>` : ""}</li>`).join("")}</ul>`;
+    const saved = store.get("bm:q", []);
     const T = {
       misses: ["Missed", missed.length, () => missed.length ? `<button class="btn small" data-go="misses">Retry all ${missed.length} →</button>${list(missed)}` : "Questions you get wrong in self-tests, Sidekick quizzes, or practice exams land here until you get them right."],
+      saved: ["Saved", saved.length, () => saved.length ? `<ul class="rv-list">${saved.map((x) => `<li><span class="small muted">${esc(x.lid)} · saved question</span><div>${esc(x.stem)}</div><a class="jump" href="../${esc(x.lid)}/index.html#${esc(x.k.split("#")[1])}">Open it →</a> <button type="button" class="bm-x" data-k="${esc(x.k)}">Remove</button></li>`).join("")}</ul>`
+        : "Tap the bookmark on any self-test question in a lecture to save it here for later."],
       flags: ["Flagged", flags.length, () => flags.length ? list(flags) : "Press F on any practice-exam question to flag it for later. Flagged questions collect here."],
       cards: ["Flashcards", cards.length, () => cards.length ? `<p>${cards.length} card${cards.length === 1 ? "" : "s"} you marked "Again" or haven't learned yet.</p><button class="btn small" data-drill>Drill them →</button>` : `Study flashcards in Sidekick (the ✦ button on any lecture page). Cards you mark "Again" collect here.`],
       notes: ["Notes", notes.length, () => notes.length ? `<ul class="rv-list">${notes.map((n) => `<li><span class="small muted">${esc(n.lid)} · ${esc(n.where)}</span><div><mark class="hl">${esc(n.text)}</mark>${n.src ? ` <span class="cite">${esc(n.src)}</span>` : ""}</div></li>`).join("")}</ul>` : "Highlight any text in a study guide and tap Save. Your highlights collect here."],
@@ -235,6 +238,7 @@
     const body = T[tab][2]();
     $("rv-panel").innerHTML = body.startsWith("<") ? body : `<p class="rv-empty">${body}</p>`;
     $("rv-tabs").querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { tab = b.dataset.t; store.set("rv:tab", tab); render(); });
+    $("rv-panel").querySelectorAll(".bm-x").forEach((b) => b.onclick = () => { store.set("bm:q", store.get("bm:q", []).filter((y) => y.k !== b.dataset.k)); render(); });
     $("rv-panel").querySelector("[data-go]")?.addEventListener("click", () => A("misses").click());
     $("rv-panel").querySelector("[data-drill]")?.addEventListener("click", () => drill(shuffle(cards)));
     insight();

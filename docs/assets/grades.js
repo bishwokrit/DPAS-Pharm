@@ -97,8 +97,8 @@
     let ambT = 0;
     const glow = () => { amb.style.setProperty("--lc", froot.querySelector(".fs")?.style.getPropertyValue("--lc") || "var(--accent)"); amb.classList.add("on"); clearTimeout(ambT); ambT = setTimeout(() => amb.classList.remove("on"), 1100); };
     if (fin) { fin.value = S.fxTry ?? 85; fin.addEventListener("input", () => { S.fxTry = +fin.value; saveAll(S); calc(); glow(); }); fin.addEventListener("pointerdown", glow); }
-    root.querySelector("[data-clear]").addEventListener("click", () => {
-      if (!confirm("Clear all scores?")) return;
+    const holdify = (...a) => (window.dpasHoldify ? window.dpasHoldify(...a) : addEventListener("load", () => window.dpasHoldify?.(...a)));
+    holdify(root.querySelector("[data-clear]"), () => {
       S = { assume: S.assume, fxTry: S.fxTry, cpb: [] }; saveAll(S);
       all.forEach((i) => (i.value = "")); root.querySelectorAll("input[data-cp]").forEach((c) => (c.value = ""));
       calc();

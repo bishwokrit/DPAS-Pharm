@@ -51,7 +51,7 @@
 - insulin: 3 question(s) — found in sources ✅
 - lithium: 1 question(s) — found in sources ✅
 - propranolol: 1 question(s) — found in sources ✅
-- Other drug-like words not found in sources: itraconazole (U4B-011)
+- Other drug-like words not found in sources: metoprolol (U4B-019), metoprolol (U4B-019), metoprolol (U4B-019), itraconazole (U4B-011)
 
 ## Answer integrity
 - Every question: exactly 5 distinct options, one keyed answer, an explanation for each option, a takeaway, a discriminator, and a source ✅

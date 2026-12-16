@@ -10,7 +10,10 @@ const srv = http.createServer((q, r) => { let f = path.join(root, decodeURICompo
   fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { "content-type": T[path.extname(f)] || "application/octet-stream" }); r.end(d); } }); });
 await new Promise((ok) => srv.listen(0, ok));
 const base = `http://localhost:${srv.address().port}/`;
-const lecs = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(root).filter((d) => /^L\d\d$/.test(d)).sort();
+const real = (d) => fs.existsSync(path.join(root, d, "index.html")) && !fs.readFileSync(path.join(root, d, "index.html"), "utf8").includes('http-equiv="refresh"');
+const semDirs = ["", ...fs.readdirSync(root).filter((d) => /^pharm-\d+$/.test(d)).map((d) => d + "/")];
+const lecs = process.argv.slice(2).length ? process.argv.slice(2).map((L) => (L.includes("/") ? L : "pharm-1/" + L))
+  : semDirs.flatMap((s) => fs.readdirSync(path.join(root, s)).filter((d) => /^L\d\d$/.test(d)).map((d) => s + d)).filter(real).sort();
 const exe = ["/opt/pw-browsers/chromium"].find((p) => fs.existsSync(p));
 const b = await chromium.launch(exe ? { executablePath: exe } : {});
 const p = await b.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });

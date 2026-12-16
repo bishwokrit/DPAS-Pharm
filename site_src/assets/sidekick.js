@@ -215,7 +215,7 @@ async function aiAnswer(q, label) {
   const t = body.querySelector(".sk-thread");
   const out = document.createElement("div");
   out.className = "sk-msg ai";
-  out.innerHTML = '<span class="muted">Thinking…</span>';
+  out.innerHTML = '<span class="shimmer">Thinking…</span><div class="skel-lines" aria-hidden="true"><i></i><i></i><i></i></div>';
   t.append(out);
   let text = "";
   try {
@@ -223,6 +223,7 @@ async function aiAnswer(q, label) {
     // Only ever the student's own key from this browser, sent straight to Anthropic — no proxy, no shared key.
     const key = getKey();
     if (!/^sk-ant-/.test(key)) throw new Error("No personal API key saved");
+    spendGuard();
     const client = new Anthropic({ apiKey: key, authToken: null, baseURL: "https://api.anthropic.com", dangerouslyAllowBrowser: true });
     const source = scope === "all" ? await loadAllSources() : await loadSource();
     const model = store.get("sk:model", MODELS[0][0]);
@@ -250,6 +251,8 @@ async function aiAnswer(q, label) {
     chat.history.pop();
     const is = (cls) => Anthropic && err instanceof Anthropic[cls];
     const why = /No personal API key/.test(err?.message) ? "AI chat needs your own Anthropic API key (it starts with sk-ant-). Add it in settings."
+      : /SPEND_GUARD_MIN/.test(err?.message) ? "Slow down a little: at most 8 AI questions a minute, to protect your API bill. Try again in a moment."
+      : /SPEND_GUARD_DAY/.test(err?.message) ? "Daily safety limit reached (150 AI requests from this browser). It resets over the next 24 hours; it protects your API bill."
       : is("AuthenticationError") ? "Your API key was rejected — check it in settings."
       : is("RateLimitError") ? "Rate limited — wait a moment and try again."
       : is("PermissionDeniedError") || is("NotFoundError") ? "This key can't use that model — try another model in settings."
@@ -349,10 +352,20 @@ const POD_SCHEMA = {
   outline: S_({ title: { type: "string" }, segments: { type: "array", items: S_({ title: { type: "string" }, points: { type: "array", items: { type: "string" } }, recall: { type: "integer" } }) } }),
   episode: S_({ title: { type: "string" }, script: { type: "array", items: S_({ who: { type: "string", enum: ["A", "B"] }, kind: { type: "string", enum: ["talk", "recall", "answer", "vignette"] }, say: { type: "string" }, src: { type: "string" }, pause: { type: "integer" } }) } }),
 };
+// Spend guard for the student's own key: a runaway click or loop can't run up their bill.
+// At most 8 AI requests a minute and 150 a day from this browser (counted here, before anything is sent).
+const AI_LIMIT = { perMin: 8, perDay: 150 };
+function spendGuard() {
+  const now = Date.now(), calls = (store.get("sk:calls", []) || []).filter((t) => now - t < 864e5);
+  if (calls.filter((t) => now - t < 6e4).length >= AI_LIMIT.perMin) throw new Error("SPEND_GUARD_MIN");
+  if (calls.length >= AI_LIMIT.perDay) throw new Error("SPEND_GUARD_DAY");
+  calls.push(now); store.set("sk:calls", calls);
+}
 async function claudeJSON(system, user, maxTokens, onProgress, schema) {
   Anthropic ||= (await import(SDK_URL)).default;
   const key = getKey();
   if (!/^sk-ant-/.test(key)) throw new Error("No personal API key saved");
+    spendGuard();
   const client = new Anthropic({ apiKey: key, authToken: null, baseURL: "https://api.anthropic.com", dangerouslyAllowBrowser: true });
   const model = store.get("sk:model", MODELS[0][0]);
   const stream = client.beta.messages.stream({
@@ -385,7 +398,8 @@ async function podChoices(scopeAll) {
   return { parts, drugs, misses: [...new Set(misses)] };
 }
 const chipsHTML = (name, list, on = []) => `<div class="pod-chips">${list.map((v) => `<label class="pod-chip"><input type="checkbox" name="${name}" value="${esc(v)}" ${on.includes(v) ? "checked" : ""}><span>${esc(v)}</span></label>`).join("")}</div>`;
-const podErr = (e) => /No personal API key/.test(e?.message) ? 'The podcast writer uses your own Anthropic API key. <a href="#" data-keyset>Add it in settings</a>.' : esc(e?.message || e);
+const podErr = (e) => /No personal API key/.test(e?.message) ? 'The podcast writer uses your own Anthropic API key. <a href="#" data-keyset>Add it in settings</a>.'
+  : /SPEND_GUARD/.test(e?.message) ? "Safety limit reached for now (it protects your API bill). Try again in a minute." : esc(e?.message || e);
 
 async function podTab() {
   const st = podState;
@@ -430,7 +444,7 @@ async function podTab() {
 - Vignettes: ${sel.vig ? "yes, a few short ones" : "no"}; active-recall pauses: ${sel.recall ? "yes, often" : "only a couple"}
 - Topics this student has missed in self-tests: ${sel.miss && sel.misses.length ? sel.misses.join("; ") : "(not used)"}`;
   if (st.step === "coach") {
-    body.innerHTML = `<div class="pod-steps"><span class="done">Topics</span><span class="on">Focus</span><span>Outline</span><span>Episode</span></div><div id="pod-q"><p class="muted">Thinking about what would help most…</p></div>`;
+    body.innerHTML = `<div class="pod-steps"><span class="done">Topics</span><span class="on">Focus</span><span>Outline</span><span>Episode</span></div><div id="pod-q"><p class="muted shimmer">Thinking about what would help most…</p></div>`;
     try {
       if (!st.qs) { const r = await claudeJSON(await podSources(sel.scopeAll), `${selText}
 

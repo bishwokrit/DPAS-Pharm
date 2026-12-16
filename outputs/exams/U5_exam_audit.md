@@ -40,7 +40,7 @@
 - digoxin: 2 question(s) — found in sources ✅
 - lithium: 4 question(s) — found in sources ✅
 - nitroglycerin: 2 question(s) — found in sources ✅
-- Other drug-like words not found in sources: antihistamine (U5-041), antihistamine (U5-017)
+- Other drug-like words not found in sources: antihistamine (U5-041), sulfamethoxazole (U5-038), antihistamine (U5-017), gentamicin (U5-037)
 
 ## Answer integrity
 - Every question: exactly 5 distinct options, one keyed answer, an explanation for each option, a takeaway, a discriminator, and a source ✅

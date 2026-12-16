@@ -15,7 +15,7 @@
     ["ix", "Clinically significant interactions"], ["pt", "Distinguishing characteristics / patient-specific factors"], ["extra", "Extra information"]];
   const NONE = '<p class="dx-none">Not covered in the lectures or assigned reading yet.</p>';
   const clsLine = (d) => (d.cls === "Not covered in materials" ? '<span class="muted">Not covered yet — taught in a later unit</span>' : `${esc(d.cls)}${cite(d.cls_src)}`);
-  const secFacts = (d, k) => d.facts.filter((f) => (f.sec || "extra") === k);
+  const secFacts = (d, k) => d.facts.filter((f) => (f.sec || "extra") === k && (showTb || !f.tb));  // textbook facts only when "Include textbook" is on
   const lis = (fs) => (fs.length ? `<ul>${fs.map((f) => `<li>${tb(f)}${md(f.text)}${cite(f.src)}</li>`).join("")}</ul>` : NONE);
   // the drug card: generic name (and brand names) · class · then each field
   const card = (d) => `<dl class="dx-card">
@@ -31,7 +31,7 @@
   let sort = sto.get("dx:sort2", "unit");  // unit order is the default
   // textbook-only drugs: every fact comes from the assigned reading, none from a slide or the study guide
   const tbOnly = (d) => d.facts.length > 0 && d.facts.every((f) => f.tb);
-  let showTb = sto.get("dx:tbonly", "1") === "1";
+  let showTb = sto.get("dx:tb2", "0") === "1";  // lecture drugs and facts by default; textbook ones on request
   $("dx-tbonly").checked = showTb;
   $("dx-tbn").textContent = `(${DR.filter(tbOnly).length})`;
   // study-guide drugs: named in the course's cumulative study guide & worksheet
@@ -40,7 +40,7 @@
   $("dx-sgonly").checked = sgOnly;
   $("dx-sgn").textContent = `(${DR.filter(inSg).length})`;
   $("dx-sgonly").addEventListener("change", (e) => { sgOnly = e.target.checked; sto.set("dx:sgonly", sgOnly ? "1" : "0"); draw(); });
-  $("dx-tbonly").addEventListener("change", (e) => { showTb = e.target.checked; sto.set("dx:tbonly", showTb ? "1" : "0"); draw(); });
+  $("dx-tbonly").addEventListener("change", (e) => { showTb = e.target.checked; sto.set("dx:tb2", showTb ? "1" : "0"); draw(); });
   // a short family name for grouping (the full class stays on each card)
   const family = (d) => {
     const c = d.cls;
@@ -77,7 +77,7 @@
       (!qq || (d.name + " " + d.cls + " " + d.aliases.join(" ") + " " + d.tags.join(" ") + " " + d.facts.map((f) => f.text).join(" ")).toLowerCase().includes(qq))).sort(cmp);
     let last = null;
     $("dx-grid").innerHTML = list.map((d, i) => {
-      const g = group ? group(d) : null, head = g && g !== last ? `<h3 class="dx-group">${esc(g)} <span>${list.filter((x) => group(x) === g).length}</span></h3>` : "";
+      const g = group ? group(d) : null, head = g && g !== last ? `<h2 class="dx-group">${esc(g)} <span>${list.filter((x) => group(x) === g).length}</span></h2>` : "";
       last = g;
       return head + `<button class="dx-tile appear in" style="--d:${Math.min(i, 12) * 0.025}s" data-name="${esc(d.name)}" id="${slug(d.name)}">
       <span class="dx-pick ${picked.includes(d.name) ? "on" : ""}" data-pick title="Add to compare">${picked.includes(d.name) ? "✓" : "+"}</span>
@@ -106,7 +106,7 @@
     const P = [];
     if (tag) P.push([tag, "Clear filter", () => setTag("")]);
     if (sgOnly) P.push(["Study guide only", "Show all drugs", () => { $("dx-sgonly").click(); }]);
-    if (!showTb) P.push(["No textbook-only", "Show textbook-only drugs", () => { $("dx-tbonly").click(); }]);
+    if (!showTb) P.push(["Lecture drugs only", "Include textbook drugs", () => { $("dx-tbonly").click(); }]);
     $("dx-active").innerHTML = P.map(([t, h]) => `<button class="dx-pill" title="${esc(h)}" aria-label="${esc(h)}">${esc(t)}<span aria-hidden="true">×</span></button>`).join("");
     $("dx-active").querySelectorAll("button").forEach((b, i) => b.addEventListener("click", P[i][2]));
   }
@@ -116,7 +116,7 @@
 
   // ---- compare (pick two): a floating tray shows your picks
   const tray = document.createElement("div");
-  tray.className = "dx-tray"; document.body.append(tray);
+  tray.className = "dx-tray"; tray.setAttribute("role", "region"); tray.setAttribute("aria-label", "Compare drugs"); document.body.append(tray);
   function paintTray() {
     tray.classList.toggle("on", picked.length > 0);
     tray.innerHTML = `<span class="dx-tray-l">Compare</span>${picked.map((n) => `<span class="dx-chip">${esc(n)}<button data-un="${esc(n)}" aria-label="Remove">×</button></span>`).join("")}
@@ -144,7 +144,7 @@
         ${tags.map((t) => `<tr class="${a.tags.includes(t) && b.tags.includes(t) ? "both" : ""}"><td>${esc(t)}</td><td>${mark(a, t)}</td><td>${mark(b, t)}</td></tr>`).join("")}
         <tr><td>Lecture mentions</td><td>${a.n_mentions}</td><td>${b.n_mentions}</td></tr></tbody></table>
       <div class="dx-acts"><button class="btn small" data-qboth>Quiz me on both</button></div>
-      <h4>Field by field</h4><div class="dx-cmp-fields"><div class="dx-cmp-row dx-cmp-head"><div></div><div>${esc(a.name)} <a class="dx-utd-s" href="${esc(a.utd)}" target="_blank" rel="noopener noreferrer">UpToDate ↗</a></div><div>${esc(b.name)} <a class="dx-utd-s" href="${esc(b.utd)}" target="_blank" rel="noopener noreferrer">UpToDate ↗</a></div></div>${fieldRows}</div>`);
+      <h4>Field by field</h4><div class="dx-cmp-fields"><div class="dx-cmp-row dx-cmp-head"><div></div><div>${esc(a.name)} <a class="dx-utd-s" href="${esc(a.utd)}" target="_blank" rel="noopener noreferrer">UpToDate ↗<span class="sr-only"> (opens an outside site)</span></a></div><div>${esc(b.name)} <a class="dx-utd-s" href="${esc(b.utd)}" target="_blank" rel="noopener noreferrer">UpToDate ↗<span class="sr-only"> (opens an outside site)</span></a></div></div>${fieldRows}</div>`);
     $("dx-sheet-in").querySelector("[data-qboth]").onclick = () => quizFor({ name: `${a.name} + ${b.name}`, pattern: `${a.pattern}|${b.pattern}` });
     // swap either drug in place: no need to close the comparison and start over
     $("dx-sheet-in").querySelectorAll("[data-swap]").forEach((sel) => sel.addEventListener("change", () => {
@@ -198,8 +198,8 @@
       <div class="dx-tags-mini" style="margin:12px 0 4px">${d.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</div>
       <div class="dx-acts"><button class="btn small" data-quiz>Quiz me on ${esc(d.name)}</button><a class="btn ghost small dx-utd" href="${esc(d.utd)}" target="_blank" rel="noopener noreferrer" title="Opens UpToDate in a new tab (needs your school or personal subscription)">UpToDate ↗</a><select data-vs aria-label="Compare with another drug"><option value="">Compare with…</option>${DR.filter((x) => x.name !== d.name).map((x) => `<option>${esc(x.name)}</option>`).join("")}</select></div>
       <h4>Drug card</h4><div class="dx-facts">${card(d)}</div>
-      <h4>In your lectures (${d.n_mentions})</h4>${d.mentions.length ? `<ul class="dx-ment">${d.mentions.map((m) => `<li><span class="small muted">${esc(m.lid)} · ${esc(m.where)}</span><div>${m.tb ? '<span class="tag tb">TB</span>' : ""}${md(m.text)}${cite(m.src)}</div><a class="jump" href="${esc(m.href)}">Open →</a></li>`).join("")}</ul>` : '<p class="muted small">Only in the assigned reading so far.</p>'}
-      <p class="small muted" style="margin-top:16px">Every field comes from the lecture slides or the assigned textbook pages (<span class="tag tb">TB</span> = textbook only). Fields fill in as later units teach the drug.</p>`, from);
+      <h4>In your lectures (${d.n_mentions})</h4>${d.mentions.length ? `<ul class="dx-ment">${d.mentions.filter((m) => showTb || !m.tb).map((m) => `<li><span class="small muted">${esc(m.lid)} · ${esc(m.where)}</span><div>${m.tb ? '<span class="tag tb">TB</span>' : ""}${md(m.text)}${cite(m.src)}</div><a class="jump" href="${esc(m.href)}">Open →</a></li>`).join("")}</ul>` : '<p class="muted small">Only in the assigned reading so far.</p>'}
+      <p class="small muted" style="margin-top:16px">Every field comes from the lecture slides or the assigned textbook pages (<span class="tag tb">TB</span> = textbook only). Fields fill in as later units teach the drug.</p><p class="dx-med"><strong>For studying only, not medical advice.</strong> Doses and warnings here are simplified for the exam; confirm with current official prescribing information before any clinical use. <a href="../legal/index.html#medical">Medical disclaimer</a></p>`, from);
     const s = $("dx-sheet-in");
     window.dpasMolData?.("../").then((M) => { if (M[d.name] && s.querySelector("h2")?.textContent === d.name && !molKill) molKill = window.dpasMol3d($("dx-sheet"), $("dx-sheet"), M[d.name], { size: innerWidth < 700 ? 180 : 260 }); });
     // Sketch mode only: your one-line memory hook for this drug, editable right here

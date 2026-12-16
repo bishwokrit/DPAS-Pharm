@@ -1,0 +1,31 @@
+{
+ "current": "pharm2",
+ "semesters": [
+  {
+   "id": "pharm1",
+   "name": "Pharmacology 1",
+   "term": "Fall 2026",
+   "course": "Clinical Pharmacology I",
+   "status": "archive",
+   "path": "pharm-1/",
+   "work": "work",
+   "inputs": "inputs",
+   "outputs": "outputs",
+   "ns": "",
+   "short": "Pharm 1"
+  },
+  {
+   "id": "pharm2",
+   "name": "Pharmacology 2",
+   "term": "",
+   "course": "Clinical Pharmacology II",
+   "status": "current",
+   "path": "",
+   "work": "semesters/pharm2/work",
+   "inputs": "semesters/pharm2/inputs",
+   "outputs": "semesters/pharm2/outputs",
+   "ns": "p2:",
+   "short": "Pharm 2"
+  }
+ ]
+}

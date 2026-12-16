@@ -16,12 +16,12 @@ const base = `http://localhost:${srv.address().port}/`;
 
 // name, page, what to bring into view, [width, colour scheme]
 const SHOTS = [
-  ["home", "index.html"], ["home-week", "index.html", ".first-screen + .section"], ["home-dark", "index.html", null, 1280, "dark"], ["home-phone", "index.html", null, 390],
-  ["lecture-top", "L09/index.html"], ["lecture-part", "L09/index.html", ".part-sec"], ["lecture-part-dark", "L09/index.html", ".part-sec", 1280, "dark"],
-  ["lecture-part-phone", "L09/index.html", ".part-sec .rd", 390], ["lecture-summary", "L05/index.html", "#summary"], ["lecture-cram", "L05/index.html", "#cram"],
-  ["lecture-selftest", "L05/index.html", "#selftest"], ["figure", "L07/index.html", "figure[data-viz]"], ["drugs", "drugs/index.html"], ["drugs-dark", "drugs/index.html", null, 1280, "dark"],
-  ["practice", "practice/index.html"], ["insight", "review/index.html"], ["syllabus", "syllabus/index.html"], ["grades", "syllabus/index.html", "#calc"], ["class-stats", "syllabus/index.html", "#class"],
-  ["exam", "exams/unit3/index.html"], ["anki", "anki/index.html"],
+  ["home", "pharm-1/index.html"], ["home-week", "pharm-1/index.html", ".first-screen + .section"], ["home-dark", "pharm-1/index.html", null, 1280, "dark"], ["home-phone", "pharm-1/index.html", null, 390],
+  ["lecture-top", "pharm-1/L09/index.html"], ["lecture-part", "pharm-1/L09/index.html", ".part-sec"], ["lecture-part-dark", "pharm-1/L09/index.html", ".part-sec", 1280, "dark"],
+  ["lecture-part-phone", "pharm-1/L09/index.html", ".part-sec .rd", 390], ["lecture-summary", "pharm-1/L05/index.html", "#summary"], ["lecture-cram", "pharm-1/L05/index.html", "#cram"],
+  ["lecture-selftest", "pharm-1/L05/index.html", "#selftest"], ["figure", "pharm-1/L07/index.html", "figure[data-viz]"], ["drugs", "pharm-1/drugs/index.html"], ["drugs-dark", "pharm-1/drugs/index.html", null, 1280, "dark"],
+  ["practice", "pharm-1/practice/index.html"], ["insight", "pharm-1/review/index.html"], ["syllabus", "pharm-1/syllabus/index.html"], ["grades", "pharm-1/syllabus/index.html", "#calc"], ["class-stats", "pharm-1/syllabus/index.html", "#class"],
+  ["exam", "pharm-1/exams/unit3/index.html"], ["anki", "pharm-1/anki/index.html"], ["p2-home", "index.html"],
 ];
 const FROZEN = new Date("2026-11-09T15:00:00Z").getTime();
 const exe = ["/opt/pw-browsers/chromium"].find((p) => fs.existsSync(p));

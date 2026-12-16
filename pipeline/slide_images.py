@@ -6,10 +6,11 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from sem import WORK, INPUTS, OUTPUTS, SHARED, DOCS  # this semester's folders (semesters.json)
 
 
 def render(lid, out_dir):
-    pptx = next((ROOT / "inputs" / "lectures" / lid).glob("*.pptx"), None)
+    pptx = next((INPUTS / "lectures" / lid).glob("*.pptx"), None)
     if not pptx:
         return 0
     out_dir.mkdir(parents=True, exist_ok=True)

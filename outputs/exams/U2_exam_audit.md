@@ -44,7 +44,7 @@
 - insulin: 1 question(s) — found in sources ✅
 - napqi: 5 question(s) — found in sources ✅
 - warfarin: 1 question(s) — found in sources ✅
-- Other drug-like words not found in sources: naloxone (U2-004), everyone (U2-014), sertraline (U2-042)
+- Other drug-like words not found in sources: intermediate (U2-052), anticipate (U2-051), naloxone (U2-004), anticipate (U2-061), anticipate (U2-066), neostigmine (U2-039), everyone (U2-014), outside (U2-003), sertraline (U2-042)
 
 ## Answer integrity
 - Every question: exactly 5 distinct options, one keyed answer, an explanation for each option, a takeaway, a discriminator, and a source ✅

@@ -10,6 +10,7 @@ import re
 from datetime import date, timedelta
 
 from build_site import ROOT, DOCS, SITE_NAME, md, cite, page
+from sem import WORK, INPUTS, OUTPUTS, SHARED  # this semester's folders
 
 FIGURE_REF = re.compile(r"\b(figure|chart|graph|shown|pictured|diagram|image)\b", re.I)
 
@@ -51,7 +52,7 @@ def final_page(syl, built, exams_built):
     d = date.fromisoformat(fin["date"])
     when = f'{d.strftime("%A, %B")} {d.day} · {fin.get("time", "").split("–")[0]} ET'
     units = [u for u in syl["units"] if any(str(b["unit"]) == u for b in built.values())]
-    sg = json.loads((ROOT / "work" / "study_guide.json").read_text())
+    sg = json.loads((WORK / "study_guide.json").read_text())
     pool = _pool(syl, built, exams_built)
     n_qc = sum(1 for q in pool if q.get("qc"))
     (DOCS / "cram" / "final").mkdir(parents=True, exist_ok=True)
@@ -83,7 +84,7 @@ def final_page(syl, built, exams_built):
         lecs = sorted(((lid, b) for lid, b in built.items() if str(b["unit"]) == u), key=lambda t: t[0])
         summ = ""
         for lid, b in lecs:
-            c = json.loads((ROOT / "work" / lid / "content.json").read_text())
+            c = json.loads((WORK / lid / "content.json").read_text())
             items = "".join(f"<li>{md(s['text'] if isinstance(s, dict) else s)}{cite(s.get('src', '') if isinstance(s, dict) else '')}</li>" for s in c.get("guide", {}).get("summary", []))
             summ += f'<div class="fp-lec"><a class="cr-part" href="{up}{lid}/index.html"><span class="cr-lid">{lid}</span>{html.escape(b["title"])}</a><ol class="cr-sum">{items}</ol></div>'
         items = [(k, v) for k, v in sg.items() if str(v.get("unit")) == u]
@@ -160,7 +161,7 @@ def morning_page(syl, built):
         lecs = sorted(((lid, b) for lid, b in built.items() if str(b["unit"]) == u), key=lambda t: t[0])
         cards = []
         for lid, b in lecs:
-            c = json.loads((ROOT / "work" / lid / "content.json").read_text())
+            c = json.loads((WORK / lid / "content.json").read_text())
             parts = [(i, cl) for i, cl in enumerate(c["classes"], 1) if cl.get("high_yield")]
             if not parts:
                 continue

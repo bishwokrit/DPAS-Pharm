@@ -55,7 +55,7 @@
 - propranolol: 3 question(s) — found in sources ✅
 - thiopurine: 2 question(s) — found in sources ✅
 - warfarin: 2 question(s) — found in sources ✅
-- Other drug-like words not found in sources: none ✅
+- Other drug-like words not found in sources: maintain (U1B-040), glucuronide (U1B-034), protamine (U1B-011), thalidomide (U1B-007), ethanol (U1B-044), gentamicin (U1B-044), intermediate (U1B-047), barbiturate (U1B-035), barbiturate (U1B-035), anticipate (U1B-035), barbiturate (U1B-035), albumin (U1B-029), theophylline (U1B-042), rasburicase (U1B-050)
 
 ## Answer integrity
 - Every question: exactly 5 distinct options, one keyed answer, an explanation for each option, a takeaway, a discriminator, and a source ✅

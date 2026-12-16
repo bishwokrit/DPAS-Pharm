@@ -40,7 +40,7 @@
 - opioid: 1 question(s) — found in sources ✅
 - thiopurine: 1 question(s) — found in sources ✅
 - warfarin: 4 question(s) — found in sources ✅
-- Other drug-like words not found in sources: deviate (U3B-012), physostigmine (U3B-012), anticipate (U3B-026), anticipate (U3B-009), accurate (U3B-011), azithromycin (U3B-007)
+- Other drug-like words not found in sources: deviate (U3B-012), diazepam (U3B-012), physostigmine (U3B-012), anticipate (U3B-026), anticipate (U3B-009), accurate (U3B-011), azithromycin (U3B-007), evaluate (U3B-016)
 
 ## Answer integrity
 - Every question: exactly 5 distinct options, one keyed answer, an explanation for each option, a takeaway, a discriminator, and a source ✅

@@ -20,11 +20,22 @@ from PIL import Image
 from content import sections_for
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / "docs"
+from sem import WORK, INPUTS, OUTPUTS, SHARED, DOCS  # this semester's folders (semesters.json)
 SRC = ROOT / "site_src"
 STYLE = json.loads((ROOT / "templates" / "deck_style.json").read_text())["themes"]["light"]["section"]
 SITE_NAME = "PA–S Rx"
-COURSE = "Clinical Pharmacology I"
+from sem import S as SEM, ALL as SEMESTERS, ARCHIVE, TO_SITE_ROOT
+COURSE = SEM["course"]
+# Each semester keeps its own saved progress: the current semester's keys get a prefix (e.g. "p2:done:L01"); the
+# first semester keeps the original unprefixed keys so nobody's Pharmacology 1 progress moves. Settings, the AI key,
+# the drug library and drug flashcards are shared by every semester. dpasKeys() lists this semester's keys.
+STORE_SHIM = ("<script>(function(w){var NS=" + json.dumps(SEM["ns"]) + r",SH=/^(theme$|prefs$|sk:(key|model|calls|voice|rate|podrate)$|dx:|fc:|tip:|bk:last$|focus:)/,O=/^p\d+:/;"
+              "try{var L=w.localStorage,P=Storage.prototype,G=P.getItem,T=P.setItem,R=P.removeItem;"
+              "w.dpasRaw={get:function(k){return G.call(L,k)},set:function(k,v){return T.call(L,k,v)},remove:function(k){return R.call(L,k)}};"
+              "function m(s,k){k=String(k);return NS&&s===L&&!SH.test(k)?NS+k:k}"
+              "if(NS){P.getItem=function(k){return G.call(this,m(this,k))};P.setItem=function(k,v){return T.call(this,m(this,k),v)};P.removeItem=function(k){return R.call(this,m(this,k))}}"
+              "w.dpasKeys=function(){var o=[];for(var i=0;i<L.length;i++){var k=L.key(i);if(NS){if(k.indexOf(NS)===0)o.push(k.slice(NS.length));else if(SH.test(k))o.push(k)}else if(!O.test(k))o.push(k)}return o}"
+              "}catch(e){}})(window)</script>")
 # Browser security policy: the pages may load files only from this site, and talk only to this site and
 # Anthropic (the optional AI chat, on the student's own key). No plugins, no form posts, no outside scripts.
 SECURITY_META = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' \'wasm-unsafe-eval\'; '
@@ -67,13 +78,13 @@ def _count_slides(lec_dir, files):
 
 
 def _scenes():
-    sys.path.insert(0, str(ROOT / "work"))
+    sys.path.insert(0, str(SHARED))
     import scenes
     return scenes.SCENES
 
 
 def _anat():
-    sys.path.insert(0, str(ROOT / "work"))
+    sys.path.insert(0, str(SHARED))
     import scenes
     return getattr(scenes, "ANAT", {})
 
@@ -110,6 +121,24 @@ SEARCH_ICON = ('<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="tru
                '<path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>')
 
 
+def sem_switch(up):
+    """Pill switch between semesters (top bar). Each semester has its own pages and its own saved progress."""
+    base = up + TO_SITE_ROOT
+    items = "".join(f'<a href="{base}{s["path"]}index.html" title="{html.escape(s["name"])}{" (archive)" if s["status"] == "archive" else ""}"'
+                    f'{" aria-current=true" if s["id"] == SEM["id"] else ""}>{html.escape(s.get("short", s["name"]))}</a>' for s in SEMESTERS)
+    return f'<nav class="sem-sw" aria-label="Semester">{items}</nav>'
+
+
+def archive_banner(up):
+    if not ARCHIVE:
+        return ""
+    cur = next(s for s in SEMESTERS if s["status"] == "current")
+    term = f' ({html.escape(SEM["term"])})' if SEM.get("term") else ""
+    return (f'<aside class="arch-bar" aria-label="Archive notice"><div class="wrap"><span><b>Archive:</b> {html.escape(SEM["name"])}{term}. '
+            f'Everything still works, and your progress here is kept separate.</span>'
+            f'<a href="{up}{TO_SITE_ROOT}{cur["path"]}index.html">Go to {html.escape(cur["name"])} →</a></div></aside>')
+
+
 def nav_html(up, active="", nav_links="", subtitle=""):
     """Two-level bar: a calm global nav (4 destinations + search + theme), and — only when a page has
     sections — a slim local bar under it with that page's own links."""
@@ -127,6 +156,7 @@ def nav_html(up, active="", nav_links="", subtitle=""):
   <a class="brand" href="{up}index.html"><img class="brand-logo" src="{up}assets/logo-mark.svg" alt="" width="46" height="30"><span class="brand-name">{SITE_NAME}<span class="brand-sub">{COURSE}</span></span></a>
   <div class="nav-main">{links}</div>
   <div class="nav-tools">
+    {sem_switch(up)}
     <button class="search-btn" aria-label="Search" title="Search everything">{SEARCH_ICON}<span>Search</span><kbd class="kbd-k">Ctrl K</kbd></button>
     <button class="set-btn" aria-label="Settings" title="Settings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.4h-4l-.4 2.6A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button>
   </div>
@@ -137,7 +167,7 @@ def nav_html(up, active="", nav_links="", subtitle=""):
 def page(title, body, depth=0, nav_links="", sidekick=False, active="", subtitle=""):
     up = "../" * depth
     return f"""<!doctype html>
-<html lang="en" data-root="{up}" data-sk="{"lecture" if sidekick else "global"}">
+<html lang="en" data-root="{up}" data-sem="{SEM["id"]}" data-sem-name="{html.escape(SEM["name"])}" data-course="{html.escape(COURSE)}" data-sk="{"lecture" if sidekick else "global"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -146,32 +176,39 @@ def page(title, body, depth=0, nav_links="", sidekick=False, active="", subtitle
 <title>{html.escape(title)}</title>
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="icon" type="image/svg+xml" href="{up}assets/logo-mark.svg">
+{STORE_SHIM}
 <script src="{up}assets/due.js"></script>
 <script>(function(d){{d.classList.add("js");try{{var t=JSON.parse(localStorage.getItem("theme")||'"auto"');if(t!=="auto")d.setAttribute("data-theme",t);var p=JSON.parse(localStorage.getItem("prefs")||"{{}}");for(var k in p)d.setAttribute("data-p"+k,p[k])}}catch(e){{}}}})(document.documentElement)</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 {nav_html(up, active, nav_links, subtitle)}
+{archive_banner(up)}
+<main id="main" tabindex="-1">
 {body}
+</main>
 <footer class="site-foot"><div class="wrap">
 <div class="foot-grid">
 <div class="foot-top appear"><div class="foot-brand"><img class="foot-logo" src="{up}assets/logo.svg" alt="" width="60" height="40"><div><strong>{SITE_NAME}</strong><span>Study smarter. Remember longer.</span></div></div>
-<p class="foot-pledge">Two ways to study. Ten hours with the slides and the textbook, or a fraction of that here. Same destination; <strong>you choose the route.</strong> Built to optimize your study time, so you have more of it for life. Your course materials are still the official version: confirm the details there, and you'll find we were right.</p></div>
+<p class="foot-pledge">Two ways to study. Ten hours with the slides and the textbook, or a fraction of that here. Same destination; <strong>you choose the route.</strong> Built to optimize your study time, so you have more of it for life. Your course materials are the official version: confirm the details there.</p></div>
 <div class="foot-tile appear" style="--d:.05s"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg><div><strong>Independent</strong><span>Student-made. Not affiliated with or endorsed by any school, program, instructor, hospital, or publisher.</span></div></div>
 <div class="foot-tile appear" style="--d:.12s"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Private</strong><span>Progress stays in your browser. Optional AI chat goes straight to Anthropic on your own key.</span><span class="foot-bk"><button type="button" data-backup>Back up my progress</button> · <button type="button" data-restore>Restore</button></span></div></div>
 <div class="foot-tile appear" style="--d:.19s"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg><div><strong>Cited</strong><span><b>S12</b> slide · <b>p. 17</b> textbook page · <b>SG</b> study guide · <b>TB</b> textbook only</span></div></div>
 </div>
+<nav class="foot-legal" aria-label="Legal"><a href="{up}legal/index.html#privacy">Privacy</a><a href="{up}legal/index.html#terms">Terms</a><a href="{up}legal/index.html#medical">Medical disclaimer</a><a href="{up}legal/index.html#honesty">Academic honesty</a><a href="{up}legal/index.html#ai">AI notice</a><a href="{up}legal/index.html#copyright">Copyright &amp; takedown</a><a href="{up}legal/index.html#accessibility">Accessibility</a><a href="{up}legal/index.html#contact">Report a problem</a></nav>
+<p class="foot-fine foot-med"><strong>For studying only. Not medical advice</strong>, not for patient care, and not the official course; always confirm with your course materials and current official sources.</p>
 <p class="foot-fine">Textbook references cite chapters and pages of <em>Katzung's Basic &amp; Clinical Pharmacology</em>, 16th ed. (McGraw Hill), for cross-reference only; content is summarized in the author's own words, no passages are reproduced, and there is no affiliation with the authors or publisher. Slide and page numbers help you find the original material. Trademarks and copyrights belong to their owners. For educational use only. This site is a study aid, not medical advice, and is not a substitute for professional clinical judgment, current prescribing information, or institutional protocols; always verify drug and dosing details against authoritative sources before applying them in patient care.</p>
 </div></footer>
 <div class="progress-bar" aria-hidden="true"></div>
 <script src="{up}assets/vendor/gsap.min.js"></script><script src="{up}assets/vendor/ScrollTrigger.min.js"></script><script src="{up}assets/vendor/lenis.min.js"></script>
-<script src="{up}assets/site.js"></script><script src="{up}assets/motion.js"></script><script src="{up}assets/viz.js"></script><script src="{up}assets/scenes.js"></script><script src="{up}assets/quizmode.js"></script><script type="module" src="{up}assets/sidekick.js"></script>
+<script src="{up}assets/site.js"></script><script src="{up}assets/polish.js"></script><script src="{up}assets/motion.js"></script><script src="{up}assets/viz.js"></script><script src="{up}assets/scenes.js"></script><script src="{up}assets/quizmode.js"></script><script type="module" src="{up}assets/sidekick.js"></script>
 </body>
 </html>
 """
 
 
 # ---------------------------------------------------------------- links between sections
-TB_META = json.loads((ROOT / "work" / "textbook_meta.json").read_text())
+TB_META = json.loads((SHARED / "textbook_meta.json").read_text())
 
 
 def part_finder(c):
@@ -232,7 +269,8 @@ def flows_html(flows):
 
 
 def table_html(t, i):
-    head = "".join(f"<th>{md(h)}</th>" for h in t["columns"])
+    # an empty corner cell is a data cell, not a header (screen readers would announce a nameless column)
+    head = "".join(f"<th>{md(h)}</th>" if str(h).strip() else '<td class="th-corner"></td>' for h in t["columns"])
     rows = "".join("<tr>" + "".join(f"<td>{md(x)}</td>" for x in r) + "</tr>" for r in t["rows"])
     tb = '<span class="tag tb">TB</span>' if t.get("tb") else ""
     return (f'<h3 style="margin-top:22px">{md(t["title"])}</h3><div class="table-wrap"><table>'
@@ -274,7 +312,7 @@ def part_html(c, cl, n, lec_dir, pending):
            f'<div class="part"><span class="pnum">{n}</span>Part {n} · {kind}<span class="rd-time">about {max(1, round(words / 180))} min read</span></div><h2>{md(cl["name"])}</h2>',
            '<div class="chips">' + "".join(f'<span class="chip">{o}</span>' for o in cl.get("objectives", [])) + "</div>",
            hy,
-           f'<nav class="rd-jump noprint" aria-label="Jump within this part">{jump}</nav>' if jump else "",
+           f'<nav class="rd-jump noprint" aria-label="Jump within part {n}">{jump}</nav>' if jump else "",
            deeper_html(cl.get("deeper")),
            (f'<div class="rd-bar noprint"><span class="rd-sum">{n_all} facts · {n_all - n_tb} from the lecture{f" · {n_tb} textbook-only" if n_tb else ""} · {n_hy} high-yield</span>'
             '<span class="seg rd-depth" role="group" aria-label="How much to show"><button type="button" data-depth="all" aria-pressed="true">Everything</button>'
@@ -290,7 +328,7 @@ def part_html(c, cl, n, lec_dir, pending):
     for fi, fig in enumerate(cl.get("figures", [])):
         if fi == 0:
             out.append(f'<span id="{pid}-figs" class="rd-anchor"></span>')
-        shutil.copy(ROOT / "work" / c["lecture"]["id"] / "figures" / fig["image"], lec_dir / fig["image"])
+        shutil.copy(WORK / c["lecture"]["id"] / "figures" / fig["image"], lec_dir / fig["image"])
         w, h = Image.open(lec_dir / fig["image"]).size  # fixed size so lazy images don't shift links mid-scroll
         out.append(f'<figure {viz_attrs(fig, c["lecture"]["id"])}><img src="{fig["image"]}" width="{w}" height="{h}" style="height:auto" alt="{html.escape(fig.get("title", ""))}" loading="lazy">'
                    f'<figcaption>{"<span class=\"tag tb\">TB</span>" if fig.get("tb") else ""}<strong>{md(fig.get("title", ""))}.</strong> {md(fig["caption"])}{cite(fig.get("src", ""))}</figcaption></figure>')
@@ -470,20 +508,20 @@ def knowledge_base(c, slides, n_img=0):
     brief = [{"part": f"Part {i} · {cl['name']}", "anchor": slug(cl["name"]),
               "hy": [f["text"] for f in cl.get("high_yield", [])],
               "traps": [f["text"] for f in cl["sections"].get("traps", [])]} for i, cl in enumerate(c["classes"], 1)]
-    sg_all = json.loads((ROOT / "work" / "study_guide.json").read_text())
-    syl = json.loads((ROOT / "work" / "syllabus.json").read_text())
+    sg_all = json.loads((WORK / "study_guide.json").read_text())
+    syl = json.loads((WORK / "syllabus.json").read_text())
     sg_ids = next((l.get("study_guide", []) for l in syl["lectures"] if l["id"] == lid), [])
     slide_info = {s["slide"]: {"title": s.get("title", ""), "notes": s.get("notes", "")[:600], "img": s["slide"] <= n_img} for s in slides}
     return {"lecture": lid, "title": c["lecture"]["title"], "summary": g.get("summary", []), "chunks": chunks,
             "slides": slide_info, "sg": {k: sg_all[k] for k in sg_ids if k in sg_all},
             "textbook": {"offset": TB_META["pdf_page_offset"], "am": TB_META["accessmedicine"], "book": TB_META["book"]},
-            "deck": next((p.name for p in (ROOT / "outputs" / lid).glob("*_study_deck.pptx")), ""),
+            "deck": next((p.name for p in (OUTPUTS / lid).glob("*_study_deck.pptx")), ""),
             "cards": cards, "quiz": quiz, "tree": tree, "brief": brief,
             "faq": c.get("notebooklm", {}).get("suggested_questions", []),
-            "lectures": [{"id": l["id"], "title": json.loads((ROOT / "work" / l["id"] / "content.resolved.json").read_text())["lecture"]["title"],
+            "lectures": [{"id": l["id"], "title": json.loads((WORK / l["id"] / "content.resolved.json").read_text())["lecture"]["title"],
                           "source": f'{l["id"]}_source.md'}
-                         for l in json.loads((ROOT / "work" / "syllabus.json").read_text())["lectures"] if (ROOT / "work" / l["id"] / "content.resolved.json").exists()],
-            "source": next((p.name for p in sorted((ROOT / "outputs" / lid / "notebooklm").glob("*_source*.md"))), "")}
+                         for l in json.loads((WORK / "syllabus.json").read_text())["lectures"] if (WORK / l["id"] / "content.resolved.json").exists()],
+            "source": next((p.name for p in sorted((OUTPUTS / lid / "notebooklm").glob("*_source*.md"))), "")}
 
 
 
@@ -491,8 +529,7 @@ def knowledge_base(c, slides, n_img=0):
 def main(pdf=True):
     from pages_course import home_page, syllabus_page, practice_page  # split out to keep this file readable
     from pages_tools import search_index, global_kb, stamp_versions, review_page, drug_data, drugs_page, dotd_data, flashcards_page
-    syl = json.loads((ROOT / "work" / "syllabus.json").read_text())
-    DOCS.mkdir(exist_ok=True)
+    DOCS.mkdir(parents=True, exist_ok=True)
     shutil.copytree(SRC / "assets", DOCS / "assets", dirs_exist_ok=True)
     css = (SRC / "assets" / "site.css").read_text()  # publish a compact copy; site_src keeps the readable one
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
@@ -500,23 +537,29 @@ def main(pdf=True):
     css = re.sub(r"\s*([{};,>])\s*", r"\1", css).replace(";}", "}")
     (DOCS / "assets" / "site.css").write_text(css.strip())
     (DOCS / ".nojekyll").write_text("")
+    if not (WORK / "syllabus.json").exists():  # a new semester before its first lecture: "starts soon" home + redirects
+        from pages_upcoming import upcoming_site
+        (DOCS / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+        upcoming_site()
+        return
+    syl = json.loads((WORK / "syllabus.json").read_text())
     built = {}
     for lec in syl["lectures"]:
         lid = lec["id"]
-        resolved = ROOT / "work" / lid / "content.resolved.json"
+        resolved = WORK / lid / "content.resolved.json"
         if not resolved.exists():
             continue
         c = json.loads(resolved.read_text())
-        slides = json.loads((ROOT / "work" / lid / "slides.json").read_text())
+        slides = json.loads((WORK / lid / "slides.json").read_text())
         lec_dir = DOCS / lid
         lec_dir.mkdir(parents=True, exist_ok=True)
         files = []
         pdf_name = f"{lid}_study_guide.pdf"
         files.append(("Download PDF", pdf_name))
-        for deck in (ROOT / "outputs" / lid).glob("*_study_deck.pptx"):
+        for deck in (OUTPUTS / lid).glob("*_study_deck.pptx"):
             shutil.copy(deck, lec_dir / deck.name)
             files.append(("Slide deck (.pptx)", deck.name))
-        for f in (ROOT / "outputs" / lid / "notebooklm").glob("*.md"):
+        for f in (OUTPUTS / lid / "notebooklm").glob("*.md"):
             shutil.copy(f, lec_dir / f.name)
         (lec_dir / f"{lid}_instructions.md").unlink(missing_ok=True)
         n_img = slide_images.render(lid, lec_dir / "slides")
@@ -545,7 +588,7 @@ def main(pdf=True):
     exams = []
     for ex_dir in sorted((DOCS / "exams").glob("*/meta.json")) if (DOCS / "exams").exists() else []:
         exams.append(json.loads(ex_dir.read_text()))
-    sched = json.loads((ROOT / "work" / "schedule.json").read_text())
+    sched = json.loads((WORK / "schedule.json").read_text())
     (DOCS / "syllabus").mkdir(exist_ok=True)
     (DOCS / "syllabus" / "Syllabus_DPAS625_v5.pdf").unlink(missing_ok=True)  # the original PDF lists faculty contact details; not published
     (DOCS / "syllabus" / "index.html").write_text(syllabus_page(syl, sched, built))
@@ -555,9 +598,9 @@ def main(pdf=True):
     (DOCS / "drugs").mkdir(exist_ok=True)
     (DOCS / "drugs" / "index.html").write_text(drugs_page(built, exams))
     (DOCS / "drugs" / "dotd.json").write_text(json.dumps(dotd_data(built, exams, drug_data(built)), ensure_ascii=False))
-    shutil.copy(ROOT / "work" / "mol3d.json", DOCS / "drugs" / "mol3d.json")
+    shutil.copy(SHARED / "mol3d.json", DOCS / "drugs" / "mol3d.json")
     (DOCS / "drugs" / "flashcards.html").write_text(flashcards_page(built, drug_data(built)))
-    sys.path.insert(0, str(ROOT / "work"))
+    sys.path.insert(0, str(SHARED))
     import drugs as _DR  # names only, for Sidekick's podcast topic picker
     (DOCS / "drugs" / "names.json").write_text(json.dumps([{"name": d["name"], "aliases": d["aliases"], "cls": d["cls"]} for d in _DR.DRUGS], ensure_ascii=False))
     (DOCS / "review").mkdir(exist_ok=True)
@@ -571,6 +614,8 @@ def main(pdf=True):
     cram_pages(syl, built, exams)
     from pages_final import final_pages
     final_pages(syl, built, exams)
+    from pages_legal import legal_pages
+    legal_pages()
     print(f"  site: home page ({len(built)} lectures, {len(exams)} practice exams) -> docs/")
     from pages_sketch import sketch_page
     sketch_page(page, SITE_NAME)

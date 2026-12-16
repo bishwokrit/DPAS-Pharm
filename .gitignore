@@ -11,3 +11,7 @@ inputs/textbook/
 work/*/textbook.json
 work/*/textbook.md
 tests/looks/*.new.jpg
+semesters/*/inputs/textbook/
+semesters/*/work/*/textbook.json
+semesters/*/work/*/textbook.md
+semesters/*/work/*/slide_images/

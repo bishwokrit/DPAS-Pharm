@@ -98,7 +98,7 @@
   "why_correct": "Nitrates and PDE5 inhibitors both raise NO/cGMP; together, life-threatening hypotension — an absolute contraindication.",
   "takeaway": "Nitrate + -afil = never.",
   "discriminator": "Riociguat is also contraindicated with PDE5 inhibitors.",
-  "src": "L12 S22; S24; S25; SG U6-R16",
+  "src": "L12 S26; S28; S29; SG U6-R16",
   "id": "U6-026",
   "answer": "C",
   "options": {
@@ -230,7 +230,7 @@
   "why_correct": "PDE5 inhibitors are contraindicated with nitrates or riociguat.",
   "takeaway": "PDE5 + riociguat = no.",
   "discriminator": "Same cGMP logic as nitrates.",
-  "src": "L12 S50; S48",
+  "src": "L12 S58; S56",
   "id": "U6-049",
   "answer": "C",
   "options": {
@@ -495,7 +495,7 @@
   "why_correct": "Strong CYP3A4 inhibitors (ketoconazole, clarithromycin) raise PDE5 inhibitor levels.",
   "takeaway": "CYP3A4 inhibitor + PDE5 → lower the dose.",
   "discriminator": "Nitrates remain absolutely contraindicated.",
-  "src": "L12 S50",
+  "src": "L12 S58",
   "id": "U6-048",
   "answer": "A",
   "options": {
@@ -627,7 +627,7 @@
   "why_correct": "Tamsulosin/silodosin are uroselective; doxazosin/terazosin lower BP more; all share orthostatic hypotension and a first-dose effect.",
   "takeaway": "Selectivity changes degree, not the class risk.",
   "discriminator": "Floppy iris syndrome in cataract surgery.",
-  "src": "L12 S17; SG U6-R14",
+  "src": "L12 S21; SG U6-R14",
   "id": "U6-021",
   "answer": "E",
   "options": {
@@ -889,7 +889,7 @@
   "why_correct": "Floppy iris syndrome is a recognized intraoperative complication with alpha1 blockers — preoperative reconciliation.",
   "takeaway": "Alpha1 blocker + cataract surgery → flag it.",
   "discriminator": "Also orthostasis, first-dose effect.",
-  "src": "L12 S17",
+  "src": "L12 S21",
   "id": "U6-045",
   "answer": "A",
   "options": {
@@ -1021,7 +1021,7 @@
   "why_correct": "Alpha1 blockade and NO-cGMP potentiation both lower BP — less severe than nitrates but warrants spacing or monitoring.",
   "takeaway": "Nitrate = never; alpha1 blocker = caution.",
   "discriminator": "Tadalafil profile allows tamsulosin 0.4 mg with caution.",
-  "src": "L12 S22; S25; S48; SG U6-S",
+  "src": "L12 S26; S29; S56; SG U6-S",
   "id": "U6-027",
   "answer": "B",
   "options": {
@@ -1086,7 +1086,7 @@
   "why_correct": "5-ARIs can cause ambiguous genitalia in a male fetus; pregnant partners avoid crushed or broken tablets.",
   "takeaway": "5-ARI + pregnant partner → no handling.",
   "discriminator": "PSA halved on therapy.",
-  "src": "L12 S19; S20",
+  "src": "L12 S23; S24",
   "id": "U6-046",
   "answer": "C",
   "options": {
@@ -1154,7 +1154,7 @@
   "why_correct": "Oxybutynin has the highest CNS anticholinergic burden; mirabegron relaxes the detrusor via beta3 with no anticholinergic activity.",
   "takeaway": "Older adult + OAB → mirabegron.",
   "discriminator": "Review all anticholinergics (diphenhydramine, TCAs).",
-  "src": "L12 S11; S13; S15; SG U6-R12; SG U6-R13",
+  "src": "L12 S13; S15; S17; SG U6-R12; SG U6-R13",
   "id": "U6-018",
   "answer": "C",
   "options": {
@@ -1287,7 +1287,7 @@
   "why_correct": "Alpha1 blockade at the bladder neck also lowers systemic vascular resistance — orthostasis and a first-dose effect.",
   "takeaway": "Same receptor family as the Unit 5 antihypertensives.",
   "discriminator": "Give the first dose of doxazosin at bedtime.",
-  "src": "L12 S17; S18; S34",
+  "src": "L12 S21; S22; S42",
   "id": "U6-022",
   "answer": "D",
   "options": {
@@ -1352,7 +1352,7 @@
   "why_correct": "Mirabegron can raise blood pressure — monitor in uncontrolled hypertension; it also inhibits CYP2D6.",
   "takeaway": "Mirabegron: no anticholinergic burden, but watch BP.",
   "discriminator": "Can combine with an antimuscarinic for refractory OAB.",
-  "src": "L12 S13; S40",
+  "src": "L12 S15; S48",
   "id": "U6-020",
   "answer": "E",
   "options": {
@@ -1484,7 +1484,7 @@
   "why_correct": "Mirabegron beta3; oxybutynin M3 (and M2) antagonist; tamsulosin alpha1; finasteride 5-ARI; sildenafil PDE5.",
   "takeaway": "One receptor, one location, one class.",
   "discriminator": "Metformin in PCOS works through insulin.",
-  "src": "L12 S26; SG U6-M",
+  "src": "L12 S32; SG U6-M",
   "id": "U6-029",
   "answer": "A",
   "options": {
@@ -1549,7 +1549,7 @@
   "why_correct": "Cholinesterase inhibitors oppose antimuscarinics, and oxybutynin adds CNS anticholinergic burden.",
   "takeaway": "Dementia + oxybutynin = avoid.",
   "discriminator": "Mirabegron is the alternative.",
-  "src": "L12 S50; S11",
+  "src": "L12 S58; S13",
   "id": "U6-044",
   "answer": "D",
   "options": {
@@ -1943,7 +1943,7 @@
   "why_correct": "PDE5 inhibitors cause headache, flushing, dyspepsia and visual disturbance (blue tinge, notably sildenafil).",
   "takeaway": "Sildenafil: blue vision.",
   "discriminator": "Strong CYP3A4 inhibitors raise PDE5 inhibitor levels.",
-  "src": "L12 S22",
+  "src": "L12 S26",
   "id": "U6-028",
   "answer": "E",
   "options": {
@@ -2075,7 +2075,7 @@
   "why_correct": "Systemic muscarinic blockade causes dry mouth, constipation, blurred vision and confusion; avoid in narrow-angle glaucoma and retention.",
   "takeaway": "Can’t see, can’t spit, can’t poop, can’t think.",
   "discriminator": "Burden is cumulative across all drugs.",
-  "src": "L12 S11; S12",
+  "src": "L12 S13; S14",
   "id": "U6-019",
   "answer": "A",
   "options": {
@@ -2340,7 +2340,7 @@
   "why_correct": "Alpha1 blockers act in days; 5-ARIs shrink the prostate over 3–6 months — frequently combined.",
   "takeaway": "Fast + slow = combine.",
   "discriminator": "5-ARI: PSA halved; pregnant partners avoid crushed tablets.",
-  "src": "L12 S19; S20; S29; SG U6-R15",
+  "src": "L12 S23; S24; S35; SG U6-R15",
   "id": "U6-023",
   "answer": "E",
   "options": {
@@ -2405,7 +2405,7 @@
   "why_correct": "5-ARIs block testosterone → DHT: hirsutism/alopecia in Session 1, BPH in Session 2.",
   "takeaway": "Same mechanism, two clinical problems.",
   "discriminator": "PSA halved — double it.",
-  "src": "L11 S15; L12 S19; S30",
+  "src": "L11 S15; L12 S23; S38",
   "id": "U6-050",
   "answer": "E",
   "options": {
@@ -2470,7 +2470,7 @@
   "why_correct": "NANC nerves release NO → cGMP → smooth-muscle relaxation; PDE5 inhibitors prolong cGMP.",
   "takeaway": "No stimulation, no signal to prolong.",
   "discriminator": "Tadalafil has the longest half-life.",
-  "src": "L12 S21; S22; S23",
+  "src": "L12 S25; S26; S27",
   "id": "U6-025",
   "answer": "A",
   "options": {
@@ -2602,7 +2602,7 @@
   "why_correct": "5-ARIs lower PSA by roughly half on long-term therapy; adjust when interpreting.",
   "takeaway": "5-ARI → double the PSA.",
   "discriminator": "Onset of benefit 3–6 months.",
-  "src": "L12 S19; S20; SG U6-R15",
+  "src": "L12 S23; S24; SG U6-R15",
   "id": "U6-024",
   "answer": "B",
   "options": {
@@ -2735,7 +2735,7 @@
   "why_correct": "Tadalafil has a longer half-life and more flexible dosing.",
   "takeaway": "Tadalafil = long-acting.",
   "discriminator": "Sildenafil = blue vision.",
-  "src": "L12 S22; S48",
+  "src": "L12 S26; S56",
   "id": "U6-047",
   "answer": "D",
   "options": {
@@ -2999,7 +2999,7 @@
   "why_correct": "Tamoxifen’s endometrial agonism raises hyperplasia/cancer risk; new bleeding warrants prompt evaluation.",
   "takeaway": "Tamoxifen + bleeding = evaluate.",
   "discriminator": "The U6 integrated case pulls Session 1 into Session 2.",
-  "src": "L12 S32; S34; SG U6-S",
+  "src": "L12 S40; S42; SG U6-S",
   "id": "U6-030",
   "answer": "D",
   "options": {
@@ -3064,7 +3064,7 @@
   "why_correct": "Antimuscarinics can worsen narrow-angle glaucoma and urinary retention; mirabegron has no anticholinergic activity.",
   "takeaway": "Glaucoma or retention → avoid antimuscarinics.",
   "discriminator": "Mirabegron can raise BP.",
-  "src": "L12 S11; S13",
+  "src": "L12 S13; S15",
   "id": "U6-043",
   "answer": "B",
   "options": {

@@ -7,8 +7,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / "docs"
-sys.path.insert(0, str(ROOT / "work"))
+sys.path.insert(0, str(ROOT / "pipeline"))
+from sem import WORK, SHARED, DOCS  # noqa: E402  (this semester's folders)
+sys.path.insert(0, str(SHARED))
 import drugs as DR  # noqa: E402
 
 problems = []
@@ -39,7 +40,7 @@ def resolve(href, here):
     return None
 
 
-syl = json.loads((ROOT / "work" / "syllabus.json").read_text())
+syl = json.loads((WORK / "syllabus.json").read_text())
 built = [l for l in syl["lectures"] if (DOCS / l["id"] / "kb.json").exists()]
 
 # 1. every built lecture has its full set of outputs
@@ -51,11 +52,11 @@ for l in built:
     for f in need:
         if not f.exists():
             bad(f"{lid}: missing {f.relative_to(DOCS) if f.is_relative_to(DOCS) else f.name}")
-    audit = ROOT / "work" / lid / "audit.json"
+    audit = WORK / lid / "audit.json"
     if not audit.exists() or not json.loads(audit.read_text())["passed"]:
         bad(f"{lid}: coverage audit has not passed (run ./run.sh {lid})")
     # every figure has an interactive twin (a dedicated one or a generic "viz" type)
-    c = json.loads((ROOT / "work" / lid / "content.resolved.json").read_text())
+    c = json.loads((WORK / lid / "content.resolved.json").read_text())
     vjs = (ROOT / "site_src" / "assets" / "viz.js").read_text()
     for cl in c["classes"]:
         for fig in cl.get("figures", []):
@@ -89,10 +90,10 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 import build_exam  # noqa: E402
 for eid, meta in build_exam.EXAMS.items():
     qf = DOCS / "exams" / meta["slug"] / "quiz.json"
-    have = [l for l in meta["lectures"] if (ROOT / "work" / l / "content.resolved.json").exists()]
+    have = [l for l in meta["lectures"] if (WORK / l / "content.resolved.json").exists()]
     if not qf.exists() or not have:
         continue
-    taught = toks(" ".join((ROOT / "work" / l / "content.resolved.json").read_text() for l in have))
+    taught = toks(" ".join((WORK / l / "content.resolved.json").read_text() for l in have))
     for q in json.loads(qf.read_text()):
         t = toks(q["options"][q["answer"]] + " " + q.get("why", ""))
         if t and len(t - taught) / len(t) > 0.3:

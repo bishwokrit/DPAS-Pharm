@@ -10,7 +10,7 @@ from pathlib import Path
 import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / "docs"
+from sem import WORK, INPUTS, OUTPUTS, SHARED, DOCS  # this semester's folders (semesters.json)
 TEMPLATE = ROOT / "pipeline" / "templates" / "kahoot_template.xlsx"
 SHORT = json.loads((ROOT / "pipeline" / "kahoot_stems.json").read_text())  # hand-shortened stems (Kahoot caps at 120 chars)
 DECK_MAX = 300  # questions per lecture deck
@@ -79,7 +79,7 @@ def build_kahoots():
     lecture, its self-test questions that fit Kahoot's limits, then its flashcards), grouped by unit."""
     out_dir = DOCS / "sketch" / "kahoot"
     out_dir.mkdir(parents=True, exist_ok=True)
-    syl = json.loads((ROOT / "work" / "syllabus.json").read_text())
+    syl = json.loads((WORK / "syllabus.json").read_text())
     exam_qs = []
     for meta in sorted((DOCS / "exams").glob("*/meta.json")):
         exam_qs += json.loads((meta.parent / "quiz.json").read_text())
@@ -117,7 +117,7 @@ def build_kahoots():
 
 def sketch_page(page, SITE_NAME):
     kahoots = build_kahoots()
-    sk_file = ROOT / "work" / "sketchy.json"
+    sk_file = WORK / "sketchy.json"
     sk = json.loads(sk_file.read_text()) if sk_file.exists() else {"videos": []}
     cards = "".join(
         f'<div class="sx-unit"><div class="sx-unit-h"><strong>Unit {u["unit"]} <span>· {html.escape(u["name"])}</span></strong><span>{u["total"]} questions · {len(u["decks"])} deck{"s" if len(u["decks"]) != 1 else ""}</span></div>'
@@ -130,9 +130,9 @@ def sketch_page(page, SITE_NAME):
     else:
         sketchy = '<div class="sx-empty"><strong>Waiting for your Sketchy docs</strong><span>Once they are uploaded, every Sketchy Pharm video is matched to the lectures and drugs it covers, right here.</span></div>'
     import sys
-    sys.path.insert(0, str(ROOT / "work"))
+    sys.path.insert(0, str(SHARED))
     import drugs as DR
-    syl = json.loads((ROOT / "work" / "syllabus.json").read_text())
+    syl = json.loads((WORK / "syllabus.json").read_text())
     built = {l["id"] for l in syl["lectures"] if (DOCS / l["id"] / "kb.json").exists()}
     cfg = {"videos": vids, "units": syl["units"], "exams": syl.get("exams", []),
            "lectures": [{"id": l["id"], "unit": l["unit"], "date": l["date"], "title": json.loads((DOCS / l["id"] / "kb.json").read_text())["title"]} for l in syl["lectures"] if l["id"] in built],

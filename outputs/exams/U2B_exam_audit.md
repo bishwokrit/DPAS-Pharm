@@ -40,7 +40,7 @@
 - azathioprine: 1 question(s) — found in sources ✅
 - lithium: 1 question(s) — found in sources ✅
 - warfarin: 1 question(s) — found in sources ✅
-- Other drug-like words not found in sources: everyone (U2B-028), sertraline (U2B-023), borderline (U2B-009), azithromycin (U2B-009)
+- Other drug-like words not found in sources: everyone (U2B-028), sertraline (U2B-023), borderline (U2B-009), azithromycin (U2B-009), anticipate (U2B-012), anticipate (U2B-019)
 
 ## Answer integrity
 - Every question: exactly 5 distinct options, one keyed answer, an explanation for each option, a takeaway, a discriminator, and a source ✅

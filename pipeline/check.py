@@ -9,7 +9,7 @@ import collections, glob, json, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / "docs"
+from sem import WORK, INPUTS, OUTPUTS, SHARED, DOCS  # this semester's folders (semesters.json)
 CFG = json.loads((ROOT / "config.json").read_text())
 
 
@@ -30,7 +30,7 @@ def textbook():
     if not pdf:
         print("  textbook: skipped (private textbook PDF not on this machine)")
         return True
-    off = json.loads((ROOT / "work" / "textbook_meta.json").read_text())["pdf_page_offset"]
+    off = json.loads((SHARED / "textbook_meta.json").read_text())["pdf_page_offset"]
     cache = {}
     def page(n):
         if n not in cache:
@@ -38,10 +38,10 @@ def textbook():
         return cache[n]
     norm = lambda t: re.sub(r"\s+", " ", t.replace("–", "-").replace("−", "-")).lower()
     facts = []
-    sys.path.insert(0, str(ROOT / "work"))
+    sys.path.insert(0, str(SHARED))
     import drugs
     facts += [(d["name"], f["text"], f["src"]) for d in drugs.DRUGS for f in d["facts"] if f["tb"]]
-    for f in sorted((ROOT / "work").glob("L*/textbook_L*.py")):
+    for f in sorted((WORK).glob("L*/textbook_L*.py")):
         facts += [(f.parent.name, t, p) for t, p in re.findall(r'["\']([^"\']{25,400}?)["\'],\s*["\'](p\. ?\d+(?:[;,–-] ?p?\.? ?\d+)*)["\']', f.read_text())]
     bad = 0
     for who, txt, src in facts:
@@ -55,21 +55,32 @@ def textbook():
     return not bad
 
 
-def main():
-    print("Checking the site…")
+def content_checks():
+    """Checks that read one semester's sources (run once per semester that has lectures)."""
     ok = answers()
     ok &= textbook()
-    ok &= subprocess.run(["node", str(ROOT / "tests" / "pages.mjs")]).returncode == 0
-    ok &= subprocess.run(["node", str(ROOT / "tests" / "ai.mjs")]).returncode == 0
-    ok &= subprocess.run(["node", str(ROOT / "tests" / "a11y.mjs")]).returncode == 0
-    ok &= subprocess.run([sys.executable, str(ROOT / "tests" / "data_qc.py")]).returncode == 0
-    ok &= subprocess.run([sys.executable, str(ROOT / "tests" / "diagrams.py")]).returncode == 0
-    ok &= subprocess.run([sys.executable, str(ROOT / "tests" / "content_kept.py")]).returncode == 0
-    ok &= subprocess.run(["node", str(ROOT / "tests" / "qc.mjs")]).returncode == 0
+    for t in ("data_qc.py", "diagrams.py", "content_kept.py"):
+        ok &= subprocess.run([sys.executable, str(ROOT / "tests" / t)]).returncode == 0
+    return ok
+
+
+def main():
+    import os
+    from sem import ALL
+    print("Checking the site…")
+    ok = True
+    for s in ALL:  # each semester's content, then the whole site (both semesters) in the browser
+        if (ROOT / s["work"] / "syllabus.json").exists():
+            print(f"\n== {s['name']}: content")
+            ok &= subprocess.run([sys.executable, __file__, "--content"], env={**os.environ, "DPAS_SEM": s["id"]}).returncode == 0
+    for t in ("pages.mjs", "ai.mjs", "a11y.mjs", "qc.mjs"):
+        ok &= subprocess.run(["node", str(ROOT / "tests" / t)]).returncode == 0
     subprocess.run(["node", str(ROOT / "tests" / "looks.mjs")])  # reports screens whose look changed; never blocks
     print("All checks passed." if ok else "Some checks FAILED — fix before publishing.")
     sys.exit(0 if ok else 1)
 
 
 if __name__ == "__main__":
+    if "--content" in sys.argv:
+        sys.exit(0 if content_checks() else 1)
     main()

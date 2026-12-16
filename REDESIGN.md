@@ -63,6 +63,33 @@ A running record of the design overhaul, so any session can pick it up.
   (intro, questions + accuracy, study days + streak, lecture on repeat, class average by exam, see you next semester),
   auto-advancing, tap/arrow keys. Personal cards come only from this browser's `act:log`; without it, 3 cards.
 
+## Semesters (Dec 16, 2026)
+- `semesters.json` + `pipeline/sem.py`. Pharmacology 1 is the archive at `docs/pharm-1/` (built with `DPAS_SEM=pharm1`);
+  Pharmacology 2 is current at the root. Before Pharm 2 has a syllabus, the root is a "starts soon" home
+  (`pipeline/pages_upcoming.py`) and every old address (`/L03/`, `/drugs/`, `/exams/unit2/` …) redirects into the archive.
+- Top bar: a Pharm 1 | Pharm 2 pill switch on every page; archive pages carry a slim "Archive" note linking to the current
+  semester. Separate saved progress: a head script (`STORE_SHIM` in build_site.py) prefixes the current semester's keys
+  (`p2:`); Pharm 1 keeps the original keys. Shared across semesters: theme, prefs, AI key, drug library and drug flashcards.
+  Backups carry the semester and refuse to restore into the other one.
+- Exam pages now use the shared `page()` shell (they had their own, without the storage layer, skip link or legal footer).
+
+## Protection and accessibility (Dec 16, 2026)
+- `docs/legal/` (`pipeline/pages_legal.py`): privacy, terms, medical disclaimer, academic honesty, AI notice, independence,
+  copyright/takedown, accessibility statement, report a problem. Footer "Legal" row on every page; medical note on drug sheets.
+- "Delete all my data" (legal page) and "Reset progress" (settings) are press-and-hold (`dpasHold`, `dpasHoldify`); so are
+  exam reset, flashcard reset and grade-calculator clear. Delete removes only this site's keys, never other github.io sites'.
+- Links to other sites open in a new tab with a ↗ and a screen-reader note. Sidekick has a spend guard (8/min, 150/day).
+- Skip link + `<main>` on every page; empty table corners are `<td>`; unique landmark labels; 24 px tap targets
+  (carousel dots); answer marks are a drawn check / cross, not color alone. Sweep used: axe WCAG 2.2 AA + best practice,
+  keyboard Tab walk (first stop = skip link, visible focus), 320 px reflow on every page.
+
+## Polish layer (`site_src/assets/polish.js`, end of site.css)
+Toasts (`dpasToast`), button text swap (`dpasSwap`), confetti on a perfect quiz (`dpasConfetti`, ≥5 questions), pill glide
+on every `.seg`, magnetic primary buttons and 3D tilt on cards (mouse only), stack hover on practice bentos, velocity tilt on
+Sidekick flip cards, settings panel grows from the gear, self-drawing checkboxes, squishy toggles, search clear that
+dissolves, shimmer + skeleton while the AI thinks, bookmark any self-test question (Insight → Your collections → Saved).
+All of it stops under reduced motion or the Animations switch.
+
 ## Rules of the road
 - Diagram facts come only from the slide the figure cites. Never infer a downstream effect: list it in `work/scenes.py`.
-- `./run.sh site`, then `./run.sh check` before every commit.
+- `./run.sh site all` (both semesters), then `./run.sh check` before every commit.

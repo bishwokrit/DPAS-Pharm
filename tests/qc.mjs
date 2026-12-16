@@ -11,7 +11,7 @@ const srv = http.createServer((q, r) => { let f = path.join(root, decodeURICompo
   fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { "content-type": T[path.extname(f)] || "application/octet-stream" }); r.end(d); } }); });
 await new Promise((ok) => srv.listen(0, ok));
 const base = `http://localhost:${srv.address().port}/`;
-const pages = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html")) pages.push(path.relative(root, p)); } })(root);
+const pages = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html") && !fs.readFileSync(p, "utf8").includes('http-equiv="refresh"')) pages.push(path.relative(root, p)); } })(root);
 const exe = ["/opt/pw-browsers/chromium"].find((p) => fs.existsSync(p));
 const b = await chromium.launch(exe ? { executablePath: exe } : {});
 const problems = {};
@@ -48,16 +48,17 @@ for (const [vname, vopt] of VIEWS) for (const scheme of ["light", "dark"]) {
   await ctx.close();
 }
 
+const A = "pharm-1/";  // the archived semester has the full set of pages; hard-coded checks run there
 // interactions: drug sheet, a quiz, an interactive figure, Sidekick, Anki build, Insight
 const ctx = await b.newContext({ viewport: { width: 1280, height: 860 }, acceptDownloads: true });
 await ctx.addInitScript(() => localStorage.setItem("tip:welcome", "true"));
 const p = await ctx.newPage(); const tag = "interactions";
 p.on("pageerror", (e) => add(tag, "JS error: " + e.message));
 try {
-  await p.goto(base + "drugs/index.html"); await p.waitForTimeout(500);
+  await p.goto(base + A + "drugs/index.html"); await p.waitForTimeout(500);
   await p.locator(".dx-tile").first().click(); await p.waitForTimeout(900);
   if (!(await p.locator("#dx-sheet.open").count())) add(tag, "drug sheet did not open");
-  await p.goto(base + "L01/index.html"); await p.waitForTimeout(500);
+  await p.goto(base + A + "L01/index.html"); await p.waitForTimeout(500);
   const fig = p.locator("figure[data-viz]").first(); await fig.scrollIntoViewIfNeeded(); await p.waitForTimeout(600);
   if (!(await fig.locator(".viz svg *").count())) add(tag, "interactive figure did not render");
   else { await fig.locator("[data-step]").first().click(); await p.waitForTimeout(1100); }
@@ -65,12 +66,12 @@ try {
   if (!(await p.locator(".q.answered").count())) add(tag, "self-test answer did not register");
   await p.locator(".sk-fab").click(); await p.waitForTimeout(700);
   if (!(await p.locator(".sk-panel.open").count())) add(tag, "Sidekick did not open");
-  await p.goto(base + "anki/index.html"); await p.waitForTimeout(1200);
+  await p.goto(base + A + "anki/index.html"); await p.waitForTimeout(1200);
   const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 20000 }), p.locator("[data-go]").click()]);
   const f = await dl.path(); if (!f || fs.statSync(f).size < 5000) add(tag, "Anki package looks empty");
-  await p.goto(base + "review/index.html"); await p.waitForTimeout(1200);
+  await p.goto(base + A + "review/index.html"); await p.waitForTimeout(1200);
   for (const id of ["act", "stats", "cover", "fade", "pat", "streak"]) if (!(await p.locator("#" + id).innerHTML()).trim()) add(tag, `Insight section #${id} is empty`);
-  await p.goto(base + "index.html"); await p.waitForTimeout(1200);
+  await p.goto(base + A + "index.html"); await p.waitForTimeout(1200);
   if (await p.locator("#dotd[hidden]").count()) add(tag, "Drug of the day did not appear");
 } catch (e) { add(tag, "interaction failed: " + e.message.split("\n")[0]); }
 

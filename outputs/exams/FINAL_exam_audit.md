@@ -52,7 +52,7 @@
 - propranolol: 2 question(s) — found in sources ✅
 - thiopurine: 1 question(s) — found in sources ✅
 - warfarin: 3 question(s) — found in sources ✅
-- Other drug-like words not found in sources: azithromycin (FINAL-036), azithromycin (FINAL-050), vaccinate (FINAL-047), ferritin (FINAL-051)
+- Other drug-like words not found in sources: azithromycin (FINAL-036), anticipate (FINAL-031), azithromycin (FINAL-050), vaccinate (FINAL-047), decline (FINAL-099), ferritin (FINAL-051), ethanol (FINAL-016)
 
 ## Answer integrity
 - Every question: exactly 5 distinct options, one keyed answer, an explanation for each option, a takeaway, a discriminator, and a source ✅

@@ -22,13 +22,14 @@ import extract
 import notebooklm
 
 ROOT = Path(__file__).resolve().parent.parent
+from sem import WORK, INPUTS, OUTPUTS, SHARED, DOCS  # this semester's folders (semesters.json)
 CFG = json.loads((ROOT / "config.json").read_text())
-SYLLABUS = ROOT / "work" / "syllabus.json"
+SYLLABUS = WORK / "syllabus.json"
 
 
 def syllabus():
     if not SYLLABUS.exists():
-        sys.exit("No syllabus yet. Put your syllabus in inputs/syllabus/ and ask Claude: \"read my syllabus\".")
+        sys.exit(f"No syllabus yet. Put your syllabus in {INPUTS.relative_to(ROOT)}/syllabus/ and ask Claude: \"read my syllabus\".")
     return json.loads(SYLLABUS.read_text())
 
 
@@ -40,7 +41,7 @@ def lecture(lid):
 
 
 def slides_file(lid):
-    files = sorted((ROOT / "inputs" / "lectures" / lid).glob("*.pptx"))
+    files = sorted((INPUTS / "lectures" / lid).glob("*.pptx"))
     files = [f for f in files if not f.name.startswith("~$")]
     if len(files) > 1:
         sys.exit(f"{lid}: more than one .pptx in inputs/lectures/{lid}/ — keep only the lecture's slides there.")
@@ -49,7 +50,7 @@ def slides_file(lid):
 
 def textbook_pdf():
     """The textbook lives outside this public repo (config textbook_dir, a private repo); inputs/textbook is a fallback."""
-    for d in [ROOT / CFG.get("textbook_dir", ""), ROOT / "inputs" / "textbook"]:
+    for d in [ROOT / CFG.get("textbook_dir", ""), INPUTS / "textbook"]:
         pdfs = sorted(d.resolve().glob("*.pdf")) if CFG.get("textbook_dir") or d.name == "textbook" else []
         if pdfs:
             return pdfs[0]
@@ -63,7 +64,7 @@ def slug(text):
 def build(lid):
     lec = lecture(lid)
     lid = lec["id"]
-    work, out = ROOT / "work" / lid, ROOT / "outputs" / lid
+    work, out = WORK / lid, OUTPUTS / lid
     work.mkdir(parents=True, exist_ok=True)
     print(f"\n== {lid}: {lec['title']} ==")
 
@@ -81,11 +82,11 @@ def build(lid):
         if not tj.exists() or tj.stat().st_mtime < pdf.stat().st_mtime:
             subprocess.run([sys.executable, str(ROOT / "pipeline" / "textbook.py"), str(pdf), json.dumps(lec["readings"]), str(work)], check=True)
 
-    guide_docx = sorted((ROOT / "inputs" / "study_guide").glob("*.docx"))
-    sg = ROOT / "work" / "study_guide.json"
+    guide_docx = sorted((INPUTS / "study_guide").glob("*.docx"))
+    sg = WORK / "study_guide.json"
     if guide_docx and (not sg.exists() or sg.stat().st_mtime < guide_docx[0].stat().st_mtime):
         import study_guide
-        study_guide.main(guide_docx[0], ROOT / "work")
+        study_guide.main(guide_docx[0], WORK)
 
     cj = work / "content.json"
     if not cj.exists():
@@ -134,7 +135,7 @@ def new(lid):
     gates["Lecture standard (teaser, drugs, figures, textbook)"] = not bad
     import build_exam
     for eid, meta in build_exam.EXAMS.items():
-        if lid in meta["lectures"] and (ROOT / "work" / "exams" / eid).exists():
+        if lid in meta["lectures"] and (WORK / "exams" / eid).exists():
             build_exam.main(eid)
     import build_site
     build_site.main()
@@ -156,20 +157,20 @@ def status():
     print(f"{'ID':6} {'Date':11} {'Slides':7} {'Content':8} {'Audit':6} Title")
     for lec in syl["lectures"]:
         lid = lec["id"]
-        work = ROOT / "work" / lid
+        work = WORK / lid
         a = work / "audit.json"
         audit_s = ("pass" if json.loads(a.read_text())["passed"] else "gaps") if a.exists() else "-"
         print(f"{lid:6} {lec.get('date', ''):11} {'yes' if slides_file(lid) else '-':7} {'yes' if (work / 'content.json').exists() else '-':8} {audit_s:6} {lec['title']}")
 
 
-LOCK = ROOT / "inputs" / "ORIGINALS.sha256"
+LOCK = INPUTS / "ORIGINALS.sha256"
 
 
 def originals():
     """The files the professor gave (lectures, study guide, syllabus) are read-only sources.
     Their fingerprints are recorded once; every run checks nothing has changed them."""
     import hashlib
-    files = sorted(p for p in (ROOT / "inputs").rglob("*") if p.is_file() and p != LOCK and not p.name.startswith("."))
+    files = sorted(p for p in (INPUTS).rglob("*") if p.is_file() and p != LOCK and not p.name.startswith("."))
     return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 
 
@@ -188,7 +189,7 @@ def check_originals():
 
 def setup():
     for lec in syllabus()["lectures"]:
-        (ROOT / "inputs" / "lectures" / lec["id"]).mkdir(parents=True, exist_ok=True)
+        (INPUTS / "lectures" / lec["id"]).mkdir(parents=True, exist_ok=True)
     print("Made a folder for each lecture in inputs/lectures/.")
 
 

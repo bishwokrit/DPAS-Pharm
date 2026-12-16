@@ -40,7 +40,7 @@
 - insulin: 7 question(s) — found in sources ✅
 - lithium: 1 question(s) — found in sources ✅
 - propranolol: 2 question(s) — found in sources ✅
-- Other drug-like words not found in sources: serotonin (U4-042), haloperidol (U4-032), haloperidol (U4-032), thiamine (U4-046)
+- Other drug-like words not found in sources: serotonin (U4-042), chloride (U4-014), haloperidol (U4-032), haloperidol (U4-032), certain (U4-032), thiamine (U4-046)
 
 ## Answer integrity
 - Every question: exactly 5 distinct options, one keyed answer, an explanation for each option, a takeaway, a discriminator, and a source ✅

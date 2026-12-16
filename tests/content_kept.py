@@ -5,6 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
+from sem import WORK, SHARED, DOCS  # noqa: E402  (this semester's folders)
+sys.path.insert(0, str(ROOT / "pipeline"))
 from build_site import md  # noqa: E402  (the same text-to-HTML step the page uses)
 
 
@@ -34,9 +36,9 @@ def texts(cl):
 
 def main():
     total, missing = 0, []
-    for f in sorted((ROOT / "work").glob("L*/content.json")):
+    for f in sorted((WORK).glob("L*/content.json")):
         L = f.parent.name
-        page = ROOT / "docs" / L / "index.html"
+        page = DOCS / L / "index.html"
         if not page.exists():
             continue
         h = page.read_text()

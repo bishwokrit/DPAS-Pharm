@@ -36,7 +36,7 @@ await ctx.route("https://api.anthropic.com/**", async (route) => {
 });
 const p = await ctx.newPage(); p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
 await p.addInitScript(() => { localStorage.setItem("tip:welcome", "true"); localStorage.setItem("sk:key", JSON.stringify("sk-ant-test-key")); });
-await p.goto(base + "L01/index.html"); await p.waitForTimeout(600);
+await p.goto(base + "pharm-1/L01/index.html"); await p.waitForTimeout(600);
 await p.click(".sk-fab"); await p.waitForTimeout(800);
 await p.evaluate(() => { const f = document.querySelector(".sk-panel form"); f.q.value = "albuterol"; f.requestSubmit(); }); await p.waitForTimeout(2500);
 const chat = await p.evaluate(() => ({ text: document.querySelector(".sk-msg.ai")?.innerText.slice(0, 160), badCites: [...document.querySelectorAll(".sk-msg.ai .cite-bad")].map((x) => x.textContent), warn: !!document.querySelector(".sk-msg.ai .cite-warn"), link: document.querySelector(".sk-msg.ai a")?.getAttribute("href") }));

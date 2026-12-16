@@ -27,8 +27,8 @@
   const brands = (d) => d.a.filter((a) => /^[A-Z]/.test(a) && a !== d.n && !/^NAPQI$/.test(a));
   const lecTitle = (id) => CFG.lectures.find((l) => l.id === id)?.title || id;
 
-  const DEF = { units: [], lids: [], tags: [], sgOnly: false, tbDrugs: true, q: "", styles: ["whole", "field"], fields: ["cls", "moa", "ind", "contra", "ae", "ix", "pt"],
-    tbFacts: true, per: 3, cites: true, mol: true, newPer: 20, revPer: 200, order: "course", cram: false, reverse: false };
+  const DEF = { units: [], lids: [], tags: [], sgOnly: false, tbDrugs: false, q: "", styles: ["whole", "field"], fields: ["cls", "moa", "ind", "contra", "ae", "ix", "pt"],
+    tbFacts: false, per: 3, cites: true, mol: true, newPer: 20, revPer: 200, order: "course", cram: false, reverse: false };
   let S = { ...DEF, ...store.get("fc:cfg", {}) };
   const save = () => store.set("fc:cfg", { ...S, q: "" });
 
@@ -227,7 +227,7 @@
     app.innerHTML = `
     <div class="fc-grid">
       <div class="fc-panel">
-        <h3>1 · Drugs <span class="fc-n">${ds.length} of ${DR.length}</span></h3>
+        <h2 class="fc-h">1 · Drugs <span class="fc-n">${ds.length} of ${DR.length}</span></h2>
         <div class="fc-lab">Unit</div><div class="fc-chips">${chip(!S.units.length, 'data-unit=""', "All")}${units.map(([u, name]) => chip(S.units.includes(+u), `data-unit="${u}"`, `${u} · ${esc(name)}`)).join("")}</div>
         <div class="fc-lab">Lecture</div><div class="fc-chips">${chip(!S.lids.length, 'data-lid=""', "All")}${lecs.map((l) => chip(S.lids.includes(l.id), `data-lid="${l.id}"`, esc(l.id), l.title)).join("")}</div>
         <details class="fc-det"${S.tags.length ? " open" : ""}><summary>Class / system${S.tags.length ? ` · ${S.tags.length} picked` : ""}</summary><div class="fc-chips">${chip(!S.tags.length, 'data-tag=""', "All")}${tags.map((t) => chip(S.tags.includes(t), `data-tag="${esc(t)}"`, esc(t))).join("")}</div></details>
@@ -236,7 +236,7 @@
         <label class="dx-check"><input type="checkbox" data-opt="tbDrugs"${S.tbDrugs ? " checked" : ""}><span>Include textbook-only drugs</span></label>
       </div>
       <div class="fc-panel">
-        <h3>2 · Card style</h3>
+        <h2 class="fc-h">2 · Card style</h2>
         <div class="fc-styles">${STYLES.map(([k2, t, d]) => `<label class="fc-style${S.styles.includes(k2) ? " on" : ""}"><input type="checkbox" data-style="${k2}"${S.styles.includes(k2) ? " checked" : ""}><span><strong>${t}</strong><small>${d}</small></span></label>`).join("")}</div>
         <label class="dx-check"><input type="checkbox" data-opt="reverse"${S.reverse ? " checked" : ""}><span>Also reversed: class → name a drug</span></label>
         <h3 style="margin-top:18px">3 · What the cards cover</h3>
@@ -247,7 +247,7 @@
         <label class="dx-check"><input type="checkbox" data-opt="mol"${S.mol ? " checked" : ""}><span>3D structure on the answer</span></label>
       </div>
       <div class="fc-panel">
-        <h3>4 · Session</h3>
+        <h2 class="fc-h">4 · Session</h2>
         <div class="fc-row2"><label>New cards a day <select data-num="newPer">${[5, 10, 20, 30, 50, 100, 9999].map((v) => `<option value="${v}"${S.newPer === v ? " selected" : ""}>${v === 9999 ? "No limit" : v}</option>`).join("")}</select></label>
         <label>Reviews a day <select data-num="revPer">${[50, 100, 200, 500, 9999].map((v) => `<option value="${v}"${S.revPer === v ? " selected" : ""}>${v === 9999 ? "No limit" : v}</option>`).join("")}</select></label></div>
         <div class="fc-row2"><label>New card order <select data-sel="order"><option value="course"${S.order === "course" ? " selected" : ""}>Course order</option><option value="random"${S.order === "random" ? " selected" : ""}>Random</option></select></label></div>
@@ -273,7 +273,7 @@
     q.oninput = () => { S.q = q.value; clearTimeout(q._t); q._t = setTimeout(() => { draw(); const n = app.querySelector("#fc-q"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
     app.querySelector("#fc-go").onclick = () => study(cs);
     app.querySelector("#fc-ring").onclick = ringSetup;
-    app.querySelector("#fc-reset").onclick = () => { if (confirm(`Forget your progress on these ${cs.length} cards? They'll all be new again.`)) { cs.forEach((c) => delete SRS[c.id]); store.set("fc:srs", SRS); draw(); } };
+    window.dpasHoldify?.(app.querySelector("#fc-reset"), () => { cs.forEach((c) => delete SRS[c.id]); store.set("fc:srs", SRS); draw(); }, "Hold to reset");
   }
 
   // ---------------------------------------------------------------- study overlay

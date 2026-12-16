@@ -12,7 +12,9 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "work"))
+sys.path.insert(0, str(ROOT / "pipeline"))
+from sem import WORK, SHARED, DOCS  # noqa: E402  (this semester's folders)
+sys.path.insert(0, str(SHARED))
 import scenes  # noqa: E402
 
 # words in a drug chip that are not drug names
@@ -44,7 +46,7 @@ def lecture_text(c):
 
 def slide_count(L):
     try:
-        s = json.loads((ROOT / "work" / L / "slides.json").read_text())
+        s = json.loads((WORK / L / "slides.json").read_text())
         return len(s["slides"] if isinstance(s, dict) else s)
     except Exception:
         return 10 ** 6
@@ -52,7 +54,7 @@ def slide_count(L):
 
 def main():
     errs, warns, n_fig, n_drug = [], [], 0, 0
-    for f in sorted((ROOT / "work").glob("L*/content.json")):
+    for f in sorted((WORK).glob("L*/content.json")):
         L = f.parent.name
         c = json.loads(f.read_text())
         text, nslides = lecture_text(c), slide_count(L)

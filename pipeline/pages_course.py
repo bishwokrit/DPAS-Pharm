@@ -5,6 +5,8 @@ import re
 from datetime import date
 
 from build_site import ROOT, DOCS, SITE_NAME, COURSE, md, page  # shared helpers
+from sem import WORK, INPUTS, OUTPUTS, SHARED, S as SEM  # this semester's folders
+_SEM_LABEL = COURSE + (" · " + SEM["term"] if SEM.get("term") else "")
 
 
 # ---------------------------------------------------------------- home
@@ -28,7 +30,7 @@ def final_tile(up):
 
 
 def final_exam_tile(up):
-    if not (ROOT / "docs" / "exams" / "final" / "index.html").exists():
+    if not (DOCS / "exams" / "final" / "index.html").exists():
         return ""
     return (f'<a class="tile appear" style="--d:.06s" href="{up}exams/final/index.html"><span class="tile-ic">{icon("timer")}</span><div><div class="tile-k">100 questions · 100 minutes</div>'
             '<h3>Comprehensive final mock</h3><p>A fixed exam across all six units, in your exam’s decision style, with a debrief at the end.</p></div><span class="tile-go">Start →</span></a>')
@@ -93,7 +95,7 @@ def practice_page(syl, built, exams_built):
     """Every unit's practice in one place: the current unit first (set in the browser), then earlier units, then the final."""
     upnext = json.dumps({"exams": syl.get("exams", [])}).replace("</", "<\\/")
     # quiz prep: each in-class quiz (date, unit, format from the syllabus) and the question sources for its unit
-    sched = json.loads((ROOT / "work" / "schedule.json").read_text())
+    sched = json.loads((WORK / "schedule.json").read_text())
     fmt = next((r for r in sched["grading"].get("rules", []) if "quiz" in r.lower()), "")
     quizzes = [{"date": d["date"], "label": d["label"].split(" · ")[0], "time": (d["label"].split(" · ") + [""])[1],
                 "unit": int(re.search(r"Unit (\d+)", d["label"]).group(1))} for d in sched["due"] if d["kind"] == "quiz" and re.search(r"Unit \d+", d["label"])]
@@ -139,7 +141,7 @@ DONE_HEADLINE = ["Job finished?", "Yes, job finished.",
 
 def _class_avg():
     """Mean of the class averages across the unit exams, for the semester-complete hero (None if none are posted)."""
-    p = ROOT / "work" / "class_stats.json"
+    p = WORK / "class_stats.json"
     if not p.exists():
         return None
     d = json.loads(p.read_text())
@@ -150,7 +152,7 @@ def _class_avg():
 def _wrapped(syl, built, exams_built):
     """Semester Wrapped (home, after the final): the story's class numbers. Personal numbers are read in the browser."""
     import sys as _sys
-    p = ROOT / "work" / "class_stats.json"
+    p = WORK / "class_stats.json"
     if not p.exists():
         return ""
     d = json.loads(p.read_text())
@@ -158,14 +160,14 @@ def _wrapped(syl, built, exams_built):
           if a.get("type") == "exam" and a["id"] != "fin" and a.get("mean") is not None]
     if not ex:
         return ""
-    _sys.path.insert(0, str(ROOT / "work"))
+    _sys.path.insert(0, str(SHARED))
     import drugs as _DR
-    figs = sum(len(cl.get("figures", [])) for lid in built for cl in json.loads((ROOT / "work" / lid / "content.json").read_text())["classes"])
+    figs = sum(len(cl.get("figures", [])) for lid in built for cl in json.loads((WORK / lid / "content.json").read_text())["classes"])
     qs = sum(len(json.loads((DOCS / lid / "kb.json").read_text()).get("quiz", [])) for lid in built if (DOCS / lid / "kb.json").exists())
     qs += sum(len(json.loads(f.read_text())) for f in (DOCS / "exams").glob("*/quiz.json"))
     data = {"exams": ex, "avg": _class_avg(), "lectures_n": len(built), "lectures": {lid: b["title"] for lid, b in built.items()},
             "drugs": len(_DR.DRUGS), "figures": figs, "questions": qs, "final": _class_final()}
-    g = json.loads((ROOT / "work" / "schedule.json").read_text()).get("grading")
+    g = json.loads((WORK / "schedule.json").read_text()).get("grading")
     if g:
         data["grading"] = {"items": g["items"], "bonus": g["bonus"], "scale": g["scale"]}
     return (f'''<dialog class="wr-dlg" id="wrapped" aria-label="Your semester, wrapped"><button type="button" class="wr-x" data-close aria-label="Close">\u00d7</button>
@@ -176,7 +178,7 @@ def _wrapped(syl, built, exams_built):
 
 
 def _class_final():
-    p = ROOT / "work" / "class_stats.json"
+    p = WORK / "class_stats.json"
     if not p.exists():
         return None
     d = json.loads(p.read_text())
@@ -184,12 +186,12 @@ def _class_final():
 
 
 def home_page(syl, built, exams_built):
-    sched = json.loads((ROOT / "work" / "schedule.json").read_text())
+    sched = json.loads((WORK / "schedule.json").read_text())
     teasers = [{"date": l["date"], "text": built[l["id"]]["teaser"]} for l in syl["lectures"] if l["id"] in built and built[l["id"]].get("teaser")]
     upnext = json.dumps({"exams": syl.get("exams", []), "due": sched["due"]}).replace("</", "<\\/")
     hero = f"""<section class="first-screen">
 <header class="hero home-hero wrap">
-<p class="eyebrow appear">Clinical Pharmacology I · Fall 2026</p>
+<p class="eyebrow appear">{html.escape(_SEM_LABEL)}</p>
 <h1 class="hero-title"><span class="line">Study smarter.</span><span class="line accent-text">Remember longer.</span></h1>
 <p class="lede hero-teaser" id="home-teaser">{html.escape(teasers[-1]["text"]) if teasers else ""}</p>
 <script type="application/json" id="teaser-data">{json.dumps(teasers).replace("</", "<\\/")}</script>
@@ -222,7 +224,7 @@ if(t.children.length!==V.length){{t.innerHTML=V.map(function(a){{return u(a[0],a
 var p=F.date.split("-").map(Number),m=/(\\d+):(\\d+)\\s*([ap]m)?[^\\d]*(\\d+):(\\d+)\\s*([ap]m)/i.exec(F.time||"");if(!m)return;var f=new Date(Date.UTC(p[0],p[1]-1,p[2],+m[4]%12+(/p/i.test(m[6])?12:0)+5,+m[5])),n=new Date();
 if(!/[?&]done\\b/.test(location.search)&&(n<f||n>=new Date(Date.UTC(p[0],p[1]-1,p[2]+6,5,0))))return;var R=document.documentElement;R.classList.remove("final-mode");R.classList.add("sem-done");
 var T=document.querySelector(".home-hero .hero-title");if(T){{T.innerHTML='<span class="line">'+DH[0]+'</span><span class="line accent-text">'+DH[1]+'</span>';T.insertAdjacentHTML("afterend",'<p class="sd-fine">(till next semester)</p>')}}
-var E=document.querySelector(".home-hero .eyebrow");if(E)E.innerHTML='<span class="sd-dot"></span>Fall 2026 \\u00b7 complete';
+var E=document.querySelector(".home-hero .eyebrow");if(E)E.innerHTML='<span class="sd-dot"></span>{html.escape(SEM.get("term") or SEM["name"])} \\u00b7 complete';
 var L=document.getElementById("home-teaser");if(L)L.textContent=DH[2];
 var G=document.getElementById("final-track");if(G){{G.hidden=false;G.style.setProperty("--fill","100%");G.setAttribute("aria-label","All "+NX+" unit exams and the final are done");var pips="";for(var i=0;i<NX;i++)pips+='<span class="fx-pip done" style="--x:'+(i/NX*100)+'%"><b>\\u2713</b><em>U'+(i+1)+'</em></span>';
 G.innerHTML='<div class="fx-track-k"><span>The semester</span><span>'+(NX+1)+' of '+(NX+1)+' exams down \\u00b7 cleared</span></div><div class="fx-rail"><i class="fx-fill"></i>'+pips+'<span class="fx-pip done sd-fin" style="--x:100%"><b>\\u2713</b><em>Final</em></span></div>'}}
@@ -409,11 +411,11 @@ def syllabus_page(syl, sched, built):
                      f'<p class="small"><strong>Reading:</strong> {html.escape(sched["readings"].get(u, ""))}</p>'
                      + (f'<ul>{"".join(f"<li><strong>{k}</strong> {html.escape(v)}</li>" for k, v in objs.items())}</ul>' if objs else '<p class="small muted">Objectives listed in the syllabus PDF.</p>') + "</details>")
     data = json.dumps({"items": g["items"], "bonus": g["bonus"], "scale": g["scale"], "due": sched["due"]}, ensure_ascii=False).replace("</", "<\\/")
-    cstats = (ROOT / "work" / "class_stats.json").read_text().replace("</", "<\\/")
+    cstats = (WORK / "class_stats.json").read_text().replace("</", "<\\/")
     facts = [("3", "credit hours"), ("2×", "a week · 2.5 h"), ("1,000", "points"), ("6 + 1", "unit exams + final"), ("75%", "to pass")]
     body = f"""<header class="hero wrap syl-hero"><p class="eyebrow appear">Syllabus · v5 · October 9, 2026</p>
-<h1 class="appear" style="--d:.05s">Clinical<br><span class="accent-text">Pharmacology I</span></h1>
-<p class="lede appear" style="--d:.12s">Fall 2026 · schedule, grading, a grade calculator and class stats in one place.</p>
+<h1 class="appear" style="--d:.05s">{html.escape(COURSE.rsplit(" ", 2)[0])}<br><span class="accent-text">{html.escape(" ".join(COURSE.rsplit(" ", 2)[1:]))}</span></h1>
+<p class="lede appear" style="--d:.12s">{html.escape(_SEM_LABEL)} · schedule, grading, a grade calculator and class stats in one place.</p>
 <div class="fact-pills appear" style="--d:.2s">{"".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in facts)}</div>
 <div class="btns noprint appear" style="--d:.28s"><a class="btn" href="#calc">Grade calculator</a><a class="btn ghost" href="#class">Class stats</a><a class="btn ghost" href="#schedule">Schedule</a></div></header>
 <section class="section" id="next"><div class="wrap"><p class="kicker">Coming up</p><h2>What's due next</h2><div class="upnext" id="upnext"></div></div></section>

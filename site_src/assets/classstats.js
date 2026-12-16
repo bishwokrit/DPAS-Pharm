@@ -120,7 +120,7 @@
   <div id="cs-moments"></div>
 </div></details>
 <details class="cs-more"><summary>${byId.q1.label}: what the feedback means</summary><div class="cs-more-in">
-  <blockquote class="cs-quote">“${esc(byId.q1.quote)}” ${tag("fb")}</blockquote>
+  <p class="small">For Quiz 1 the course shared only a short note, no numbers: the whole class was still on track for an A overall. ${tag("fb")}</p>
   <p class="small"><strong>It tells us</strong> every student's <em>overall course grade</em> was still on an A track after Quiz 1.</p>
   <p class="small"><strong>It doesn't tell us</strong> that everyone scored an A on Quiz 1 itself, or any average, spread or lowest score — so Quiz 1 is left out of every chart.</p>
 </div></details>

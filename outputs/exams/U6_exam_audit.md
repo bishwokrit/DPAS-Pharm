@@ -39,7 +39,7 @@
 ## Drugs tested (each checked against the sources)
 - insulin: 2 question(s) — found in sources ✅
 - warfarin: 1 question(s) — found in sources ✅
-- Other drug-like words not found in sources: serotonin (U6-048), serotonin (U6-044)
+- Other drug-like words not found in sources: decline (U6-026), serotonin (U6-048), serotonin (U6-044)
 
 ## Answer integrity
 - Every question: exactly 5 distinct options, one keyed answer, an explanation for each option, a takeaway, a discriminator, and a source ✅

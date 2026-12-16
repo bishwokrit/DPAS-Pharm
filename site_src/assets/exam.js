@@ -122,7 +122,9 @@ function init() {
   $("#next").addEventListener("click", () => go(1));
   $("#flag").addEventListener("click", toggleFlag);
   $("#shuffle").addEventListener("click", () => { const o = S.order.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } S.order = o; pos = 0; save(); buildView(); render(); });
-  $("#reset").addEventListener("click", () => { if (confirm("Reset your answers and flags? Your missed-question history stays.")) { S = fresh(); pos = 0; save(); buildView(); render(); renderScorecard(); } });
+  // press and hold to reset (your missed-question history stays)
+  const holdify = (...a) => (window.dpasHoldify ? window.dpasHoldify(...a) : addEventListener("load", () => window.dpasHoldify?.(...a)));
+  holdify($("#reset"), () => { S = fresh(); pos = 0; save(); buildView(); render(); renderScorecard(); window.dpasToast?.("Answers and flags cleared. Your missed-question history stays."); }, "Hold to reset");
   document.addEventListener("keydown", (e) => {
     if (e.target.tagName === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toUpperCase();
