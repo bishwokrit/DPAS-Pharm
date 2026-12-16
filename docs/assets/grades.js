@@ -102,7 +102,7 @@
       S = { assume: S.assume, fxTry: S.fxTry, cpb: [] }; saveAll(S);
       all.forEach((i) => (i.value = "")); root.querySelectorAll("input[data-cp]").forEach((c) => (c.value = ""));
       calc();
-    });
+    }, "Hold to clear");
     // focusing a section highlights its column
     root.querySelectorAll(".gs-sec").forEach((sec, i) => {
       const on = (v) => { root.querySelectorAll(".gs-col").forEach((c, j) => c.classList.toggle("dim", v && j !== i)); };
