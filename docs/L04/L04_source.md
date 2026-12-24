@@ -116,6 +116,9 @@ Learning objectives covered: P4.1, G1, G2, G3, G4, G5, G6, G7, G8
 - With duloxetine, consider the liver and kidney. With venlafaxine, expect prominent discontinuation symptoms. (S10)
 - [TB] SSRIs are the most prescribed first-line choice: easy to use, tolerable, and safe in overdose. (p. 572)
 
+### Figure: One antidepressant, many tissues
+- Schematic (illustrative): blocking the serotonin transporter helps mood, and also reaches the gut and the blood. An SNRI adds norepinephrine, which adds pain relief and blood pressure. (S7; S8; S9; S10)
+
 ### Comparison: Which SSRI or SNRI, and what to watch (S8; S9; S10; p. 574; p. 577)
 | Drug | Stands out for | Watch |
 |---|---|---|
@@ -176,6 +179,12 @@ Learning objectives covered: P4.1, P4.2, G1, G2, G3, G4, G5, G6, G7, G8
 
 ### Tricyclics & MAO Inhibitors — Clinical pearls / "why" hook
 - Nortriptyline and desipramine have less anticholinergic burden than the tertiary amines (amitriptyline, imipramine, clomipramine). (S12)
+
+### Figure: Tricyclics: one benefit, four unwanted targets
+- Schematic (illustrative): a tricyclic lifts mood by blocking reuptake, but it also blocks histamine, alpha-1 and muscarinic receptors and the heart’s sodium channel. That last one is what kills in overdose. (S11; S12; p. 574; p. 575)
+
+### Figure: Why an MAO inhibitor needs a list of rules
+- Schematic (illustrative): monoamine oxidase clears serotonin, norepinephrine and dietary tyramine. Block it and mood can improve. Add tyramine, a decongestant or a serotonergic drug and the same block becomes dangerous. (S13; S14; p. 577)
 
 ### Comparison: MAO inhibitor: two different emergencies (S14; S22; p. 577)
 |  | Hypertensive crisis | Serotonin syndrome |
@@ -246,6 +255,9 @@ Learning objectives covered: P4.1, G1, G2, G3, G4, G5, G6, G7, G8
 - The serotonin modulators are not one identical mechanism: do not treat them as the same drug. (S20)
 - Trazodone’s hypnotic use often occurs below antidepressant exposure: the sleep dose does not treat depression. (S20)
 - [TB] Bupropion is not thought to work for anxiety disorders and can be poorly tolerated in anxious patients. (p. 573)
+
+### Figure: Three drugs, three different sites
+- Schematic (illustrative): bupropion blocks norepinephrine and dopamine reuptake and leaves serotonin alone. Mirtazapine releases a brake. Trazodone works on the serotonin side. (S15; S16; S17; S19; S20)
 
 ### Comparison: Match the antidepressant to the patient (S12; S15; S16; S17; S18; p. 573)
 | Patient | Choose | Avoid |
@@ -560,6 +572,9 @@ Learning objectives covered: P4.2, G1, G2, G3, G4, G5, G6, G7, G8
 ### Clozapine — Clinical pearls / "why" hook
 - Clozapine Safety Priorities also include seizure risk, sedation, orthostasis, sialorrhea, and adherence. (S48)
 
+### Figure: Clozapine: the complaint tells you where to look
+- Schematic (illustrative): clozapine can harm the marrow, heart, bowel, brain and metabolism. Each has an early complaint worth asking about at every visit. (S46; S47; S48)
+
 ### Comparison: Clozapine: the complaint and the danger behind it (S47; S48; p. 576)
 | Patient says | Think | Do |
 |---|---|---|
@@ -672,6 +687,9 @@ Learning objectives covered: P4.1, G1, G2, G3, G4, G5, G6, G7, G8
 - Atomoxetine: delayed benefit compared with stimulants. (S55)
 - Alpha-2 agonists: taper rather than stop abruptly. (S59)
 
+### Figure: Nonstimulants pull the pulse in opposite directions
+- Schematic (illustrative): atomoxetine and viloxazine raise norepinephrine signaling and the heart rate. Guanfacine and clonidine calm central sympathetic signaling, so pulse and pressure fall. (S54; S55; S56; S57; S58; S59)
+
 ### Comparison: Which ADHD drug for which patient? (S50; S52; S55; S57; S58; p. 576)
 | Patient | Good fit | Why |
 |---|---|---|
@@ -720,6 +738,9 @@ Learning objectives covered: P4.1, P4.2, G7, G8
 ### The Monitoring Dashboard — Exam traps
 - Lithium is highly sensitive to kidney function, fluid, sodium, and interacting medications: its therapeutic window is narrow. (S62)
 - Clozapine works in treatment-resistant illness but requires intensive monitoring. (S62)
+
+### Figure: Name the drug, then the organs to check
+- Schematic (illustrative): the same five safety boxes apply to every psychiatric medication, but each class fills different ones. (S30; S47; S61; S62)
 
 ### Comparison: One drug, one test you cannot forget (S8; S10; S12; S30; S31; S38; S47; S51; S55; S57; S61)
 | Drug | Check |

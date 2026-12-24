@@ -114,6 +114,8 @@ A `"pathway"` figure (nodes, edges, drugs) is the workhorse. Rules that keep it 
 - **Draw it where it happens.** Add the figure to `ANAT` in `work/scenes.py` with a backdrop (`cell`, `body`, `gut`,
   `vessel`, `joint`, `bladder`, `nerve`). Concept figures that are not pathways use `steps` (a treatment ladder) or
   `plain` (labelled lanes) with `noring`, and a `verb` such as "Sits on" or "Treats".
+- **Every part has one, on its anatomy** (Pharm 2 on): place each pathway in `work/scenes_p2.py` (`ANAT` or `SCENES`); plain
+  boxes fail `check`. Transmitters sit in the synapse, receptors on the receiving cell, drugs where they act.
 - **Say what is illustrative.** Captions for original diagrams start "Schematic (illustrative)"; meters show direction,
   not measured amounts.
 

@@ -594,7 +594,116 @@
      }
     ]
    },
-   "figures": [],
+   "figures": [
+    {
+     "image": "P2L04_ssri.png",
+     "title": "One antidepressant, many tissues",
+     "src": "S7; S8; S9; S10",
+     "caption": "Schematic (illustrative): blocking the serotonin transporter helps mood, and also reaches the gut and the blood. An SNRI adds norepinephrine, which adds pain relief and blood pressure.",
+     "viz": {
+      "type": "pathway",
+      "title": "SSRI and SNRI effects",
+      "h": 330,
+      "point": "Serotonin works all over the body, so an antidepressant touches more than mood.",
+      "nodes": [
+       {
+        "id": "ser",
+        "label": "Serotonin\nsignal",
+        "x": 10,
+        "y": 60,
+        "w": 140,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "ne",
+        "label": "Norepinephrine\nsignal",
+        "x": 10,
+        "y": 230,
+        "w": 140,
+        "col": "coral",
+        "glyph": "molecule"
+       },
+       {
+        "id": "mood",
+        "label": "Mood and anxiety\nimprove, slowly",
+        "x": 240,
+        "y": 10,
+        "w": 180,
+        "col": "sage",
+        "glyph": "brain"
+       },
+       {
+        "id": "gut",
+        "label": "Nausea,\nbleeding risk",
+        "x": 240,
+        "y": 120,
+        "w": 180,
+        "col": "amber",
+        "glyph": "gut"
+       },
+       {
+        "id": "bp",
+        "label": "Blood pressure\nand pain relief",
+        "x": 240,
+        "y": 230,
+        "w": 180,
+        "col": "coral",
+        "glyph": "vessel"
+       }
+      ],
+      "edges": [
+       [
+        "ser",
+        "mood"
+       ],
+       [
+        "ser",
+        "gut"
+       ],
+       [
+        "ne",
+        "mood"
+       ],
+       [
+        "ne",
+        "bp"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Sertraline",
+        "at": "ser",
+        "act": "up",
+        "more": [
+         "ser"
+        ],
+        "on": [
+         "mood",
+         "gut"
+        ],
+        "note": "Blocks the serotonin transporter. Also low sodium, sexual dysfunction and activation. (S7; S8)"
+       },
+       {
+        "label": "Venlafaxine",
+        "at": "ne",
+        "act": "up",
+        "more": [
+         "ser",
+         "ne"
+        ],
+        "on": [
+         "mood",
+         "gut",
+         "bp"
+        ],
+        "note": "Blocks both transporters. Monitor blood pressure; prominent discontinuation symptoms. (S9; S10)"
+       }
+      ],
+      "read": "Pick a drug and see every tissue it touches."
+     }
+    }
+   ],
    "comparisons": [
     {
      "title": "Which SSRI or SNRI, and what to watch",
@@ -920,7 +1029,307 @@
      }
     ]
    },
-   "figures": [],
+   "figures": [
+    {
+     "image": "P2L04_tca.png",
+     "title": "Tricyclics: one benefit, four unwanted targets",
+     "src": "S11; S12; p. 574; p. 575",
+     "caption": "Schematic (illustrative): a tricyclic lifts mood by blocking reuptake, but it also blocks histamine, alpha-1 and muscarinic receptors and the heart’s sodium channel. That last one is what kills in overdose.",
+     "viz": {
+      "type": "pathway",
+      "title": "tricyclic targets",
+      "chart": true,
+      "h": 400,
+      "point": "The benefit is in the brain. The harm comes from four other targets.",
+      "nodes": [
+       {
+        "id": "t1",
+        "label": "Reuptake\ntransporters",
+        "x": 10,
+        "y": 10,
+        "w": 170,
+        "col": "teal"
+       },
+       {
+        "id": "e1",
+        "label": "Mood, pain",
+        "x": 300,
+        "y": 10,
+        "w": 240,
+        "col": "teal"
+       },
+       {
+        "id": "t2",
+        "label": "Histamine H1",
+        "x": 10,
+        "y": 88,
+        "w": 170,
+        "col": "blue"
+       },
+       {
+        "id": "e2",
+        "label": "Sedation, weight gain",
+        "x": 300,
+        "y": 88,
+        "w": 240,
+        "col": "blue"
+       },
+       {
+        "id": "t3",
+        "label": "Muscarinic",
+        "x": 10,
+        "y": 166,
+        "w": 170,
+        "col": "amber"
+       },
+       {
+        "id": "e3",
+        "label": "Dry mouth, constipation,\nretention, confusion",
+        "x": 300,
+        "y": 166,
+        "w": 240,
+        "col": "amber"
+       },
+       {
+        "id": "t4",
+        "label": "Alpha-1",
+        "x": 10,
+        "y": 244,
+        "w": 170,
+        "col": "deep"
+       },
+       {
+        "id": "e4",
+        "label": "Orthostatic hypotension",
+        "x": 300,
+        "y": 244,
+        "w": 240,
+        "col": "deep"
+       },
+       {
+        "id": "t5",
+        "label": "Cardiac sodium\nchannel",
+        "x": 10,
+        "y": 322,
+        "w": 170,
+        "col": "coral"
+       },
+       {
+        "id": "e5",
+        "label": "Conduction toxicity,\nlethal arrhythmia",
+        "x": 300,
+        "y": 322,
+        "w": 240,
+        "col": "coral"
+       }
+      ],
+      "edges": [
+       [
+        "t1",
+        "e1"
+       ],
+       [
+        "t2",
+        "e2"
+       ],
+       [
+        "t3",
+        "e3"
+       ],
+       [
+        "t4",
+        "e4"
+       ],
+       [
+        "t5",
+        "e5"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Amitriptyline",
+        "at": "t3",
+        "on": [
+         "e1",
+         "e2",
+         "e3",
+         "e4",
+         "e5"
+        ],
+        "note": "A tertiary amine: the heavier anticholinergic burden. (S11; S12; p. 574)"
+       },
+       {
+        "label": "Nortriptyline",
+        "at": "t1",
+        "on": [
+         "e1",
+         "e2",
+         "e4",
+         "e5"
+        ],
+        "note": "Less anticholinergic burden, like desipramine. (S12; p. 574)"
+       },
+       {
+        "label": "Tricyclic overdose",
+        "at": "t5",
+        "on": [
+         "e5"
+        ],
+        "note": "Less than a week’s supply can kill. Cardiac monitoring, airway support, sodium bicarbonate. (S12; p. 575; p. 576)"
+       }
+      ],
+      "read": "Pick a drug and see which targets it hits."
+     }
+    },
+    {
+     "image": "P2L04_maoi.png",
+     "title": "Why an MAO inhibitor needs a list of rules",
+     "src": "S13; S14; p. 577",
+     "caption": "Schematic (illustrative): monoamine oxidase clears serotonin, norepinephrine and dietary tyramine. Block it and mood can improve. Add tyramine, a decongestant or a serotonergic drug and the same block becomes dangerous.",
+     "viz": {
+      "type": "pathway",
+      "title": "MAO inhibitor interactions",
+      "h": 330,
+      "point": "With the enzyme blocked, nothing clears what you add next.",
+      "nodes": [
+       {
+        "id": "mao",
+        "label": "Monoamine\noxidase",
+        "x": 230,
+        "y": 10,
+        "w": 150,
+        "col": "teal",
+        "glyph": "enzyme"
+       },
+       {
+        "id": "tyr",
+        "label": "Tyramine from\naged food",
+        "x": 10,
+        "y": 10,
+        "w": 150,
+        "col": "amber",
+        "glyph": "molecule"
+       },
+       {
+        "id": "ne",
+        "label": "Norepinephrine",
+        "x": 100,
+        "y": 130,
+        "w": 160,
+        "col": "coral",
+        "glyph": "molecule"
+       },
+       {
+        "id": "ser",
+        "label": "Serotonin",
+        "x": 360,
+        "y": 130,
+        "w": 150,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "bp",
+        "label": "Hypertensive\ncrisis",
+        "x": 100,
+        "y": 250,
+        "w": 160,
+        "col": "coral",
+        "glyph": "vessel"
+       },
+       {
+        "id": "ss",
+        "label": "Serotonin\nsyndrome",
+        "x": 360,
+        "y": 250,
+        "w": 150,
+        "col": "coral",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "mao",
+        "ne"
+       ],
+       [
+        "mao",
+        "ser"
+       ],
+       [
+        "tyr",
+        "ne"
+       ],
+       [
+        "ne",
+        "bp"
+       ],
+       [
+        "ser",
+        "ss"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Phenelzine alone",
+        "at": "mao",
+        "off": [
+         "mao"
+        ],
+        "more": [
+         "ne",
+         "ser"
+        ],
+        "note": "Less breakdown of serotonin, norepinephrine and dopamine. For treatment-resistant or atypical depression. (S13)"
+       },
+       {
+        "label": "Phenelzine + aged cheese",
+        "at": "mao",
+        "off": [
+         "mao"
+        ],
+        "more": [
+         "tyr",
+         "ne"
+        ],
+        "on": [
+         "bp"
+        ],
+        "note": "Tyramine is not broken down in the gut, so blood pressure can climb dangerously. (S14; p. 577)"
+       },
+       {
+        "label": "Phenelzine + decongestant",
+        "at": "mao",
+        "off": [
+         "mao"
+        ],
+        "more": [
+         "ne"
+        ],
+        "on": [
+         "bp"
+        ],
+        "note": "Sympathomimetics such as pseudoephedrine can do the same. (S14; p. 577)"
+       },
+       {
+        "label": "Phenelzine + sertraline",
+        "at": "mao",
+        "off": [
+         "mao"
+        ],
+        "more": [
+         "ser"
+        ],
+        "on": [
+         "ss"
+        ],
+        "note": "Contraindicated. Wait 2 weeks after most serotonergic drugs, 4–5 weeks after fluoxetine. (S14; p. 577)"
+       }
+      ],
+      "read": "Start with the drug alone, then add one mistake at a time."
+     }
+    }
+   ],
    "comparisons": [
     {
      "title": "MAO inhibitor: two different emergencies",
@@ -1324,7 +1733,142 @@
      }
     ]
    },
-   "figures": [],
+   "figures": [
+    {
+     "image": "P2L04_bms.png",
+     "title": "Three drugs, three different sites",
+     "src": "S15; S16; S17; S19; S20",
+     "caption": "Schematic (illustrative): bupropion blocks norepinephrine and dopamine reuptake and leaves serotonin alone. Mirtazapine releases a brake. Trazodone works on the serotonin side.",
+     "viz": {
+      "type": "pathway",
+      "title": "bupropion, mirtazapine, trazodone",
+      "h": 330,
+      "point": "No serotonin effect is why bupropion spares sexual function.",
+      "nodes": [
+       {
+        "id": "a2",
+        "label": "Alpha-2 brake\non release",
+        "x": 10,
+        "y": 10,
+        "w": 150,
+        "col": "amber",
+        "glyph": "receptor"
+       },
+       {
+        "id": "net",
+        "label": "Norepinephrine, dopamine\ntransporter",
+        "x": 210,
+        "y": 10,
+        "w": 200,
+        "col": "teal",
+        "glyph": "receptor"
+       },
+       {
+        "id": "sert",
+        "label": "Serotonin\ntransporter",
+        "x": 460,
+        "y": 10,
+        "w": 150,
+        "col": "blue",
+        "glyph": "receptor"
+       },
+       {
+        "id": "ne",
+        "label": "Norepinephrine",
+        "x": 120,
+        "y": 130,
+        "w": 170,
+        "col": "coral",
+        "glyph": "molecule"
+       },
+       {
+        "id": "ser",
+        "label": "Serotonin",
+        "x": 390,
+        "y": 130,
+        "w": 150,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "mood",
+        "label": "Mood\nsignal",
+        "x": 250,
+        "y": 250,
+        "w": 150,
+        "col": "sage",
+        "glyph": "brain"
+       }
+      ],
+      "edges": [
+       [
+        "a2",
+        "ne"
+       ],
+       [
+        "a2",
+        "ser"
+       ],
+       [
+        "net",
+        "ne"
+       ],
+       [
+        "sert",
+        "ser"
+       ],
+       [
+        "ne",
+        "mood"
+       ],
+       [
+        "ser",
+        "mood"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Bupropion",
+        "at": "net",
+        "less": [
+         "net"
+        ],
+        "more": [
+         "ne",
+         "mood"
+        ],
+        "note": "Also for tobacco cessation. Never with a seizure disorder, an eating disorder, or abrupt alcohol or sedative withdrawal. (S15; S16)"
+       },
+       {
+        "label": "Mirtazapine",
+        "at": "a2",
+        "off": [
+         "a2"
+        ],
+        "more": [
+         "ne",
+         "ser",
+         "mood"
+        ],
+        "note": "Also blocks selected histamine and serotonin receptors: sedation, appetite, weight gain. Useful when sleep and appetite are poor. (S5; S17; S18)"
+       },
+       {
+        "label": "Trazodone",
+        "at": "sert",
+        "less": [
+         "sert"
+        ],
+        "more": [
+         "ser",
+         "mood"
+        ],
+        "note": "Reuptake effects plus its own receptor actions. Orthostasis and priapism; the sleep dose does not treat depression. (S19; S20)"
+       }
+      ],
+      "read": "Pick a drug and see where it acts."
+     }
+    }
+   ],
    "comparisons": [
     {
      "title": "Match the antidepressant to the patient",
@@ -3531,7 +4075,140 @@
      }
     ]
    },
-   "figures": [],
+   "figures": [
+    {
+     "image": "P2L04_cloz.png",
+     "title": "Clozapine: the complaint tells you where to look",
+     "src": "S46; S47; S48",
+     "caption": "Schematic (illustrative): clozapine can harm the marrow, heart, bowel, brain and metabolism. Each has an early complaint worth asking about at every visit.",
+     "viz": {
+      "type": "pathway",
+      "title": "clozapine red flags",
+      "chart": true,
+      "h": 400,
+      "point": "Ask about fever, chest pain and bowels at every visit.",
+      "nodes": [
+       {
+        "id": "s1",
+        "label": "Fever, infection",
+        "x": 10,
+        "y": 10,
+        "w": 190,
+        "col": "coral"
+       },
+       {
+        "id": "o1",
+        "label": "Severe neutropenia:\nneutrophil count now",
+        "x": 320,
+        "y": 10,
+        "w": 240,
+        "col": "coral"
+       },
+       {
+        "id": "s2",
+        "label": "Chest pain, dyspnea,\nfast pulse",
+        "x": 10,
+        "y": 88,
+        "w": 190,
+        "col": "amber"
+       },
+       {
+        "id": "o2",
+        "label": "Myocarditis or\ncardiomyopathy",
+        "x": 320,
+        "y": 88,
+        "w": 240,
+        "col": "amber"
+       },
+       {
+        "id": "s3",
+        "label": "Constipation",
+        "x": 10,
+        "y": 166,
+        "w": 190,
+        "col": "blue"
+       },
+       {
+        "id": "o3",
+        "label": "Ileus: urgent\nbowel red flags",
+        "x": 320,
+        "y": 166,
+        "w": 240,
+        "col": "blue"
+       },
+       {
+        "id": "s4",
+        "label": "Loss of awareness",
+        "x": 10,
+        "y": 244,
+        "w": 190,
+        "col": "deep"
+       },
+       {
+        "id": "o4",
+        "label": "Seizure",
+        "x": 320,
+        "y": 244,
+        "w": 240,
+        "col": "deep"
+       },
+       {
+        "id": "s5",
+        "label": "Weight gain",
+        "x": 10,
+        "y": 322,
+        "w": 190,
+        "col": "teal"
+       },
+       {
+        "id": "o5",
+        "label": "Glucose, lipids,\nblood pressure",
+        "x": 320,
+        "y": 322,
+        "w": 240,
+        "col": "teal"
+       }
+      ],
+      "edges": [
+       [
+        "s1",
+        "o1"
+       ],
+       [
+        "s2",
+        "o2"
+       ],
+       [
+        "s3",
+        "o3"
+       ],
+       [
+        "s4",
+        "o4"
+       ],
+       [
+        "s5",
+        "o5"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Clozapine",
+        "at": null,
+        "on": [
+         "o1",
+         "o2",
+         "o3",
+         "o4",
+         "o5"
+        ],
+        "note": "Uniquely effective in treatment-resistant illness, with the most to monitor. (S46; S47; S48)"
+       }
+      ],
+      "read": "Read across: complaint, then what to rule out."
+     }
+    }
+   ],
    "comparisons": [
     {
      "title": "Clozapine: the complaint and the danger behind it",
@@ -4183,7 +4860,129 @@
      }
     ]
    },
-   "figures": [],
+   "figures": [
+    {
+     "image": "P2L04_nonstim.png",
+     "title": "Nonstimulants pull the pulse in opposite directions",
+     "src": "S54; S55; S56; S57; S58; S59",
+     "caption": "Schematic (illustrative): atomoxetine and viloxazine raise norepinephrine signaling and the heart rate. Guanfacine and clonidine calm central sympathetic signaling, so pulse and pressure fall.",
+     "viz": {
+      "type": "pathway",
+      "title": "ADHD nonstimulants",
+      "h": 330,
+      "point": "The pulse often picks the drug.",
+      "nodes": [
+       {
+        "id": "net",
+        "label": "Norepinephrine\ntransporter",
+        "x": 10,
+        "y": 30,
+        "w": 160,
+        "col": "teal",
+        "glyph": "receptor"
+       },
+       {
+        "id": "a2",
+        "label": "Central alpha-2\nreceptors",
+        "x": 10,
+        "y": 220,
+        "w": 160,
+        "col": "blue",
+        "glyph": "receptor"
+       },
+       {
+        "id": "pfc",
+        "label": "Prefrontal\nattention network",
+        "x": 250,
+        "y": 120,
+        "w": 170,
+        "col": "sage",
+        "glyph": "brain"
+       },
+       {
+        "id": "hr",
+        "label": "Heart rate",
+        "x": 480,
+        "y": 40,
+        "w": 140,
+        "col": "coral",
+        "glyph": "heart"
+       },
+       {
+        "id": "bp",
+        "label": "Blood pressure",
+        "x": 480,
+        "y": 210,
+        "w": 140,
+        "col": "coral",
+        "glyph": "vessel"
+       }
+      ],
+      "edges": [
+       [
+        "net",
+        "pfc"
+       ],
+       [
+        "a2",
+        "pfc"
+       ],
+       [
+        "net",
+        "hr"
+       ],
+       [
+        "a2",
+        "bp"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Atomoxetine",
+        "at": "net",
+        "less": [
+         "net"
+        ],
+        "more": [
+         "pfc",
+         "hr",
+         "bp"
+        ],
+        "note": "Delayed benefit. Suicidal ideation and liver injury warnings; 2D6 inhibitors raise exposure. (S54; S55)"
+       },
+       {
+        "label": "Viloxazine",
+        "at": "net",
+        "less": [
+         "net"
+        ],
+        "more": [
+         "pfc",
+         "hr"
+        ],
+        "note": "Modulates norepinephrine and serotonin. Never with an MAO inhibitor or a sensitive 1A2 substrate. (S56; S57)"
+       },
+       {
+        "label": "Guanfacine or clonidine",
+        "at": "a2",
+        "act": "up",
+        "on": [
+         "a2"
+        ],
+        "more": [
+         "pfc"
+        ],
+        "less": [
+         "hr",
+         "bp"
+        ],
+        "note": "Best when tics, sleep or hyperarousal matter. Taper, never stop suddenly. (S58; S59)"
+       }
+      ],
+      "read": "Pick a drug and watch the pulse."
+     }
+    }
+   ],
    "comparisons": [
     {
      "title": "Which ADHD drug for which patient?",
@@ -4470,7 +5269,152 @@
      }
     ]
    },
-   "figures": [],
+   "figures": [
+    {
+     "image": "P2L04_dash.png",
+     "title": "Name the drug, then the organs to check",
+     "src": "S30; S47; S61; S62",
+     "caption": "Schematic (illustrative): the same five safety boxes apply to every psychiatric medication, but each class fills different ones.",
+     "viz": {
+      "type": "pathway",
+      "title": "monitoring by drug",
+      "chart": true,
+      "h": 400,
+      "point": "You do not check everything on everyone. The drug tells you where to look.",
+      "nodes": [
+       {
+        "id": "d1",
+        "label": "Antidepressant",
+        "x": 10,
+        "y": 10,
+        "w": 180,
+        "col": "teal"
+       },
+       {
+        "id": "m1",
+        "label": "Bipolar screen, suicidal\nideation, activation",
+        "x": 300,
+        "y": 10,
+        "w": 270,
+        "col": "teal"
+       },
+       {
+        "id": "d2",
+        "label": "Lithium",
+        "x": 10,
+        "y": 88,
+        "w": 180,
+        "col": "blue"
+       },
+       {
+        "id": "m2",
+        "label": "Level, kidney, thyroid,\ncalcium, sodium",
+        "x": 300,
+        "y": 88,
+        "w": 270,
+        "col": "blue"
+       },
+       {
+        "id": "d3",
+        "label": "Olanzapine",
+        "x": 10,
+        "y": 166,
+        "w": 180,
+        "col": "amber"
+       },
+       {
+        "id": "m3",
+        "label": "Weight, glucose, lipids,\nmovement",
+        "x": 300,
+        "y": 166,
+        "w": 270,
+        "col": "amber"
+       },
+       {
+        "id": "d4",
+        "label": "Clozapine",
+        "x": 10,
+        "y": 244,
+        "w": 180,
+        "col": "coral"
+       },
+       {
+        "id": "m4",
+        "label": "Neutrophils, heart, bowel,\nseizure, metabolic",
+        "x": 300,
+        "y": 244,
+        "w": 270,
+        "col": "coral"
+       },
+       {
+        "id": "d5",
+        "label": "Stimulant",
+        "x": 10,
+        "y": 322,
+        "w": 180,
+        "col": "sage"
+       },
+       {
+        "id": "m5",
+        "label": "Pulse, pressure, growth,\nsleep, diversion",
+        "x": 300,
+        "y": 322,
+        "w": 270,
+        "col": "sage"
+       }
+      ],
+      "edges": [
+       [
+        "d1",
+        "m1"
+       ],
+       [
+        "d2",
+        "m2"
+       ],
+       [
+        "d3",
+        "m3"
+       ],
+       [
+        "d4",
+        "m4"
+       ],
+       [
+        "d5",
+        "m5"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Lithium",
+        "at": "d2",
+        "on": [
+         "m2"
+        ],
+        "note": "Narrow window: kidney function, fluid, sodium and interacting drugs all move the level. (S30; S62)"
+       },
+       {
+        "label": "Clozapine",
+        "at": "d4",
+        "on": [
+         "m4"
+        ],
+        "note": "Absolute neutrophil count, plus heart, bowel, seizure and metabolic checks. (S47; S48)"
+       },
+       {
+        "label": "Stimulant",
+        "at": "d5",
+        "on": [
+         "m5"
+        ],
+        "note": "Cardiovascular, growth, sleep, mood, adherence and diversion. (S61; S62)"
+       }
+      ],
+      "read": "Pick a drug and see what to check."
+     }
+    }
+   ],
    "comparisons": [
     {
      "title": "One drug, one test you cannot forget",

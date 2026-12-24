@@ -115,6 +115,9 @@ Learning objectives covered: P3.1, G1, G2, G3, G4, G5, G6, G7, G8
 ### Benzodiazepines — Clinical pearls / "why" hook
 - Match half-life to purpose. (S12)
 
+### Figure: Which benzodiazepine will build up?
+- Schematic (illustrative): most benzodiazepines are first oxidized by the liver, and some of the products are still active and long lasting. Lorazepam and oxazepam skip that step and go straight to an inactive form that leaves in the urine. (S12; S39; p. 402; p. 403)
+
 ### Comparison: Match the benzodiazepine to the job (S9; S11; S38; S39)
 | Job | Drugs | Why |
 |---|---|---|
@@ -169,6 +172,9 @@ Learning objectives covered: P3.1, G1, G2, G3, G4, G5, G6, G7, G8
 - Four things raise the risk: higher exposure, longer use, a shorter half-life, previous withdrawal. (S15)
 - A patient can have physical dependence without a substance use disorder: it does not establish one by itself. (S15)
 
+### Figure: Two ways to set off withdrawal
+- Schematic (illustrative): sustained use can lead to physical dependence, even at prescribed doses. Take the drug away suddenly, or block its site with flumazenil, and withdrawal can follow. (S14; S15)
+
 ### Comparison: What flumazenil can and cannot reverse (S14; p. 408)
 | Reverses | Does not reverse |
 |---|---|
@@ -222,6 +228,9 @@ Learning objectives covered: P3.1, G1, G2, G3, G4, G5, G6, G7, G8
 ### Nonbenzodiazepine Hypnotics & Barbiturates — Clinical pearls / "why" hook
 - Barbiturates have a narrower safety margin than benzodiazepines. Overdose treatment is supportive; no flumazenil reversal. (S26)
 - Subunit selectivity varies by medication. (S18)
+
+### Figure: Sleep aid or barbiturate: what else is at risk?
+- Schematic (illustrative): both groups act at the GABA-A receptor. Zolpidem mostly affects sleep and memory. Phenobarbital can also stop breathing, drop the pressure and speed up liver enzymes. (S17; S18; S25; S26)
 
 ### Comparison: Zolpidem group vs. barbiturates (S17; S18; S25; S26; p. 408)
 |  | Zolpidem, zaleplon, eszopiclone | Phenobarbital, pentobarbital, thiopental |
@@ -330,6 +339,9 @@ Learning objectives covered: P3.1, G3, G5, G8
 ### The Insomnia Plan — Exam traps
 - **Sedating Antihistamine Pitfalls:** diphenhydramine and doxylamine are first-generation histamine blockers. Sedation comes with antimuscarinic effects, and tolerance to the sedative effect develops. (S30)
 - Their risks: next-day impairment, dry mouth and constipation, urinary retention, confusion and falls in older adults. (S30)
+
+### Figure: Match the sleep problem to the drug
+- Schematic (illustrative): cognitive behavioral therapy comes first for chronic insomnia. If a drug is still needed, the kind of sleep problem picks it. (S28; S29; S30)
 
 ### Comparison: Which sleep problem, which option? (S28; S29; S30)
 | Problem | Options | Watch for |
@@ -561,6 +573,9 @@ Learning objectives covered: P3.1, P3.2, G6, G7, G8
 
 ### Combination Risk & the Prescribing Checklist — Exam traps
 - Not covered in materials.
+
+### Figure: One is sedation. Two can stop breathing.
+- Schematic (illustrative): sedatives, opioids and alcohol all depress the brain. Together they obstruct the airway and slow breathing far more than any one alone. (S6; S50; S51)
 
 ### Combination Risk & the Prescribing Checklist — Memory hooks
 - Why it happens: Why write the stop date with the first prescription? Dependence can start within days to weeks. A plan made on day one is easier than a taper made in month six. (S10; S51)

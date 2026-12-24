@@ -97,7 +97,7 @@ def viz_attrs(fig, lid=None):
     an = (_anat().get(key_) or {}).get(fig["image"])
     if not scene and an and (fig.get("viz") or {}).get("type") == "pathway":  # the pathway drawn on its anatomy
         v = fig["viz"]
-        nodes = [{**n, "label": an.get("labels", {}).get(n["id"], n["label"])} for n in v["nodes"]]
+        nodes = [{**n, "label": an.get("labels", {}).get(n["id"], n["label"]), **({"icon": an["icons"][n["id"]]} if n["id"] in an.get("icons", {}) else {})} for n in v["nodes"]]
         drugs = [{**d, **an.get("fix", {}).get(i, {})} for i, d in enumerate(v.get("drugs", []))]
         scene = {**v, "type": "anat", "nodes": nodes, "drugs": drugs, "h": an.get("h", 380), **{k: an[k] for k in ("bg", "opts", "pos", "organ", "lab", "bend", "verb", "noring", "normal") if k in an}}
     if not scene and (fig.get("viz") or {}).get("type") == "pathway":  # every other labelled pathway gets its pictured version

@@ -1116,7 +1116,7 @@
       label(g, 12, 22, (o.lumen || "Gut lumen").toUpperCase(), { a: "start", cls: "vz-nx-zone" });
       for (let x = 6; x < W - 10; x += 34) mk("rect", { x, y: 100, width: 30, height: 58, rx: 10, class: "vz-an-epi" }, g);
       mk("rect", { x: 0, y: 162, width: W, height: H - 162, rx: 14, class: "vz-an-lp" }, g);
-      label(g, 12, 182, "LAMINA PROPRIA (mucosa)", { a: "start", cls: "vz-nx-zone" });
+      label(g, 12, 182, (o.below || "Lamina propria (mucosa)").toUpperCase(), { a: "start", cls: "vz-nx-zone" });
       mk("rect", { x: 0, y: H - 56, width: W, height: 34, rx: 17, class: "vz-an-ves" }, g);
       label(g, W - 12, H - 34, "blood vessel", { a: "end", cls: "vz-sc-m" });
       label(g, W - 12, 150, "epithelium", { a: "end", cls: "vz-sc-m" });
@@ -1136,7 +1136,7 @@
       mk("ellipse", { cx: 320, cy: 312, rx: 66, ry: 34, class: "vz-an-pros" }, g);
       mk("rect", { x: 312, y: 250, width: 16, height: H - 250, rx: 8, class: "vz-an-ureth" }, g);
       label(g, 320, 150, "urine", { cls: "vz-sc-m" }); label(g, 470, 110, "DETRUSOR (bladder wall)", { a: "start", cls: "vz-nx-zone" });
-      label(g, 400, 350, "PROSTATE", { a: "start", cls: "vz-nx-zone" }); label(g, 352, 284, "bladder neck", { a: "start", cls: "vz-sc-m" }); label(g, 334, H - 10, "urethra", { a: "start", cls: "vz-sc-m" });
+      label(g, 400, 350, "PROSTATE", { a: "start", cls: "vz-nx-zone" }); label(g, 286, 286, "bladder neck", { a: "end", cls: "vz-sc-m" }); label(g, 334, H - 10, "urethra", { a: "start", cls: "vz-sc-m" });
     },
     nerve(g, H) {
       mk("rect", { x: 0, y: 0, width: 330, height: H, rx: 16, class: "vz-an-ext tissue" }, g);
@@ -1144,6 +1144,57 @@
       mk("path", { d: `M600,${H / 2} C470,${H / 2} 420,${H / 2} 330,${H / 2} M360,${H / 2} C320,${H / 2 - 40} 290,${H / 2 - 90} 250,${H / 2 - 110} M360,${H / 2} C320,${H / 2 + 30} 300,${H / 2 + 90} 240,${H / 2 + 120} M330,${H / 2} C300,${H / 2} 260,${H / 2 + 10} 200,${H / 2 - 6}`, class: "vz-an-axon" }, g);
       label(g, 12, 22, "INFLAMED TISSUE", { a: "start", cls: "vz-nx-zone" }); label(g, W - 12, H / 2 - 14, "→ spinal cord, brain", { a: "end", cls: "vz-sc-m" });
       label(g, 470, H / 2 + 22, "nociceptor (pain fiber)", { cls: "vz-sc-m" });
+    },
+    // a nerve ending above, the cleft, and the receiving cell below
+    synapse(g, H, o) {
+      mk("path", { d: "M282,0 C282,44 112,34 104,112 C98,172 190,190 320,190 C450,190 542,172 536,112 C528,34 358,44 358,0 Z", class: "vz-an-cell" }, g);
+      [[250, 70], [278, 92], [234, 100], [362, 72], [390, 94], [408, 66], [300, 150], [340, 158], [268, 156]].forEach(([x, y]) => mk("circle", { cx: x, cy: y, r: 8, class: "vz-an-vesicle" }, g));
+      mk("path", { d: `M40,${H} V296 C40,262 130,254 320,254 C510,254 600,262 600,296 V${H} Z`, class: "vz-an-post" }, g);
+      label(g, 12, 22, (o.pre || "Nerve ending").toUpperCase(), { a: "start", cls: "vz-nx-zone" });
+      label(g, 12, 226, (o.cleft || "Synapse").toUpperCase(), { a: "start", cls: "vz-nx-zone" });
+      label(g, W - 52, H - 12, (o.post || "Receiving neuron").toUpperCase(), { a: "end", cls: "vz-nx-zone" });
+    },
+    // a membrane seen edge-on, with one channel through it
+    membrane(g, H, o) {
+      const y = 158, h = 64;
+      mk("rect", { x: 0, y: 0, width: W, height: y, rx: 14, class: "vz-an-ext nerve" }, g);
+      mk("rect", { x: 0, y: y + h, width: W, height: H - y - h, rx: 14, class: "vz-an-lp" }, g);
+      for (let x = 10; x < W; x += 16) {
+        if (x > 258 && x < 382) continue;
+        mk("path", { d: `M${x},${y + 10} V${y + 28} M${x},${y + h - 10} V${y + h - 28}`, class: "vz-an-tail" }, g);
+        [y + 6, y + h - 6].forEach((cy) => mk("circle", { cx: x, cy, r: 6, class: "vz-an-head" }, g));
+      }
+      mk("path", { d: `M266,${y - 16} C292,${y - 24} 306,${y - 8} 306,${y + 14} V${y + h - 10} C306,${y + h + 12} 290,${y + h + 18} 268,${y + h + 12} C258,${y + h - 10} 258,${y + 10} 266,${y - 16}Z`, class: "vz-an-chan" }, g);
+      mk("path", { d: `M374,${y - 16} C348,${y - 24} 334,${y - 8} 334,${y + 14} V${y + h - 10} C334,${y + h + 12} 350,${y + h + 18} 372,${y + h + 12} C382,${y + h - 10} 382,${y + 10} 374,${y - 16}Z`, class: "vz-an-chan" }, g);
+      label(g, 12, 22, (o.out || "Outside the neuron").toUpperCase(), { a: "start", cls: "vz-nx-zone" });
+      label(g, 12, H - 12, (o.in || "Inside the neuron").toUpperCase(), { a: "start", cls: "vz-nx-zone" });
+      if (o.chan) label(g, 394, y - 8, o.chan, { a: "start", cls: "vz-sc-m" });
+    },
+    // a bronchus cut across: muscle ring, lining, open lumen
+    airway(g, H) {
+      const cy = H / 2;
+      mk("ellipse", { cx: 320, cy, rx: 216, ry: H / 2 - 12, class: "vz-an-smc ring" }, g);
+      for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2, x = 320 + 190 * Math.cos(a), y = cy + (H / 2 - 36) * Math.sin(a); mk("ellipse", { cx: x, cy: y, rx: 17, ry: 5.5, transform: `rotate(${Math.atan2((H / 2 - 36) * Math.cos(a), -190 * Math.sin(a)) * 180 / Math.PI} ${x} ${y})`, class: "vz-an-spindle" }, g); }
+      mk("ellipse", { cx: 320, cy, rx: 164, ry: H / 2 - 60, class: "vz-an-epi" }, g);
+      mk("ellipse", { cx: 320, cy, rx: 128, ry: H / 2 - 92, class: "vz-an-lumen" }, g);
+      label(g, 320, cy - 58, "AIR", { cls: "vz-nx-zone" }); label(g, 320, H - 42, "lining", { cls: "vz-sc-m" });
+      label(g, W - 10, 22, "AIRWAY MUSCLE RING", { a: "end", cls: "vz-nx-zone" });
+    },
+    // the brain from the side, front to the left
+    brain(g, H, o) {
+      mk("path", { d: `M356,250 C358,296 372,330 380,${H} H424 C416,330 404,296 406,250 Z`, class: "vz-an-brain2" }, g);
+      mk("path", { d: "M400,262 C430,246 520,250 526,284 C530,322 440,334 408,308 C396,296 392,272 400,262Z M420,276 H512 M418,290 H514 M424,304 H500", class: "vz-an-brain2" }, g);
+      mk("path", { d: "M112,206 C84,118 168,40 300,34 C436,28 536,88 538,180 C540,230 500,254 446,256 C414,258 380,246 340,258 C296,270 202,272 160,250 C136,240 120,228 112,206 Z", class: "vz-an-brain" }, g);
+      mk("path", { d: "M176,238 C214,206 262,214 300,196 C346,176 380,182 420,190 M300,36 C286,70 318,92 300,128 M420,60 C398,92 426,112 408,146 M196,84 C214,104 198,128 218,150 M490,110 C466,128 478,154 458,170", class: "vz-an-sulci" }, g);
+      if (o.front !== false) label(g, 100, 150, "FRONT", { a: "end", cls: "vz-nx-zone" });
+    },
+    // central neuron, ganglion, organ: the two autonomic routes
+    autonomic(g, H) {
+      const c = H / 2;
+      mk("rect", { x: 200, y: 20, width: 426, height: c - 32, rx: 18, class: "vz-an-lane" }, g); mk("rect", { x: 200, y: c + 12, width: 426, height: c - 32, rx: 18, class: "vz-an-lane" }, g);
+      mk("ellipse", { cx: 70, cy: c, rx: 44, ry: 62, class: "vz-an-brain" }, g); mk("path", { d: `M70,${c - 40} C40,${c - 30} 62,${c - 6} 46,${c + 4} C62,${c + 10} 44,${c + 34} 70,${c + 42} C96,${c + 34} 78,${c + 10} 94,${c + 4} C78,${c - 6} 100,${c - 30} 70,${c - 40}Z`, class: "vz-an-sulci" }, g);
+      mk("path", { d: `M100,${c} C150,${c} 170,${c} 214,${c} M214,${c} C290,${c} 290,${c - 86} 360,${c - 86} H520 M214,${c} C290,${c} 290,${c + 86} 360,${c + 86} H520`, class: "vz-an-axon" }, g);
+      label(g, 216, 42, "PARASYMPATHETIC", { a: "start", cls: "vz-nx-zone" }); label(g, 216, H - 34, "SYMPATHETIC", { a: "start", cls: "vz-nx-zone" });
     },
   };
   V.anat = (host, cfg = {}) => {

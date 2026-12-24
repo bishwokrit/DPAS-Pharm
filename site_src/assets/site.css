@@ -2256,6 +2256,15 @@ figure.vz-arrive { animation: vz-arrive 1.3s cubic-bezier(.2,.8,.2,1); }
 .vz-an-ureth { fill: color-mix(in srgb, var(--vz-3) 22%, var(--vz-bg)); }
 .vz-an-tcell { fill: color-mix(in srgb, var(--vz-2) 8%, var(--vz-bg)); stroke: color-mix(in srgb, var(--vz-2) 25%, transparent); }
 .vz-an-axon { fill: none; stroke: color-mix(in srgb, var(--vz-5) 60%, transparent); stroke-width: 5; stroke-linecap: round; }
+.vz-an-vesicle { fill: color-mix(in srgb, var(--vz-4) 12%, var(--vz-bg)); stroke: color-mix(in srgb, var(--vz-4) 40%, transparent); stroke-width: 1.2; }
+.vz-an-post { fill: color-mix(in srgb, var(--vz-5) 9%, var(--vz-bg)); stroke: color-mix(in srgb, var(--vz-5) 50%, transparent); stroke-width: 2.5; }
+.vz-an-head { fill: color-mix(in srgb, var(--vz-3) 30%, var(--vz-bg)); } .vz-an-tail { fill: none; stroke: color-mix(in srgb, var(--vz-3) 45%, transparent); stroke-width: 1.6; }
+.vz-an-chan { fill: color-mix(in srgb, var(--vz-1) 18%, var(--vz-bg)); stroke: color-mix(in srgb, var(--vz-1) 60%, transparent); stroke-width: 2; }
+.vz-an-smc.ring { stroke: color-mix(in srgb, var(--vz-2) 40%, transparent); stroke-width: 2; }
+.vz-an-lumen { fill: var(--vz-bg); stroke: color-mix(in srgb, var(--vz-1) 35%, transparent); stroke-width: 1.5; }
+.vz-an-brain { fill: color-mix(in srgb, var(--vz-4) 7%, var(--vz-bg)); stroke: color-mix(in srgb, var(--vz-4) 45%, transparent); stroke-width: 2; }
+.vz-an-brain2 { fill: color-mix(in srgb, var(--vz-4) 12%, var(--vz-bg)); stroke: color-mix(in srgb, var(--vz-4) 40%, transparent); stroke-width: 1.6; }
+.vz-an-sulci { fill: none; stroke: color-mix(in srgb, var(--vz-4) 26%, transparent); stroke-width: 2; stroke-linecap: round; }
 .vz-an-line { fill: none; stroke: color-mix(in srgb, var(--vz-ink) 35%, transparent); stroke-width: 1.6; stroke-dasharray: 4 4; }
 .vz-an-mk { fill: var(--vz-bg); stroke: var(--c); stroke-width: 2.4; filter: drop-shadow(0 2px 4px rgba(0,0,0,.12)); }
 .vz-an-node.up .vz-an-mk { stroke-width: 4; }

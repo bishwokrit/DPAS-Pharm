@@ -5,6 +5,7 @@
   direction  a step whose label already says which way it moves ("… falls", "↑ …") is lit, never marked more/less
   grounded   every drug on a figure is named in that lecture's cited facts, and its note cites a slide the lecture has
   cited      every figure carries a source
+  covered    (Pharm 2 on) every part has a diagram, and every pathway is drawn on its anatomy, not as plain boxes
 
 Hard failures stop the publish. This cannot judge whether a mechanism is true: it proves the picture only claims what
 the cited lecture material names, and that nothing on it is dead or contradictory."""
@@ -60,8 +61,12 @@ def main():
         text, nslides = lecture_text(c), slide_count(L)
         K = f"{TAG} {L}" if TAG else L
         for cl in c["classes"]:
+            if TAG and not cl.get("figures"):  # Pharm 1 (no tag) is frozen; every later semester meets this
+                errs.append(f"{L}: part \"{cl['name']}\" has no interactive diagram")
             for fig in cl.get("figures", []):
                 n_fig += 1
+                if TAG and (fig.get("viz") or {}).get("type") == "pathway" and not any(fig["image"] in (getattr(scenes, t, {}).get(K) or {}) for t in ("SCENES", "ANAT")):
+                    errs.append(f"{L} {fig['image']}: plain boxes, not drawn on its anatomy (add it to the semester's scenes file)")
                 who = f"{L} {fig['image']}"
                 if not fig.get("src"):
                     errs.append(f"{who}: figure has no source")

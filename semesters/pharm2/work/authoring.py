@@ -91,6 +91,8 @@ def write(here, lecture, objs, about, C, order, notebooklm, G, TBK, audit_skip=(
         by[n]["comparisons"].extend(tbls)
     for n, hy in getattr(TBK, "HIGH_YIELD", {}).items():
         by[n]["high_yield"] += [F(t, s, tb=True) for t, s in hy]
+    for n, figs in getattr(G, "FIGURES", {}).items():  # extra diagrams kept beside the study-guide extras
+        by[n]["figures"] += figs
     for n, hk in getattr(TBK, "HOOKS", {}).items():
         by[n]["hooks"] += hk
     for n, (ch, a, b, reason) in getattr(TBK, "DEEPER", {}).items():

@@ -1,6 +1,8 @@
 """Study-guide extras for Pharmacology 2 · L03 (teaser, summary, flows, cram sheet)."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).parent))
 from names_L03 import *  # noqa: F401,F403
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from authoring import node  # noqa: E402
 
 TEASER = "Today: what calms, what stops breathing, and why combinations kill. Benzodiazepines vs. barbiturates, picking a sleep drug by its target, treating alcohol withdrawal safely, and matching three alcohol use disorder drugs to the right patient."
 
@@ -58,3 +60,65 @@ CRAM = [
     ("Disulfiram", "No alcohol for 14 days after; no metronidazole", "S47"),
     ("Sedative + opioid", "Respiratory depression, death", "S50"),
 ]
+
+# Diagrams for the parts whose slides have no picture (drawn on their anatomy in work/scenes_p2.py).
+FIGURES = {
+    BZD: [
+        {"image": "P2L03_bzd.png", "title": "Which benzodiazepine will build up?", "src": "S12; S39; p. 402; p. 403",
+         "caption": "Schematic (illustrative): most benzodiazepines are first oxidized by the liver, and some of the products are still active and long lasting. Lorazepam and oxazepam skip that step and go straight to an inactive form that leaves in the urine.",
+         "viz": {"type": "pathway", "title": "two routes out of the body", "h": 270, "point": "Skipping the oxidation step is why lorazepam and oxazepam are the choice when the liver is weak.",
+                 "nodes": [node("in", "Drug\nin blood", 10, 30, 120, "blue", "molecule"), node("ox", "Liver\noxidation", 170, 30, 130, "amber", "enzyme"), node("act", "Active\nmetabolites", 340, 30, 140, "coral", "molecule"),
+                           node("conj", "Inactive\nglucuronide", 340, 180, 140, "teal", "molecule"), node("out", "Leaves\nin urine", 510, 180, 120, "sage", "effect")],
+                 "edges": [["in", "ox"], ["ox", "act"], ["act", "conj"], ["in", "conj"], ["conj", "out"]],
+                 "drugs": [{"label": "Diazepam, chlordiazepoxide", "at": "ox", "on": ["act", "conj", "out"], "note": "Oxidized to active metabolites that last longer than the drug, so repeated doses accumulate. Useful when a smooth, long effect is the goal. (S39; p. 402; p. 403)"},
+                           {"label": "Lorazepam, oxazepam", "at": "conj", "on": ["conj", "out"], "note": "Converted directly to an inactive glucuronide: less reliance on oxidative liver metabolism. (S39; p. 403)"}],
+                 "read": "Pick a drug and follow its route."}},
+    ],
+    FLU: [
+        {"image": "P2L03_dep.png", "title": "Two ways to set off withdrawal", "src": "S14; S15",
+         "caption": "Schematic (illustrative): sustained use can lead to physical dependence, even at prescribed doses. Take the drug away suddenly, or block its site with flumazenil, and withdrawal can follow.",
+         "viz": {"type": "pathway", "title": "dependence and withdrawal", "h": 270, "point": "Dependence is not addiction. It only means the drug must be lowered step by step.",
+                 "nodes": [node("use", "Sustained\nuse", 10, 30, 130, "blue", "pill"), node("dep", "Physical\ndependence", 180, 30, 140, "amber", "brain"), node("early", "Anxiety, insomnia,\ntremor", 370, 30, 180, "coral", "effect"),
+                           node("sev", "Seizures,\ndelirium", 370, 180, 180, "coral", "effect")],
+                 "edges": [["use", "dep"], ["dep", "early"], ["early", "sev"]],
+                 "drugs": [{"label": "Benzodiazepine stopped suddenly", "at": "dep", "on": ["early", "sev"], "note": "Anxiety, insomnia and tremor, then possibly perceptual disturbance, seizures or delirium. Shorter half-life and higher exposure raise the risk. (S15)"},
+                           {"label": "Flumazenil in a chronic user", "at": "dep", "on": ["early", "sev"], "note": "Blocks the site at once: withdrawal and seizures can follow. Also avoid it with a seizure disorder or a mixed proconvulsant overdose. (S14)"},
+                           {"label": "Individualized benzodiazepine taper", "at": "dep>early", "less": ["early", "sev"], "note": "The safe way out after sustained use. (S15)"}],
+                 "read": "Choose how the drug is taken away."}},
+    ],
+    ZBA: [
+        {"image": "P2L03_hypbarb.png", "title": "Sleep aid or barbiturate: what else is at risk?", "src": "S17; S18; S25; S26",
+         "caption": "Schematic (illustrative): both groups act at the GABA-A receptor. Zolpidem mostly affects sleep and memory. Phenobarbital can also stop breathing, drop the pressure and speed up liver enzymes.",
+         "viz": {"type": "pathway", "title": "zolpidem and phenobarbital", "h": 330, "point": "Both work at the GABA-A receptor. Compare how much of the body each one puts at risk.",
+                 "nodes": [node("rec", "GABA-A\nreceptor", 10, 120, 130, "teal", "receptor"), node("sl", "Sleep", 220, 20, 160, "blue", "brain"), node("cx", "Amnesia, complex\nsleep behaviors", 440, 20, 180, "amber", "effect"),
+                           node("br", "Breathing,\nblood pressure", 220, 135, 160, "deep", "lungs"), node("enz", "Liver enzyme\ninduction", 220, 250, 160, "amber", "enzyme"), node("oth", "Other drug\nexposure", 440, 250, 180, "sage", "molecule")],
+                 "edges": [["rec", "sl"], ["sl", "cx"], ["rec", "br"], ["enz", "oth"]],
+                 "drugs": [{"label": "Zolpidem", "at": "rec", "act": "up", "on": ["sl", "cx"], "note": "Short-term insomnia treatment. Stop for good after any complex sleep behavior. (S17; S18)"},
+                           {"label": "Phenobarbital", "at": "rec", "act": "up", "on": ["sl", "enz"], "less": ["br"], "note": "Respiratory depression, hypotension and coma. Flumazenil does not reverse it. (S25; S26)"}],
+                 "read": "Pick a drug and see what it reaches."}},
+    ],
+    INS: [
+        {"image": "P2L03_insomnia.png", "title": "Match the sleep problem to the drug", "src": "S28; S29; S30",
+         "caption": "Schematic (illustrative): cognitive behavioral therapy comes first for chronic insomnia. If a drug is still needed, the kind of sleep problem picks it.",
+         "viz": {"type": "pathway", "title": "insomnia plan", "chart": True, "h": 320, "point": "Trouble falling asleep and trouble staying asleep are two different prescriptions.",
+                 "nodes": [node("on", "Cannot fall\nasleep", 10, 20, 190, "teal"), node("on2", "Shorter-acting\nhypnotic, ramelteon", 330, 20, 220, "teal"), node("mt", "Wakes during\nthe night", 10, 125, 190, "blue"),
+                           node("mt2", "Longer duration\nor orexin blocker", 330, 125, 220, "blue"), node("hr", "Older, falls,\nsleep apnea", 10, 230, 190, "coral"), node("hr2", "Therapy without\na drug first", 330, 230, 220, "coral")],
+                 "edges": [["on", "on2"], ["mt", "mt2"], ["hr", "hr2"]],
+                 "drugs": [{"label": "Ramelteon", "at": "on2", "on": ["on", "on2"], "note": "Sleep onset, with little abuse liability. (S22; S29)"},
+                           {"label": "Suvorexant", "at": "mt2", "on": ["mt", "mt2"], "note": "A selected orexin antagonist can help with sleep onset or maintenance. (S23; S29)"},
+                           {"label": "Cognitive behavioral therapy", "at": "hr2", "on": ["hr", "hr2"], "note": "First-line for chronic insomnia in everyone, and the priority when falls, breathing or cognition are a concern. (S28; S29)"},
+                           {"label": "Diphenhydramine", "at": "hr", "on": ["hr"], "note": "The one to avoid here: confusion, falls, retention and next-day impairment in older adults. (S30)"}],
+                 "read": "Pick a treatment and see which problem it fits."}},
+    ],
+    SAF: [
+        {"image": "P2L03_combo.png", "title": "One is sedation. Two can stop breathing.", "src": "S6; S50; S51",
+         "caption": "Schematic (illustrative): sedatives, opioids and alcohol all depress the brain. Together they obstruct the airway and slow breathing far more than any one alone.",
+         "viz": {"type": "pathway", "title": "stacking depressants", "h": 270, "point": "Ask what else depresses the brain before you sign: alcohol, opioids, antihistamines, cannabis.",
+                 "nodes": [node("sed", "Sedative", 10, 100, 120, "blue", "pill"), node("br", "Alertness", 190, 100, 130, "deep", "brain"), node("aw", "Open\nairway", 380, 20, 130, "teal", "lungs"), node("lu", "Breathing", 380, 180, 130, "teal", "lungs")],
+                 "edges": [["sed", "br"], ["br", "aw"], ["br", "lu"]],
+                 "drugs": [{"label": "Benzodiazepine alone", "at": "br", "less": ["br"], "note": "Sedation, falls, next-day impairment. Severe respiratory depression is still possible. (S6; S10; S12)"},
+                           {"label": "Benzodiazepine + opioid", "at": "br", "off": ["br"], "less": ["aw", "lu"], "note": "Profound sedation, airway obstruction, respiratory depression, overdose death. (S50)"},
+                           {"label": "Benzodiazepine + ethanol", "at": "br", "off": ["br"], "less": ["lu"], "note": "Unpredictable impairment, falls and trauma, aspiration, respiratory depression. (S50)"}],
+                 "read": "Stack the depressants and watch the airway."}},
+    ],
+}

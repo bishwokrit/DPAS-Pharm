@@ -108,6 +108,9 @@ All of it stops under reduced motion or the Animations switch.
 - Computers first: 3 or 4 cards share one row, the week plan reads left to right, two-column lists line up, top bars are more
   solid. 3D structures for 119 more drugs (`pipeline/tools/make_mol3d.py` only adds missing ones).
 - Part-number discs are darker so two-digit numbers pass contrast.
+- All 48 Period 1–4 diagrams now happen on drawn anatomy (`work/scenes_p2.py`), 12 of them new, so every part has one. New backdrops in
+  `scenes.js`: `synapse`, `membrane`, `airway`, `brain`, `autonomic`. `ANAT` entries can also set `icons`. `tests/diagrams.py`
+  fails a part with no diagram or a pathway left as plain boxes.
 
 ## Rules of the road
 - Diagram facts come only from the slide the figure cites. Never infer a downstream effect: list it in `work/scenes.py`.

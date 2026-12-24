@@ -25,6 +25,10 @@ browser; settings, AI key, drug library and drug flashcards are shared). Lecture
 - Pharm 2 author files use the helpers in `semesters/pharm2/work/authoring.py` (copy the shape of `L04/`: `names_`, `author_`,
   `guide_`, `textbook_L04.py`). Diagrams are `"type": "pathway"` (`"chart": True` for ladders and decision charts), named
   `P2L04_*.png`; `pipeline/draw_pathways.py` draws the still pictures (delete a png to redraw it).
+- **Every part of every lecture gets at least one interactive diagram, drawn on its anatomy** (owner's decision; `check` enforces it).
+  Write the pathway in the author or guide file (`FIGURES = {"part name": [figure]}` in `guide_L05.py`), then place it in
+  `work/scenes_p2.py`: `ANAT` puts the pathway on a backdrop (`synapse`, `membrane`, `airway`, `brain`, `autonomic`, `cell`, `gut`,
+  `body`, `bladder`, `stairs`, `plain` with lanes…), `SCENES` swaps in a body map or the nephron. Then look at every one.
 - A new semester after that: add an entry to `semesters.json` (status current, new `ns` prefix), set the old one to
   archive with a `path` like `pharm-2/`, and build both.
 

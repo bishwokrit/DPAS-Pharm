@@ -492,3 +492,8 @@ ANAT.setdefault("L08", {})["S24_1.jpg"] = {
 
 # B12 absorption: acid suppression frees less B12 (the slide says "less", not none), so the acid step dims rather than switches off.
 ANAT["L06"]["S33_1.png"].setdefault("fix", {}).setdefault(0, {}).update({"off": [], "less": ["acid", "if", "il"]})
+
+# Pharmacology 2 scenes live in their own file (keys read "P2 L01")
+import scenes_p2  # noqa: E402
+SCENES.update(scenes_p2.SCENES)
+ANAT.update(scenes_p2.ANAT)
