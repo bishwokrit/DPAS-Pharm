@@ -170,6 +170,20 @@ def nav_html(up, active="", nav_links="", subtitle=""):
 </header>"""
 
 
+def _exam_week():
+    """Marks the page "cram-time" from a week before a big exam (midterm, final) through its day; a weekly quiz never does.
+    .when-cram shows only then and .when-calm only the rest of the time (site.css)."""
+    f = WORK / "syllabus.json"
+    if UNIT == "Unit" or ARCHIVE or not f.exists():
+        return ""
+    big = [[e["date"], e["label"].split(" (")[0].replace("Cumulative Final", "Final"), int(e.get("unit") == 0)] for e in json.loads(f.read_text()).get("exams", []) if e.get("kind") != "quiz"]
+    return ("\n<script>(function(d){var t=new Date();t.setHours(0,0,0,0);" + json.dumps(big) + ".forEach(function(e){var n=Math.round((new Date(e[0]+\"T00:00\")-t)/864e5);"
+            "if(n>=0&&n<=7){d.classList.add(\"cram-time\");d.dataset.big=e[1];d.dataset.bigDate=e[0];d.dataset.bigDays=n}})})(document.documentElement)</script>")
+
+
+EXAM_WEEK = _exam_week()
+
+
 def page(title, body, depth=0, nav_links="", sidekick=False, active="", subtitle=""):
     up = "../" * depth
     return f"""<!doctype html>
@@ -183,7 +197,7 @@ def page(title, body, depth=0, nav_links="", sidekick=False, active="", subtitle
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="icon" type="image/svg+xml" href="{up}assets/logo-mark.svg">
 {STORE_SHIM}
-<script src="{up}assets/due.js"></script>
+<script src="{up}assets/due.js"></script>{EXAM_WEEK}
 <script>(function(d){{d.classList.add("js");try{{var t=JSON.parse(localStorage.getItem("theme")||'"auto"');if(t!=="auto")d.setAttribute("data-theme",t);var p=JSON.parse(localStorage.getItem("prefs")||"{{}}");for(var k in p)d.setAttribute("data-p"+k,p[k])}}catch(e){{}}}})(document.documentElement)</script>
 </head>
 <body>
@@ -572,7 +586,7 @@ def main(pdf=True):
         (lec_dir / f"{lid}_instructions.md").unlink(missing_ok=True)
         n_img = 0 if PRIVATE else slide_images.render(lid, lec_dir / "slides")
         (lec_dir / "kb.json").write_text(json.dumps(knowledge_base(c, slides, n_img), ensure_ascii=False))
-        (lec_dir / "index.html").write_text(guide_page(lec, c, slides, lec_dir, files))
+        (lec_dir / "index.html").write_text(wording(guide_page(lec, c, slides, lec_dir, files)))
         if pdf:
             make_pdf(lec_dir / "index.html", lec_dir / pdf_name)
         n_q = sum(len(cl.get("questions", [])) for cl in c["classes"]) + len(lecture_checks.extract(slides))

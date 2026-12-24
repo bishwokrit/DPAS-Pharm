@@ -1,4 +1,4 @@
-// Exam cram page: a mixed quiz from the period's practice exams, and a cram sheet you can hide and check row by row.
+// Exam cram page: a mixed quiz from the period's practice exams, and a review sheet you can hide and check row by row.
 (function () {
   const D = JSON.parse(document.getElementById("cr-data")?.textContent || "null");
   if (!D) return;
@@ -27,10 +27,10 @@
     const b = e.target.closest("button[data-n]"); if (!b || !window.dpasQuiz) return;
     const p = await load(); if (!p.length) return;
     const n = +b.dataset.n || p.length, qs = n >= p.length ? shuffle([...p]) : spread(p, n);
-    window.dpasQuiz.start(qs, { title: `${D.label || `Exam ${D.unit}`} cram · ${qs.length} questions`, feedback: "each", resumeKey: `cram:u${D.unit}:${n}` });
+    window.dpasQuiz.start(qs, { title: `${D.title || `${D.label || `Exam ${D.unit}`} cram`} · ${qs.length} questions`, feedback: "each", resumeKey: `cram:u${D.unit}:${n}` });
   });
 
-  // ---- cram sheet: hide every answer at once, tap a row to check it, count what you have checked
+  // ---- review sheet: hide every answer at once, tap a row to check it, count what you have checked
   const sheet = document.getElementById("cr-sheet"), btn = document.getElementById("cr-hide"), count = document.getElementById("cr-count");
   if (!sheet || !btn) return;
   const tables = [...sheet.querySelectorAll("table.cram")], cells = tables.flatMap((t) => [...t.querySelectorAll("tbody td:last-child")]);

@@ -82,7 +82,7 @@
     const l = lecOf(it.lid), where = [it.drug ? `Drug: ${it.drug}` : null, l ? `${l.id} ${l.title.replace(/^.*—\s*/, "")}` : null, partName(it) ? `Part ${it.part}: ${partName(it)}` : null, it.label].filter(Boolean).join(" · ");
     const src = [S.extra.where ? where : null, S.extra.source && it.src ? `Source: ${it.src}${it.tb ? " (textbook)" : ""}` : null].filter(Boolean).join("<br>");
     const tags = ["PAS_Rx"];
-    if (S.tags.unit) tags.push(`PAS_Rx::Unit_${it.unit}`);
+    if (S.tags.unit) tags.push(`PAS_Rx::${document.documentElement.dataset.unit || "Unit"}_${it.unit}`);
     if (S.tags.lecture && l) tags.push(`PAS_Rx::${l.id}`);
     if (S.tags.part && it.part && partName(it)) tags.push(tagOf(`PAS_Rx::${l.id}::Part_${it.part}_${partName(it)}`));
     if (S.tags.kind) tags.push(tagOf(`type::${it.label}`));
@@ -156,7 +156,7 @@
 
       <section class="ak-step"><div class="ak-sh"><span class="ak-n">4</span><div><h2 class="ak-h">On the back, and how it's filed</h2><p>Context makes cards stick; tags make them findable.</p></div></div>
         <div class="ak-row">${[["source", "Slide / page citation"], ["where", "Lecture and part"], ["explain", "Explanations and full sentence"]].map(([k, t]) => `<button class="ak-tog${S.extra[k] ? " on" : ""}" data-extra="${k}">${chk(S.extra[k])}${t}</button>`).join("")}</div>
-        <div class="ak-row"><span class="ak-lab">Tags</span>${[["unit", "Unit"], ["lecture", "Lecture"], ["part", "Part"], ["kind", "Card source"]].map(([k, t]) => `<button class="ak-tog${S.tags[k] ? " on" : ""}" data-tag="${k}">${chk(S.tags[k])}${t}</button>`).join("")}</div>
+        <div class="ak-row"><span class="ak-lab">Tags</span>${[["unit", document.documentElement.dataset.unit || "Unit"], ["lecture", "Lecture"], ["part", "Part"], ["kind", "Card source"]].map(([k, t]) => `<button class="ak-tog${S.tags[k] ? " on" : ""}" data-tag="${k}">${chk(S.tags[k])}${t}</button>`).join("")}</div>
         <div class="ak-row"><label class="ak-deck"><span class="ak-lab">Deck</span><input id="ak-deck" value="${esc(S.deck)}" aria-label="Deck name"></label>
         <div class="seg ak-seg" data-k="split"><button data-v="none" class="${S.split === "none" ? "on" : ""}">One deck</button><button data-v="lecture" class="${S.split === "lecture" ? "on" : ""}">Subdeck per lecture</button><button data-v="part" class="${S.split === "part" ? "on" : ""}">…and per part</button></div>
         <div class="seg ak-seg" data-k="order"><button data-v="course" class="${S.order === "course" ? "on" : ""}">Course order</button><button data-v="shuffle" class="${S.order === "shuffle" ? "on" : ""}">Shuffled</button></div></div></section>

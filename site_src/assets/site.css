@@ -1863,7 +1863,7 @@ figure.vz-arrive { animation: vz-arrive 1.3s cubic-bezier(.2,.8,.2,1); }
 .dx-pill span { font-size: 15px; line-height: 1; opacity: .75; } .dx-pill:hover span { opacity: 1; }
 #dx-active:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .dx-tags-wrap { transition: none; } }
-.dx-check { display: inline-flex; align-items: center; gap: 7px; margin: 0 10px 0 4px; font: 500 13px var(--font); color: var(--text-2); cursor: pointer; user-select: none; white-space: nowrap; }
+.dx-check { display: inline-flex; align-items: center; gap: 7px; margin: 0 10px 0 4px; font: 500 13px var(--font); color: var(--text-2); cursor: pointer; user-select: none; white-space: nowrap; } .dx-check[hidden] { display: none; }
 .dx-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .dx-check em { font-style: normal; opacity: .7; }
 .dx-unit .tag.tb { margin-left: 4px; vertical-align: 1px; }
@@ -2991,3 +2991,7 @@ main:focus{outline:none}
 .up-step { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
 .up-step p { margin: 4px 0 0; color: var(--text-2); font-size: 15px; line-height: 1.5; }
 .up-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; }
+
+/* cramming shows up only in the week of a big exam (html.cram-time is set in the page head) */
+html:not(.cram-time) .when-cram, html.cram-time .when-calm { display: none !important; }
+#ew-units { margin-top: 16px; } #ew-units a[hidden] { display: none; }

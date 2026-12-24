@@ -1,4 +1,4 @@
-// Small shared behaviors: theme toggle, cram-sheet hide/reveal, tap-to-answer self-tests,
+// Small shared behaviors: theme toggle, review-sheet hide/reveal, tap-to-answer self-tests,
 // objective checklist. Saved settings live in this browser only.
 (function () {
   const store = {
@@ -306,8 +306,8 @@
       // the teaser is written as "Today: …"; say when that lecture really is
       const t0 = new Date(); t0.setHours(0, 0, 0, 0);
       const ld = new Date(pick.date + "T00:00"), d = Math.round((t0 - ld) / 864e5);
-      const wd = ld.toLocaleDateString(undefined, { weekday: "long" });
-      const when = d === 0 ? "Today" : d === 1 ? "Yesterday" : d === -1 ? "Tomorrow" : d < 0 ? `Coming up ${wd}` : `Last ${wd}`;
+      const wd = Math.abs(d) < 7 ? ld.toLocaleDateString(undefined, { weekday: "long" }) : ld.toLocaleDateString(undefined, { month: "long", day: "numeric" });  // "Thursday" only means this week's
+      const when = d === 0 ? "Today" : d === 1 ? "Yesterday" : d === -1 ? "Tomorrow" : d < 0 ? `Coming up ${wd}` : d < 7 ? `Last ${wd}` : `From ${wd}`;
       tp.textContent = pick.text.replace(/^Today:/, `${when}:`);
     }
   }
@@ -372,7 +372,7 @@
       const ex = D.exams.find((e) => e.kind !== "quiz" && ahead(e.date, e.time));  // a weekly quiz shows as the next deadline instead
       const due = D.due.find((d) => ahead(d.date, d.label) && !["exam", "final"].includes(d.kind));
       const out = [];
-      if (ex) { const l = T.left(ex.date, ex.time); out.push(card(ex.unit ? `cram/u${ex.unit}/index.html` : D.finalPrep === false ? "review/index.html?scope=all" : "cram/final/index.html", l.n, l.unit, "Next exam", ex.label, `${fmt(ex.date)} · ${ex.time}`, "var(--bad)")); }
+      if (ex) { const l = T.left(ex.date, ex.time); out.push(card(ex.unit ? `cram/u${ex.unit}/index.html` : document.getElementById("exam-week") && document.documentElement.matches(".cram-time") ? "#exam-week" : D.finalPrep === false ? "review/index.html?scope=all" : "cram/final/index.html", l.n, l.unit, "Next exam", ex.label, `${fmt(ex.date)} · ${ex.time}`, "var(--bad)")); }
       if (due) { const l = T.left(due.date, due.label), tm = due.label.split(" · ")[1]; out.push(card("syllabus/index.html#schedule", l.n, l.unit, "Next deadline", due.label.split(" · ")[0], `${fmt(due.date)} · ${/\d:\d{2}/.test(tm || "") ? tm : T.timeOf(due.label)}`, "var(--warn)")); }
       const done = dl[ymd(now)];
       out.push(card("review/index.html", done ? "✓" : "10", done ? "done" : "questions", "Today", done ? `Daily 10: ${done.score}/${done.of}` : "Daily 10", streak ? `${streak}-day streak — keep it going` : "A quick, weighted daily set", "var(--good)"));
@@ -416,7 +416,7 @@
     [...pu.children].slice(1).sort((a, b) => b.dataset.unit - a.dataset.unit).forEach((s) => pu.append(s));
   }
 
-  // cram sheet: hide answers for active recall; tap a cell to peek
+  // review sheet: hide answers for active recall; tap a cell to peek
   document.querySelectorAll("[data-cram-toggle]").forEach((btn) => {
     const table = document.getElementById(btn.dataset.cramToggle);
     btn.addEventListener("click", () => {
@@ -509,14 +509,14 @@
   });
 })();
 
-// Site-wide search (⌘K / Ctrl+K or the Search button): every fact, cram row, question, objective,
+// Site-wide search (⌘K / Ctrl+K or the Search button): every fact, review row, question, objective,
 // deadline and page. Results open at the right section with the words highlighted.
 (function () {
   const root = document.documentElement.dataset.root ?? "";
   let index = null, box, input, list, sel = 0, hits = [];
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const norm = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/\*\*/g, "");
-  const GROUP_RANK = (g) => (g === "Pages" ? 0 : /Objectives|Summary/.test(g) ? 1 : /Part|Sources|Why|Mnemonic/.test(g) ? 2 : /Cram/.test(g) ? 3 : /Self-test|Exam/.test(g) ? 4 : 5);
+  const GROUP_RANK = (g) => (g === "Pages" ? 0 : /Objectives|Summary/.test(g) ? 1 : /Part|Sources|Why|Mnemonic/.test(g) ? 2 : /Cram|Review sheet/.test(g) ? 3 : /Self-test|Exam/.test(g) ? 4 : 5);
 
   async function load() {
     if (!index) index = await fetch(`${root}search.json${document.documentElement.dataset.v ? "?v=" + document.documentElement.dataset.v : ""}`).then((r) => r.json()).catch(() => []);
@@ -547,7 +547,7 @@
     const q = input.value;
     hits = q.trim() ? run(q) : [];
     sel = 0;
-    if (!q.trim()) { list.innerHTML = '<div class="sr-empty">Search every lecture, cram row, question, objective, and deadline. Try <em>CYP3A4</em>, <em>half-life</em>, <em>quiz 2</em>, or <em>loading dose</em>.</div>'; return; }
+    if (!q.trim()) { list.innerHTML = '<div class="sr-empty">Search every lecture, review row, question, objective, and deadline. Try <em>CYP3A4</em>, <em>half-life</em>, <em>quiz 2</em>, or <em>loading dose</em>.</div>'; return; }
     if (!hits.length) { list.innerHTML = '<div class="sr-empty">No matches. Not covered in materials — or try fewer words.</div>'; return; }
     let last = "";
     list.innerHTML = hits.map((h, i) => {

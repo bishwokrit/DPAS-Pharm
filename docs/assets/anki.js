@@ -14,15 +14,15 @@
 
   // ---- what each source is, in the order a student thinks about them
   const SRC = [
-    ["hy", "High-yield", "The points the lecture stressed", 1], ["cram", "Cram sheet", "Prompt → answer pairs", 1], ["drug", "Drugs", "Class and every cited fact", 1],
+    ["hy", "High-yield", "The points the lecture stressed", 1], ["cram", "Review sheet", "Prompt → answer pairs", 1], ["drug", "Drugs", "Class and every cited fact", 1],
     ["def", "Definitions", "Key terms, both directions", 2], ["pearl", "Clinical pearls", "What it means for the patient", 2], ["trap", "Exam traps", "Where students slip", 2],
     ["hook", "Memory hooks", "The why behind a fact", 2], ["selftest", "Self-test questions", "Lecture vignettes", 2], ["exam", "Practice-exam questions", "Board-style, with explanations", 2],
     ["how", "How it works", "Mechanisms and processes", 3], ["example", "Examples", "Drugs and cases named in lecture", 3], ["table", "Comparison tables", "One card per cell", 3],
     ["flow", "Step-by-step flows", "Sequences in order", 3],
   ];
-  const SRC_OF = { "High-yield": "hy", "Cram sheet": "cram", "Drug class": "drug", "Drug fact": "drug", Definition: "def", "Clinical pearl": "pearl", "Exam trap": "trap",
+  const SRC_OF = { "High-yield": "hy", "Review sheet": "cram", "Drug class": "drug", "Drug fact": "drug", Definition: "def", "Clinical pearl": "pearl", "Exam trap": "trap",
     "Memory hook": "hook", "Self-test question": "selftest", "Practice-exam question": "exam", "How it works": "how", Example: "example", "Comparison table": "table", "Step by step": "flow" };
-  const DEPTH = [[1, "Essentials", "High-yield, cram sheet and drug classes. The fastest review."],
+  const DEPTH = [[1, "Essentials", "High-yield, review sheet and drug classes. The fastest review."],
     [2, "Standard", "Adds definitions, pearls, traps, hooks and practice questions. The exam-ready deck."],
     [3, "Comprehensive", "Everything: mechanisms, examples, tables, flows and textbook detail."]];
   const TYPES = [
@@ -82,7 +82,7 @@
     const l = lecOf(it.lid), where = [it.drug ? `Drug: ${it.drug}` : null, l ? `${l.id} ${l.title.replace(/^.*—\s*/, "")}` : null, partName(it) ? `Part ${it.part}: ${partName(it)}` : null, it.label].filter(Boolean).join(" · ");
     const src = [S.extra.where ? where : null, S.extra.source && it.src ? `Source: ${it.src}${it.tb ? " (textbook)" : ""}` : null].filter(Boolean).join("<br>");
     const tags = ["PAS_Rx"];
-    if (S.tags.unit) tags.push(`PAS_Rx::Unit_${it.unit}`);
+    if (S.tags.unit) tags.push(`PAS_Rx::${document.documentElement.dataset.unit || "Unit"}_${it.unit}`);
     if (S.tags.lecture && l) tags.push(`PAS_Rx::${l.id}`);
     if (S.tags.part && it.part && partName(it)) tags.push(tagOf(`PAS_Rx::${l.id}::Part_${it.part}_${partName(it)}`));
     if (S.tags.kind) tags.push(tagOf(`type::${it.label}`));
@@ -90,7 +90,7 @@
     if (it.drug) tags.push(tagOf(`drug::${it.drug}`));
     let deck = S.deck.trim() || "PA–S Rx";
     if (S.split !== "none" && l) deck += `::${l.id} · ${l.title.replace(/^.*—\s*/, "")}`;
-    if (S.split === "part" && l) deck += `::${it.part ? `Part ${it.part} · ${partName(it)}` : it.kind === "mcq" ? "Questions" : it.drug ? "Drugs" : "Cram sheet"}`;
+    if (S.split === "part" && l) deck += `::${it.part ? `Part ${it.part} · ${partName(it)}` : it.kind === "mcq" ? "Questions" : it.drug ? "Drugs" : "Review sheet"}`;
     return { src, tags, deck };
   }
   const renum = (c) => { if (S.clozeMode !== "together") return c; return c.replace(/\{\{c\d+::/g, "{{c1::"); };
@@ -156,7 +156,7 @@
 
       <section class="ak-step"><div class="ak-sh"><span class="ak-n">4</span><div><h2 class="ak-h">On the back, and how it's filed</h2><p>Context makes cards stick; tags make them findable.</p></div></div>
         <div class="ak-row">${[["source", "Slide / page citation"], ["where", "Lecture and part"], ["explain", "Explanations and full sentence"]].map(([k, t]) => `<button class="ak-tog${S.extra[k] ? " on" : ""}" data-extra="${k}">${chk(S.extra[k])}${t}</button>`).join("")}</div>
-        <div class="ak-row"><span class="ak-lab">Tags</span>${[["unit", "Unit"], ["lecture", "Lecture"], ["part", "Part"], ["kind", "Card source"]].map(([k, t]) => `<button class="ak-tog${S.tags[k] ? " on" : ""}" data-tag="${k}">${chk(S.tags[k])}${t}</button>`).join("")}</div>
+        <div class="ak-row"><span class="ak-lab">Tags</span>${[["unit", document.documentElement.dataset.unit || "Unit"], ["lecture", "Lecture"], ["part", "Part"], ["kind", "Card source"]].map(([k, t]) => `<button class="ak-tog${S.tags[k] ? " on" : ""}" data-tag="${k}">${chk(S.tags[k])}${t}</button>`).join("")}</div>
         <div class="ak-row"><label class="ak-deck"><span class="ak-lab">Deck</span><input id="ak-deck" value="${esc(S.deck)}" aria-label="Deck name"></label>
         <div class="seg ak-seg" data-k="split"><button data-v="none" class="${S.split === "none" ? "on" : ""}">One deck</button><button data-v="lecture" class="${S.split === "lecture" ? "on" : ""}">Subdeck per lecture</button><button data-v="part" class="${S.split === "part" ? "on" : ""}">…and per part</button></div>
         <div class="seg ak-seg" data-k="order"><button data-v="course" class="${S.order === "course" ? "on" : ""}">Course order</button><button data-v="shuffle" class="${S.order === "shuffle" ? "on" : ""}">Shuffled</button></div></div></section>

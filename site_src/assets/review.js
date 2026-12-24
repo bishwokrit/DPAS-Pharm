@@ -18,12 +18,12 @@
   const unitOf = Object.fromEntries(CFG.lectures.map((l) => [l.id, l.unit]));
   const nextUnitExam = (CFG.upcoming || []).find((e) => e.unit && e.date >= today());
   const cur = nextUnitExam ? nextUnitExam.unit : Math.max(1, ...CFG.lectures.map((l) => l.unit));
-  const finalPeriod = !nextUnitExam;
+  const finalPeriod = !nextUnitExam, WEEKLY = (document.documentElement.dataset.unit || "Unit") !== "Unit";  // a quiz every week: no final-prep talk
   let scope = (() => {
     const q = new URLSearchParams(location.search).get("scope");
     if (q === "unit" || q === "all") return q;
     const saved = store.get("rv:scope", null);  // a choice sticks until the unit changes
-    return saved && saved.unit === cur ? saved.s : finalPeriod ? "all" : "unit";
+    return saved && saved.unit === cur ? saved.s : finalPeriod || document.documentElement.matches(".cram-time") ? "all" : "unit";  // the week of a midterm or final is cumulative
   })();
   const P = () => (scope === "unit" ? pool.filter((q) => q.unit === cur) : pool);
   const lidIn = (lid) => scope === "all" || unitOf[lid] === cur;
@@ -179,9 +179,9 @@
     const SP = P(), missed = SP.filter((q) => status(q) === "missed"), flags = SP.filter(flagged), cards = weakCards(), topics = topicStats();
     const notes = Object.keys(kbs).filter(lidIn).flatMap((lid) => store.get(`sk:notes:${lid}`, []).map((n) => ({ ...n, lid })));
     const uname = `Unit ${cur}`;
-    $("rv-scope").innerHTML = `<button data-s="unit" class="${scope === "unit" ? "on" : ""}">This unit · ${uname}</button><button data-s="all" class="${scope === "all" ? "on" : ""}">Cumulative · final prep</button>`;
+    $("rv-scope").innerHTML = `<button data-s="unit" class="${scope === "unit" ? "on" : ""}">This unit · ${uname}</button><button data-s="all" class="${scope === "all" ? "on" : ""}">${WEEKLY ? "Everything so far" : "Cumulative · final prep"}</button>`;
     $("rv-scope").querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { scope = b.dataset.s; store.set("rv:scope", { s: scope, unit: cur }); render(); }));
-    $("rv-scope-sub").textContent = scope === "unit" ? `${uname}: ${CFG.units?.[cur] || ""}. Your Daily 10 still mixes in a few questions from earlier units.` : "Every unit so far, for spaced review and the comprehensive final.";
+    $("rv-scope-sub").textContent = scope === "unit" ? `${uname}: ${CFG.units?.[cur] || ""}. Your Daily 10 still mixes in a few questions from earlier units.` : WEEKLY ? "Every unit so far, so nothing fades." : "Every unit so far, for spaced review and the comprehensive final.";
     const daily = store.get("daily:log", {})[today()];
     const answered = SP.filter((q) => status(q) !== "new"), right = answered.filter((q) => ["right", "fixed"].includes(status(q)));
 
@@ -198,13 +198,13 @@
       tile("daily", window.dpasIcon("sun"), "Daily 10", daily ? `Done today · ${daily.score}/${daily.of}. Go again anytime.` : "10 questions, about 5 minutes, weighted toward your weak spots", daily ? "Again →" : "Start →") +
       tile("misses", window.dpasIcon("retry"), "Retry misses", missed.length ? `${missed.length} question${missed.length === 1 ? "" : "s"} you got wrong` : "Nothing to retry yet", "Start →", !missed.length) +
       (scope === "unit" ? tile("mixed", window.dpasIcon("timer"), `Timed ${uname} ${CFG.assess || "exam"}`, `40 questions at exam pace, ${uname} only`, "Start →", !SP.length)
-        : tile("mixed", window.dpasIcon("timer"), "Final mock", "50 questions, timed, balanced across every unit so far", "Start →")) +
+        : tile("mixed", window.dpasIcon("timer"), WEEKLY ? "Timed mix" : "Final mock", "50 questions, timed, balanced across every unit so far", "Start →")) +
       tile("custom", window.dpasIcon("sliders"), "Build your own", "Pick size, topic, or misses only", "Set up →");
     const A = (k) => $("act").querySelector(`[data-a="${k}"]`);
     A("daily").onclick = startDaily;
     A("misses").onclick = () => missed.length && window.dpasQuiz.start(shuffle(missed.slice()), opts("Retry: all misses"));
     A("mixed").onclick = () => scope === "unit" ? window.dpasQuiz.start(weighted(40), opts(`Timed ${uname} ${CFG.assess || "exam"}`, { timed: true, feedback: "end" }))
-      : window.dpasQuiz.start(finalMock(50), opts("Final mock", { timed: true, feedback: "end" }));
+      : window.dpasQuiz.start(finalMock(50), opts(WEEKLY ? "Timed mix" : "Final mock", { timed: true, feedback: "end" }));
     A("custom").onclick = () => window.dpasQuiz.setup(SP, opts(scope === "unit" ? `Build your own · ${uname}` : "Build your own · all units", { missed: missed.map((q) => q.id) }));
 
     const pct = answered.length ? Math.round((100 * right.length) / answered.length) : null;

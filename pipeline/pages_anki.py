@@ -14,7 +14,7 @@ import re
 import sys
 
 from build_site import DOCS, ROOT, SITE_NAME, page, slug
-from sem import WORK, INPUTS, OUTPUTS, SHARED  # this semester's folders
+from sem import wording, WORK, INPUTS, OUTPUTS, SHARED  # this semester's folders
 
 SECTION = {"definitions": ("Definition", 2), "clinical": ("Clinical pearl", 2), "traps": ("Exam trap", 2),
            "how": ("How it works", 3), "examples": ("Example", 3)}
@@ -141,7 +141,7 @@ def anki_data(built, exams):
                     back=" → ".join(steps), steps=steps, text=html.escape(" → ".join(steps)),
                     cloze=" → ".join("{{c%d::%s}}" % (k, html.escape(s)) for k, s in enumerate(steps, 1)), **at)
         for r in c["guide"].get("cram", []):
-            add(id=uid(lid, "cram", r["prompt"]), kind="pair", label="Cram sheet", depth=1, src=r.get("src", ""), front=_plain(r["prompt"]), back=_plain(r["answer"]),
+            add(id=uid(lid, "cram", r["prompt"]), kind="pair", label=wording("Cram sheet"), depth=1, src=r.get("src", ""), front=_plain(r["prompt"]), back=_plain(r["answer"]),
                 rev=len(_plain(r["prompt"])) <= 50, text=_md(f"**{r['prompt']}**: {r['answer']}"), cloze=None, part=0, **base)
         kb = json.loads((DOCS / lid / "kb.json").read_text())
         for q in kb["quiz"]:

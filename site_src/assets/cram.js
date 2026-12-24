@@ -27,7 +27,7 @@
     const b = e.target.closest("button[data-n]"); if (!b || !window.dpasQuiz) return;
     const p = await load(); if (!p.length) return;
     const n = +b.dataset.n || p.length, qs = n >= p.length ? shuffle([...p]) : spread(p, n);
-    window.dpasQuiz.start(qs, { title: `${D.label || `Exam ${D.unit}`} cram · ${qs.length} questions`, feedback: "each", resumeKey: `cram:u${D.unit}:${n}` });
+    window.dpasQuiz.start(qs, { title: `${D.title || `${D.label || `Exam ${D.unit}`} cram`} · ${qs.length} questions`, feedback: "each", resumeKey: `cram:u${D.unit}:${n}` });
   });
 
   // ---- cram sheet: hide every answer at once, tap a row to check it, count what you have checked

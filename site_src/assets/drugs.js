@@ -36,7 +36,9 @@
   $("dx-tbn").textContent = `(${DR.filter(tbOnly).length})`;
   // study-guide drugs: named in the course's cumulative study guide & worksheet
   const inSg = (d) => (d.sg || []).length > 0;
-  let sgOnly = sto.get("dx:sgonly", "0") === "1";
+  const hasSg = DR.some(inSg);  // the switch is remembered across semesters, but only means something where there is a study guide
+  if (!hasSg) $("dx-sgonly").closest("label").hidden = true;
+  let sgOnly = hasSg && sto.get("dx:sgonly", "0") === "1";
   $("dx-sgonly").checked = sgOnly;
   $("dx-sgn").textContent = `(${DR.filter(inSg).length})`;
   $("dx-sgonly").addEventListener("change", (e) => { sgOnly = e.target.checked; sto.set("dx:sgonly", sgOnly ? "1" : "0"); draw(); });

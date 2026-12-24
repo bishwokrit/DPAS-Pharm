@@ -306,8 +306,8 @@
       // the teaser is written as "Today: …"; say when that lecture really is
       const t0 = new Date(); t0.setHours(0, 0, 0, 0);
       const ld = new Date(pick.date + "T00:00"), d = Math.round((t0 - ld) / 864e5);
-      const wd = ld.toLocaleDateString(undefined, { weekday: "long" });
-      const when = d === 0 ? "Today" : d === 1 ? "Yesterday" : d === -1 ? "Tomorrow" : d < 0 ? `Coming up ${wd}` : `Last ${wd}`;
+      const wd = Math.abs(d) < 7 ? ld.toLocaleDateString(undefined, { weekday: "long" }) : ld.toLocaleDateString(undefined, { month: "long", day: "numeric" });  // "Thursday" only means this week's
+      const when = d === 0 ? "Today" : d === 1 ? "Yesterday" : d === -1 ? "Tomorrow" : d < 0 ? `Coming up ${wd}` : d < 7 ? `Last ${wd}` : `From ${wd}`;
       tp.textContent = pick.text.replace(/^Today:/, `${when}:`);
     }
   }
@@ -372,7 +372,7 @@
       const ex = D.exams.find((e) => e.kind !== "quiz" && ahead(e.date, e.time));  // a weekly quiz shows as the next deadline instead
       const due = D.due.find((d) => ahead(d.date, d.label) && !["exam", "final"].includes(d.kind));
       const out = [];
-      if (ex) { const l = T.left(ex.date, ex.time); out.push(card(ex.unit ? `cram/u${ex.unit}/index.html` : D.finalPrep === false ? "review/index.html?scope=all" : "cram/final/index.html", l.n, l.unit, "Next exam", ex.label, `${fmt(ex.date)} · ${ex.time}`, "var(--bad)")); }
+      if (ex) { const l = T.left(ex.date, ex.time); out.push(card(ex.unit ? `cram/u${ex.unit}/index.html` : document.getElementById("exam-week") && document.documentElement.matches(".cram-time") ? "#exam-week" : D.finalPrep === false ? "review/index.html?scope=all" : "cram/final/index.html", l.n, l.unit, "Next exam", ex.label, `${fmt(ex.date)} · ${ex.time}`, "var(--bad)")); }
       if (due) { const l = T.left(due.date, due.label), tm = due.label.split(" · ")[1]; out.push(card("syllabus/index.html#schedule", l.n, l.unit, "Next deadline", due.label.split(" · ")[0], `${fmt(due.date)} · ${/\d:\d{2}/.test(tm || "") ? tm : T.timeOf(due.label)}`, "var(--warn)")); }
       const done = dl[ymd(now)];
       out.push(card("review/index.html", done ? "✓" : "10", done ? "done" : "questions", "Today", done ? `Daily 10: ${done.score}/${done.of}` : "Daily 10", streak ? `${streak}-day streak — keep it going` : "A quick, weighted daily set", "var(--good)"));
@@ -516,7 +516,7 @@
   let index = null, box, input, list, sel = 0, hits = [];
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const norm = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/\*\*/g, "");
-  const GROUP_RANK = (g) => (g === "Pages" ? 0 : /Objectives|Summary/.test(g) ? 1 : /Part|Sources|Why|Mnemonic/.test(g) ? 2 : /Cram/.test(g) ? 3 : /Self-test|Exam/.test(g) ? 4 : 5);
+  const GROUP_RANK = (g) => (g === "Pages" ? 0 : /Objectives|Summary/.test(g) ? 1 : /Part|Sources|Why|Mnemonic/.test(g) ? 2 : /Cram|Review sheet/.test(g) ? 3 : /Self-test|Exam/.test(g) ? 4 : 5);
 
   async function load() {
     if (!index) index = await fetch(`${root}search.json${document.documentElement.dataset.v ? "?v=" + document.documentElement.dataset.v : ""}`).then((r) => r.json()).catch(() => []);

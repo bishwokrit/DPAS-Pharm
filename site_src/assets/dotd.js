@@ -15,7 +15,9 @@
   const hash = (s) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
 
   fetch(`${root}drugs/dotd.json?v=${v}`).then((r) => r.json()).then((all) => {
-    const pool = all.filter((d) => d.taught <= today).sort((a, b) => hash(a.name) - hash(b.name));
+    // before the first class: a head start on the first lecture's drugs, so the card is never empty
+    const from = all.reduce((m, d) => (d.taught < m ? d.taught : m), "9999"), until = today < from ? from : today;
+    const pool = all.filter((d) => d.taught <= until).sort((a, b) => hash(a.name) - hash(b.name));
     if (!pool.length) return;
     const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
     const d = pool[day % pool.length];

@@ -233,7 +233,7 @@
       if (fastWrong >= 2) tips.push(`${fastWrong} misses took under 20 seconds — you may be rushing. Read the last line of the stem first, then predict the answer before looking at options.`);
       if (avg > 75) tips.push(`You averaged ${Math.round(avg)} s per question; the PANCE allows about 64 s. Practice timed mode to build pace.`);
       if (slowRight >= 2) tips.push(`${slowRight} correct answers took over 2 minutes — you know it, but not automatically yet. Drill those topics with flashcards.`);
-      if (vig !== null && rec !== null && Math.abs(vig - rec) >= 15) tips.push(vig < rec ? `Patient cases (${vig}%) lag recall questions (${rec}%): practice turning each fact into "what would this look like in a patient?".` : `Recall questions (${rec}%) lag patient cases (${vig}%): drill the cram sheet for exact definitions and numbers.`);
+      if (vig !== null && rec !== null && Math.abs(vig - rec) >= 15) tips.push(vig < rec ? `Patient cases (${vig}%) lag recall questions (${rec}%): practice turning each fact into "what would this look like in a patient?".` : `Recall questions (${rec}%) lag patient cases (${vig}%): drill the review sheet for exact definitions and numbers.`);
       if (r.hints) tips.push(`You used hints on ${r.hints} question${r.hints > 1 ? "s" : ""} — redo ${r.hints > 1 ? "them" : "it"} tomorrow without a hint to make sure it stuck.`);
       if (r.flags.length) tips.push(`You flagged ${r.flags.length} question${r.flags.length > 1 ? "s" : ""} — review those explanations even if you got them right.`);
       if (!tips.length) tips.push(pct >= 85 ? "Excellent — move on to a timed mixed set, then revisit in 2–3 days to lock it in." : "Retry your misses now, then do a fresh set tomorrow.");

@@ -23,6 +23,7 @@ PRIVATE = bool(S.get("private_slides"))  # the professor's files live in the pri
 #                                          them (slide pictures, speaker notes, slide text) is published or committed here
 UNIT = S.get("unit_word", "Unit")        # what the syllabus calls a block of the course ("Unit 3", "Period 3")
 TAG = S.get("src_tag", "")               # lecture citations on the shared drug cards carry this in front ("P2 L01 S12")
+WEEKLY = UNIT != "Unit"                   # a quiz every week: cramming language stays off the site except in the week of a big exam
 FINAL_PREP = S.get("final_prep", True)     # the final-prep pages and the home page's final week (turn on when the final is near)
 OTHER_TAGS = [x["src_tag"] for x in ALL if x.get("src_tag") and x is not S]
 
@@ -40,6 +41,7 @@ def wording(text):
     text = re.sub(r"\bby-unit\b", f"by-{u}", text)
     text = re.sub(r"\bunit[- ]exam(s?)\b", lambda m: "quizzes" if m[1] else "quiz", text)
     text = re.sub(r"\bUnits(?=</p>|</a>|<)", UNIT + "s", text)
+    text = re.sub(r"\b([Cc])ram([ -])(sheet|row)", lambda m: ("R" if m[1] == "C" else "r") + "eview" + m[2] + m[3], text)
     return text
 
 

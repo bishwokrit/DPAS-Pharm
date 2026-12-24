@@ -17,6 +17,9 @@ browser; settings, AI key, drug library and drug flashcards are shared). Lecture
   fully in bold stay word for word (the audit needs them).
 - Pharm 2 is organized by **Period** (one class = one Period = one lecture; weekly quiz), not Unit. `sem.py` holds the wording
   (`UNIT`, `TAG`, `FINAL_PREP`). Its practice quizzes are listed in `semesters/pharm2/work/exams/catalog.json`.
+- **No cramming on normal weeks** (owner's decision): with a quiz every week the site says "recap" and "review sheet". Cram content
+  (the 2-hour plan, the exam-week panel) shows by itself only from 7 days before the midterm or final through exam day
+  (`.when-cram` / `.when-calm`, set by `EXAM_WEEK` in `build_site.py`; dates come from `syllabus.json`).
 - Pharm 2 drug cards go in `work/drugs_p2.py` (set `LEC = "L05"`, then `card(period, name, …)`; `S(8, 9)` cites the slides).
   They join the shared library only when Pharm 2 is built; Pharm 1 citations then read `P1 L01 …`.
 - Pharm 2 author files use the helpers in `semesters/pharm2/work/authoring.py` (copy the shape of `L04/`: `names_`, `author_`,

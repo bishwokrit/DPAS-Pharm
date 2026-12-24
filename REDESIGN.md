@@ -103,6 +103,8 @@ All of it stops under reduced motion or the Animations switch.
   `pipeline/draw_pathways.py` for the deck and PDF.
 - Leaner decks (`pipeline/build_deck.js`): section cards pack into columns, short tables, hooks and high-yield points share
   slides. `check` runs its independent tests side by side.
+- Calm by default: weekly quizzes get a one-page "Period recap" with a spread-out week plan; cram mode (home and Prepare
+  panel, 2-hour plan) appears only in the week of the midterm or final. Test it by faking the date (Mar 1, Apr 18).
 - Part-number discs are darker so two-digit numbers pass contrast.
 
 ## Rules of the road

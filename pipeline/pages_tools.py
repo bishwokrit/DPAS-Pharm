@@ -7,7 +7,7 @@ import sys
 from urllib.parse import quote
 
 from build_site import DOCS, ROOT, SITE_NAME, slug, page, SEARCH_ICON  # shared helpers
-from sem import WORK, INPUTS, OUTPUTS, SHARED, UNIT, TAG, ALL as SEMESTERS, S as SEM  # this semester's folders
+from sem import WORK, INPUTS, OUTPUTS, SHARED, UNIT, TAG, wording, ALL as SEMESTERS, S as SEM  # this semester's folders
 
 
 # ---------------------------------------------------------------- site-wide search index
@@ -72,7 +72,7 @@ def search_index(syl, sched, built, exams):
         for ch in kb["chunks"]:
             out.append({"t": ch["text"], "g": f"{lid} · {ch['where']}", "u": f"{lid}/index.html#{ch['anchor']}", "s": ch["src"]})
         for c in kb["cards"]:
-            out.append({"t": f"{c['q']} — {c['a']}", "g": f"{lid} · Cram sheet", "u": f"{lid}/index.html#cram", "s": c["src"]})
+            out.append({"t": f"{c['q']} — {c['a']}", "g": f"{lid} · {wording('Cram sheet')}", "u": f"{lid}/index.html#cram", "s": c["src"]})
         for q in kb["quiz"]:
             out.append({"t": q["stem"], "g": f"{lid} · Self-test", "u": f"{lid}/index.html#{q['id']}", "s": q.get("src", "")})
         for s in kb["summary"]:

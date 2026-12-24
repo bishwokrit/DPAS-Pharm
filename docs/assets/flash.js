@@ -29,7 +29,9 @@
 
   const DEF = { units: [], lids: [], tags: [], sgOnly: false, tbDrugs: false, q: "", styles: ["whole", "field"], fields: ["cls", "moa", "ind", "contra", "ae", "ix", "pt"],
     tbFacts: false, per: 3, cites: true, mol: true, newPer: 20, revPer: 200, order: "course", cram: false, reverse: false };
+  const UW = document.documentElement.dataset.unit || "Unit", HAS_SG = DR.some((d) => d.sg);  // the study-guide filter only exists in a semester that has a study guide
   let S = { ...DEF, ...store.get("fc:cfg", {}) };
+  if (!HAS_SG) S.sgOnly = false;
   const save = () => store.set("fc:cfg", { ...S, q: "" });
 
   // ---------------------------------------------------------------- which drugs
@@ -228,11 +230,11 @@
     <div class="fc-grid">
       <div class="fc-panel">
         <h2 class="fc-h">1 · Drugs <span class="fc-n">${ds.length} of ${DR.length}</span></h2>
-        <div class="fc-lab">Unit</div><div class="fc-chips">${chip(!S.units.length, 'data-unit=""', "All")}${units.map(([u, name]) => chip(S.units.includes(+u), `data-unit="${u}"`, `${u} · ${esc(name)}`)).join("")}</div>
+        <div class="fc-lab">${esc(UW)}</div><div class="fc-chips">${chip(!S.units.length, 'data-unit=""', "All")}${units.map(([u, name]) => chip(S.units.includes(+u), `data-unit="${u}"`, `${+u ? `${u} · ` : ""}${esc(name)}`)).join("")}</div>
         <div class="fc-lab">Lecture</div><div class="fc-chips">${chip(!S.lids.length, 'data-lid=""', "All")}${lecs.map((l) => chip(S.lids.includes(l.id), `data-lid="${l.id}"`, esc(l.id), l.title)).join("")}</div>
         <details class="fc-det"${S.tags.length ? " open" : ""}><summary>Class / system${S.tags.length ? ` · ${S.tags.length} picked` : ""}</summary><div class="fc-chips">${chip(!S.tags.length, 'data-tag=""', "All")}${tags.map((t) => chip(S.tags.includes(t), `data-tag="${esc(t)}"`, esc(t))).join("")}</div></details>
         <div class="fc-row"><input type="search" id="fc-q" placeholder="Search a drug or class…" value="${esc(S.q)}" aria-label="Search drugs"></div>
-        <label class="dx-check"><input type="checkbox" data-opt="sgOnly"${S.sgOnly ? " checked" : ""}><span>Study-guide drugs only</span></label>
+        ${HAS_SG ? `<label class="dx-check"><input type="checkbox" data-opt="sgOnly"${S.sgOnly ? " checked" : ""}><span>Study-guide drugs only</span></label>` : ""}
         <label class="dx-check"><input type="checkbox" data-opt="tbDrugs"${S.tbDrugs ? " checked" : ""}><span>Include textbook-only drugs</span></label>
       </div>
       <div class="fc-panel">
@@ -251,10 +253,10 @@
         <div class="fc-row2"><label>New cards a day <select data-num="newPer">${[5, 10, 20, 30, 50, 100, 9999].map((v) => `<option value="${v}"${S.newPer === v ? " selected" : ""}>${v === 9999 ? "No limit" : v}</option>`).join("")}</select></label>
         <label>Reviews a day <select data-num="revPer">${[50, 100, 200, 500, 9999].map((v) => `<option value="${v}"${S.revPer === v ? " selected" : ""}>${v === 9999 ? "No limit" : v}</option>`).join("")}</select></label></div>
         <div class="fc-row2"><label>New card order <select data-sel="order"><option value="course"${S.order === "course" ? " selected" : ""}>Course order</option><option value="random"${S.order === "random" ? " selected" : ""}>Random</option></select></label></div>
-        <label class="dx-check"><input type="checkbox" data-opt="cram"${S.cram ? " checked" : ""}><span>Cram: every card now, schedule untouched</span></label>
+        <label class="dx-check"><input type="checkbox" data-opt="cram"${S.cram ? " checked" : ""}><span>Study everything now (your schedule stays as it is)</span></label>
         <div class="fc-counts"><span class="fc-new" title="New">${k.n}</span><span class="fc-lrn" title="Learning">${k.l}</span><span class="fc-due" title="To review">${k.r}</span><small>${k.total} cards · ${k.nAll} never seen</small></div>
-        <button class="btn fc-go" id="fc-go"${(S.cram ? k.total : k.n + k.l + k.r) ? "" : " disabled"}>${S.cram ? `Cram ${k.total} cards` : "Study now"}</button>
-        ${!S.cram && !(k.n + k.l + k.r) && k.total ? `<p class="small muted">All caught up for today. Come back tomorrow, raise the new-card limit, or turn on Cram.</p>` : ""}
+        <button class="btn fc-go" id="fc-go"${(S.cram ? k.total : k.n + k.l + k.r) ? "" : " disabled"}>${S.cram ? `Study all ${k.total} cards` : "Study now"}</button>
+        ${!S.cram && !(k.n + k.l + k.r) && k.total ? `<p class="small muted">All caught up for today. Come back tomorrow, raise the new-card limit, or turn on “Study everything now”.</p>` : ""}
         <div class="fc-row3"><button class="btn ghost small" id="fc-ring">Remote ring setup</button><button class="btn ghost small" id="fc-reset">Reset progress</button></div>
       </div>
     </div>

@@ -5,7 +5,7 @@ import re
 from datetime import date
 
 from build_site import ROOT, DOCS, SITE_NAME, COURSE, md, page  # shared helpers
-from sem import WORK, INPUTS, OUTPUTS, SHARED, S as SEM, UNIT, FINAL_PREP  # this semester's folders
+from sem import WEEKLY, WORK, INPUTS, OUTPUTS, SHARED, S as SEM, UNIT, FINAL_PREP  # this semester's folders
 _SEM_LABEL = COURSE + (" · " + SEM["term"] if SEM.get("term") else "")
 
 
@@ -27,6 +27,9 @@ def icon(name):
 
 
 def final_tile(up):
+    if WEEKLY and not FINAL_PREP:
+        return (f'<a class="tile appear" href="{up}review/index.html?scope=all"><span class="tile-ic">{icon("review")}</span><div><div class="tile-k">Cumulative</div>'
+                '<h3>Everything so far</h3><p>Scores by period, your misses, and a mixed set, so earlier periods stay fresh.</p></div><span class="tile-go">Open →</span></a>')
     return (f'<a class="tile appear" href="{up}review/index.html?scope=all"><span class="tile-ic">{icon("review")}</span><div><div class="tile-k">Cumulative</div>'
             '<h3>Final prep</h3><p>Every unit so far: by-unit scores, your misses, and a timed final mock.</p></div><span class="tile-go">Open →</span></a>')
 
@@ -50,7 +53,9 @@ def unit_tiles(u, syl, built, exams_built, up="", full=False):
     lecs = [(lid, b) for lid, b in built.items() if str(b["unit"]) == u]
     exs = [e for e in exams_built if str(e.get("unit")) == u]
     tiles, A = [], assess(syl, u)[0]
-    if lecs:
+    recap = (f'<a class="tile appear" style="--d:.12s" href="{up}cram/u{u}/index.html"><span class="tile-ic">{icon("book")}</span><div><div class="tile-k">Unit {u} · on one page</div>'
+             f'<h3>Unit {u} recap</h3><p>The must-knows, every drug in one table, look-alikes told apart, and the common traps.</p></div><span class="tile-go">Open →</span></a>')
+    if lecs and not WEEKLY:
         tiles.append(f'<a class="tile appear" href="{up}cram/u{u}/index.html"><span class="tile-ic">{icon("check")}</span><div><div class="tile-k">Unit {u} · {A.lower()} day</div>'
                      f'<h3>{A} {u} cram</h3><p>Cram quiz, must-knows, the cram sheet, tell-them-apart tables and traps, on one page.</p></div><span class="tile-go">Cram →</span></a>')
     if lecs or exs:
@@ -61,6 +66,8 @@ def unit_tiles(u, syl, built, exams_built, up="", full=False):
         tiles.append(f'<a class="tile appear" style="--d:{.06 * (i + 1):.2f}s" href="{up}exams/{ex["id"]}/index.html" data-progress="exam" data-slug="{ex["id"]}" data-total="{ex["count"]}">'
                      f'<span class="tile-ic">{icon("timer" if ex.get("minutes") else "exam")}</span><div><div class="tile-k">Practice exam · {ex["count"]} Q{timed}</div>'
                      f'<h3>{html.escape(ex["title"].split(" (")[0])}</h3><p>Study or timed mode, a debrief at the end, and a log of what you miss.</p><div class="progress"></div></div><span class="tile-go">Start →</span></a>')
+    if lecs and WEEKLY:  # a quiz every week: practice first, the one-page recap last
+        tiles.append(recap)
     if full:
         for i, (lid, b) in enumerate(lecs):
             tiles.append(f'<a class="tile appear" style="--d:{.06 * (len(exs) + i + 1):.2f}s" href="{up}{lid}/index.html?quiz=1"><span class="tile-ic">{icon("check")}</span><div><div class="tile-k">{lid} self-test · {b["qs"]} Q</div>'
@@ -126,13 +133,14 @@ def practice_page(syl, built, exams_built):
     body = f"""<header class="hero wrap"><p class="eyebrow appear">Prepare</p><h1 class="appear" style="--d:.05s">Pull it out of memory. That's how it sticks.</h1>
 <p class="lede appear pr-quote" id="pr-quote" style="--d:.12s" tabindex="0"><span class="pr-t">{html.escape(LINES[0]["t"])}</span><span class="pr-by">{html.escape(LINES[0].get("by", ""))}</span></p>
 <script type="application/json" id="pr-lines">{json.dumps(LINES, ensure_ascii=False)}</script>
-<nav class="jumpbar appear" style="--d:.18s"><a href="#today">Today</a><a href="#quiz">Quiz prep</a><a href="#tools">Tools</a><a href="#pr-units">By unit</a><a href="#final">Final prep</a></nav></header>
+<nav class="jumpbar appear" style="--d:.18s"><a href="#today">Today</a><a href="#quiz">Quiz prep</a><a href="#tools">Tools</a><a href="#pr-units">By unit</a><a href="#final">{"Everything so far" if WEEKLY and not FINAL_PREP else "Final prep"}</a></nav></header>
+{exam_week(syl, built, up="../")}
 <section class="section" id="today"><div class="wrap"><p class="kicker">Today</p><h2>Drug of the day</h2><div class="dotd appear" id="dotd" hidden></div></div></section>
 <section class="section" id="quiz"><div class="wrap"><p class="kicker">Quiz prep</p><h2>Rehearse the in-class quiz</h2><div id="qp-app"></div></div></section>
 <script type="application/json" id="qp-data">{qp_json}</script>
 <section class="section" id="tools"><div class="wrap"><p class="kicker">Tools</p><h2>Cards and quick sets</h2><div class="bento bento-2">{tools}</div></div></section>
 <div id="pr-units">{secs}</div>
-<section class="section" id="final"><div class="wrap"><p class="kicker">Cumulative</p><h2>Final prep</h2><div class="bento bento-2">{final_prep}{final_tile("../")}{final_exam_tile("../") if FINAL_PREP else ""}</div></div></section>
+<section class="section" id="final"><div class="wrap"><p class="kicker">Cumulative</p><h2>{"Keep it all fresh" if WEEKLY and not FINAL_PREP else "Final prep"}</h2><div class="bento bento-2">{final_prep}{final_tile("../")}{final_exam_tile("../") if FINAL_PREP else ""}</div></div></section>
 <script type="application/json" id="practice-data">{upnext}</script>
 <script src="../assets/mol3d.js"></script><script src="../assets/dotd.js"></script><script src="../assets/quizprep.js"></script>"""
     return page(f"Prepare · {SITE_NAME}", body, depth=1, active="practice")
@@ -210,7 +218,7 @@ def home_page(syl, built, exams_built):
 <p class="lede hero-teaser" id="home-teaser">{html.escape(teasers[-1]["text"]) if teasers else ""}</p>
 <script type="application/json" id="teaser-data">{json.dumps(teasers).replace("</", "<\\/")}</script>
 <div class="xd" id="exam-day" hidden></div>
-<script>(function(){{var E={json.dumps([e for e in syl.get("exams", []) if e.get("unit")])};var n=new Date(),t=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+<script>(function(){{var E={json.dumps([e for e in syl.get("exams", []) if e.get("unit") and e.get("kind") != "quiz"])};var n=new Date(),t=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
 var e=E.find(function(x){{return x.date===t}});if(!e)return;var m=/(\\d+):(\\d+)(?:\\s*([ap]m))?[^\\d]*(\\d+):(\\d+)\\s*([ap]m)/i.exec(e.time||"");if(!m)return;
 var h=function(H,M,ap){{H=+H%12+(/p/i.test(ap)?12:0);var d=new Date();d.setHours(H,+M,0,0);return d}};var s=h(m[1],m[2],m[3]||m[6]),f=h(m[4],m[5],m[6]);if(n>=f)return;
 var T=document.querySelector(".home-hero .hero-title");if(T)T.innerHTML='<span class="line">Didn\u2019t study?</span><span class="line accent-text">Neither did anyone.</span>';
@@ -301,9 +309,23 @@ X.innerHTML='<div class="sd-burst" aria-hidden="true">'+sp+'</div>'+(AV?'<div cl
 <div class="fh-units">{"".join(f'<a href="cram/u{u}/index.html"><b>Unit {u}</b><span>{html.escape(syl["units"][u])}</span></a>' for u in syl["units"] if any(str(b["unit"]) == u for b in built.values()))}</div>
 </div></section>
 ''')
-    return page(f"{SITE_NAME} · {COURSE}", hero + (_wrapped(syl, built, exams_built) + final_panel if FINAL_PREP else "") + now_section(syl, built, sched) + study + practice
+    return page(f"{SITE_NAME} · {COURSE}", hero + exam_week(syl, built) + (_wrapped(syl, built, exams_built) + final_panel if FINAL_PREP else "") + now_section(syl, built, sched) + study + practice
                 + '<script src="assets/mol3d.js"></script><script src="assets/dotd.js"></script>')
 
+
+
+def exam_week(syl, built, up=""):
+    """The cram panel: hidden all semester, shown by itself from a week before the midterm or the final through exam day."""
+    if not WEEKLY:
+        return ""
+    chips = "".join(f'<a href="{up}cram/u{b["unit"]}/index.html#plan" data-d="{b["date"]}"><b>Unit {b["unit"]}</b><span>{html.escape(syl["units"][str(b["unit"])])}</span></a>' for b in built.values())
+    return f"""<section class="section when-cram" id="exam-week"><div class="wrap"><p class="kicker">Exam week</p><h2 id="ew-h">Exam week</h2>
+<div class="bento bento-2">
+<a class="tile" href="{up}review/index.html?scope=all"><span class="tile-ic">{icon("timer")}</span><div><div class="tile-k">50 questions · timed</div><h3>Take a mock first</h3><p>A timed mix from every unit so far. It shows you which periods need the time.</p></div><span class="tile-go">Start →</span></a>
+<a class="tile" href="{up}cram/u{next(iter(built.values()))["unit"] if built else 1}/index.html#plan" id="ew-plan"><span class="tile-ic">{icon("check")}</span><div><div class="tile-k">Two hours, one period</div><h3>Then cram your weakest period</h3><p>A block-by-block plan: quiz, must-knows, cram sheet, every drug, look-alikes, traps.</p></div><span class="tile-go">Pick a period below ↓</span></a>
+</div><div class="fh-units" id="ew-units">{chips}</div>
+<script>(function(){{var d=document.documentElement.dataset;if(!d.big)return;var n=+d.bigDays,h=document.getElementById("ew-h");h.textContent=d.big+(n===0?" today.":n===1?" tomorrow.":" in "+n+" days.")+(n<2?" You\u2019ve got this.":" Here\u2019s the plan.");
+document.querySelectorAll("#ew-units a").forEach(function(a){{a.hidden=a.dataset.d>=d.bigDate}});document.getElementById("ew-plan").addEventListener("click",function(e){{e.preventDefault();document.getElementById("ew-units").scrollIntoView({{behavior:"smooth",block:"center"}})}})}})();</script></div></section>"""
 
 
 def now_section(syl, built, sched):
@@ -347,7 +369,7 @@ def now_section(syl, built, sched):
     <div class="takeaway">
       <a class="tk" href="{b['pdf']}"><span class="tk-ic" data-ic="book"></span><span class="tk-t"><strong>Study guide</strong><small>PDF{f" · {b['pdf_pages']} pages" if b.get('pdf_pages') else ""} · print or annotate</small></span><span class="tk-go" aria-hidden="true">›</span></a>
       <a class="tk" href="{b['deck']}" download><span class="tk-ic" data-ic="card"></span><span class="tk-t"><strong>Slide deck</strong><small>PowerPoint{f" · {b['deck_slides']} slides" if b.get('deck_slides') else ""} · study offline</small></span><span class="tk-go" aria-hidden="true">›</span></a>
-      <a class="tk" href="{lid}/index.html#cram"><span class="tk-ic" data-ic="check"></span><span class="tk-t"><strong>Cram sheet</strong><small>{b['cards']} rows · the last look before the exam</small></span><span class="tk-go" aria-hidden="true">›</span></a>
+      <a class="tk" href="{lid}/index.html#cram"><span class="tk-ic" data-ic="check"></span><span class="tk-t"><strong>Cram sheet</strong><small>{b['cards']} rows · {"hide the answers, quiz yourself" if WEEKLY else "the last look before the exam"}</small></span><span class="tk-go" aria-hidden="true">›</span></a>
     </div>
   </div>
 </div>
@@ -407,7 +429,7 @@ def syllabus_page(syl, sched, built):
             rows.append(f'<div class="wk-day" data-date="{d}"><div class="wk-d"><small>{dd.strftime("%a")}</small>{dd.strftime("%-d")}</div><div class="wk-items">{"".join(lines)}</div></div>')
         span = f'{monday.strftime("%b %-d")} – {friday.strftime("%b %-d") if friday.month != monday.month else friday.strftime("%-d")}'
         wk_html.append(f'<details class="wk sch-week" data-week="{monday.isoformat()}" data-end="{date.fromordinal(monday.toordinal() + 6).isoformat()}">'
-                       f'<summary><span class="wk-when"><b>{span}</b><span>{f"{len(due)} due" if due else "Classes only"}</span></span><span class="wk-tags">{chips_}</span><span class="wk-chev" aria-hidden="true"></span></summary>'
+                       f'<summary><span class="wk-when"><b>{span}</b><span>{f"{len(due)} due" if due else "No class" if all(it["label"].startswith("No class") for it in its) else "Classes only"}</span></span><span class="wk-tags">{chips_}</span><span class="wk-chev" aria-hidden="true"></span></summary>'
                        f'<div class="wk-body">{"".join(rows)}</div></details>')
     kinds = {it["kind"] for it in items} | {"all"}
     chips = "".join(f'<button class="sch-chip{" on" if k == "all" else ""}" data-filter="{k}">{lbl}</button>'
