@@ -65,6 +65,9 @@ def recall_quiz(slides):
 
 
 def extract(slides):
+    from sem import PRIVATE
+    if PRIVATE:  # this semester's slides stay private, so a quiz written on a slide is never copied onto the site
+        return []
     return quick_checks(slides) + recall_quiz(slides)
 
 

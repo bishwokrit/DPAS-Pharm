@@ -1,0 +1,2642 @@
+[
+ {
+  "topic": "Antidepressants",
+  "objectives": [
+   "P4.1",
+   "G2"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Which antidepressant blocks one transporter and leaves the others alone?",
+  "correct": "Escitalopram",
+  "distractors": [
+   {
+    "text": "Venlafaxine",
+    "why": "It blocks two transporters."
+   },
+   {
+    "text": "Imipramine",
+    "why": "It blocks two transporters and several receptors."
+   },
+   {
+    "text": "Phenelzine",
+    "why": "It blocks an enzyme."
+   },
+   {
+    "text": "Mirtazapine",
+    "why": "It blocks receptors."
+   }
+  ],
+  "why_correct": "SSRIs block the serotonin transporter.",
+  "takeaway": "SSRI: one transporter.",
+  "discriminator": "SNRI: two. Tricyclic: two plus receptors.",
+  "src": "S5; S7",
+  "id": "P4-002",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Escitalopram",
+    "why": "SSRIs block the serotonin transporter.",
+    "correct": true
+   },
+   "B": {
+    "text": "Mirtazapine",
+    "why": "It blocks receptors.",
+    "correct": false
+   },
+   "C": {
+    "text": "Venlafaxine",
+    "why": "It blocks two transporters.",
+    "correct": false
+   },
+   "D": {
+    "text": "Imipramine",
+    "why": "It blocks two transporters and several receptors.",
+    "correct": false
+   },
+   "E": {
+    "text": "Phenelzine",
+    "why": "It blocks an enzyme.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#targets-the-first-visit",
+   "label": "Study this: L04 · Part 1 →"
+  }
+ },
+ {
+  "topic": "Antidepressant safety",
+  "objectives": [
+   "P4.2",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A patient stopped fluoxetine 10 days ago and is ready to start phenelzine. What should you do?",
+  "correct": "Wait several more weeks",
+  "distractors": [
+   {
+    "text": "Start phenelzine today",
+    "why": "Fluoxetine is still present."
+   },
+   {
+    "text": "Start phenelzine at half dose",
+    "why": "The risk remains."
+   },
+   {
+    "text": "Restart fluoxetine with it",
+    "why": "This is the dangerous combination."
+   },
+   {
+    "text": "Start it with a low-salt diet",
+    "why": "Salt is not the problem."
+   }
+  ],
+  "why_correct": "Fluoxetine and its metabolite clear slowly. Wait 4–5 weeks before an MAO inhibitor.",
+  "takeaway": "Fluoxetine out for 4–5 weeks.",
+  "discriminator": "Other serotonergic antidepressants: 2 weeks.",
+  "src": "S14; p. 577",
+  "id": "P4-010",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Start phenelzine at half dose",
+    "why": "The risk remains.",
+    "correct": false
+   },
+   "B": {
+    "text": "Start phenelzine today",
+    "why": "Fluoxetine is still present.",
+    "correct": false
+   },
+   "C": {
+    "text": "Start it with a low-salt diet",
+    "why": "Salt is not the problem.",
+    "correct": false
+   },
+   "D": {
+    "text": "Restart fluoxetine with it",
+    "why": "This is the dangerous combination.",
+    "correct": false
+   },
+   "E": {
+    "text": "Wait several more weeks",
+    "why": "Fluoxetine and its metabolite clear slowly. Wait 4–5 weeks before an MAO inhibitor.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#tricyclics-mao-inhibitors",
+   "label": "Study this: L04 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Bipolar disorder",
+  "objectives": [
+   "P4.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 30-year-old is admitted with severe mania and psychosis. Which plan fits best?",
+  "correct": "A mood stabilizer plus an antipsychotic",
+  "distractors": [
+   {
+    "text": "An SSRI plus a benzodiazepine at bedtime",
+    "why": "An antidepressant can worsen mania."
+   },
+   {
+    "text": "Lamotrigine started at a high dose",
+    "why": "It does not treat acute mania and needs slow titration."
+   },
+   {
+    "text": "A stimulant plus a mood stabilizer",
+    "why": "A stimulant can worsen mania."
+   },
+   {
+    "text": "Bupropion alone for two weeks",
+    "why": "An antidepressant alone is avoided."
+   }
+  ],
+  "why_correct": "Acute mania: lithium, valproate or a second-generation antipsychotic, in combination when severe.",
+  "takeaway": "Severe mania: combine.",
+  "discriminator": "Lamotrigine is for the depressive side.",
+  "src": "S27; S31",
+  "id": "P4-014",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Bupropion alone for two weeks",
+    "why": "An antidepressant alone is avoided.",
+    "correct": false
+   },
+   "B": {
+    "text": "Lamotrigine started at a high dose",
+    "why": "It does not treat acute mania and needs slow titration.",
+    "correct": false
+   },
+   "C": {
+    "text": "A stimulant plus a mood stabilizer",
+    "why": "A stimulant can worsen mania.",
+    "correct": false
+   },
+   "D": {
+    "text": "An SSRI plus a benzodiazepine at bedtime",
+    "why": "An antidepressant can worsen mania.",
+    "correct": false
+   },
+   "E": {
+    "text": "A mood stabilizer plus an antipsychotic",
+    "why": "Acute mania: lithium, valproate or a second-generation antipsychotic, in combination when severe.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Antidepressants",
+  "objectives": [
+   "P4.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 41-year-old stopped sertraline because of sexual side effects. He has no seizures or eating disorder and still smokes. Which drug fits best?",
+  "correct": "Bupropion",
+  "distractors": [
+   {
+    "text": "Paroxetine",
+    "why": "Another SSRI with the same problem."
+   },
+   {
+    "text": "Venlafaxine",
+    "why": "It also causes sexual dysfunction."
+   },
+   {
+    "text": "Clomipramine",
+    "why": "It is strongly serotonergic."
+   },
+   {
+    "text": "Phenelzine",
+    "why": "It causes sexual dysfunction and needs a diet."
+   }
+  ],
+  "why_correct": "Bupropion has a lower sexual adverse-effect burden and also treats tobacco dependence.",
+  "takeaway": "Sexual effects plus smoking: bupropion.",
+  "discriminator": "Check seizures and eating disorders first.",
+  "src": "S15; S16",
+  "id": "P4-003",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Bupropion",
+    "why": "Bupropion has a lower sexual adverse-effect burden and also treats tobacco dependence.",
+    "correct": true
+   },
+   "B": {
+    "text": "Clomipramine",
+    "why": "It is strongly serotonergic.",
+    "correct": false
+   },
+   "C": {
+    "text": "Paroxetine",
+    "why": "Another SSRI with the same problem.",
+    "correct": false
+   },
+   "D": {
+    "text": "Phenelzine",
+    "why": "It causes sexual dysfunction and needs a diet.",
+    "correct": false
+   },
+   "E": {
+    "text": "Venlafaxine",
+    "why": "It also causes sexual dysfunction.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#bupropion-mirtazapine-serotonin-modulators",
+   "label": "Study this: L04 · Part 4 →"
+  }
+ },
+ {
+  "topic": "ADHD drugs",
+  "objectives": [
+   "P4.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man with asthma takes theophylline. Which ADHD drug is contraindicated with it?",
+  "correct": "Viloxazine",
+  "distractors": [
+   {
+    "text": "Guanfacine",
+    "why": "It has no such conflict listed."
+   },
+   {
+    "text": "Clonidine",
+    "why": "It has no such conflict listed."
+   },
+   {
+    "text": "Atomoxetine",
+    "why": "Its conflict is with 2D6 inhibitors."
+   },
+   {
+    "text": "Methylphenidate",
+    "why": "Its conflict is with MAO inhibitors."
+   }
+  ],
+  "why_correct": "Viloxazine is contraindicated with sensitive or narrow-therapeutic-index 1A2 substrates. Theophylline is one.",
+  "takeaway": "Viloxazine: no 1A2 narrow drugs.",
+  "discriminator": "Atomoxetine 2D6; viloxazine 1A2.",
+  "src": "S57; p. 576",
+  "id": "P4-035",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Guanfacine",
+    "why": "It has no such conflict listed.",
+    "correct": false
+   },
+   "B": {
+    "text": "Clonidine",
+    "why": "It has no such conflict listed.",
+    "correct": false
+   },
+   "C": {
+    "text": "Methylphenidate",
+    "why": "Its conflict is with MAO inhibitors.",
+    "correct": false
+   },
+   "D": {
+    "text": "Atomoxetine",
+    "why": "Its conflict is with 2D6 inhibitors.",
+    "correct": false
+   },
+   "E": {
+    "text": "Viloxazine",
+    "why": "Viloxazine is contraindicated with sensitive or narrow-therapeutic-index 1A2 substrates. Theophylline is one.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#adhd-nonstimulants",
+   "label": "Study this: L04 · Part 11 →"
+  }
+ },
+ {
+  "topic": "Antidepressants",
+  "objectives": [
+   "P4.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 68-year-old on imipramine gets dizzy every time she stands. Which receptor block explains this?",
+  "correct": "Alpha-1",
+  "distractors": [
+   {
+    "text": "Muscarinic",
+    "why": "This dries the mouth and slows the bowel."
+   },
+   {
+    "text": "Histamine",
+    "why": "This causes sedation."
+   },
+   {
+    "text": "Alpha-2",
+    "why": "This is how mirtazapine works."
+   },
+   {
+    "text": "Dopamine",
+    "why": "This is how antipsychotics work."
+   }
+  ],
+  "why_correct": "Tricyclics block alpha-1 receptors, which causes orthostasis.",
+  "takeaway": "Dizzy on standing: alpha-1 block.",
+  "discriminator": "Dry: muscarinic. Sleepy: histamine. Dizzy: alpha-1.",
+  "src": "S11; S12",
+  "id": "P4-005",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Histamine",
+    "why": "This causes sedation.",
+    "correct": false
+   },
+   "B": {
+    "text": "Alpha-1",
+    "why": "Tricyclics block alpha-1 receptors, which causes orthostasis.",
+    "correct": true
+   },
+   "C": {
+    "text": "Alpha-2",
+    "why": "This is how mirtazapine works.",
+    "correct": false
+   },
+   "D": {
+    "text": "Dopamine",
+    "why": "This is how antipsychotics work.",
+    "correct": false
+   },
+   "E": {
+    "text": "Muscarinic",
+    "why": "This dries the mouth and slows the bowel.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#tricyclics-mao-inhibitors",
+   "label": "Study this: L04 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Bipolar disorder",
+  "objectives": [
+   "P4.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman with bipolar I disorder has rare mania but long depressions. Which maintenance drug is aimed at the depressive side?",
+  "correct": "Lamotrigine",
+  "distractors": [
+   {
+    "text": "Lithium",
+    "why": "It covers mania best; its role in depression varies."
+   },
+   {
+    "text": "Carbamazepine",
+    "why": "It is used for selected mania."
+   },
+   {
+    "text": "Sertraline alone",
+    "why": "Antidepressant monotherapy is avoided."
+   },
+   {
+    "text": "Clonazepam alone",
+    "why": "It is not a mood stabilizer."
+   }
+  ],
+  "why_correct": "Lamotrigine’s emphasis is bipolar depression and maintenance.",
+  "takeaway": "Bipolar lows: lamotrigine.",
+  "discriminator": "Go slowly because of the rash.",
+  "src": "S27; S31",
+  "id": "P4-015",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Sertraline alone",
+    "why": "Antidepressant monotherapy is avoided.",
+    "correct": false
+   },
+   "B": {
+    "text": "Lamotrigine",
+    "why": "Lamotrigine’s emphasis is bipolar depression and maintenance.",
+    "correct": true
+   },
+   "C": {
+    "text": "Lithium",
+    "why": "It covers mania best; its role in depression varies.",
+    "correct": false
+   },
+   "D": {
+    "text": "Clonazepam alone",
+    "why": "It is not a mood stabilizer.",
+    "correct": false
+   },
+   "E": {
+    "text": "Carbamazepine",
+    "why": "It is used for selected mania.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Clozapine",
+  "objectives": [
+   "P4.2",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A patient on clozapine has not had a bowel movement in six days. Her belly is swollen and she is vomiting. What is this until proven otherwise?",
+  "correct": "Bowel ileus",
+  "distractors": [
+   {
+    "text": "Akathisia",
+    "why": "This is restlessness."
+   },
+   {
+    "text": "Myocarditis",
+    "why": "This causes chest pain and dyspnea."
+   },
+   {
+    "text": "Neutropenia",
+    "why": "This causes infection."
+   },
+   {
+    "text": "Sialorrhea",
+    "why": "This is drooling."
+   }
+  ],
+  "why_correct": "Severe constipation and ileus are serious clozapine effects and need urgent assessment.",
+  "takeaway": "Clozapine and constipation: act early.",
+  "discriminator": "Ask about bowels at every visit.",
+  "src": "S47; S48",
+  "id": "P4-030",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Akathisia",
+    "why": "This is restlessness.",
+    "correct": false
+   },
+   "B": {
+    "text": "Neutropenia",
+    "why": "This causes infection.",
+    "correct": false
+   },
+   "C": {
+    "text": "Myocarditis",
+    "why": "This causes chest pain and dyspnea.",
+    "correct": false
+   },
+   "D": {
+    "text": "Bowel ileus",
+    "why": "Severe constipation and ileus are serious clozapine effects and need urgent assessment.",
+    "correct": true
+   },
+   "E": {
+    "text": "Sialorrhea",
+    "why": "This is drooling.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#clozapine",
+   "label": "Study this: L04 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Antipsychotics",
+  "objectives": [
+   "P4.1",
+   "G2"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Blocking dopamine in which pathway reduces hallucinations and delusions?",
+  "correct": "Mesolimbic",
+  "distractors": [
+   {
+    "text": "Mesocortical",
+    "why": "Blockade may worsen negative symptoms."
+   },
+   {
+    "text": "Nigrostriatal",
+    "why": "Blockade causes movement disorders."
+   },
+   {
+    "text": "Tuberoinfundibular",
+    "why": "Blockade raises prolactin."
+   },
+   {
+    "text": "Corticospinal",
+    "why": "It is not a dopamine pathway."
+   }
+  ],
+  "why_correct": "Type 2 blockade in the mesolimbic pathway reduces positive symptoms.",
+  "takeaway": "Limbic = benefit.",
+  "discriminator": "The other pathways bring the side effects.",
+  "src": "S33",
+  "id": "P4-020",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Mesolimbic",
+    "why": "Type 2 blockade in the mesolimbic pathway reduces positive symptoms.",
+    "correct": true
+   },
+   "B": {
+    "text": "Nigrostriatal",
+    "why": "Blockade causes movement disorders.",
+    "correct": false
+   },
+   "C": {
+    "text": "Mesocortical",
+    "why": "Blockade may worsen negative symptoms.",
+    "correct": false
+   },
+   "D": {
+    "text": "Corticospinal",
+    "why": "It is not a dopamine pathway.",
+    "correct": false
+   },
+   "E": {
+    "text": "Tuberoinfundibular",
+    "why": "Blockade raises prolactin.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#antipsychotics",
+   "label": "Study this: L04 · Part 7 →"
+  }
+ },
+ {
+  "topic": "Bipolar disorder",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man on lithium has a seizure and is hard to wake. His level is 4.1 mEq/L and his kidneys are failing. Which treatment removes the drug?",
+  "correct": "Hemodialysis",
+  "distractors": [
+   {
+    "text": "Sodium bicarbonate",
+    "why": "It is for tricyclic overdose."
+   },
+   {
+    "text": "Flumazenil",
+    "why": "It is for benzodiazepines."
+   },
+   {
+    "text": "A VMAT2 inhibitor",
+    "why": "It is for tardive dyskinesia."
+   },
+   {
+    "text": "A thiazide diuretic",
+    "why": "It raises the level."
+   }
+  ],
+  "why_correct": "Lithium is a small ion that dialyzes easily. Severe toxicity may require hemodialysis.",
+  "takeaway": "Severe lithium toxicity: dialyze.",
+  "discriminator": "Seizure or coma means late toxicity.",
+  "src": "S28; S30; p. 554",
+  "id": "P4-017",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Sodium bicarbonate",
+    "why": "It is for tricyclic overdose.",
+    "correct": false
+   },
+   "B": {
+    "text": "A VMAT2 inhibitor",
+    "why": "It is for tardive dyskinesia.",
+    "correct": false
+   },
+   "C": {
+    "text": "A thiazide diuretic",
+    "why": "It raises the level.",
+    "correct": false
+   },
+   "D": {
+    "text": "Hemodialysis",
+    "why": "Lithium is a small ion that dialyzes easily. Severe toxicity may require hemodialysis.",
+    "correct": true
+   },
+   "E": {
+    "text": "Flumazenil",
+    "why": "It is for benzodiazepines.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Movement & NMS",
+  "objectives": [
+   "P4.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A nurse reports that a patient on a new antipsychotic is “more agitated” and suggests more medicine. He says his legs will not let him sit. What is the risk of raising the dose?",
+  "correct": "It will make akathisia worse",
+  "distractors": [
+   {
+    "text": "It will cause a hypertensive crisis",
+    "why": "That is an MAO inhibitor problem."
+   },
+   {
+    "text": "It will cause lithium toxicity",
+    "why": "He does not take lithium."
+   },
+   {
+    "text": "It will block the next dose",
+    "why": "This is not how it works."
+   },
+   {
+    "text": "It will cure the restlessness",
+    "why": "The drug is the cause."
+   }
+  ],
+  "why_correct": "Akathisia is inner restlessness from dopamine blockade. Lower the dose or add a beta blocker.",
+  "takeaway": "Restless legs on an antipsychotic: less, not more.",
+  "discriminator": "Agitation from psychosis has voices; akathisia has pacing.",
+  "src": "S42",
+  "id": "P4-026",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "It will cure the restlessness",
+    "why": "The drug is the cause.",
+    "correct": false
+   },
+   "B": {
+    "text": "It will cause lithium toxicity",
+    "why": "He does not take lithium.",
+    "correct": false
+   },
+   "C": {
+    "text": "It will make akathisia worse",
+    "why": "Akathisia is inner restlessness from dopamine blockade. Lower the dose or add a beta blocker.",
+    "correct": true
+   },
+   "D": {
+    "text": "It will block the next dose",
+    "why": "This is not how it works.",
+    "correct": false
+   },
+   "E": {
+    "text": "It will cause a hypertensive crisis",
+    "why": "That is an MAO inhibitor problem.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#movement-syndromes-nms",
+   "label": "Study this: L04 · Part 8 →"
+  }
+ },
+ {
+  "topic": "Antidepressant safety",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A patient missed three days of paroxetine and feels dizzy and flu-like. She worries her depression is back. What favors discontinuation over relapse?",
+  "correct": "It began within days of stopping",
+  "distractors": [
+   {
+    "text": "Her mood is deeply low",
+    "why": "That would suggest relapse."
+   },
+   {
+    "text": "It began after two months",
+    "why": "That would suggest relapse."
+   },
+   {
+    "text": "She has lost all interest",
+    "why": "That would suggest relapse."
+   },
+   {
+    "text": "She has new guilty thoughts",
+    "why": "That would suggest relapse."
+   }
+  ],
+  "why_correct": "Discontinuation symptoms start 1 or 2 days after stopping a short half-life drug and feel physical.",
+  "takeaway": "Fast and physical: discontinuation.",
+  "discriminator": "Slow and emotional: relapse.",
+  "src": "S24; p. 574",
+  "id": "P4-013",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "She has new guilty thoughts",
+    "why": "That would suggest relapse.",
+    "correct": false
+   },
+   "B": {
+    "text": "It began within days of stopping",
+    "why": "Discontinuation symptoms start 1 or 2 days after stopping a short half-life drug and feel physical.",
+    "correct": true
+   },
+   "C": {
+    "text": "Her mood is deeply low",
+    "why": "That would suggest relapse.",
+    "correct": false
+   },
+   "D": {
+    "text": "She has lost all interest",
+    "why": "That would suggest relapse.",
+    "correct": false
+   },
+   "E": {
+    "text": "It began after two months",
+    "why": "That would suggest relapse.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#serotonin-syndrome-discontinuation-mood-switching",
+   "label": "Study this: L04 · Part 5 →"
+  }
+ },
+ {
+  "topic": "Antipsychotics",
+  "objectives": [
+   "P4.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 25-year-old gained 18 pounds in three months on a new antipsychotic, and his glucose is up. Which drug is most likely?",
+  "correct": "Olanzapine",
+  "distractors": [
+   {
+    "text": "Haloperidol",
+    "why": "Movement effects are its main problem."
+   },
+   {
+    "text": "Ziprasidone",
+    "why": "It causes the least weight gain."
+   },
+   {
+    "text": "Aripiprazole",
+    "why": "It usually causes small increases."
+   },
+   {
+    "text": "Fluphenazine",
+    "why": "Movement effects are its main problem."
+   }
+  ],
+  "why_correct": "Olanzapine and clozapine cause the largest increases in weight, glucose and lipids.",
+  "takeaway": "Olanzapine: weight and sugar.",
+  "discriminator": "Weigh at every visit.",
+  "src": "S38; p. 546",
+  "id": "P4-021",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Aripiprazole",
+    "why": "It usually causes small increases.",
+    "correct": false
+   },
+   "B": {
+    "text": "Fluphenazine",
+    "why": "Movement effects are its main problem.",
+    "correct": false
+   },
+   "C": {
+    "text": "Haloperidol",
+    "why": "Movement effects are its main problem.",
+    "correct": false
+   },
+   "D": {
+    "text": "Ziprasidone",
+    "why": "It causes the least weight gain.",
+    "correct": false
+   },
+   "E": {
+    "text": "Olanzapine",
+    "why": "Olanzapine and clozapine cause the largest increases in weight, glucose and lipids.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#antipsychotics",
+   "label": "Study this: L04 · Part 7 →"
+  }
+ },
+ {
+  "topic": "Antidepressants",
+  "objectives": [
+   "P4.1",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man has had four weeks of an SSRI at a therapeutic dose with little benefit and no side effects. What is a reasonable next step?",
+  "correct": "Raise the dose and keep going",
+  "distractors": [
+   {
+    "text": "Stop treatment for good",
+    "why": "A trial lasts 8–12 weeks."
+   },
+   {
+    "text": "Add an MAO inhibitor",
+    "why": "This is contraindicated."
+   },
+   {
+    "text": "Add a second SSRI",
+    "why": "This doubles the serotonergic risk."
+   },
+   {
+    "text": "Take it every other day",
+    "why": "This lowers the exposure."
+   }
+  ],
+  "why_correct": "Patients with little benefit after 4 weeks may benefit from a higher dose. A full trial is 8–12 weeks.",
+  "takeaway": "Four weeks, little change: go up.",
+  "discriminator": "Do not judge a drug at one week.",
+  "src": "p. 571; p. 573",
+  "id": "P4-004",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Stop treatment for good",
+    "why": "A trial lasts 8–12 weeks.",
+    "correct": false
+   },
+   "B": {
+    "text": "Add a second SSRI",
+    "why": "This doubles the serotonergic risk.",
+    "correct": false
+   },
+   "C": {
+    "text": "Raise the dose and keep going",
+    "why": "Patients with little benefit after 4 weeks may benefit from a higher dose. A full trial is 8–12 weeks.",
+    "correct": true
+   },
+   "D": {
+    "text": "Take it every other day",
+    "why": "This lowers the exposure.",
+    "correct": false
+   },
+   "E": {
+    "text": "Add an MAO inhibitor",
+    "why": "This is contraindicated.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#targets-the-first-visit",
+   "label": "Study this: L04 · Part 1 →"
+  }
+ },
+ {
+  "topic": "Bipolar disorder",
+  "objectives": [
+   "P4.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man on lithium starts lisinopril for blood pressure. What should happen next?",
+  "correct": "Check his lithium level soon",
+  "distractors": [
+   {
+    "text": "Double his lithium dose",
+    "why": "The level is about to rise."
+   },
+   {
+    "text": "Cut his salt intake sharply",
+    "why": "Sodium depletion raises lithium."
+   },
+   {
+    "text": "Stop checking his kidneys",
+    "why": "Kidney checks matter more now."
+   },
+   {
+    "text": "Add ibuprofen for headaches",
+    "why": "An NSAID raises lithium further."
+   }
+  ],
+  "why_correct": "ACE inhibitors raise lithium exposure. Recheck the level and watch for tremor and vomiting.",
+  "takeaway": "New ACE inhibitor on lithium: recheck.",
+  "discriminator": "Thiazide, NSAID, ACE inhibitor, ARB.",
+  "src": "S28; S30",
+  "id": "P4-016",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Check his lithium level soon",
+    "why": "ACE inhibitors raise lithium exposure. Recheck the level and watch for tremor and vomiting.",
+    "correct": true
+   },
+   "B": {
+    "text": "Stop checking his kidneys",
+    "why": "Kidney checks matter more now.",
+    "correct": false
+   },
+   "C": {
+    "text": "Add ibuprofen for headaches",
+    "why": "An NSAID raises lithium further.",
+    "correct": false
+   },
+   "D": {
+    "text": "Cut his salt intake sharply",
+    "why": "Sodium depletion raises lithium.",
+    "correct": false
+   },
+   "E": {
+    "text": "Double his lithium dose",
+    "why": "The level is about to rise.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Antipsychotics",
+  "objectives": [
+   "P4.1",
+   "G1"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Which statement about brexpiprazole is correct?",
+  "correct": "It is a partial agonist at dopamine receptors",
+  "distractors": [
+   {
+    "text": "It is a full agonist at dopamine receptors",
+    "why": "A full agonist would worsen psychosis."
+   },
+   {
+    "text": "It is a dopamine transporter blocker",
+    "why": "That is a stimulant."
+   },
+   {
+    "text": "It is a pure serotonin reuptake blocker",
+    "why": "That is an SSRI."
+   },
+   {
+    "text": "It is a first-generation dopamine blocker",
+    "why": "It is not in that group."
+   }
+  ],
+  "why_correct": "Aripiprazole, brexpiprazole and cariprazine are dopamine partial agonists.",
+  "takeaway": "Three partial agonists: aripiprazole, brexpiprazole, cariprazine.",
+  "discriminator": "Name the mechanism; do not say “stabilizer.”",
+  "src": "S39; S40",
+  "id": "P4-024",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "It is a full agonist at dopamine receptors",
+    "why": "A full agonist would worsen psychosis.",
+    "correct": false
+   },
+   "B": {
+    "text": "It is a pure serotonin reuptake blocker",
+    "why": "That is an SSRI.",
+    "correct": false
+   },
+   "C": {
+    "text": "It is a partial agonist at dopamine receptors",
+    "why": "Aripiprazole, brexpiprazole and cariprazine are dopamine partial agonists.",
+    "correct": true
+   },
+   "D": {
+    "text": "It is a dopamine transporter blocker",
+    "why": "That is a stimulant.",
+    "correct": false
+   },
+   "E": {
+    "text": "It is a first-generation dopamine blocker",
+    "why": "It is not in that group.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#antipsychotics",
+   "label": "Study this: L04 · Part 7 →"
+  }
+ },
+ {
+  "topic": "Antidepressant safety",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Which drug group is used for agitation and muscle activity in serotonin syndrome?",
+  "correct": "Benzodiazepines",
+  "distractors": [
+   {
+    "text": "Antipyretics",
+    "why": "They do not correct muscle-generated heat."
+   },
+   {
+    "text": "Antipsychotics",
+    "why": "They can cause a similar syndrome."
+   },
+   {
+    "text": "Stimulants",
+    "why": "They add activation."
+   },
+   {
+    "text": "Triptans",
+    "why": "They are not a treatment here."
+   }
+  ],
+  "why_correct": "Benzodiazepines calm the patient and the muscles. Less muscle work means less heat.",
+  "takeaway": "Serotonin syndrome: stop, cool, benzodiazepine.",
+  "discriminator": "A serotonin antagonist is for selected cases.",
+  "src": "S23",
+  "id": "P4-012",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Triptans",
+    "why": "They are not a treatment here.",
+    "correct": false
+   },
+   "B": {
+    "text": "Antipyretics",
+    "why": "They do not correct muscle-generated heat.",
+    "correct": false
+   },
+   "C": {
+    "text": "Antipsychotics",
+    "why": "They can cause a similar syndrome.",
+    "correct": false
+   },
+   "D": {
+    "text": "Benzodiazepines",
+    "why": "Benzodiazepines calm the patient and the muscles. Less muscle work means less heat.",
+    "correct": true
+   },
+   "E": {
+    "text": "Stimulants",
+    "why": "They add activation.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#serotonin-syndrome-discontinuation-mood-switching",
+   "label": "Study this: L04 · Part 5 →"
+  }
+ },
+ {
+  "topic": "ADHD drugs",
+  "objectives": [
+   "P4.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A child on extended-release guanfacine is sleepy in class with a pulse of 52. What explains both?",
+  "correct": "Less central sympathetic signaling",
+  "distractors": [
+   {
+    "text": "More dopamine release",
+    "why": "This would wake him up."
+   },
+   {
+    "text": "Muscarinic receptor block",
+    "why": "This would raise the pulse."
+   },
+   {
+    "text": "Monoamine oxidase inhibition",
+    "why": "Guanfacine does not do this."
+   },
+   {
+    "text": "Histamine receptor activation",
+    "why": "Guanfacine does not do this."
+   }
+  ],
+  "why_correct": "Alpha-2 agonists reduce central sympathetic signaling: sedation, low pressure and a slow pulse.",
+  "takeaway": "Alpha-2 agonist: calm, slow, low.",
+  "discriminator": "Stimulants do the opposite.",
+  "src": "S58; S59",
+  "id": "P4-036",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "More dopamine release",
+    "why": "This would wake him up.",
+    "correct": false
+   },
+   "B": {
+    "text": "Less central sympathetic signaling",
+    "why": "Alpha-2 agonists reduce central sympathetic signaling: sedation, low pressure and a slow pulse.",
+    "correct": true
+   },
+   "C": {
+    "text": "Histamine receptor activation",
+    "why": "Guanfacine does not do this.",
+    "correct": false
+   },
+   "D": {
+    "text": "Monoamine oxidase inhibition",
+    "why": "Guanfacine does not do this.",
+    "correct": false
+   },
+   "E": {
+    "text": "Muscarinic receptor block",
+    "why": "This would raise the pulse.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#adhd-nonstimulants",
+   "label": "Study this: L04 · Part 11 →"
+  }
+ },
+ {
+  "topic": "Movement & NMS",
+  "objectives": [
+   "P4.2",
+   "G2"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Which treatment acts by reducing dopamine release from nerve endings?",
+  "correct": "A VMAT2 inhibitor",
+  "distractors": [
+   {
+    "text": "A beta blocker",
+    "why": "It is used for akathisia."
+   },
+   {
+    "text": "An antimuscarinic",
+    "why": "It blocks acetylcholine."
+   },
+   {
+    "text": "A dopamine agonist",
+    "why": "It activates the receptor."
+   },
+   {
+    "text": "An antihistamine",
+    "why": "It is used for dystonia."
+   }
+  ],
+  "why_correct": "Valbenazine and deutetrabenazine inhibit the vesicular transporter, so less dopamine is released.",
+  "takeaway": "VMAT2 inhibitor: tardive dyskinesia.",
+  "discriminator": "Late movements need a different drug.",
+  "src": "S42; p. 548",
+  "id": "P4-029",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "An antimuscarinic",
+    "why": "It blocks acetylcholine.",
+    "correct": false
+   },
+   "B": {
+    "text": "A VMAT2 inhibitor",
+    "why": "Valbenazine and deutetrabenazine inhibit the vesicular transporter, so less dopamine is released.",
+    "correct": true
+   },
+   "C": {
+    "text": "A beta blocker",
+    "why": "It is used for akathisia.",
+    "correct": false
+   },
+   "D": {
+    "text": "A dopamine agonist",
+    "why": "It activates the receptor.",
+    "correct": false
+   },
+   "E": {
+    "text": "An antihistamine",
+    "why": "It is used for dystonia.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#movement-syndromes-nms",
+   "label": "Study this: L04 · Part 8 →"
+  }
+ },
+ {
+  "topic": "Monitoring",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A patient on valproate has new bruises and upper abdominal pain. Which pair of problems must be checked?",
+  "correct": "Low platelets and pancreatitis",
+  "distractors": [
+   {
+    "text": "Low thyroid and high calcium",
+    "why": "These are lithium effects."
+   },
+   {
+    "text": "Low neutrophils and ileus",
+    "why": "These are clozapine effects."
+   },
+   {
+    "text": "High prolactin and dystonia",
+    "why": "These are dopamine-blocker effects."
+   },
+   {
+    "text": "High pressure and tyramine",
+    "why": "This is an MAO inhibitor problem."
+   }
+  ],
+  "why_correct": "Valproate carries platelet, pancreatic and liver risks.",
+  "takeaway": "Valproate: liver, pancreas, platelets.",
+  "discriminator": "Bruise plus belly pain: stop and test.",
+  "src": "S31",
+  "id": "P4-038",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Low platelets and pancreatitis",
+    "why": "Valproate carries platelet, pancreatic and liver risks.",
+    "correct": true
+   },
+   "B": {
+    "text": "Low thyroid and high calcium",
+    "why": "These are lithium effects.",
+    "correct": false
+   },
+   "C": {
+    "text": "High pressure and tyramine",
+    "why": "This is an MAO inhibitor problem.",
+    "correct": false
+   },
+   "D": {
+    "text": "High prolactin and dystonia",
+    "why": "These are dopamine-blocker effects.",
+    "correct": false
+   },
+   "E": {
+    "text": "Low neutrophils and ileus",
+    "why": "These are clozapine effects.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Movement & NMS",
+  "objectives": [
+   "P4.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man on haloperidol for three weeks has a shuffling walk, a resting tremor and stiff arms. He is alert and has no fever. What is this?",
+  "correct": "Drug-induced parkinsonism",
+  "distractors": [
+   {
+    "text": "Neuroleptic malignant syndrome",
+    "why": "He has no fever or confusion."
+   },
+   {
+    "text": "Tardive dyskinesia",
+    "why": "It takes months to years."
+   },
+   {
+    "text": "Acute dystonia",
+    "why": "It is a sustained contraction within days."
+   },
+   {
+    "text": "Serotonin syndrome",
+    "why": "It has clonus and fever."
+   }
+  ],
+  "why_correct": "Bradykinesia, rigidity and tremor within days to weeks is parkinsonism.",
+  "takeaway": "Slow, stiff, shaky: parkinsonism.",
+  "discriminator": "Fever and confusion would mean NMS.",
+  "src": "S42",
+  "id": "P4-025",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Drug-induced parkinsonism",
+    "why": "Bradykinesia, rigidity and tremor within days to weeks is parkinsonism.",
+    "correct": true
+   },
+   "B": {
+    "text": "Tardive dyskinesia",
+    "why": "It takes months to years.",
+    "correct": false
+   },
+   "C": {
+    "text": "Acute dystonia",
+    "why": "It is a sustained contraction within days.",
+    "correct": false
+   },
+   "D": {
+    "text": "Neuroleptic malignant syndrome",
+    "why": "He has no fever or confusion.",
+    "correct": false
+   },
+   "E": {
+    "text": "Serotonin syndrome",
+    "why": "It has clonus and fever.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#movement-syndromes-nms",
+   "label": "Study this: L04 · Part 8 →"
+  }
+ },
+ {
+  "topic": "Clozapine",
+  "objectives": [
+   "P4.2",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man with schizophrenia has survived two suicide attempts this year. His voices are controlled on risperidone. Which drug has a specific role here?",
+  "correct": "Clozapine",
+  "distractors": [
+   {
+    "text": "Olanzapine",
+    "why": "It has no such specific role."
+   },
+   {
+    "text": "Lurasidone",
+    "why": "It has no such specific role."
+   },
+   {
+    "text": "Haloperidol",
+    "why": "It has no such specific role."
+   },
+   {
+    "text": "Quetiapine",
+    "why": "It has no such specific role."
+   }
+  ],
+  "why_correct": "Clozapine reduces recurrent suicidal behavior in schizophrenia or schizoaffective disorder.",
+  "takeaway": "Schizophrenia plus suicide attempts: clozapine.",
+  "discriminator": "Its other use is treatment resistance.",
+  "src": "S46",
+  "id": "P4-031",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Quetiapine",
+    "why": "It has no such specific role.",
+    "correct": false
+   },
+   "B": {
+    "text": "Olanzapine",
+    "why": "It has no such specific role.",
+    "correct": false
+   },
+   "C": {
+    "text": "Haloperidol",
+    "why": "It has no such specific role.",
+    "correct": false
+   },
+   "D": {
+    "text": "Lurasidone",
+    "why": "It has no such specific role.",
+    "correct": false
+   },
+   "E": {
+    "text": "Clozapine",
+    "why": "Clozapine reduces recurrent suicidal behavior in schizophrenia or schizoaffective disorder.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#clozapine",
+   "label": "Study this: L04 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Antidepressants",
+  "objectives": [
+   "P4.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman with depression drinks a pint of vodka daily and plans to stop tomorrow. Which antidepressant should she not start?",
+  "correct": "Bupropion",
+  "distractors": [
+   {
+    "text": "Sertraline",
+    "why": "It has no such contraindication."
+   },
+   {
+    "text": "Escitalopram",
+    "why": "It has no such contraindication."
+   },
+   {
+    "text": "Mirtazapine",
+    "why": "It has no such contraindication."
+   },
+   {
+    "text": "Vilazodone",
+    "why": "It has no such contraindication."
+   }
+  ],
+  "why_correct": "Bupropion is contraindicated with abrupt alcohol withdrawal because seizures become more likely.",
+  "takeaway": "Stopping alcohol abruptly: no bupropion.",
+  "discriminator": "Seizure, eating disorder, abrupt withdrawal.",
+  "src": "S16",
+  "id": "P4-001",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Mirtazapine",
+    "why": "It has no such contraindication.",
+    "correct": false
+   },
+   "B": {
+    "text": "Sertraline",
+    "why": "It has no such contraindication.",
+    "correct": false
+   },
+   "C": {
+    "text": "Escitalopram",
+    "why": "It has no such contraindication.",
+    "correct": false
+   },
+   "D": {
+    "text": "Vilazodone",
+    "why": "It has no such contraindication.",
+    "correct": false
+   },
+   "E": {
+    "text": "Bupropion",
+    "why": "Bupropion is contraindicated with abrupt alcohol withdrawal because seizures become more likely.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#bupropion-mirtazapine-serotonin-modulators",
+   "label": "Study this: L04 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Monitoring",
+  "objectives": [
+   "P4.1",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Why is blood pressure checked after venlafaxine is started?",
+  "correct": "It raises norepinephrine signaling",
+  "distractors": [
+   {
+    "text": "It blocks alpha-1 receptors",
+    "why": "That would lower blood pressure."
+   },
+   {
+    "text": "It causes the body to lose salt",
+    "why": "This would lower blood pressure."
+   },
+   {
+    "text": "It slows the heart’s own natural pacemaker",
+    "why": "That is an alpha-2 agonist effect."
+   },
+   {
+    "text": "It blocks dopamine receptors",
+    "why": "That is an antipsychotic."
+   }
+  ],
+  "why_correct": "SNRIs block norepinephrine reuptake, so blood pressure can rise.",
+  "takeaway": "SNRI: check the pressure.",
+  "discriminator": "An SSRI does not add norepinephrine.",
+  "src": "S9; S10",
+  "id": "P4-039",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "It blocks dopamine receptors",
+    "why": "That is an antipsychotic.",
+    "correct": false
+   },
+   "B": {
+    "text": "It blocks alpha-1 receptors",
+    "why": "That would lower blood pressure.",
+    "correct": false
+   },
+   "C": {
+    "text": "It raises norepinephrine signaling",
+    "why": "SNRIs block norepinephrine reuptake, so blood pressure can rise.",
+    "correct": true
+   },
+   "D": {
+    "text": "It causes the body to lose salt",
+    "why": "This would lower blood pressure.",
+    "correct": false
+   },
+   "E": {
+    "text": "It slows the heart’s own natural pacemaker",
+    "why": "That is an alpha-2 agonist effect.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#ssris-snris",
+   "label": "Study this: L04 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Bipolar disorder",
+  "objectives": [
+   "P4.2",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Why does liver disease matter less than kidney disease for lithium?",
+  "correct": "The kidneys clear nearly all of it",
+  "distractors": [
+   {
+    "text": "The liver turns it into a toxin",
+    "why": "Lithium is not metabolized."
+   },
+   {
+    "text": "The lungs remove most of it",
+    "why": "It is not cleared by the lungs."
+   },
+   {
+    "text": "The gut destroys most of it",
+    "why": "It is absorbed well."
+   },
+   {
+    "text": "The bile carries most of it",
+    "why": "It is not cleared in bile."
+   }
+  ],
+  "why_correct": "Lithium is eliminated almost entirely by the kidneys.",
+  "takeaway": "Lithium = kidney.",
+  "discriminator": "Valproate = liver.",
+  "src": "S28",
+  "id": "P4-019",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "The liver turns it into a toxin",
+    "why": "Lithium is not metabolized.",
+    "correct": false
+   },
+   "B": {
+    "text": "The bile carries most of it",
+    "why": "It is not cleared in bile.",
+    "correct": false
+   },
+   "C": {
+    "text": "The gut destroys most of it",
+    "why": "It is absorbed well.",
+    "correct": false
+   },
+   "D": {
+    "text": "The kidneys clear nearly all of it",
+    "why": "Lithium is eliminated almost entirely by the kidneys.",
+    "correct": true
+   },
+   "E": {
+    "text": "The lungs remove most of it",
+    "why": "It is not cleared by the lungs.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "ADHD drugs",
+  "objectives": [
+   "P4.1",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Which two measurements should be plotted at each visit for a child on a stimulant?",
+  "correct": "Height and body weight",
+  "distractors": [
+   {
+    "text": "Calcium and sodium",
+    "why": "These are followed with lithium."
+   },
+   {
+    "text": "Prolactin and waist",
+    "why": "These are followed with antipsychotics."
+   },
+   {
+    "text": "Platelets and lipase",
+    "why": "These relate to valproate."
+   },
+   {
+    "text": "Neutrophils and troponin",
+    "why": "These relate to clozapine."
+   }
+  ],
+  "why_correct": "Stimulants reduce appetite, so growth must be monitored, along with pulse and blood pressure.",
+  "takeaway": "Stimulant: plot growth.",
+  "discriminator": "Then check pulse, pressure and sleep.",
+  "src": "S51; S53",
+  "id": "P4-037",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Height and body weight",
+    "why": "Stimulants reduce appetite, so growth must be monitored, along with pulse and blood pressure.",
+    "correct": true
+   },
+   "B": {
+    "text": "Prolactin and waist",
+    "why": "These are followed with antipsychotics.",
+    "correct": false
+   },
+   "C": {
+    "text": "Calcium and sodium",
+    "why": "These are followed with lithium.",
+    "correct": false
+   },
+   "D": {
+    "text": "Neutrophils and troponin",
+    "why": "These relate to clozapine.",
+    "correct": false
+   },
+   "E": {
+    "text": "Platelets and lipase",
+    "why": "These relate to valproate.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#adhd-stimulants",
+   "label": "Study this: L04 · Part 10 →"
+  }
+ },
+ {
+  "topic": "Antidepressant safety",
+  "objectives": [
+   "P4.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man on sertraline takes a leftover MAO inhibitor. He becomes agitated and sweaty, and his legs jerk with brisk reflexes. Which sign is most specific?",
+  "correct": "Clonus at the ankle",
+  "distractors": [
+   {
+    "text": "Sweating",
+    "why": "It appears in several syndromes."
+   },
+   {
+    "text": "Agitation",
+    "why": "It appears in several syndromes."
+   },
+   {
+    "text": "Fast pulse",
+    "why": "It appears in several syndromes."
+   },
+   {
+    "text": "High fever",
+    "why": "It appears in several syndromes."
+   }
+  ],
+  "why_correct": "Clonus and hyperreflexia point to serotonin syndrome.",
+  "takeaway": "Test the ankles for clonus.",
+  "discriminator": "NMS: lead-pipe and slow reflexes.",
+  "src": "S22; S44",
+  "id": "P4-011",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Clonus at the ankle",
+    "why": "Clonus and hyperreflexia point to serotonin syndrome.",
+    "correct": true
+   },
+   "B": {
+    "text": "Fast pulse",
+    "why": "It appears in several syndromes.",
+    "correct": false
+   },
+   "C": {
+    "text": "High fever",
+    "why": "It appears in several syndromes.",
+    "correct": false
+   },
+   "D": {
+    "text": "Sweating",
+    "why": "It appears in several syndromes.",
+    "correct": false
+   },
+   "E": {
+    "text": "Agitation",
+    "why": "It appears in several syndromes.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#serotonin-syndrome-discontinuation-mood-switching",
+   "label": "Study this: L04 · Part 5 →"
+  }
+ },
+ {
+  "topic": "Clozapine",
+  "objectives": [
+   "P4.2",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A heavy smoker stable on clozapine quits smoking. Two weeks later he is very sleepy and has a seizure. Why?",
+  "correct": "His clozapine level has risen",
+  "distractors": [
+   {
+    "text": "His clozapine level has fallen",
+    "why": "That would bring back psychosis."
+   },
+   {
+    "text": "He has nicotine poisoning",
+    "why": "He has stopped nicotine."
+   },
+   {
+    "text": "He has lost his neutrophils",
+    "why": "This does not cause sleepiness."
+   },
+   {
+    "text": "He has tardive dyskinesia",
+    "why": "This is a movement disorder."
+   }
+  ],
+  "why_correct": "Tobacco smoke speeds clozapine’s breakdown. When smoking stops, the level climbs, and sedation and seizures follow.",
+  "takeaway": "Quits smoking: clozapine goes up.",
+  "discriminator": "Ask about smoking at each visit.",
+  "src": "S47; p. 576",
+  "id": "P4-032",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "He has tardive dyskinesia",
+    "why": "This is a movement disorder.",
+    "correct": false
+   },
+   "B": {
+    "text": "He has nicotine poisoning",
+    "why": "He has stopped nicotine.",
+    "correct": false
+   },
+   "C": {
+    "text": "His clozapine level has risen",
+    "why": "Tobacco smoke speeds clozapine’s breakdown. When smoking stops, the level climbs, and sedation and seizures follow.",
+    "correct": true
+   },
+   "D": {
+    "text": "He has lost his neutrophils",
+    "why": "This does not cause sleepiness.",
+    "correct": false
+   },
+   "E": {
+    "text": "His clozapine level has fallen",
+    "why": "That would bring back psychosis.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#clozapine",
+   "label": "Study this: L04 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Movement & NMS",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man with tardive dyskinesia also takes an antimuscarinic for an old tremor. What should happen to the antimuscarinic?",
+  "correct": "It should be stopped soon",
+  "distractors": [
+   {
+    "text": "It should be doubled",
+    "why": "It can worsen the movements."
+   },
+   {
+    "text": "It should be given at night",
+    "why": "Timing does not help."
+   },
+   {
+    "text": "It should be given by injection",
+    "why": "The route does not help."
+   },
+   {
+    "text": "It should be left as it is",
+    "why": "Removing it is a recommended step."
+   }
+  ],
+  "why_correct": "First lower or switch the antipsychotic, then remove central anticholinergic drugs. A VMAT2 inhibitor treats what remains.",
+  "takeaway": "Tardive: take anticholinergics away.",
+  "discriminator": "Dystonia: give one. Tardive: remove it.",
+  "src": "S42; p. 548",
+  "id": "P4-028",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "It should be given at night",
+    "why": "Timing does not help.",
+    "correct": false
+   },
+   "B": {
+    "text": "It should be left as it is",
+    "why": "Removing it is a recommended step.",
+    "correct": false
+   },
+   "C": {
+    "text": "It should be given by injection",
+    "why": "The route does not help.",
+    "correct": false
+   },
+   "D": {
+    "text": "It should be stopped soon",
+    "why": "First lower or switch the antipsychotic, then remove central anticholinergic drugs. A VMAT2 inhibitor treats what remains.",
+    "correct": true
+   },
+   "E": {
+    "text": "It should be doubled",
+    "why": "It can worsen the movements.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#movement-syndromes-nms",
+   "label": "Study this: L04 · Part 8 →"
+  }
+ },
+ {
+  "topic": "Antipsychotics",
+  "objectives": [
+   "P4.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man with schizophrenia improves on tablets but stops taking them after every discharge. Which option addresses this?",
+  "correct": "A long-acting injection",
+  "distractors": [
+   {
+    "text": "A higher tablet dose",
+    "why": "He will still stop it."
+   },
+   {
+    "text": "A second oral drug",
+    "why": "More tablets are harder to take."
+   },
+   {
+    "text": "A stimulant each morning",
+    "why": "It can worsen psychosis."
+   },
+   {
+    "text": "An antidepressant alone",
+    "why": "It does not treat psychosis."
+   }
+  ],
+  "why_correct": "Long-acting injections of selected agents suit patients who cannot or will not take oral medication.",
+  "takeaway": "Misses tablets: injection.",
+  "discriminator": "Risperidone, paliperidone, aripiprazole, haloperidol.",
+  "src": "S37; S39; p. 547",
+  "id": "P4-022",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "A stimulant each morning",
+    "why": "It can worsen psychosis.",
+    "correct": false
+   },
+   "B": {
+    "text": "A higher tablet dose",
+    "why": "He will still stop it.",
+    "correct": false
+   },
+   "C": {
+    "text": "A second oral drug",
+    "why": "More tablets are harder to take.",
+    "correct": false
+   },
+   "D": {
+    "text": "A long-acting injection",
+    "why": "Long-acting injections of selected agents suit patients who cannot or will not take oral medication.",
+    "correct": true
+   },
+   "E": {
+    "text": "An antidepressant alone",
+    "why": "It does not treat psychosis.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#antipsychotics",
+   "label": "Study this: L04 · Part 7 →"
+  }
+ },
+ {
+  "topic": "Antidepressants",
+  "objectives": [
+   "P4.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Why does paroxetine raise the level of a tricyclic taken with it?",
+  "correct": "It inhibits the 2D6 enzyme",
+  "distractors": [
+   {
+    "text": "It induces the 3A4 enzyme",
+    "why": "Induction lowers levels."
+   },
+   {
+    "text": "It blocks kidney secretion",
+    "why": "Tricyclics are cleared by the liver."
+   },
+   {
+    "text": "It increases gut absorption",
+    "why": "This is not the mechanism."
+   },
+   {
+    "text": "It inhibits monoamine oxidase",
+    "why": "That is an MAO inhibitor."
+   }
+  ],
+  "why_correct": "Paroxetine and fluoxetine are potent 2D6 inhibitors. Tricyclics are 2D6 substrates.",
+  "takeaway": "Paroxetine and fluoxetine block 2D6.",
+  "discriminator": "The same enzyme clears atomoxetine.",
+  "src": "p. 576",
+  "id": "P4-008",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "It inhibits monoamine oxidase",
+    "why": "That is an MAO inhibitor.",
+    "correct": false
+   },
+   "B": {
+    "text": "It induces the 3A4 enzyme",
+    "why": "Induction lowers levels.",
+    "correct": false
+   },
+   "C": {
+    "text": "It inhibits the 2D6 enzyme",
+    "why": "Paroxetine and fluoxetine are potent 2D6 inhibitors. Tricyclics are 2D6 substrates.",
+    "correct": true
+   },
+   "D": {
+    "text": "It increases gut absorption",
+    "why": "This is not the mechanism.",
+    "correct": false
+   },
+   "E": {
+    "text": "It blocks kidney secretion",
+    "why": "Tricyclics are cleared by the liver.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#ssris-snris",
+   "label": "Study this: L04 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Clozapine",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Which test must be followed because clozapine can suppress the bone marrow?",
+  "correct": "Absolute neutrophil count",
+  "distractors": [
+   {
+    "text": "Serum creatine kinase",
+    "why": "It is used in NMS."
+   },
+   {
+    "text": "Thyroid function tests",
+    "why": "These are followed with lithium."
+   },
+   {
+    "text": "Serum prolactin level",
+    "why": "It is not the marrow test."
+   },
+   {
+    "text": "Serum ammonia level",
+    "why": "It is not the marrow test."
+   }
+  ],
+  "why_correct": "Severe neutropenia can be fatal, so the absolute neutrophil count is required.",
+  "takeaway": "Clozapine = neutrophil count.",
+  "discriminator": "Fever means test today.",
+  "src": "S47; S48",
+  "id": "P4-033",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Serum prolactin level",
+    "why": "It is not the marrow test.",
+    "correct": false
+   },
+   "B": {
+    "text": "Absolute neutrophil count",
+    "why": "Severe neutropenia can be fatal, so the absolute neutrophil count is required.",
+    "correct": true
+   },
+   "C": {
+    "text": "Serum ammonia level",
+    "why": "It is not the marrow test.",
+    "correct": false
+   },
+   "D": {
+    "text": "Serum creatine kinase",
+    "why": "It is used in NMS.",
+    "correct": false
+   },
+   "E": {
+    "text": "Thyroid function tests",
+    "why": "These are followed with lithium.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#clozapine",
+   "label": "Study this: L04 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Bipolar disorder",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman on lithium has kidney stones and constipation. Which blood test is most likely to be abnormal?",
+  "correct": "Serum calcium",
+  "distractors": [
+   {
+    "text": "Neutrophils",
+    "why": "These are followed with clozapine."
+   },
+   {
+    "text": "Prolactin",
+    "why": "It is raised by dopamine blockers."
+   },
+   {
+    "text": "Platelets",
+    "why": "These are followed with valproate."
+   },
+   {
+    "text": "Creatine kinase",
+    "why": "It is raised in NMS."
+   }
+  ],
+  "why_correct": "Lithium can cause hyperparathyroidism, which raises calcium.",
+  "takeaway": "Lithium: check calcium.",
+  "discriminator": "Thyroid low, calcium high.",
+  "src": "S28; S30",
+  "id": "P4-018",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Neutrophils",
+    "why": "These are followed with clozapine.",
+    "correct": false
+   },
+   "B": {
+    "text": "Creatine kinase",
+    "why": "It is raised in NMS.",
+    "correct": false
+   },
+   "C": {
+    "text": "Serum calcium",
+    "why": "Lithium can cause hyperparathyroidism, which raises calcium.",
+    "correct": true
+   },
+   "D": {
+    "text": "Prolactin",
+    "why": "It is raised by dopamine blockers.",
+    "correct": false
+   },
+   "E": {
+    "text": "Platelets",
+    "why": "These are followed with valproate.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Antidepressants",
+  "objectives": [
+   "P4.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A patient takes 50 mg of trazodone for sleep and asks why her depression is no better. What is the best explanation?",
+  "correct": "The sleep dose is too low for depression",
+  "distractors": [
+   {
+    "text": "Trazodone has no effect on depression",
+    "why": "It is an antidepressant at a higher dose."
+   },
+   {
+    "text": "Trazodone blocks the effect of sunlight",
+    "why": "It has no such effect."
+   },
+   {
+    "text": "The drug works only when taken at noon",
+    "why": "Timing is not the problem."
+   },
+   {
+    "text": "Her depression must be bipolar disorder",
+    "why": "Nothing here suggests that."
+   }
+  ],
+  "why_correct": "Trazodone’s hypnotic use often occurs below antidepressant exposure.",
+  "takeaway": "Trazodone: low dose sleeps, higher dose treats.",
+  "discriminator": "Ask what each drug is meant to treat.",
+  "src": "S20",
+  "id": "P4-007",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Her depression must be bipolar disorder",
+    "why": "Nothing here suggests that.",
+    "correct": false
+   },
+   "B": {
+    "text": "Trazodone has no effect on depression",
+    "why": "It is an antidepressant at a higher dose.",
+    "correct": false
+   },
+   "C": {
+    "text": "The drug works only when taken at noon",
+    "why": "Timing is not the problem.",
+    "correct": false
+   },
+   "D": {
+    "text": "The sleep dose is too low for depression",
+    "why": "Trazodone’s hypnotic use often occurs below antidepressant exposure.",
+    "correct": true
+   },
+   "E": {
+    "text": "Trazodone blocks the effect of sunlight",
+    "why": "It has no such effect.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#bupropion-mirtazapine-serotonin-modulators",
+   "label": "Study this: L04 · Part 4 →"
+  }
+ },
+ {
+  "topic": "ADHD drugs",
+  "objectives": [
+   "P4.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A teenager with ADHD has a brother who sells pills at school. The family wants a drug with no stimulant misuse risk. Which fits?",
+  "correct": "Atomoxetine",
+  "distractors": [
+   {
+    "text": "Methylphenidate",
+    "why": "It is a stimulant."
+   },
+   {
+    "text": "Lisdexamfetamine",
+    "why": "It is a stimulant."
+   },
+   {
+    "text": "Dextroamphetamine",
+    "why": "It is a stimulant."
+   },
+   {
+    "text": "Dexmethylphenidate",
+    "why": "It is a stimulant."
+   }
+  ],
+  "why_correct": "Atomoxetine is a selective norepinephrine reuptake inhibitor, not a stimulant. Its benefit is delayed.",
+  "takeaway": "Diversion risk: nonstimulant.",
+  "discriminator": "Warn about the wait and about mood.",
+  "src": "S54; S55",
+  "id": "P4-034",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Dextroamphetamine",
+    "why": "It is a stimulant.",
+    "correct": false
+   },
+   "B": {
+    "text": "Dexmethylphenidate",
+    "why": "It is a stimulant.",
+    "correct": false
+   },
+   "C": {
+    "text": "Methylphenidate",
+    "why": "It is a stimulant.",
+    "correct": false
+   },
+   "D": {
+    "text": "Atomoxetine",
+    "why": "Atomoxetine is a selective norepinephrine reuptake inhibitor, not a stimulant. Its benefit is delayed.",
+    "correct": true
+   },
+   "E": {
+    "text": "Lisdexamfetamine",
+    "why": "It is a stimulant.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#adhd-nonstimulants",
+   "label": "Study this: L04 · Part 11 →"
+  }
+ },
+ {
+  "topic": "Movement & NMS",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman with Parkinson disease has her dopamine drugs stopped before surgery. Two days later she is rigid, hot and confused. What is the key treatment?",
+  "correct": "Restore her dopamine drugs",
+  "distractors": [
+   {
+    "text": "Give haloperidol for confusion",
+    "why": "It would make this worse."
+   },
+   {
+    "text": "Give an SSRI for her mood",
+    "why": "It is not a treatment here."
+   },
+   {
+    "text": "Give an antipyretic and wait",
+    "why": "She needs urgent care."
+   },
+   {
+    "text": "Give a stimulant for energy",
+    "why": "It is not a treatment here."
+   }
+  ],
+  "why_correct": "NMS can follow withdrawal of dopaminergic therapy. Restore it, cool her and support her.",
+  "takeaway": "Dopamine withdrawn: give it back.",
+  "discriminator": "It is not only an antipsychotic problem.",
+  "src": "S43; S44",
+  "id": "P4-027",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Give haloperidol for confusion",
+    "why": "It would make this worse.",
+    "correct": false
+   },
+   "B": {
+    "text": "Give a stimulant for energy",
+    "why": "It is not a treatment here.",
+    "correct": false
+   },
+   "C": {
+    "text": "Give an antipyretic and wait",
+    "why": "She needs urgent care.",
+    "correct": false
+   },
+   "D": {
+    "text": "Give an SSRI for her mood",
+    "why": "It is not a treatment here.",
+    "correct": false
+   },
+   "E": {
+    "text": "Restore her dopamine drugs",
+    "why": "NMS can follow withdrawal of dopaminergic therapy. Restore it, cool her and support her.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#movement-syndromes-nms",
+   "label": "Study this: L04 · Part 8 →"
+  }
+ },
+ {
+  "topic": "Antidepressants",
+  "objectives": [
+   "P4.1",
+   "G8"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A patient starting tranylcypromine asks what he can have at a party. Which item should he refuse?",
+  "correct": "Aged cheese and tap beer",
+  "distractors": [
+   {
+    "text": "Fresh bread, butter and jam",
+    "why": "These are not high in tyramine."
+   },
+   {
+    "text": "Plain rice and chicken",
+    "why": "These are not high in tyramine."
+   },
+   {
+    "text": "Apple slices and water",
+    "why": "These are not high in tyramine."
+   },
+   {
+    "text": "Fresh salad and juice",
+    "why": "These are not high in tyramine."
+   }
+  ],
+  "why_correct": "Aged cheese, tap beer, soy products and dried sausage are high in tyramine and can cause a hypertensive crisis.",
+  "takeaway": "Aged, cured, fermented: no.",
+  "discriminator": "Decongestants are just as dangerous.",
+  "src": "S14; p. 577",
+  "id": "P4-006",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Apple slices and water",
+    "why": "These are not high in tyramine.",
+    "correct": false
+   },
+   "B": {
+    "text": "Aged cheese and tap beer",
+    "why": "Aged cheese, tap beer, soy products and dried sausage are high in tyramine and can cause a hypertensive crisis.",
+    "correct": true
+   },
+   "C": {
+    "text": "Fresh salad and juice",
+    "why": "These are not high in tyramine.",
+    "correct": false
+   },
+   "D": {
+    "text": "Fresh bread, butter and jam",
+    "why": "These are not high in tyramine.",
+    "correct": false
+   },
+   "E": {
+    "text": "Plain rice and chicken",
+    "why": "These are not high in tyramine.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#tricyclics-mao-inhibitors",
+   "label": "Study this: L04 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Antidepressant safety",
+  "objectives": [
+   "P4.2",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 19-year-old starts escitalopram. Which warning should you give the patient and family?",
+  "correct": "New or worsening suicidal thoughts",
+  "distractors": [
+   {
+    "text": "Permanent loss of kidney function",
+    "why": "That concern belongs to lithium."
+   },
+   {
+    "text": "Sudden drop in white blood cells",
+    "why": "That concern belongs to clozapine."
+   },
+   {
+    "text": "Milk discharge from the breasts",
+    "why": "That comes from dopamine blockade."
+   },
+   {
+    "text": "Lasting tongue and lip movements",
+    "why": "That comes from dopamine blockade."
+   }
+  ],
+  "why_correct": "All antidepressants carry a boxed warning for suicidality under age 25. Arrange early follow-up.",
+  "takeaway": "Under 25: warn and see them early.",
+  "discriminator": "Untreated depression is dangerous too.",
+  "src": "S6; p. 574",
+  "id": "P4-009",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Sudden drop in white blood cells",
+    "why": "That concern belongs to clozapine.",
+    "correct": false
+   },
+   "B": {
+    "text": "Permanent loss of kidney function",
+    "why": "That concern belongs to lithium.",
+    "correct": false
+   },
+   "C": {
+    "text": "New or worsening suicidal thoughts",
+    "why": "All antidepressants carry a boxed warning for suicidality under age 25. Arrange early follow-up.",
+    "correct": true
+   },
+   "D": {
+    "text": "Milk discharge from the breasts",
+    "why": "That comes from dopamine blockade.",
+    "correct": false
+   },
+   "E": {
+    "text": "Lasting tongue and lip movements",
+    "why": "That comes from dopamine blockade.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#targets-the-first-visit",
+   "label": "Study this: L04 · Part 1 →"
+  }
+ },
+ {
+  "topic": "Monitoring",
+  "objectives": [
+   "P4.2",
+   "G8"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Which drug pairs correctly with what must be avoided?",
+  "correct": "Lithium and dehydration",
+  "distractors": [
+   {
+    "text": "Mirtazapine and tyramine",
+    "why": "Tyramine matters for MAO inhibitors."
+   },
+   {
+    "text": "Clozapine and sunlight",
+    "why": "Not a taught concern."
+   },
+   {
+    "text": "Guanfacine and folate",
+    "why": "Not a taught concern."
+   },
+   {
+    "text": "Bupropion and aged cheese",
+    "why": "Cheese matters for MAO inhibitors."
+   }
+  ],
+  "why_correct": "Dehydration and sodium loss reduce lithium clearance and raise the level.",
+  "takeaway": "Lithium: steady salt, steady water.",
+  "discriminator": "Teach sick-day rules.",
+  "src": "S28; S30",
+  "id": "P4-040",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Mirtazapine and tyramine",
+    "why": "Tyramine matters for MAO inhibitors.",
+    "correct": false
+   },
+   "B": {
+    "text": "Clozapine and sunlight",
+    "why": "Not a taught concern.",
+    "correct": false
+   },
+   "C": {
+    "text": "Guanfacine and folate",
+    "why": "Not a taught concern.",
+    "correct": false
+   },
+   "D": {
+    "text": "Bupropion and aged cheese",
+    "why": "Cheese matters for MAO inhibitors.",
+    "correct": false
+   },
+   "E": {
+    "text": "Lithium and dehydration",
+    "why": "Dehydration and sodium loss reduce lithium clearance and raise the level.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Antipsychotics",
+  "objectives": [
+   "P4.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman’s prolactin is high on risperidone and she wants to become pregnant. Which switch is most likely to help?",
+  "correct": "Aripiprazole",
+  "distractors": [
+   {
+    "text": "Haloperidol",
+    "why": "It also raises prolactin."
+   },
+   {
+    "text": "Paliperidone",
+    "why": "It also raises prolactin."
+   },
+   {
+    "text": "Fluphenazine",
+    "why": "It also raises prolactin."
+   },
+   {
+    "text": "Perphenazine",
+    "why": "It also raises prolactin."
+   }
+  ],
+  "why_correct": "Aripiprazole is a partial agonist, so it does not raise prolactin.",
+  "takeaway": "High prolactin: aripiprazole.",
+  "discriminator": "Partial agonist keeps some dopamine signal.",
+  "src": "S40; p. 549",
+  "id": "P4-023",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Paliperidone",
+    "why": "It also raises prolactin.",
+    "correct": false
+   },
+   "B": {
+    "text": "Aripiprazole",
+    "why": "Aripiprazole is a partial agonist, so it does not raise prolactin.",
+    "correct": true
+   },
+   "C": {
+    "text": "Perphenazine",
+    "why": "It also raises prolactin.",
+    "correct": false
+   },
+   "D": {
+    "text": "Fluphenazine",
+    "why": "It also raises prolactin.",
+    "correct": false
+   },
+   "E": {
+    "text": "Haloperidol",
+    "why": "It also raises prolactin.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#antipsychotics",
+   "label": "Study this: L04 · Part 7 →"
+  }
+ }
+]

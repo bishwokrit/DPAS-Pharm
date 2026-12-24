@@ -24,7 +24,7 @@ from sem import WORK, INPUTS, OUTPUTS, SHARED, DOCS  # this semester's folders (
 SRC = ROOT / "site_src"
 STYLE = json.loads((ROOT / "templates" / "deck_style.json").read_text())["themes"]["light"]["section"]
 SITE_NAME = "PA–S Rx"
-from sem import S as SEM, ALL as SEMESTERS, ARCHIVE, TO_SITE_ROOT
+from sem import S as SEM, ALL as SEMESTERS, ARCHIVE, TO_SITE_ROOT, PRIVATE, TAG, UNIT, wording
 COURSE = SEM["course"]
 # Each semester keeps its own saved progress: the current semester's keys get a prefix (e.g. "p2:done:L01"); the
 # first semester keeps the original unprefixed keys so nobody's Pharmacology 1 progress moves. Settings, the AI key,
@@ -92,8 +92,9 @@ def _anat():
 def viz_attrs(fig, lid=None):
     """data-viz picks the figure's interactive version: a physiology scene (work/scenes.py) when there is one, else a
     reusable type named in its "viz" field, or one built for that image."""
-    scene = (_scenes().get(lid) or {}).get(fig["image"])
-    an = (_anat().get(lid) or {}).get(fig["image"])
+    key_ = f"{TAG} {lid}" if TAG else lid  # lecture numbers restart each semester: scenes.py keys read "P2 L01"
+    scene = (_scenes().get(key_) or {}).get(fig["image"])
+    an = (_anat().get(key_) or {}).get(fig["image"])
     if not scene and an and (fig.get("viz") or {}).get("type") == "pathway":  # the pathway drawn on its anatomy
         v = fig["viz"]
         nodes = [{**n, "label": an.get("labels", {}).get(n["id"], n["label"])} for n in v["nodes"]]
@@ -111,6 +112,11 @@ def viz_attrs(fig, lid=None):
         acfg = {k: x for k, x in alt.items() if k != "type"}
         out += f' data-viz-alt="{alt["type"]}" data-viz-alt-cfg=\'{html.escape(json.dumps(acfg, ensure_ascii=False), quote=True)}\''
     return out
+
+
+def when_line(lec):
+    """'Unit 3 · Session 5', or just 'Period 1' when a semester has one lecture per block."""
+    return f"{UNIT} {lec['unit']}" + ("" if UNIT != "Unit" else f" · Session {lec['session']}")
 
 
 def slug(text):
@@ -167,7 +173,7 @@ def nav_html(up, active="", nav_links="", subtitle=""):
 def page(title, body, depth=0, nav_links="", sidekick=False, active="", subtitle=""):
     up = "../" * depth
     return f"""<!doctype html>
-<html lang="en" data-root="{up}" data-sem="{SEM["id"]}" data-sem-name="{html.escape(SEM["name"])}" data-course="{html.escape(COURSE)}" data-sk="{"lecture" if sidekick else "global"}">
+<html lang="en" data-root="{up}" data-sem="{SEM["id"]}" data-sem-name="{html.escape(SEM["name"])}" data-course="{html.escape(COURSE)}" data-unit="{UNIT}" data-sk="{"lecture" if sidekick else "global"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -394,7 +400,7 @@ def guide_page(lec, c, slides, lec_dir, files):
     nav = "".join(f'<a href="#{a}">{t}</a>' for a, t in [("plan", "Plan"), ("summary", "Summary"), ("objectives", "Objectives")] +
                   [(slug(cl["name"]), f"Part {i}") for i, cl in enumerate(c["classes"], 1)] + [("cram", "Cram sheet"), ("selftest", "Self-test"), ("checklist", "Checklist")])
     dl = "".join(f'<a class="btn {"" if i == 0 else "ghost"}" href="{href}">{label}</a>' for i, (label, href) in enumerate(files))
-    body = [f'<header class="hero wrap"><p class="eyebrow">Unit {lec["unit"]} · Session {lec["session"]} · {html.escape(c["lecture"].get("date", ""))}</p>',
+    body = [f'<header class="hero wrap"><p class="eyebrow">{when_line(lec)} · {html.escape(c["lecture"].get("date", ""))}</p>',
             f'<h1>{md(c["lecture"]["title"])}</h1>',
             f'<p class="lede">{len(c["classes"])} parts · every fact cited to its slide or textbook page. About {total} minutes of focused study.</p>',
             f'<div class="btns noprint">{dl}</div></header>']
@@ -404,8 +410,8 @@ def guide_page(lec, c, slides, lec_dir, files):
                 "</div>" + '<div class="misses-box noprint" id="misses" hidden></div>' + ('<p class="small muted" style="margin-top:14px">Textbook not added yet — this guide is built from the slides and study guide only.</p>' if pending else "") +
                 '<div class="callout why" style="margin-top:18px"><div class="label">How to read this guide</div><ul>'
                 '<li><strong>Bold</strong> = emphasized on the lecture slides</li>'
-                '<li><span class="tag tb">TB</span>textbook only · <span class="tag sg">SG</span>course study guide only</li>'
-                '<li><span class="cite">S12</span> = slide 12 · <span class="cite">S12 (notes)</span> = speaker notes · <span class="cite">SG U1-R3</span> = study guide item · <span class="cite">p. 17</span> = Katzung page</li>'
+                '<li><span class="tag tb">TB</span>textbook only '  + ('</li>' if PRIVATE else ' · <span class="tag sg">SG</span>course study guide only</li>') +
+                '<li><span class="cite">S12</span> = slide 12 '  + ('' if PRIVATE else '· <span class="cite">S12 (notes)</span> = speaker notes · <span class="cite">SG U1-R3</span> = study guide item ') + '· <span class="cite">p. 17</span> = Katzung page</li>'
                 '<li>Open <strong>Sidekick</strong> (bottom right) to search, listen, drill flashcards, quiz, or chat about this lecture</li></ul></div></div></section>')
     # summary
     body.append('<section class="section" id="summary"><div class="wrap narrow"><h2>The whole lecture in 6 sentences</h2><ol class="summary">' +
@@ -416,13 +422,13 @@ def guide_page(lec, c, slides, lec_dir, files):
         where = [f'<a href="#{anchors[cl["name"]][1]}">Part {anchors[cl["name"]][0]} · {html.escape(cl["name"])}</a>' for cl in c["classes"] if o["id"] in cl.get("objectives", [])]
         note = f'<div class="small" style="color:var(--warn)">⚠ {html.escape(o["thin_note"])}</div>' if o.get("thin_note") else ""
         rows.append(f'<tr><td>{o["id"]}</td><td>{md(o["text"])}{note}</td><td class="small covered">{"<br>".join(where) or "—"}</td></tr>')
-    body.append('<section class="section" id="objectives"><div class="wrap"><h2>Learning objectives</h2><p class="muted">IO = syllabus unit objective · SO = this session\'s objectives slide.</p>'
+    body.append('<section class="section" id="objectives"><div class="wrap"><h2>Learning objectives</h2><p class="muted">' + ('P = this period\'s objectives from the syllabus · G = the course\'s general objectives.' if TAG else 'IO = syllabus unit objective · SO = this session\'s objectives slide.') + '</p>'
                 '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Objective</th><th>Covered in</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
     if c.get("about"):
         body.append(callout("why", "About this lecture", [fact(f) for f in c["about"]]))
     disc = g.get("discrepancies", [])
     body.append(callout("disc", "Slide discrepancies", [f"<li>{md(d['text'])}{cite(d.get('src', ''))}</li>" for d in disc]) if disc else
-                '<p class="small muted">Slide discrepancies: none found (slides, speaker notes, and study guide agree).</p>')
+                '<p class="small muted">Slide discrepancies: none found.</p>')
     body.append("</div></section>")
     # parts
     for i, cl in enumerate(c["classes"], 1):
@@ -437,12 +443,13 @@ def guide_page(lec, c, slides, lec_dir, files):
     items = quiz_items(c, slides)
     n_checks = sum(1 for q in items if q["id"].startswith("c"))
     st = ['<section class="section part-start" id="selftest"><div class="wrap narrow"><h2>Self-test</h2>',
-          f'<p class="muted">First, the lecture\'s own {n_checks} knowledge checks — exactly as written. Then original PANCE-style questions. Tap an answer to reveal the explanation.</p>',
+          (f'<p class="muted">First, the lecture\'s own {n_checks} knowledge checks — exactly as written. Then original PANCE-style questions. Tap an answer to reveal the explanation.</p>' if n_checks
+           else '<p class="muted">Original PANCE-style questions, written for this site. Tap an answer to reveal the explanation.</p>'),
           '<button class="btn focus-quiz-btn noprint" data-focus-quiz>Start focus quiz (full screen) →</button>',
           f'<script type="application/json" id="quiz-data">{json.dumps({"lecture": lid, "items": items}, ensure_ascii=False).replace("</", "<\\/")}</script>',
-          '<h3 style="margin-top:26px">From the lecture</h3>']
+          '<h3 style="margin-top:26px">From the lecture</h3>' if n_checks else ""]
     for q in items:
-        if q["id"] == "q1":
+        if q["id"] == "q1" and n_checks:
             st.append('<h3 style="margin-top:30px">Original questions</h3>')
         part = (int(q["link"]["label"].split("Part ")[1].split(" ")[0]), q["link"]["href"][1:]) if q.get("link") else None
         st.append(question_html(q["stem"], q["options"], q["answer"], q["why"], q["src"], q.get("whys"), label=q["label"], review=part, qid=q["id"]))
@@ -455,7 +462,7 @@ def guide_page(lec, c, slides, lec_dir, files):
                         "</span></label>" for o in c["objectives"]) +
                 "</div></section>")
     return page(f"{lid} · {c['lecture']['title']}", "".join(body), depth=1, nav_links=nav, sidekick=True, active="study",
-                subtitle=f"{lid} · Session {lec['session']}")
+                subtitle=f"{lid} · {when_line(lec).split(' · ')[-1]}")
 
 
 def make_pdf(html_path, pdf_path):
@@ -511,7 +518,8 @@ def knowledge_base(c, slides, n_img=0):
     sg_all = json.loads((WORK / "study_guide.json").read_text())
     syl = json.loads((WORK / "syllabus.json").read_text())
     sg_ids = next((l.get("study_guide", []) for l in syl["lectures"] if l["id"] == lid), [])
-    slide_info = {s["slide"]: {"title": s.get("title", ""), "notes": s.get("notes", "")[:600], "img": s["slide"] <= n_img} for s in slides}
+    # private slides: nothing from the professor's files is published (no pictures, titles or notes)
+    slide_info = {} if PRIVATE else {s["slide"]: {"title": s.get("title", ""), "notes": s.get("notes", "")[:600], "img": s["slide"] <= n_img} for s in slides}
     return {"lecture": lid, "title": c["lecture"]["title"], "summary": g.get("summary", []), "chunks": chunks,
             "slides": slide_info, "sg": {k: sg_all[k] for k in sg_ids if k in sg_all},
             "textbook": {"offset": TB_META["pdf_page_offset"], "am": TB_META["accessmedicine"], "book": TB_META["book"]},
@@ -562,7 +570,7 @@ def main(pdf=True):
         for f in (OUTPUTS / lid / "notebooklm").glob("*.md"):
             shutil.copy(f, lec_dir / f.name)
         (lec_dir / f"{lid}_instructions.md").unlink(missing_ok=True)
-        n_img = slide_images.render(lid, lec_dir / "slides")
+        n_img = 0 if PRIVATE else slide_images.render(lid, lec_dir / "slides")
         (lec_dir / "kb.json").write_text(json.dumps(knowledge_base(c, slides, n_img), ensure_ascii=False))
         (lec_dir / "index.html").write_text(guide_page(lec, c, slides, lec_dir, files))
         if pdf:
@@ -612,14 +620,28 @@ def main(pdf=True):
     (DOCS / "practice" / "index.html").write_text(practice_page(syl, built, exams))
     from pages_cram import cram_pages
     cram_pages(syl, built, exams)
-    from pages_final import final_pages
-    final_pages(syl, built, exams)
+    from sem import FINAL_PREP
+    if FINAL_PREP:
+        from pages_final import final_pages
+        final_pages(syl, built, exams)
     from pages_legal import legal_pages
     legal_pages()
     print(f"  site: home page ({len(built)} lectures, {len(exams)} practice exams) -> docs/")
     from pages_sketch import sketch_page
     sketch_page(page, SITE_NAME)
+    if UNIT != "Unit":  # the site's own copy: "unit" -> "period" on this semester's pages and scripts
+        for f in [p for p in DOCS.rglob("*") if p.suffix in (".html", ".js") and p.is_file() and "vendor" not in p.parts and not _other_semester(p)]:
+            t = f.read_text()
+            t2 = wording(t)
+            if t2 != t:
+                f.write_text(t2)
     stamp_versions()
+
+
+def _other_semester(p):
+    rel = p.relative_to(DOCS).as_posix()
+    return any(s["path"] and s["id"] != SEM["id"] and rel.startswith(s["path"]) for s in SEMESTERS)
+
 
 if __name__ == "__main__":
     main(pdf="--no-pdf" not in sys.argv)

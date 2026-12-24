@@ -69,7 +69,7 @@
     const paint = () => {
       const s = store.get("sk:sotd", {}), done = s.date === today;
       host.innerHTML = `<div class="sx-panel sx-sotd"><div class="sx-sotd-main"><div class="sx-k">${now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</div>
-        <h3>${esc(d.name)}</h3><p class="sx-muted">${esc(d.cls === "Not covered in materials" ? "Class: covered in a later unit" : d.cls)}</p>
+        <h3>${esc(d.name)}</h3><p class="sx-muted">${esc(d.cls === "Not covered in materials" ? "Class: covered in a later period" : d.cls)}</p>
         <div class="sx-sotd-v">${vids.length ? vids.map((x) => `<button class="sx-vbtn${watched()[x.title] ? " on" : ""}" data-w="${esc(x.title)}"><span class="sx-tick"></span><span><strong>${esc(x.title)}</strong>${x.section ? `<small>${esc(x.section)}</small>` : ""}</span></button>`).join("")
           : `<p class="sx-muted small">${V.length ? "No Sketchy video lists this drug." : "Its Sketchy video appears here once your docs are uploaded."}</p>`}</div>
         <div class="sx-row">${done ? `<span class="sx-done">Done today · ${s.score}/${s.total}</span><button class="btn ghost small" data-q>Again</button>` : `<button class="btn small" data-q>3 questions →</button>`}
@@ -89,12 +89,12 @@
     const w = watched(), units = [...new Set(V.map(vidUnit))].sort((a, b) => a - b);
     const due = nextUnitExam ? V.filter((x) => vidUnit(x) === nextUnitExam.unit && !w[x.title]) : [];
     const match = (x) => !q || (x.title + " " + (x.section || "") + " " + (x.drugs || []).join(" ") + " " + (x.lectures || []).join(" ")).toLowerCase().includes(q);
-    host.innerHTML = (nextUnitExam ? `<div class="sx-banner${due.length ? "" : " ok"}"><strong>${esc(nextUnitExam.label)}</strong> ${fmtDay(nextUnitExam.date)} · ${due.length ? `${due.length} Unit ${nextUnitExam.unit} sketch${due.length === 1 ? "" : "es"} left to watch` : "every Unit " + nextUnitExam.unit + " sketch watched"}</div>` : "") +
+    host.innerHTML = (nextUnitExam ? `<div class="sx-banner${due.length ? "" : " ok"}"><strong>${esc(nextUnitExam.label)}</strong> ${fmtDay(nextUnitExam.date)} · ${due.length ? `${due.length} Period ${nextUnitExam.unit} sketch${due.length === 1 ? "" : "es"} left to watch` : "every Period " + nextUnitExam.unit + " sketch watched"}</div>` : "") +
       `<input class="sx-find" type="search" placeholder="Filter by drug, video or lecture" aria-label="Filter Sketchy videos" value="${esc(q)}">` +
       units.map((u) => {
         const list = V.filter((x) => vidUnit(x) === u), n = list.filter((x) => w[x.title]).length, shown = list.filter(match);
         if (!shown.length) return "";
-        return `<div class="sx-tu"><div class="sx-tu-h"><strong>${u === 99 ? "Other" : `Unit ${u}`}${CFG.units[u] ? ` <span>· ${esc(CFG.units[u])}</span>` : ""}</strong><span>${n}/${list.length} watched</span></div>
+        return `<div class="sx-tu"><div class="sx-tu-h"><strong>${u === 99 ? "Other" : `Period ${u}`}${CFG.units[u] ? ` <span>· ${esc(CFG.units[u])}</span>` : ""}</strong><span>${n}/${list.length} watched</span></div>
           <div class="sx-prog"><i style="width:${(100 * n) / list.length}%"></i></div>
           <div class="sx-vlist">${shown.map((x) => `<button class="sx-vbtn${w[x.title] ? " on" : ""}" data-w="${esc(x.title)}"><span class="sx-tick"></span><span><strong>${esc(x.title)}</strong><small>${esc([x.section, ...(x.lectures || [])].filter(Boolean).join(" · "))}</small>
             ${(x.drugs || []).length ? `<em>${x.drugs.map(esc).join(", ")}</em>` : ""}${x.note ? `<small class="sx-note">${esc(x.note)}</small>` : ""}</span></button>`).join("")}</div></div>`;
@@ -164,7 +164,7 @@
       const h = H(), list = CFG.drugs.filter((d) => !filter || (d.name + " " + d.cls).toLowerCase().includes(filter));
       host.innerHTML = `<p class="sx-muted">One line per drug, in your own words. ${Object.keys(h).length} written. They show up on each drug's sheet while Sketch mode is on.</p>
         <input class="sx-find" type="search" placeholder="Find a drug" aria-label="Find a drug" value="${esc(filter)}">
-        <div class="sx-hooks">${list.map((d) => `<label class="sx-hook"><span><strong>${esc(d.name)}</strong><small>Unit ${d.unit}</small></span><input maxlength="160" data-d="${esc(d.name)}" value="${esc(h[d.name] || "")}" placeholder="Your hook…"></label>`).join("")}</div>`;
+        <div class="sx-hooks">${list.map((d) => `<label class="sx-hook"><span><strong>${esc(d.name)}</strong><small>Period ${d.unit}</small></span><input maxlength="160" data-d="${esc(d.name)}" value="${esc(h[d.name] || "")}" placeholder="Your hook…"></label>`).join("")}</div>`;
       const f = host.querySelector(".sx-find");
       f.oninput = () => { filter = f.value.toLowerCase().trim(); paint(); const g = host.querySelector(".sx-find"); g.focus(); g.setSelectionRange(g.value.length, g.value.length); };
       host.querySelectorAll("[data-d]").forEach((i) => (i.oninput = () => { const x = H(); i.value.trim() ? (x[i.dataset.d] = i.value.trim()) : delete x[i.dataset.d]; store.set("sk:hooks", x); }));
@@ -184,7 +184,7 @@
     const total = () => [...sel].reduce((a, id) => a + rows[id].length, 0);
     function paint() {
       const max = Math.max(1, total()); n = Math.min(Math.max(5, n), max);
-      host.innerHTML = `<div class="sx-panel sx-build"><div class="sx-pick">${[...new Set(lecs.map((l) => l.unit))].map((u) => `<div><div class="sx-k">Unit ${u}</div>${lecs.filter((l) => l.unit === u).map((l) => `<button class="sx-lec${sel.has(l.id) ? " on" : ""}" data-l="${l.id}"><span class="sx-tick"></span><span><strong>${l.id}</strong><small>${esc(l.title)} · ${rows[l.id].length} Q</small></span></button>`).join("")}</div>`).join("")}</div>
+      host.innerHTML = `<div class="sx-panel sx-build"><div class="sx-pick">${[...new Set(lecs.map((l) => l.unit))].map((u) => `<div><div class="sx-k">Period ${u}</div>${lecs.filter((l) => l.unit === u).map((l) => `<button class="sx-lec${sel.has(l.id) ? " on" : ""}" data-l="${l.id}"><span class="sx-tick"></span><span><strong>${l.id}</strong><small>${esc(l.title)} · ${rows[l.id].length} Q</small></span></button>`).join("")}</div>`).join("")}</div>
         <label class="vz-r sx-count"><span>Questions</span><output>${n}</output><input type="range" min="5" max="${max}" value="${n}" style="--p:${((n - 5) / Math.max(1, max - 5)) * 100}%"></label>
         <div class="sx-row"><button class="btn small" data-build ${sel.size ? "" : "disabled"}>Build deck · ${n} questions</button><span class="sx-muted small">Mixed evenly across the lectures you pick, then shuffled.</span></div></div>`;
       host.querySelectorAll("[data-l]").forEach((b) => (b.onclick = () => { sel.has(b.dataset.l) ? sel.delete(b.dataset.l) : sel.add(b.dataset.l); paint(); }));
@@ -272,7 +272,7 @@
         <div class="sx-names">${cfg.names.map((nm, k) => `<label><span class="sx-dotp" style="background:${COLORS[k]}"></span><input value="${esc(nm)}" maxlength="20" aria-label="Player ${k + 1} name">${k > 1 ? `<button type="button" class="sx-rm" data-rm="${k}" aria-label="Remove player ${k + 1}">✕</button>` : ""}</label>`).join("")}
           ${cfg.names.length < 4 ? `<button type="button" class="btn ghost small" data-add>+ Player</button>` : ""}</div>
         <div class="sx-k">Lectures</div>
-        <div class="sx-pick">${units.map((u) => `<div><button type="button" class="sx-unitall" data-unit="${u}">Unit ${u}</button>${lecs.filter((l) => l.unit === u).map((l) => `<button type="button" class="sx-lec${cfg.lecs.includes(l.id) ? " on" : ""}" data-l="${l.id}"><span class="sx-tick"></span><span><strong>${l.id}</strong><small>${esc(l.title)}</small></span></button>`).join("")}</div>`).join("")}</div>
+        <div class="sx-pick">${units.map((u) => `<div><button type="button" class="sx-unitall" data-unit="${u}">Period ${u}</button>${lecs.filter((l) => l.unit === u).map((l) => `<button type="button" class="sx-lec${cfg.lecs.includes(l.id) ? " on" : ""}" data-l="${l.id}"><span class="sx-tick"></span><span><strong>${l.id}</strong><small>${esc(l.title)}</small></span></button>`).join("")}</div>`).join("")}</div>
         <div class="sx-grid">
           <div><div class="sx-k">Questions</div>${seg("n", [[5, "5"], [10, "10"], [20, "20"], [30, "30"], [999, "All"]])}</div>
           <div><div class="sx-k">From</div>${seg("source", [["all", "All"], ["self", "Self-tests"], ["exam", "Exams"]])}</div>
@@ -417,7 +417,7 @@
         <div class="sx-names">${cfg.teams.map((nm, k) => `<label>${dot(k)}<input value="${esc(nm)}" maxlength="20" aria-label="Team ${k + 1} name">${k ? `<button type="button" class="sx-rm" data-rm="${k}" aria-label="Remove team ${k + 1}">✕</button>` : ""}</label>`).join("")}
           ${cfg.teams.length < 4 ? `<button type="button" class="btn ghost small" data-add>+ Team</button>` : ""}</div>
         <div class="sx-k">Lectures</div>
-        <div class="sx-pick">${units.map((u) => `<div><button type="button" class="sx-unitall" data-unit="${u}">Unit ${u}</button>${lecs.filter((l) => l.unit === u).map((l) => `<button type="button" class="sx-lec${cfg.lecs.includes(l.id) ? " on" : ""}" data-l="${l.id}"><span class="sx-tick"></span><span><strong>${l.id}</strong><small>${esc(l.title)}</small></span></button>`).join("")}</div>`).join("")}</div>
+        <div class="sx-pick">${units.map((u) => `<div><button type="button" class="sx-unitall" data-unit="${u}">Period ${u}</button>${lecs.filter((l) => l.unit === u).map((l) => `<button type="button" class="sx-lec${cfg.lecs.includes(l.id) ? " on" : ""}" data-l="${l.id}"><span class="sx-tick"></span><span><strong>${l.id}</strong><small>${esc(l.title)}</small></span></button>`).join("")}</div>`).join("")}</div>
         <div class="sx-k">Categories <small class="sx-muted">none picked = ${cfg.ncat} at random</small></div>
         <div class="sx-chips">${cats.map(([t, list]) => `<button type="button" class="sx-chip${cfg.cats.includes(t) ? " on" : ""}" data-cat="${esc(t)}">${esc(t)} <small>${list.length}</small></button>`).join("") || `<span class="sx-muted small">No category has ${cfg.rows} questions with these lectures — add lectures or use fewer rows.</span>`}</div>
         <div class="sx-grid">

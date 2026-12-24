@@ -107,7 +107,7 @@
 
 <div class="cs-kpis">
   <div class="cs-kpi"><span class="cs-k">Class size</span><strong>${N}<sup>*</sup></strong><span class="small muted">assumed</span></div>
-  <div class="cs-kpi"><span class="cs-k">Exam averages</span><strong>${f(examLo.mean, 0)}–${f(examHi.mean, 0)}%</strong><span class="small muted">${exams.length > 2 ? `${exams.filter((a) => a.id !== "fin").length} unit exams${exams.some((a) => a.id === "fin") ? " + the final" : " so far"}` : exams.map((a) => a.short).join(" & ")}</span></div>
+  <div class="cs-kpi"><span class="cs-k">Exam averages</span><strong>${f(examLo.mean, 0)}–${f(examHi.mean, 0)}%</strong><span class="small muted">${exams.length > 2 ? `${exams.filter((a) => a.id !== "fin").length} quizzes${exams.some((a) => a.id === "fin") ? " + the final" : " so far"}` : exams.map((a) => a.short).join(" & ")}</span></div>
   <div class="cs-kpi"><span class="cs-k">${byId.q2.label} average</span><strong>${f(byId.q2.mean, 0)}%</strong><span class="small muted">widest spread · SD ${f(byId.q2.sd, 1)}</span></div>
   <div class="cs-kpi"><span class="cs-k">${byId.q1.label}</span><strong class="cs-kpi-w">On track</strong><span class="small muted">everyone still at an A overall</span></div>
 </div>

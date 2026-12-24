@@ -60,7 +60,7 @@
   const SORTS = {
     az: [byName, null], za: [(a, b) => b.name.localeCompare(a.name), null],
     class: [(a, b) => (family(a) === "Class taught in a later unit") - (family(b) === "Class taught in a later unit") || family(a).localeCompare(family(b)) || byName(a, b), family],
-    unit: [(a, b) => a.unit - b.unit || byName(a, b), (d) => `Unit ${d.unit}`],
+    unit: [(a, b) => (a.unit || 99) - (b.unit || 99) || byName(a, b), (d) => d.group || `Unit ${d.unit}`],
     mentions: [(a, b) => b.n_mentions - a.n_mentions || byName(a, b), null],
     complete: [(a, b) => filled(b) - filled(a) || byName(a, b), null],
   };
@@ -81,7 +81,7 @@
       last = g;
       return head + `<button class="dx-tile appear in" style="--d:${Math.min(i, 12) * 0.025}s" data-name="${esc(d.name)}" id="${slug(d.name)}">
       <span class="dx-pick ${picked.includes(d.name) ? "on" : ""}" data-pick title="Add to compare">${picked.includes(d.name) ? "✓" : "+"}</span>
-      <span class="dx-unit">Unit ${d.unit}${tbOnly(d) ? ' <span class="tag tb" title="Textbook-only drug: from the assigned reading, not the slides">TB</span>' : ""}</span><span class="dx-name">${esc(d.name)}</span><span class="dx-cls">${d.cls === "Not covered in materials" ? "" : esc(d.cls)}</span>
+      <span class="dx-unit">${d.group || `Unit ${d.unit}`}${tbOnly(d) ? ' <span class="tag tb" title="Textbook-only drug: from the assigned reading, not the slides">TB</span>' : ""}</span><span class="dx-name">${esc(d.name)}</span><span class="dx-cls">${d.cls === "Not covered in materials" ? "" : esc(d.cls)}</span>
       <span class="dx-tags-mini">${d.tags.slice(0, 3).map((t) => `<i>${esc(t)}</i>`).join("")}</span>
       <span class="dx-meta">${filled(d)} of 8 fields · ${d.n_mentions} mention${d.n_mentions === 1 ? "" : "s"} in lectures</span></button>`;
     }).join("");
@@ -193,7 +193,7 @@
     const d = DR.find((x) => x.name === name);
     if (!d) return;
     history.replaceState(null, "", "#" + slug(d.name));
-    sheet(`<div class="dx-sh-top"><div><div class="kicker">Unit ${d.unit}</div><h2>${esc(d.name)}</h2>
+    sheet(`<div class="dx-sh-top"><div><div class="kicker">${d.group || `Unit ${d.unit}`}</div><h2>${esc(d.name)}</h2>
       ${d.cls === "Not covered in materials" ? '<div class="muted small">Drug class: covered in a later unit</div>' : `<div class="muted">${esc(d.cls)}${cite(d.cls_src)}</div>`}</div><span class="dx-ctl"><button class="sk-x" data-expand aria-label="Expand to full screen" title="Full screen">⤢</button><button class="sk-x" data-close aria-label="Close">✕</button></span></div>
       <div class="dx-tags-mini" style="margin:12px 0 4px">${d.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</div>
       <div class="dx-acts"><button class="btn small" data-quiz>Quiz me on ${esc(d.name)}</button><a class="btn ghost small dx-utd" href="${esc(d.utd)}" target="_blank" rel="noopener noreferrer" title="Opens UpToDate in a new tab (needs your school or personal subscription)">UpToDate ↗</a><select data-vs aria-label="Compare with another drug"><option value="">Compare with…</option>${DR.filter((x) => x.name !== d.name).map((x) => `<option>${esc(x.name)}</option>`).join("")}</select></div>

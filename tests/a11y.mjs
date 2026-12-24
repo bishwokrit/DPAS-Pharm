@@ -11,7 +11,8 @@ const exe = ["/opt/pw-browsers/chromium"].find((x) => fs.existsSync(x));
 const b = await chromium.launch(exe ? { executablePath: exe } : {});
 const A = "pharm-1/";  // the archived semester has the full set of pages; hard-coded checks run there
 const found = new Map();
-for (const scheme of ["light", "dark"]) for (const u of pages) {
+// each page in each theme is independent, so two themes run side by side
+await Promise.all(["light", "dark"].map(async (scheme) => { for (const u of pages) {
   const p = await b.newPage({ colorScheme: scheme, reducedMotion: "reduce" });
   await p.addInitScript(() => { localStorage.setItem("tip:welcome", "true"); localStorage.setItem("prefs", JSON.stringify({ motion: "off" })); });
   await p.goto(base + u); await p.waitForTimeout(600);
@@ -30,7 +31,7 @@ for (const scheme of ["light", "dark"]) for (const u of pages) {
   const res = await p.evaluate(async () => (await axe.run(document, { runOnly: ["wcag2a", "wcag2aa"] })).violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 400).map((n) => n.target.join(" ") + (n.any[0]?.data?.contrastRatio ? ` (${n.any[0].data.contrastRatio}:1 ${n.any[0].data.fgColor} on ${n.any[0].data.bgColor})` : "")) })));
   for (const v of res) { const k = `${v.id}`; const e = found.get(k) || { ...v, where: new Set(), nodes: new Set() }; e.where.add(`${scheme}:${u}`); v.nodes.forEach((n) => e.nodes.add(n)); found.set(k, e); }
   await p.close();
-}
+} }));
 for (const v of found.values()) console.log(`  ✗ [${v.impact}] ${v.id}: ${v.help}\n      pages: ${[...v.where].slice(0, 4).join(", ")}${v.where.size > 4 ? ` +${v.where.size - 4}` : ""}\n      e.g. ${[...v.nodes].join("\n           ")}`);
 console.log(`  a11y: ${pages.length} pages × 2 themes, ${found.size} kinds of problems`);
 await b.close(); srv.close(); process.exitCode = found.size ? 1 : 0;

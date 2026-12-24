@@ -1,0 +1,609 @@
+{
+ "course": "DPAS 626 Clinical Pharmacology II, Spring 2027",
+ "source": "Course syllabus (Spring 2027), private repo",
+ "textbook": "Katzung's Basic and Clinical Pharmacology, 16th ed. (2025)",
+ "note": "13 weekly periods, one lecture each. L01 = Period 1. Objectives P<period>.<n> are the syllabus period objectives; general objectives G1-G8 apply to every period.",
+ "lectures": [
+  {
+   "id": "L01",
+   "unit": 1,
+   "session": 1,
+   "title": "Period 1: Pulmonary",
+   "date": "2027-01-07",
+   "objectives": [
+    {
+     "id": "P1.1",
+     "text": "Compare asthma and COPD treatment goals and relate airway physiology to inhaler selection, technique, and escalation."
+    },
+    {
+     "id": "P1.2",
+     "text": "Explain how tuberculosis, cough, and tobacco-cessation therapy differ in treatment goal, safety, and follow-up."
+    }
+   ],
+   "readings": [
+    {
+     "chapter": "20"
+    },
+    {
+     "chapter": "47"
+    },
+    {
+     "chapter": "15"
+    }
+   ],
+   "study_guide": []
+  },
+  {
+   "id": "L02",
+   "unit": 2,
+   "session": 1,
+   "title": "Period 2: Autonomic",
+   "date": "2027-01-14",
+   "objectives": [
+    {
+     "id": "P2.1",
+     "text": "Predict the effects of adrenergic and cholinergic receptor agonism or antagonism on major organ systems."
+    },
+    {
+     "id": "P2.2",
+     "text": "Distinguish appropriate autonomic therapies from high-risk combinations in anaphylaxis, cardiovascular, urinary, and other clinical contexts."
+    }
+   ],
+   "readings": [
+    {
+     "chapter": "6"
+    },
+    {
+     "chapter": "7"
+    },
+    {
+     "chapter": "8"
+    },
+    {
+     "chapter": "9"
+    },
+    {
+     "chapter": "10"
+    }
+   ],
+   "study_guide": []
+  },
+  {
+   "id": "L03",
+   "unit": 3,
+   "session": 1,
+   "title": "Period 3: Sedative-Hypnotics & Alcohol",
+   "date": "2027-01-21",
+   "objectives": [
+    {
+     "id": "P3.1",
+     "text": "Differentiate anxiolysis, sedation, hypnosis, and respiratory toxicity using GABA-related pharmacology and patient risk."
+    },
+    {
+     "id": "P3.2",
+     "text": "Compare alcohol intoxication, withdrawal, and use-disorder medication strategies with emphasis on safe monitoring."
+    }
+   ],
+   "readings": [
+    {
+     "chapter": "22"
+    },
+    {
+     "chapter": "23"
+    }
+   ],
+   "study_guide": []
+  },
+  {
+   "id": "L04",
+   "unit": 4,
+   "session": 1,
+   "title": "Period 4: Psychiatric",
+   "date": "2027-01-28",
+   "objectives": [
+    {
+     "id": "P4.1",
+     "text": "Differentiate antidepressant, mood-stabilizer, antipsychotic, and ADHD medication targets in common presentations."
+    },
+    {
+     "id": "P4.2",
+     "text": "Recognize serotonin syndrome, lithium toxicity, movement-related adverse effects, and clozapine monitoring requirements."
+    }
+   ],
+   "readings": [
+    {
+     "chapter": "29"
+    },
+    {
+     "chapter": "30"
+    }
+   ],
+   "study_guide": []
+  },
+  {
+   "id": "L05",
+   "unit": 5,
+   "session": 1,
+   "title": "Period 5: Seizure & Migraine",
+   "date": "2027-02-04",
+   "objectives": [
+    {
+     "id": "P5.1",
+     "text": "Select antiseizure drug classes based on seizure type, patient context, interaction risk, and reproductive considerations."
+    },
+    {
+     "id": "P5.2",
+     "text": "Differentiate emergency seizure management from maintenance and compare acute versus preventive migraine treatments."
+    }
+   ],
+   "readings": [
+    {
+     "chapter": "21"
+    },
+    {
+     "chapter": "24"
+    }
+   ],
+   "study_guide": []
+  },
+  {
+   "id": "L06",
+   "unit": 6,
+   "session": 1,
+   "title": "Period 6: Movement & Neurologic Disorders",
+   "date": "2027-02-11",
+   "objectives": [
+    {
+     "id": "P6.1",
+     "text": "Compare dopamine-directed, VMAT2, and other therapies by symptom goal, functional response, and adverse effects."
+    },
+    {
+     "id": "P6.2",
+     "text": "Differentiate symptomatic from disease-modifying neurologic therapy and apply patient-specific monitoring to selected conditions."
+    }
+   ],
+   "readings": [
+    {
+     "chapter": "28"
+    },
+    {
+     "chapter": "31"
+    }
+   ],
+   "study_guide": []
+  },
+  {
+   "id": "L07",
+   "unit": 7,
+   "session": 1,
+   "title": "Period 7: Opioids & Substance Use",
+   "date": "2027-02-18",
+   "objectives": [
+    {
+     "id": "P7.1",
+     "text": "Distinguish full agonists, partial agonists, antagonists, tolerance, dependence, and withdrawal in clinical scenarios."
+    },
+    {
+     "id": "P7.2",
+     "text": "Apply overdose-response, medication-for-opioid-use-disorder, and harm-reduction principles to patient care."
+    }
+   ],
+   "readings": [
+    {
+     "chapter": "32"
+    },
+    {
+     "chapter": "63"
+    }
+   ],
+   "study_guide": []
+  },
+  {
+   "id": "L08",
+   "unit": 8,
+   "session": 1,
+   "title": "Period 8: Blood & Clotting",
+   "date": "2027-02-25",
+   "objectives": [
+    {
+     "id": "P8.1",
+     "text": "Compare anticoagulant, antiplatelet, thrombolytic, and reversal mechanisms by clinical indication and bleeding risk."
+    },
+    {
+     "id": "P8.2",
+     "text": "Interpret relevant laboratory or clinical monitoring and identify heparin-induced thrombocytopenia and other serious complications."
+    }
+   ],
+   "readings": [
+    {
+     "chapter": "33"
+    },
+    {
+     "chapter": "34"
+    }
+   ],
+   "study_guide": []
+  },
+  {
+   "id": "L09",
+   "unit": 9,
+   "session": 1,
+   "title": "Period 9: Cancer & Immune Therapy",
+   "date": "2027-03-11",
+   "objectives": [
+    {
+     "id": "P9.1",
+     "text": "Compare cytotoxic, targeted, and immune-based antineoplastic treatments by cellular target and therapeutic intent."
+    },
+    {
+     "id": "P9.2",
+     "text": "Identify high-consequence organ toxicity, marrow suppression, and immune-related adverse effects requiring monitoring or escalation."
+    }
+   ],
+   "readings": [
+    {
+     "chapter": "54"
+    },
+    {
+     "chapter": "55"
+    }
+   ],
+   "study_guide": []
+  },
+  {
+   "id": "L10",
+   "unit": 10,
+   "session": 1,
+   "title": "Period 10: Toxicology & Antidotes",
+   "date": "2027-03-25",
+   "objectives": [
+    {
+     "id": "P10.1",
+     "text": "Distinguish major toxidromes using clinical findings, exposure history, and drug mechanism."
+    },
+    {
+     "id": "P10.2",
+     "text": "Explain how antidote mechanisms, supportive care, decontamination, and enhanced elimination affect urgent management."
+    }
+   ],
+   "readings": [
+    {
+     "chapter": "56"
+    },
+    {
+     "chapter": "57"
+    },
+    {
+     "chapter": "58"
+    }
+   ],
+   "study_guide": []
+  },
+  {
+   "id": "L11",
+   "unit": 11,
+   "session": 1,
+   "title": "Period 11: Hypertension & Lipids",
+   "date": "2027-04-01",
+   "objectives": [
+    {
+     "id": "P11.1",
+     "text": "Relate cardiac output, vascular resistance, volume, and RAAS physiology to antihypertensive selection."
+    },
+    {
+     "id": "P11.2",
+     "text": "Compare lipid-lowering therapies by lipoprotein target, cardiovascular benefit, interactions, and monitoring."
+    }
+   ],
+   "readings": [
+    {
+     "chapter": "11"
+    },
+    {
+     "chapter": "17"
+    },
+    {
+     "chapter": "35"
+    }
+   ],
+   "study_guide": []
+  },
+  {
+   "id": "L12",
+   "unit": 12,
+   "session": 1,
+   "title": "Period 12: Ischemic Heart Disease & Heart Failure",
+   "date": "2027-04-08",
+   "objectives": [
+    {
+     "id": "P12.1",
+     "text": "Differentiate antianginal, antithrombotic, and heart-failure therapies by hemodynamic target and disease-modifying benefit."
+    },
+    {
+     "id": "P12.2",
+     "text": "Apply ventricular function, kidney status, electrolytes, and interactions to medication selection and monitoring."
+    }
+   ],
+   "readings": [
+    {
+     "chapter": "12"
+    },
+    {
+     "chapter": "13"
+    },
+    {
+     "chapter": "19"
+    }
+   ],
+   "study_guide": []
+  },
+  {
+   "id": "L13",
+   "unit": 13,
+   "session": 1,
+   "title": "Period 13: Arrhythmias",
+   "date": "2027-04-15",
+   "objectives": [
+    {
+     "id": "P13.1",
+     "text": "Classify antiarrhythmic strategies by effects on conduction, refractoriness, automaticity, and AV nodal function."
+    },
+    {
+     "id": "P13.2",
+     "text": "Recognize proarrhythmia, QT prolongation, structural-heart-disease restrictions, and dangerous drug interactions."
+    }
+   ],
+   "readings": [
+    {
+     "chapter": "14"
+    }
+   ],
+   "study_guide": []
+  }
+ ],
+ "exams": [
+  {
+   "unit": 1,
+   "kind": "quiz",
+   "label": "Quiz 1 (Period 1)",
+   "date": "2027-01-14",
+   "time": "in class",
+   "where": "In class"
+  },
+  {
+   "unit": 2,
+   "kind": "quiz",
+   "label": "Quiz 2 (Period 2)",
+   "date": "2027-01-21",
+   "time": "in class",
+   "where": "In class"
+  },
+  {
+   "unit": 3,
+   "kind": "quiz",
+   "label": "Quiz 3 (Period 3)",
+   "date": "2027-01-28",
+   "time": "in class",
+   "where": "In class"
+  },
+  {
+   "unit": 4,
+   "kind": "quiz",
+   "label": "Quiz 4 (Period 4)",
+   "date": "2027-02-04",
+   "time": "in class",
+   "where": "In class"
+  },
+  {
+   "unit": 5,
+   "kind": "quiz",
+   "label": "Quiz 5 (Period 5)",
+   "date": "2027-02-11",
+   "time": "in class",
+   "where": "In class"
+  },
+  {
+   "unit": 6,
+   "kind": "quiz",
+   "label": "Quiz 6 (Period 6)",
+   "date": "2027-02-18",
+   "time": "in class",
+   "where": "In class"
+  },
+  {
+   "unit": 7,
+   "kind": "quiz",
+   "label": "Quiz 7 (Period 7)",
+   "date": "2027-02-25",
+   "time": "in class",
+   "where": "In class"
+  },
+  {
+   "unit": null,
+   "mid": 1,
+   "kind": "exam",
+   "label": "Midterm (Periods 1–7)",
+   "date": "2027-03-04",
+   "time": "time to be posted",
+   "where": ""
+  },
+  {
+   "unit": 8,
+   "kind": "quiz",
+   "label": "Quiz 8 (Period 8)",
+   "date": "2027-03-11",
+   "time": "in class",
+   "where": "In class"
+  },
+  {
+   "unit": 9,
+   "kind": "quiz",
+   "label": "Quiz 9 (Period 9)",
+   "date": "2027-03-25",
+   "time": "in class",
+   "where": "In class"
+  },
+  {
+   "unit": 10,
+   "kind": "quiz",
+   "label": "Quiz 10 (Period 10)",
+   "date": "2027-04-01",
+   "time": "in class",
+   "where": "In class"
+  },
+  {
+   "unit": 11,
+   "kind": "quiz",
+   "label": "Quiz 11 (Period 11)",
+   "date": "2027-04-08",
+   "time": "in class",
+   "where": "In class"
+  },
+  {
+   "unit": 12,
+   "kind": "quiz",
+   "label": "Quiz 12 (Period 12)",
+   "date": "2027-04-15",
+   "time": "in class",
+   "where": "In class"
+  },
+  {
+   "unit": 0,
+   "kind": "exam",
+   "label": "Cumulative Final (Periods 1–13)",
+   "date": "2027-04-19",
+   "time": "time to be posted",
+   "where": ""
+  }
+ ],
+ "quizzes": [
+  {
+   "unit": 1,
+   "date": "2027-01-14"
+  },
+  {
+   "unit": 2,
+   "date": "2027-01-21"
+  },
+  {
+   "unit": 3,
+   "date": "2027-01-28"
+  },
+  {
+   "unit": 4,
+   "date": "2027-02-04"
+  },
+  {
+   "unit": 5,
+   "date": "2027-02-11"
+  },
+  {
+   "unit": 6,
+   "date": "2027-02-18"
+  },
+  {
+   "unit": 7,
+   "date": "2027-02-25"
+  },
+  {
+   "unit": 8,
+   "date": "2027-03-11"
+  },
+  {
+   "unit": 9,
+   "date": "2027-03-25"
+  },
+  {
+   "unit": 10,
+   "date": "2027-04-01"
+  },
+  {
+   "unit": 11,
+   "date": "2027-04-08"
+  },
+  {
+   "unit": 12,
+   "date": "2027-04-15"
+  }
+ ],
+ "units": {
+  "1": "Pulmonary",
+  "2": "Autonomic",
+  "3": "Sedative-Hypnotics & Alcohol",
+  "4": "Psychiatric",
+  "5": "Seizure & Migraine",
+  "6": "Movement & Neurologic Disorders",
+  "7": "Opioids & Substance Use",
+  "8": "Blood & Clotting",
+  "9": "Cancer & Immune Therapy",
+  "10": "Toxicology & Antidotes",
+  "11": "Hypertension & Lipids",
+  "12": "Ischemic Heart Disease & Heart Failure",
+  "13": "Arrhythmias"
+ },
+ "general_objectives": [
+  {
+   "id": "G1",
+   "text": "Classify representative medications by pharmacologic and therapeutic class and identify key exemplars."
+  },
+  {
+   "id": "G2",
+   "text": "Explain the molecular or receptor target, mechanism of action, and resulting physiologic/therapeutic effect."
+  },
+  {
+   "id": "G3",
+   "text": "Identify the principal clinical indications and situations in which a class is preferred or avoided."
+  },
+  {
+   "id": "G4",
+   "text": "Compare clinically important pharmacokinetic characteristics, routes, dosing considerations, and onset/duration."
+  },
+  {
+   "id": "G5",
+   "text": "Differentiate contraindications and precautions, including important patient-specific risk factors."
+  },
+  {
+   "id": "G6",
+   "text": "Recognize common and serious adverse effects, clinically significant interactions, and high-risk combinations."
+  },
+  {
+   "id": "G7",
+   "text": "Select appropriate baseline and follow-up monitoring, response measures, and reasons for reassessment."
+  },
+  {
+   "id": "G8",
+   "text": "Explain practical patient counseling: administration, adherence, precautions, warning signs, and follow-up."
+  }
+ ],
+ "goal": "Integrate and apply pharmacologic principles to compare drug classes, justify safe medication decisions, monitor response and toxicity, and communicate patient-centered treatment plans.",
+ "outcomes": [
+  "Analyze how drug targets, mechanisms, pharmacokinetics and patient factors explain a therapeutic response and its limits.",
+  "Compare drug classes and representative agents by mechanism, role, contraindications, adverse effects, interactions and monitoring.",
+  "Justify selecting, avoiding or changing a drug in a clinical scenario.",
+  "Interpret safety and monitoring information to recognize treatment failure, toxicity, interactions and the need to reassess or escalate.",
+  "Communicate accurate, patient-centered medication counseling."
+ ],
+ "facts": [
+  [
+   "3",
+   "credit hours"
+  ],
+  [
+   "1×",
+   "a week · 3 h"
+  ],
+  [
+   "12",
+   "weekly quizzes"
+  ],
+  [
+   "2",
+   "big exams"
+  ],
+  [
+   "75%",
+   "to pass"
+  ]
+ ],
+ "texts_note": "Required"
+}

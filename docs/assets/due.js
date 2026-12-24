@@ -29,6 +29,6 @@
     return { n, unit: "hr", text: `in ${n} hr`, soon: true };
   }
   // "11:59 pm ET" for take-home work; in-class items already carry their own time
-  const timeOf = (text) => (/\d:\d{2}/.test(text || "") ? "" : "11:59 pm ET");
+  const timeOf = (text) => (/\d:\d{2}/.test(text || "") ? "" : /in class|midterm|final/i.test(text || "") ? "in class" : "11:59 pm ET");
   window.dpasDue = { at, left, timeOf, upcoming: (date, text, now = new Date()) => at(date, text) > now };
 })();

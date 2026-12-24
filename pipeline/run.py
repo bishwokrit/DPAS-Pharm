@@ -11,6 +11,7 @@
   ./run.sh check         test the built site before publishing (pages, links, answer balance, textbook facts)
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -22,14 +23,14 @@ import extract
 import notebooklm
 
 ROOT = Path(__file__).resolve().parent.parent
-from sem import WORK, INPUTS, OUTPUTS, SHARED, DOCS  # this semester's folders (semesters.json)
+from sem import WORK, INPUTS, OUTPUTS, SHARED, DOCS, PRIVATE  # this semester's folders (semesters.json)
 CFG = json.loads((ROOT / "config.json").read_text())
 SYLLABUS = WORK / "syllabus.json"
 
 
 def syllabus():
     if not SYLLABUS.exists():
-        sys.exit(f"No syllabus yet. Put your syllabus in {INPUTS.relative_to(ROOT)}/syllabus/ and ask Claude: \"read my syllabus\".")
+        sys.exit(f"No syllabus yet. Put your syllabus in {os.path.relpath(INPUTS, ROOT)}/syllabus/ and ask Claude: \"read my syllabus\".")
     return json.loads(SYLLABUS.read_text())
 
 
@@ -70,7 +71,7 @@ def build(lid):
 
     pptx = slides_file(lid)
     if not pptx:
-        print(f"  waiting for slides: put the .pptx in inputs/lectures/{lid}/")
+        print(f"  waiting for slides: put the .pptx in {os.path.relpath(INPUTS, ROOT)}/lectures/{lid}/")
         return "no slides"
     sj = work / "slides.json"
     if not sj.exists() or sj.stat().st_mtime < pptx.stat().st_mtime:
@@ -101,6 +102,8 @@ def build(lid):
     if errs:
         print("  content.json problems:\n   - " + "\n   - ".join(errs))
         return "content errors"
+    import draw_pathways
+    draw_pathways.main(lid)
     missing = [f["image"] for cl in c["classes"] for f in cl.get("figures", []) if not (work / "figures" / f["image"]).exists()]
     if missing:  # a figure must exist as a picture for the deck and PDF (textbook-concept figures: work/make_tb_figures.py)
         print("  figures listed but not found in work/" + lid + "/figures/: " + ", ".join(missing))
@@ -171,10 +174,12 @@ def originals():
     Their fingerprints are recorded once; every run checks nothing has changed them."""
     import hashlib
     files = sorted(p for p in (INPUTS).rglob("*") if p.is_file() and p != LOCK and not p.name.startswith("."))
-    return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    return {os.path.relpath(p, ROOT): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 
 
 def check_originals():
+    if PRIVATE and not INPUTS.exists():
+        sys.exit(f"The original course files for this semester are in the private repo ({os.path.relpath(INPUTS, ROOT)}). Add bishwokrit/dpas-textbook next to this one first.")
     now = originals()
     known = dict(l.split("  ", 1)[::-1] for l in LOCK.read_text().splitlines() if l.strip()) if LOCK.exists() else {}
     changed = [f for f in known if f in now and now[f] != known[f]] + [f for f in known if f not in now]
@@ -190,7 +195,7 @@ def check_originals():
 def setup():
     for lec in syllabus()["lectures"]:
         (INPUTS / "lectures" / lec["id"]).mkdir(parents=True, exist_ok=True)
-    print("Made a folder for each lecture in inputs/lectures/.")
+    print(f"Made a folder for each lecture in {os.path.relpath(INPUTS, ROOT)}/lectures/.")
 
 
 if __name__ == "__main__":

@@ -18,7 +18,8 @@ const problems = {};
 const add = (k, m) => (problems[k] ||= new Set()).add(m);
 
 const VIEWS = [["desktop", { viewport: { width: 1280, height: 860 } }], ["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]];
-for (const [vname, vopt] of VIEWS) for (const scheme of ["light", "dark"]) {
+// the four size × theme passes are independent, so they run side by side
+await Promise.all(VIEWS.flatMap((v) => ["light", "dark"].map((scheme) => [v, scheme])).map(async ([[vname, vopt], scheme]) => {
   const ctx = await b.newContext({ ...vopt, colorScheme: scheme });
   await ctx.addInitScript(() => { localStorage.setItem("tip:welcome", "true"); localStorage.setItem("sketch", "true"); });
   for (const u of pages) {
@@ -46,7 +47,7 @@ for (const [vname, vopt] of VIEWS) for (const scheme of ["light", "dark"]) {
     await p.close();
   }
   await ctx.close();
-}
+}));
 
 const A = "pharm-1/";  // the archived semester has the full set of pages; hard-coded checks run there
 // interactions: drug sheet, a quiz, an interactive figure, Sidekick, Anki build, Insight

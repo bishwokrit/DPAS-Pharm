@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-from sem import WORK, INPUTS, OUTPUTS, SHARED, DOCS  # this semester's folders (semesters.json)
+from sem import WORK, INPUTS, OUTPUTS, SHARED, DOCS, lectures_in  # this semester's folders (semesters.json)
 
 
 def _load(path):
@@ -41,7 +41,7 @@ def check(lec):
                 bad.append(f"figure {fig['image']} has no interactive version (add \"viz\": {{\"type\": …}})")
     sys.path.insert(0, str(SHARED))
     import drugs as DR
-    cited = [d for d in DR.DRUGS if any(f["src"].startswith(lid + " ") or f" {lid} " in f" {f['src']} " for f in d["facts"])]
+    cited = [d for d in DR.DRUGS if any(lid in lectures_in(f["src"]) for f in d["facts"])]
     if not cited:
         bad.append(f"no drug in work/drugs.py cites {lid} (add every drug the lecture names)")
     if any(cl.get("template") == "drug_class" for cl in c["classes"]):

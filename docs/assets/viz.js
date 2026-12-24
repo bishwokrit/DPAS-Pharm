@@ -21,7 +21,7 @@
   const f1 = (v) => (Math.abs(v) >= 100 ? Math.round(v) : Math.abs(v) >= 10 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100).toLocaleString();
   const pct = (v) => `${Math.round(v)}%`;
   const path = (fn, a, b, n = 140) => Array.from({ length: n + 1 }, (_, i) => { const x = a + ((b - a) * i) / n, p = fn(x); return `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`; }).join("");
-  // quiet axes: hairline grid, no y-axis line, gray tick labels, the unit written once at top-left
+  // quiet axes: hairline grid, no y-axis line, gray tick labels, the period written once at top-left
   const axes = (xl, yl, xt, yt) => `<g class="vz-ax">${yt.map(([v, y]) => `<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="${C.grid}"/><text class="vz-tk" x="${L - 8}" y="${y + 4}" text-anchor="end">${v}</text>`).join("")}
     ${xt.map(([v, x]) => `<text class="vz-tk" x="${x}" y="${B + 19}" text-anchor="middle">${v}</text>`).join("")}
     <line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="${C.ink}" stroke-opacity=".45"/>

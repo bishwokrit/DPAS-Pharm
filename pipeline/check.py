@@ -68,13 +68,21 @@ def main():
     import os
     from sem import ALL
     print("Checking the site…")
+    # each semester's content, and the whole site (both semesters) in the browser. The parts don't depend on each other,
+    # so they run side by side; each one's output is printed whole, in this order.
+    import tempfile
+    jobs = [(f"{s['name']}: content", [sys.executable, __file__, "--content"], {"DPAS_SEM": s["id"]})
+            for s in ALL if (ROOT / s["work"] / "syllabus.json").exists()]
+    jobs += [(f"website: {t}", ["node", str(ROOT / "tests" / t)], {}) for t in ("pages.mjs", "ai.mjs", "a11y.mjs", "qc.mjs")]
+    running = []
+    for name, cmd, env in jobs:
+        f = tempfile.TemporaryFile("w+")
+        running.append((name, f, subprocess.Popen(cmd, env={**os.environ, **env}, stdout=f, stderr=subprocess.STDOUT)))
     ok = True
-    for s in ALL:  # each semester's content, then the whole site (both semesters) in the browser
-        if (ROOT / s["work"] / "syllabus.json").exists():
-            print(f"\n== {s['name']}: content")
-            ok &= subprocess.run([sys.executable, __file__, "--content"], env={**os.environ, "DPAS_SEM": s["id"]}).returncode == 0
-    for t in ("pages.mjs", "ai.mjs", "a11y.mjs", "qc.mjs"):
-        ok &= subprocess.run(["node", str(ROOT / "tests" / t)]).returncode == 0
+    for name, f, p in running:
+        ok &= p.wait() == 0
+        f.seek(0)
+        print(f"\n== {name}\n{f.read().rstrip()}", flush=True)
     subprocess.run(["node", str(ROOT / "tests" / "looks.mjs")])  # reports screens whose look changed; never blocks
     print("All checks passed." if ok else "Some checks FAILED — fix before publishing.")
     sys.exit(0 if ok else 1)

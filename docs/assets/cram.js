@@ -1,10 +1,10 @@
-// Exam cram page: a mixed quiz from the unit's practice exams, and a cram sheet you can hide and check row by row.
+// Exam cram page: a mixed quiz from the period's practice exams, and a cram sheet you can hide and check row by row.
 (function () {
   const D = JSON.parse(document.getElementById("cr-data")?.textContent || "null");
   if (!D) return;
   const root = document.documentElement.dataset.root || "../../";
 
-  // ---- cram quiz: every practice question for the unit, spread across topics so a short quiz still covers the unit
+  // ---- cram quiz: every practice question for the period, spread across topics so a short quiz still covers the period
   const box = document.getElementById("cr-quiz"), qn = document.getElementById("cr-qn");
   let pool = null;
   const load = async () => {
@@ -27,7 +27,7 @@
     const b = e.target.closest("button[data-n]"); if (!b || !window.dpasQuiz) return;
     const p = await load(); if (!p.length) return;
     const n = +b.dataset.n || p.length, qs = n >= p.length ? shuffle([...p]) : spread(p, n);
-    window.dpasQuiz.start(qs, { title: `Exam ${D.unit} cram · ${qs.length} questions`, feedback: "each", resumeKey: `cram:u${D.unit}:${n}` });
+    window.dpasQuiz.start(qs, { title: `${D.label || `Exam ${D.unit}`} cram · ${qs.length} questions`, feedback: "each", resumeKey: `cram:u${D.unit}:${n}` });
   });
 
   // ---- cram sheet: hide every answer at once, tap a row to check it, count what you have checked

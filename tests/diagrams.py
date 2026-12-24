@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
-from sem import WORK, SHARED, DOCS  # noqa: E402  (this semester's folders)
+from sem import WORK, SHARED, DOCS, TAG  # noqa: E402  (this semester's folders)
 sys.path.insert(0, str(SHARED))
 import scenes  # noqa: E402
 
@@ -58,6 +58,7 @@ def main():
         L = f.parent.name
         c = json.loads(f.read_text())
         text, nslides = lecture_text(c), slide_count(L)
+        K = f"{TAG} {L}" if TAG else L
         for cl in c["classes"]:
             for fig in cl.get("figures", []):
                 n_fig += 1
@@ -65,8 +66,8 @@ def main():
                 if not fig.get("src"):
                     errs.append(f"{who}: figure has no source")
                 v = fig.get("viz") or {}
-                sc = (scenes.SCENES.get(L) or {}).get(fig["image"])
-                an = (getattr(scenes, "ANAT", {}).get(L) or {}).get(fig["image"])
+                sc = (scenes.SCENES.get(K) or {}).get(fig["image"])
+                an = (getattr(scenes, "ANAT", {}).get(K) or {}).get(fig["image"])
                 drugs = [dict(d) for d in (sc or v).get("drugs", []) if isinstance(d, dict)]
                 if not sc and v.get("type") == "pathway":
                     drugs = [{**d, **((an or {}).get("fix", {}).get(i, {}))} for i, d in enumerate(v.get("drugs", []))]

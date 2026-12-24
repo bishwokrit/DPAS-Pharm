@@ -142,7 +142,7 @@
 
   // back up / restore: a private file of your progress that you keep (the AI key is never included).
   // Only this site's keys: other sites on the same github.io address share this browser storage.
-  const OURS = /^(act:|ak:|bk:|check:|daily:|done:|dotd|dx:|exam:|fc:|focus:|semdone:|grades:|miss:|prefs$|quizprep:|rv:|sk:|sketch$|theme$|tip:)/;
+  const OURS = /^(act:|ak:|bk:|bm:|check:|daily:|done:|dotd|dx:|exam:|fc:|focus:|semdone:|grades:|miss:|prefs$|quizprep:|rv:|sk:|sketch$|theme$|tip:)/;
   document.querySelector("[data-backup]")?.addEventListener("click", () => {
     const data = {};
     try { (window.dpasKeys ? dpasKeys() : Object.keys(localStorage)).forEach((k) => { if (k !== "sk:key" && OURS.test(k)) data[k] = localStorage.getItem(k); }); } catch { /* storage blocked */ }
@@ -369,10 +369,10 @@
     const card = (href, n, unit, k, t, sub, kc) => `<a class="upcard appear" href="${href}" style="--kc:${kc}">${num(n, unit)}<div><div class="up-k">${k}</div><div class="up-t">${t}</div><div class="up-s">${sub}</div></div></a>`;
     // redrawn every 30 s so a same-day countdown (hours, then minutes) stays live
     const paintUp = (first) => {
-      const ex = D.exams.find((e) => ahead(e.date, e.time));
+      const ex = D.exams.find((e) => e.kind !== "quiz" && ahead(e.date, e.time));  // a weekly quiz shows as the next deadline instead
       const due = D.due.find((d) => ahead(d.date, d.label) && !["exam", "final"].includes(d.kind));
       const out = [];
-      if (ex) { const l = T.left(ex.date, ex.time); out.push(card(ex.unit ? `cram/u${ex.unit}/index.html` : "cram/final/index.html", l.n, l.unit, "Next exam", ex.label, `${fmt(ex.date)} · ${ex.time}`, "var(--bad)")); }
+      if (ex) { const l = T.left(ex.date, ex.time); out.push(card(ex.unit ? `cram/u${ex.unit}/index.html` : D.finalPrep === false ? "review/index.html?scope=all" : "cram/final/index.html", l.n, l.unit, "Next exam", ex.label, `${fmt(ex.date)} · ${ex.time}`, "var(--bad)")); }
       if (due) { const l = T.left(due.date, due.label), tm = due.label.split(" · ")[1]; out.push(card("syllabus/index.html#schedule", l.n, l.unit, "Next deadline", due.label.split(" · ")[0], `${fmt(due.date)} · ${/\d:\d{2}/.test(tm || "") ? tm : T.timeOf(due.label)}`, "var(--warn)")); }
       const done = dl[ymd(now)];
       out.push(card("review/index.html", done ? "✓" : "10", done ? "done" : "questions", "Today", done ? `Daily 10: ${done.score}/${done.of}` : "Daily 10", streak ? `${streak}-day streak — keep it going` : "A quick, weighted daily set", "var(--good)"));
@@ -387,8 +387,8 @@
     document.querySelectorAll("#practice [data-unit]").forEach((g) => (g.hidden = g.dataset.unit !== cur));
     const ps = document.getElementById("pr-sub");
     if (ps) {
-      const fe = D.exams.find((e) => !e.unit), dd = (e) => { const n = days(e.date); return n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`; };
-      ps.innerHTML = unitEx ? `This unit's practice. Earlier units and the final live in <a href="review/index.html?scope=all">Insight</a>.`
+      const fe = D.exams.find((e) => e.unit === 0), dd = (e) => { const n = days(e.date); return n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`; };
+      ps.innerHTML = unitEx ? `This unit's practice. All earlier units and the final live in <a href="review/index.html?scope=all">Insight</a>.`
         : fe && day(fe.date) >= now ? `<strong>Final prep</strong> · comprehensive final ${fmt(fe.date)} (${dd(fe)}).` : "";
     }
     hu.querySelectorAll(".appear").forEach((el, i) => { el.style.setProperty("--d", `${0.45 + i * 0.08}s`); requestAnimationFrame(() => el.classList.add("in")); });

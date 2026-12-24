@@ -1,0 +1,626 @@
+"""Drug cards added by Pharmacology 2. drugs.py loads this only when the Pharmacology 2 site is being built, so last
+semester's archive keeps exactly the cards it had. Same fields and rules as drugs.py; lecture sources read "P2 L01 S12".
+
+card(...)  a new drug, or more facts for a card that already exists (matched by name or alias). `period` files it under that
+           Pharmacology 2 period; facts already on the card stay."""
+import re
+
+CARDS = []
+
+
+def card(period, name, cls, cls_src, tags, secs, aliases=()):
+    CARDS.append(dict(period=period, name=name, cls=cls, cls_src=cls_src, tags=list(tags), secs=secs, aliases=list(aliases)))
+
+
+def S(*n):
+    """S(8, 9) -> 'P2 L01 S8; S9' for the lecture being written (LEC)."""
+    return f"P2 {LEC} " + "; ".join(f"S{x}" for x in n)
+
+
+def merge(drugs, sections):
+    """Add every card to the library (drugs = the DRUGS list, changed in place)."""
+    by = {}
+    for d in drugs:
+        for n in [d["name"], *d["aliases"]]:
+            by.setdefault(n.lower(), d)
+    for c in CARDS:
+        facts = [{"text": t, "src": s, "tb": not re.search(r"\bL\d\d|\bSG\b", s), "sec": k} for k, _ in sections for t, s in c["secs"].get(k, [])]
+        d = by.get(c["name"].lower())
+        if d:
+            d["facts"] = facts + d["facts"]
+            d["cls"], d["cls_src"] = c["cls"], c["cls_src"]
+            d["tags"] = list(dict.fromkeys(c["tags"] + d["tags"]))
+            d["aliases"] = list(dict.fromkeys(d["aliases"] + c["aliases"]))
+            d.setdefault("period", c["period"])
+        else:
+            d = {"name": c["name"], "cls": c["cls"], "tags": c["tags"], "aliases": c["aliases"], "unit": 0, "period": c["period"],
+                 "facts": facts, "cls_src": c["cls_src"]}
+            drugs.append(d)
+        for n in [d["name"], *d["aliases"]]:
+            by.setdefault(n.lower(), d)
+
+
+# ================================================================ Period 1 · L01: Pulmonary
+LEC = "L01"
+
+# ---- inhaled bronchodilators
+_B2_IX = [("Nonselective beta receptor antagonists oppose the effect; other sympathomimetics add toxicity.", S(9, 11))]
+_SABA = {"moa": [("Activates beta-2 receptors → ↑ cAMP → airway smooth muscle relaxes.", S(8))],
+         "ind": [("Rapid relief of acute bronchoconstriction.", S(8))],
+         "ae": [("Tremor, tachycardia, palpitations, and hypokalemia at high exposure.", S(9))],
+         "ix": _B2_IX}
+card(1, "Albuterol", "Short-acting beta-2 agonist (SABA)", S(8), ["Asthma", "COPD", "Rescue", "Inhaled"], {**_SABA,
+     "pt": [("Frequent need signals poor control.", S(9)),
+            ("Peaks within 15 minutes, lasts 3–4 hours. A nebulizer works no better than a metered-dose inhaler.", "p. 368")],
+     "extra": [("Home action plan for a severe attack: up to four puffs every 20 minutes over 1 hour.", "p. 376")]})
+card(1, "Levalbuterol", "Short-acting beta-2 agonist (SABA)", S(8), ["Asthma", "COPD", "Rescue", "Inhaled"], {**_SABA,
+     "pt": [("Not generally superior to racemic albuterol.", S(9)), ("Frequent need signals poor control.", S(9))]})
+_LABA_CONTRA = [("Asthma without an inhaled corticosteroid: LABA monotherapy increases asthma-related death risk.", S(11, 7))]
+
+
+def _laba(pt):
+    return {"moa": [("Prolonged beta-2 receptor-mediated bronchodilation.", S(10))],
+            "ind": [("Maintenance bronchodilation in asthma (with an ICS) or COPD.", S(10, 11))],
+            "contra": _LABA_CONTRA, "ae": [("Tremor, tachycardia, palpitations, hypokalemia.", S(11))], "ix": _B2_IX, "pt": pt}
+
+
+_LABA = "Long-acting beta-2 agonist (LABA)"
+card(1, "Salmeterol", _LABA, S(10), ["Asthma", "COPD", "Maintenance", "Inhaled"], {
+     **_laba([("Lasts 12 hours or more.", "p. 368")]),
+     "ix": [*_B2_IX, ("Nirmatrelvir/ritonavir may raise salmeterol levels: do not use together.", "p. 368")]})
+card(1, "Formoterol", _LABA, S(10), ["Asthma", "COPD", "Maintenance", "Inhaled"], _laba([
+     ("Rapid onset, so ICS-formoterol can be used for maintenance and/or relief (MART/SMART).", S(11, 29))]))
+card(1, "Arformoterol", _LABA, S(10), ["COPD", "Maintenance", "Inhaled"], _laba([("Used in COPD, by nebulizer.", "p. 380")]))
+card(1, "Olodaterol", _LABA, S(10), ["COPD", "Maintenance", "Inhaled"], _laba([("Once daily; approved only for COPD.", "p. 368")]))
+card(1, "Vilanterol", _LABA, S(10), ["Asthma", "COPD", "Maintenance", "Inhaled"], _laba([("Once daily; available only in combination inhalers.", "p. 368")]))
+card(1, "Ipratropium", "Short-acting muscarinic antagonist (SAMA)", S(16), ["COPD", "Asthma", "Anticholinergic", "Inhaled"], {
+     "moa": [("Blocks airway muscarinic receptors and reduces vagal bronchoconstriction.", S(16))],
+     "ind": [("COPD symptom relief; add-on in acute severe asthma.", S(16))],
+     "ae": [("Dry mouth, urinary retention, blurred vision if sprayed into the eyes.", S(17))],
+     "ix": [("Other antimuscarinic medications add effects.", S(17)), ("Do not combine with a long-acting inhaled antimuscarinic: side effects add up.", "p. 372")],
+     "pt": [("Not a substitute for inhaled corticosteroid treatment in asthma.", S(17))]})
+_LAMA_C = "Long-acting muscarinic antagonist (LAMA)"
+
+
+def _lama(pt, ind=None):
+    return {"moa": [("Prolonged blockade of airway muscarinic receptors.", S(18))],
+            "ind": ind or [("Maintenance bronchodilation in COPD.", S(18))],
+            "ae": [("Dry mouth, constipation, urinary retention, and glaucoma symptoms if it reaches the eyes.", S(19))],
+            "ix": [("Other antimuscarinic medications add effects.", S(19))],
+            "pt": [("Maintenance therapy can reduce future exacerbations; it is not treatment of an active one.", S(19)), *pt]}
+
+
+card(1, "Tiotropium", _LAMA_C, S(18), ["COPD", "Asthma", "Anticholinergic", "Maintenance", "Inhaled"], _lama(
+     [("Lasts 24 hours: once daily.", "p. 371")], [("Maintenance bronchodilation in COPD; add-on in selected asthma.", S(18))]))
+card(1, "Umeclidinium", _LAMA_C, S(18), ["COPD", "Anticholinergic", "Maintenance", "Inhaled"], _lama([("Lasts 24 hours: once daily.", "p. 371")]))
+card(1, "Aclidinium", _LAMA_C, S(18), ["COPD", "Anticholinergic", "Maintenance", "Inhaled"], _lama([("Lasts 12 hours: twice daily.", "p. 371")]))
+card(1, "Glycopyrrolate", _LAMA_C, S(18), ["COPD", "Anticholinergic", "Maintenance", "Inhaled"], _lama([]))
+
+# ---- corticosteroids
+
+
+def _ics(pt=()):
+    return {"moa": [("Alters inflammatory gene transcription; reduces airway inflammation and hyperresponsiveness.", S(12))],
+            "ind": [("Maintenance anti-inflammatory treatment in asthma, and selected COPD patients.", S(12))],
+            "ae": [("Oropharyngeal candidiasis, dysphonia; systemic effects with dose; pneumonia risk in COPD.", S(13))],
+            "ix": [("Strong metabolism inhibitors may increase systemic exposure.", S(13))],
+            "pt": [("Rinse, gargle, and spit after each dose; use a spacer when appropriate.", S(13)),
+                   ("Does not directly relax airway smooth muscle: a controller, not a rescue drug.", S(13)), *pt]}
+
+
+_ICS = "Inhaled corticosteroid (ICS)"
+_ICS_T = ["Asthma", "COPD", "Steroid", "Inhaled", "Maintenance"]
+card(1, "Budesonide", "Corticosteroid (inhaled for asthma/COPD; oral for IBD)", "P2 L01 S12; L06 S18", _ICS_T,
+     _ics([("Combined with formoterol it can be used for maintenance and/or relief.", S(29))]))
+for _n in ("Fluticasone", "Beclomethasone", "Mometasone"):
+    card(1, _n, _ICS, S(12), _ICS_T, _ics())
+card(1, "Prednisone", "Corticosteroid (systemic glucocorticoid)", "P2 L01 S14; L04 S19", ["Asthma", "COPD", "Steroid"], {
+     "moa": [("Broadly suppresses inflammatory and immune gene expression.", S(14))],
+     "ind": [("Moderate or severe asthma or COPD exacerbations; selected severe disease.", S(14)),
+             ("Severe exacerbation: 30–60 mg a day by mouth; most patients can stop in 5–10 days.", "p. 372")],
+     "ae": [("Hyperglycemia, mood and sleep effects, infection, hypertension, bone loss with repeated exposure.", S(15))],
+     "ix": [("Caution with other immunosuppressants, NSAIDs, and live vaccines.", S(15))],
+     "pt": [("Use the shortest effective exposure for exacerbations; repeated courses signal the need to reassess maintenance therapy.", S(15)),
+            ("Moving from chronic oral to inhaled steroid: taper slowly to avoid adrenal insufficiency.", "p. 372")]},
+     aliases=["Prednisolone"])
+
+# ---- oral airway drugs
+
+
+def _ltra(pt, ix, ae):
+    return {"moa": [("Blocks cysteinyl leukotriene receptors; reduces bronchoconstriction, edema, and mucus signaling.", S(20))],
+            "ind": [("Alternative or add-on asthma maintenance; exercise- and aspirin-related applications.", S(20))], "ae": ae, "ix": ix,
+            "pt": [("Less effective than inhaled corticosteroids for most persistent asthma.", S(21)), *pt]}
+
+
+card(1, "Montelukast", "Leukotriene receptor antagonist", S(20), ["Asthma", "Leukotriene", "Boxed warning", "Oral"], _ltra(
+     [("Discontinue for new neuropsychiatric symptoms.", S(21)), ("Once daily; approved from 12 months of age; no liver monitoring.", "p. 373; p. 374")],
+     [], [("Serious neuropsychiatric effects; headache.", S(21)), ("Boxed warning (2020): serious neuropsychiatric events, including suicidality.", "p. 374")]))
+card(1, "Zafirlukast", "Leukotriene receptor antagonist", S(20), ["Asthma", "Leukotriene", "Oral"], _ltra(
+     [], [("Metabolism interactions; do a warfarin interaction review.", S(21))], [("Headache; liver effects vary.", S(21))]))
+card(1, "Zileuton", "5-lipoxygenase inhibitor", S(22), ["Asthma", "Leukotriene", "Hepatotoxic", "Oral"], {
+     "moa": [("Inhibits 5-lipoxygenase and reduces leukotriene synthesis.", S(22))],
+     "ind": [("Alternative maintenance therapy in asthma.", S(22))],
+     "contra": [("Active liver disease or persistent ALT ≥3× normal.", S(23))],
+     "ae": [("Liver injury, dyspepsia, headache.", S(23))],
+     "ix": [("Raises theophylline or warfarin exposure through metabolism interactions.", S(23))],
+     "pt": [("Monitor liver enzymes.", S(23))]})
+card(1, "Roflumilast", "Phosphodiesterase-4 (PDE-4) inhibitor", S(24), ["COPD", "Oral", "Mood"], {
+     "moa": [("Raises cAMP in inflammatory cells and reduces inflammation.", S(24))],
+     "ind": [("Reduce exacerbations in selected severe COPD with chronic bronchitis.", S(24))],
+     "contra": [("Moderate or severe hepatic impairment.", S(25))],
+     "ae": [("Diarrhea, weight loss, insomnia, mood or suicidal symptoms.", S(25))],
+     "ix": [("Strong enzyme inducers reduce exposure; inhibitors increase exposure.", S(25))],
+     "pt": [("Monitor weight and neuropsychiatric symptoms; it is not a direct bronchodilator.", S(25))]})
+card(1, "Theophylline", "Methylxanthine bronchodilator", S(26), ["Asthma", "Narrow TI", "Oral"], {
+     "moa": [("Inhibits phosphodiesterases and antagonizes adenosine receptors.", S(26))],
+     "ind": [("Limited adjunctive bronchodilation.", S(26))],
+     "ae": [("Nausea, tremor, insomnia, arrhythmia, seizure.", S(27))],
+     "ix": [("Many enzyme inhibitors or inducers change its level; tobacco smoke increases clearance.", S(27)), ("Zileuton raises its exposure.", S(23))],
+     "pt": [("Narrow therapeutic range: concentration monitoring and interaction review are essential.", S(27)),
+            ("If a smoker quits, clearance falls and the level can rise.", S(27))],
+     "extra": [("Oral, or intravenous as aminophylline.", S(26))]}, aliases=["Aminophylline"])
+
+# ---- severe-asthma biologics
+_FEW = [("Few major pharmacokinetic interactions.", S(34, 36, 38, 40))]
+card(1, "Omalizumab", "Biologic · IgE-targeted monoclonal antibody", S(33), ["Asthma", "Biologic", "Anaphylaxis"], {
+     "moa": [("Binds free IgE and reduces high-affinity receptor signaling.", S(33))], "ind": [("Selected allergic asthma.", S(33))],
+     "ae": [("Anaphylaxis, injection reactions, headache.", S(34))], "ix": _FEW,
+     "pt": [("Confirm eligibility; initiate in a healthcare setting.", S(34)), ("Every 2–4 weeks, dosed by IgE level and body weight.", "p. 374")]})
+
+
+def _il5(target, ae, extra=()):
+    return {"moa": [(target, S(35, 36))], "ind": [("Selected eosinophilic asthma.", S(35))], "ae": ae, "ix": _FEW, "pt": list(extra)}
+
+
+_IL5AE = [("Injection reactions, hypersensitivity, headache.", S(36))]
+card(1, "Mepolizumab", "Biologic · interleukin-5 antibody (ligand)", S(35, 36), ["Asthma", "Biologic", "Eosinophilic"], _il5(
+     "Binds the IL-5 ligand and reduces eosinophilic inflammation.", _IL5AE,
+     [("Linked to herpes zoster: consider the varicella-zoster vaccine 4 weeks before starting at age 50 or older.", "p. 378")]))
+card(1, "Reslizumab", "Biologic · interleukin-5 antibody (ligand)", S(35, 36), ["Asthma", "Biologic", "Eosinophilic", "Anaphylaxis"], _il5(
+     "Binds the IL-5 ligand and reduces eosinophilic inflammation.", [("Anaphylaxis; infusion reactions, hypersensitivity, headache.", S(36))],
+     [("The intravenous one; the other IL-5 drugs are subcutaneous.", S(35))]))
+card(1, "Benralizumab", "Biologic · interleukin-5 receptor antibody", S(35, 36), ["Asthma", "Biologic", "Eosinophilic"], _il5(
+     "Targets the IL-5 receptor and reduces eosinophilic inflammation.", _IL5AE,
+     [("Targets the receptor; mepolizumab and reslizumab target the ligand.", S(36))]))
+card(1, "Dupilumab", "Biologic · IL-4 receptor alpha antibody", S(37), ["Asthma", "Biologic", "Type 2"], {
+     "moa": [("Blocks shared receptor signaling for interleukin-4 and interleukin-13.", S(37))],
+     "ind": [("Selected type 2 inflammatory asthma.", S(37))],
+     "ae": [("Injection reactions, conjunctivitis, transient eosinophilia.", S(38))], "ix": _FEW,
+     "pt": [("Do not stop systemic glucocorticoids abruptly; monitor phenotype and response.", S(38)), ("Every other week.", "p. 375")]})
+card(1, "Tezepelumab", "Biologic · TSLP-targeted antibody", S(39), ["Asthma", "Biologic"], {
+     "moa": [("Blocks thymic stromal lymphopoietin, an upstream epithelial inflammatory signal.", S(39))],
+     "ind": [("Selected severe asthma across a broader phenotype range.", S(39))],
+     "ae": [("Injection reactions, pharyngitis, hypersensitivity.", S(40))], "ix": _FEW,
+     "pt": [("Assess response and continue foundational asthma management.", S(40)), ("Every 4 weeks.", "p. 375")]})
+
+# ---- tuberculosis
+card(1, "Isoniazid", "Antituberculosis · mycolic acid synthesis inhibitor", S(44), ["Tuberculosis", "Hepatotoxic", "CYP inhibitor"], {
+     "moa": [("Inhibits synthesis of mycolic acids required for the mycobacterial cell wall.", S(44))],
+     "ind": [("Active tuberculosis combination therapy; selected latent tuberculosis regimens.", S(44))],
+     "ae": [("Potentially fatal hepatitis, peripheral neuropathy, central nervous system toxicity.", S(45)),
+            ("Hepatitis risk rises with age (2.3% at 50 and above) and alcohol use.", "p. 889")],
+     "ix": [("Inhibits metabolism of selected antiseizure medications; alcohol adds liver risk.", S(45))],
+     "pt": [("Give pyridoxine when neuropathy risk is increased; monitor liver symptoms and adherence.", S(45)),
+            ("Slow acetylators have higher levels and more neuropathy.", "p. 887; p. 889")],
+     "extra": [("Oral or intramuscular.", S(44))]}, aliases=["INH"])
+
+
+def _rif(pt, extra=()):
+    return {"moa": [("Inhibits DNA-dependent RNA polymerase.", S(46))],
+            "ind": [("Active tuberculosis combination therapy; selected latent infection regimens.", S(46))],
+            "ae": [("Hepatotoxicity, orange body fluids, flu-like syndrome, cytopenias.", S(47))],
+            "ix": [("Strong enzyme induction lowers exposure to many medications, including hormonal contraceptives.", S(47))],
+            "pt": [("Do a complete interaction review; counsel about harmless body-fluid discoloration and contraception.", S(47)), *pt], "extra": list(extra)}
+
+
+card(1, "Rifampin", "Rifamycin antimycobacterial · strong enzyme inducer", S(46, 47), ["Tuberculosis", "CYP inducer", "Hepatotoxic"], _rif(
+     [("Stains soft contact lenses.", "p. 889")], [("Oral or intravenous.", S(46))]))
+card(1, "Rifapentine", "Rifamycin antimycobacterial · strong enzyme inducer", S(46, 47), ["Tuberculosis", "CYP inducer"], _rif(
+     [("Used in the four-month rifapentine–moxifloxacin option for eligible patients.", S(52)), ("Latent TB: once weekly with isoniazid for 3 months.", "p. 890")]))
+card(1, "Rifabutin", "Rifamycin antimycobacterial · weaker inducer", "P2 L01 S46; p. 892", ["Tuberculosis", "CYP inducer", "HIV"], _rif(
+     [("A less potent inducer: often replaces rifampin with HIV protease inhibitors or integrase inhibitors.", "p. 892")]))
+card(1, "Pyrazinamide", "Antituberculosis · active in acidic environments", S(42, 48), ["Tuberculosis", "Hepatotoxic", "Uric acid"], {
+     "moa": [("Converted to an active metabolite; active in acidic intracellular environments.", S(48))],
+     "ind": [("Intensive phase of active tuberculosis treatment.", S(48))],
+     "ae": [("Hepatotoxicity, hyperuricemia, arthralgia, gastrointestinal effects.", S(49))],
+     "ix": [("Other hepatotoxic medications and alcohol.", S(49))],
+     "pt": [("Shortens treatment in the intensive phase; monitor liver risk and gout symptoms.", S(49)),
+            ("Symptom-free hyperuricemia is not a reason to stop. Creatinine clearance below 30 mL/min: three times a week.", "p. 891")]}, aliases=["PZA"])
+card(1, "Ethambutol", "Antituberculosis · arabinogalactan synthesis inhibitor", S(50), ["Tuberculosis", "Eyes", "Renal dosing"], {
+     "moa": [("Inhibits arabinosyl transferase and impairs cell-wall synthesis.", S(50))],
+     "ind": [("Initial active tuberculosis therapy until susceptibility permits narrowing.", S(50))],
+     "ae": [("Optic neuritis with reduced visual acuity and red-green color discrimination change.", S(51))],
+     "ix": [("Aluminum-containing antacids reduce absorption.", S(51))],
+     "pt": [("Baseline and follow-up visual acuity and color vision; adjust for kidney function.", S(51)),
+            ("Creatinine clearance below 30 mL/min: three times a week.", "p. 890")]}, aliases=["EMB"])
+card(1, "Moxifloxacin", "Fluoroquinolone antibiotic", "P2 L01 S52; p. 892", ["Tuberculosis"], {
+     "ind": [("With rifapentine: a four-month active TB regimen for eligible patients.", S(52))]})
+card(1, "Pyridoxine", "Vitamin B6", "p. 889", ["Tuberculosis", "Vitamin"], {
+     "ind": [("Given with isoniazid when neuropathy risk is increased.", S(45, 54))]}, aliases=["Vitamin B6"])
+
+# ---- tobacco cessation
+card(1, "Nicotine replacement", "Nicotine replacement therapy (NRT)", S(57), ["Tobacco cessation"], {
+     "moa": [("Replaces nicotine with controlled exposure and reduces withdrawal.", S(57))],
+     "ind": [("Tobacco cessation.", S(57))],
+     "ae": [("Nausea, hiccups, local irritation, palpitations, sleep disturbance with the patch.", S(58))],
+     "ix": [("Continued nicotine or tobacco exposure adds toxicity.", S(58))],
+     "pt": [("Combine a long-acting patch with a short-acting form; continue the patch after a smoking lapse.", S(58))],
+     "extra": [("Patch (transdermal), gum and lozenge (buccal), oral inhaler, nasal spray.", S(57))]},
+     aliases=["Nicotine patch", "Nicotine gum", "Nicotine lozenge", "NRT"])
+card(1, "Varenicline", "Partial nicotinic receptor agonist", S(59), ["Tobacco cessation", "Renal dosing"], {
+     "moa": [("Partially activates alpha-4 beta-2 nicotinic acetylcholine receptors and reduces nicotine reinforcement.", S(59))],
+     "ind": [("Tobacco cessation.", S(59))],
+     "ae": [("Nausea, insomnia, abnormal dreams, rare hypersensitivity.", S(60))],
+     "ix": [("Alcohol effects may change; adjust the dose for kidney function.", S(60))],
+     "pt": [("Start before the planned quit date or use a flexible quit approach; monitor tolerability and behavioral symptoms.", S(60))]})
+card(1, "Bupropion", "Norepinephrine and dopamine reuptake inhibitor", S(61), ["Tobacco cessation", "Seizure risk"], {
+     "moa": [("Inhibits norepinephrine and dopamine reuptake; reduces nicotine withdrawal.", S(61))],
+     "ind": [("Tobacco cessation (sustained release).", S(61))],
+     "contra": [("Seizures, anorexia/bulimia, abrupt alcohol or sedative withdrawal.", S(62))],
+     "ae": [("Insomnia, dry mouth, anxiety, seizure risk, suicidality in younger patients.", S(62))],
+     "ix": [("Monoamine oxidase inhibitors, other bupropion products, medications that lower seizure threshold.", S(62))],
+     "pt": [("Dose earlier in the day.", S(62))]})
+
+# ---- cough, cystic fibrosis, specialized
+card(1, "Dextromethorphan", "Nonopioid antitussive (central)", S(65), ["Cough", "Serotonergic", "Misuse"], {
+     "moa": [("Acts centrally to suppress cough.", S(65))], "ind": [("Selected bothersome nonproductive cough.", S(65))],
+     "contra": [("Monoamine oxidase inhibitor within 14 days.", S(66))],
+     "ae": [("Drowsiness, dizziness; misuse and serotonin toxicity.", S(66))],
+     "ix": [("Caution with serotonergic medications and central depressants.", S(66))],
+     "pt": [("Evaluate persistent or red-flag cough.", S(66))]})
+card(1, "Benzonatate", "Nonopioid antitussive (peripheral)", S(65), ["Cough", "Overdose"], {
+     "moa": [("Anesthetizes respiratory stretch receptors.", S(65))], "ind": [("Selected bothersome nonproductive cough.", S(65))],
+     "ae": [("Drowsiness, dizziness; overdose can be fatal.", S(66))],
+     "pt": [("Swallow capsules whole; store securely away from children.", S(66))]})
+card(1, "Hypertonic saline", "Airway hydration and mucus therapy", S(67), ["Cystic fibrosis", "Inhaled"], {
+     "ind": [("Cystic fibrosis: airway hydration and mucus, with airway clearance.", S(67))]})
+card(1, "Dornase alfa", "Mucus therapy for cystic fibrosis", S(67), ["Cystic fibrosis", "Inhaled"], {
+     "ind": [("Cystic fibrosis: airway hydration and mucus, with airway clearance.", S(67))]})
+card(1, "Tobramycin", "Antibiotic (inhaled in cystic fibrosis)", S(67), ["Cystic fibrosis", "Inhaled"], {
+     "ind": [("Inhaled for chronic airway infection in cystic fibrosis.", S(67))], "pt": [("Culture and resistance guide therapy.", S(67))]})
+card(1, "Aztreonam", "Antibiotic (inhaled in cystic fibrosis)", S(67), ["Cystic fibrosis", "Inhaled"], {
+     "ind": [("Inhaled for chronic airway infection in cystic fibrosis.", S(67))], "pt": [("Culture and resistance guide therapy.", S(67))]})
+for _n in ("Beractant", "Calfactant", "Poractant alfa"):
+    card(1, _n, "Pulmonary surfactant", S(68), ["Neonatal", "Surfactant"], {
+         "moa": [("Replaces surfactant.", S(68))], "ind": [("Neonatal respiratory distress syndrome.", S(68))], "extra": [("Intratracheal route.", S(68))]})
+card(1, "Talc", "Chemical pleurodesis agent", S(68), ["Pleural"], {
+     "moa": [("Creates pleural inflammation and adhesion.", S(68))], "ind": [("Prevent recurrent pneumothorax or pleural effusion.", S(68))]})
+
+
+# ================================================================ Period 2 · L02: Autonomic
+LEC = "L02"
+
+# ---- cholinergic
+_MUSC_AE = [("Sweating, salivation, diarrhea, bronchoconstriction, bradycardia.", S(9))]
+_MUSC_CONTRA = [("Avoid when bronchoconstriction, bradycardia, obstruction, or ulcer disease creates risk.", S(9)), ("Rule out mechanical obstruction first.", "p. 123")]
+_MUSC_IX = [("Antimuscarinic medications oppose the effect.", S(9))]
+_DMA = "Direct muscarinic receptor agonist"
+_musc = {"moa": [("Directly activates muscarinic receptors.", S(8))], "contra": _MUSC_CONTRA, "ae": _MUSC_AE, "ix": _MUSC_IX}
+card(2, "Bethanechol", _DMA, S(8), ["Autonomic", "Urinary retention"], {**_musc, "ind": [("Nonobstructive urinary retention.", S(8))]})
+card(2, "Pilocarpine", _DMA, S(8), ["Autonomic", "Glaucoma", "Dry mouth"], {**_musc, "ind": [("Xerostomia and glaucoma (oral, ophthalmic).", S(8))]})
+card(2, "Cevimeline", _DMA, S(8), ["Autonomic", "Dry mouth"], {**_musc, "ind": [("Xerostomia.", S(8))]})
+card(2, "Methacholine", _DMA, S(8), ["Autonomic", "Diagnostic"], {**_musc,
+     "ind": [("Bronchial challenge testing, by inhalation.", S(8))], "ae": [("Severe bronchoconstriction.", S(9)), *_MUSC_AE]})
+
+_ACHE = "Reversible acetylcholinesterase inhibitor"
+_ache = {"moa": [("Reduces acetylcholine breakdown at muscarinic and nicotinic synapses.", S(10))],
+         "ae": [("Muscarinic excess, fasciculations, weakness, bradycardia.", S(11))], "ix": [("Other cholinergic therapies add toxicity.", S(11))]}
+card(2, "Pyridostigmine", _ACHE, S(10), ["Autonomic", "Myasthenia gravis"], {**_ache,
+     "ind": [("Long-term symptomatic therapy for myasthenia gravis.", S(11))],
+     "pt": [("Eases weakness; does not treat the autoimmune disease.", S(19, 42)), ("Worsening weakness can mean too much drug.", "p. 123")]})
+card(2, "Neostigmine", _ACHE, S(10), ["Autonomic", "Reversal agent"], {**_ache,
+     "ind": [("Reversal of nondepolarizing neuromuscular blockade.", S(10, 16))], "pt": [("Give with an antimuscarinic.", S(16))]})
+card(2, "Physostigmine", _ACHE, S(10), ["Autonomic", "Antidote"], {**_ache,
+     "ind": [("Selected antimuscarinic toxicity.", S(10))], "pt": [("Enters the brain.", S(11))]})
+card(2, "Pralidoxime", "Acetylcholinesterase reactivator", S(16), ["Autonomic", "Antidote"], {
+     "moa": [("Reactivates acetylcholinesterase after organophosphate exposure, before the enzyme ages.", S(16))],
+     "ind": [("Organophosphate poisoning, with atropine and supportive care.", S(16))],
+     "pt": [("Does not enter the brain; not used for carbamates.", "p. 137")]})
+card(2, "Botulinum toxin", "Acetylcholine release blocker", S(4), ["Autonomic", "Bladder"], {
+     "moa": [("Blocks acetylcholine release at skeletal and autonomic cholinergic nerve endings.", S(4))],
+     "ind": [("Injected into the bladder for incontinence when antimuscarinics are not tolerated.", "p. 136")]}, aliases=["Botulinum toxin A"])
+
+_AM_AE = [("Dry mouth, blurred vision, tachycardia, urinary retention, confusion.", S(13))]
+_AM_IX = [("Other antimuscarinic medications add toxicity.", S(13))]
+card(2, "Atropine", "Nonselective antimuscarinic", S(12), ["Autonomic", "Antidote", "Bradycardia"], {
+     "moa": [("Competitively blocks muscarinic receptors.", S(12))], "ind": [("Bradycardia, cholinergic toxicity, secretion reduction.", S(12))],
+     "contra": [("Caution with retention, obstruction, and cognitive impairment.", S(13))], "ae": _AM_AE, "ix": _AM_IX,
+     "pt": [("In cholinergic poisoning it treats muscarinic effects, not paralysis.", S(16)), ("Children can overheat dangerously.", "p. 137")]})
+card(2, "Scopolamine", "Nonselective antimuscarinic", S(12), ["Autonomic", "Motion sickness"], {
+     "moa": [("Competitively blocks muscarinic receptors.", S(12))], "ind": [("Motion sickness (transdermal).", S(12))],
+     "contra": [("Contraindicated in angle-closure glaucoma.", S(13))], "ae": _AM_AE, "ix": _AM_IX})
+_BLAD = "Bladder antimuscarinic"
+
+
+def _bladder(pt=()):
+    return {"moa": [("Reduces detrusor muscarinic receptor activation.", S(14))], "ind": [("Overactive bladder and urge urinary incontinence.", S(14))],
+            "contra": [("Urinary retention, gastric retention, uncontrolled narrow-angle glaucoma.", S(15))],
+            "ae": [("Dry mouth, constipation, urinary retention, cognitive effects.", S(15))],
+            "ix": [("Other antimuscarinic medications add to the anticholinergic burden.", S(15, 17))], "pt": list(pt)}
+
+
+card(2, "Oxybutynin", _BLAD, S(14), ["Autonomic", "Bladder"], _bladder([("Also comes as a transdermal form.", S(14))]))
+card(2, "Tolterodine", _BLAD, S(14), ["Autonomic", "Bladder"], _bladder())
+card(2, "Solifenacin", _BLAD, S(14), ["Autonomic", "Bladder"], _bladder([("Long half-life: once daily.", "p. 136")]))
+card(2, "Trospium", _BLAD, S(14), ["Autonomic", "Bladder"], _bladder([("Limited brain penetration.", S(15))]))
+
+# ---- Alzheimer disease
+for _n, _pt in (("Donepezil", [("Oral.", S(20))]), ("Rivastigmine", [("Oral or transdermal.", S(20))]), ("Galantamine", [("Oral.", S(20))])):
+    card(2, _n, "Central acetylcholinesterase inhibitor", S(20), ["Autonomic", "Alzheimer disease"], {
+         "moa": [("Increases central acetylcholine.", S(20))], "ind": [("Symptomatic treatment of Alzheimer disease.", S(20))],
+         "ae": [("Gastrointestinal effects, weight loss, bradycardia, syncope, sleep disturbance.", S(21))],
+         "ix": [("Heart-rate-lowering medications add bradycardia; antimuscarinic medications oppose benefit.", S(21))],
+         "pt": [*_pt, ("Monitor weight, pulse, syncope, function, gastrointestinal tolerance, and adherence.", S(21))]})
+card(2, "Memantine", "NMDA receptor antagonist", S(22), ["Alzheimer disease"], {
+     "moa": [("Low-affinity, use-dependent blockade of excessive glutamate signaling.", S(22))], "ind": [("Moderate to severe Alzheimer disease.", S(22))],
+     "ae": [("Dizziness, confusion, headache, constipation.", S(23))], "ix": [("Urine alkalinization can reduce elimination.", S(23))],
+     "pt": [("Adjust in severe kidney impairment.", S(23)), ("May be combined with an acetylcholinesterase inhibitor.", S(23))]})
+
+# ---- adrenergic agonists
+card(2, "Epinephrine", "Nonselective adrenergic agonist", S(25), ["Autonomic", "Anaphylaxis", "Emergency"], {
+     "moa": [("Activates alpha-1, alpha-2, beta-1, and beta-2 receptors.", S(25))], "ind": [("Anaphylaxis, cardiac arrest, severe bronchospasm.", S(25))],
+     "ae": [("Tachycardia, arrhythmia, hypertension, tremor.", S(26))], "ix": [("Beta receptor antagonists alter the response.", S(26))],
+     "pt": [("Intramuscular use is preferred for anaphylaxis; route and concentration must match the indication.", S(26)), ("At-risk patients should carry an autoinjector.", "p. 157")]})
+_ALPHA = "Predominantly alpha adrenergic agonist"
+_alpha = {"moa": [("Increases vascular tone through alpha receptor activation.", S(27))],
+          "ix": [("Other sympathomimetics add to it; alpha antagonists oppose it.", S(28))]}
+_ALPHA_AE = ("Hypertension, reflex bradycardia, ischemia, urinary retention.", S(28))
+_EXTRAV = ("Intravenous extravasation can injure tissue.", S(28))
+card(2, "Norepinephrine", _ALPHA, S(27), ["Autonomic", "Shock"], {**_alpha, "ind": [("Shock and hypotension (intravenous).", S(27))], "ae": [_ALPHA_AE, _EXTRAV],
+     "pt": [("Usual first-choice vasopressor in shock, after volume.", "p. 156")]})
+card(2, "Phenylephrine", _ALPHA, S(27), ["Autonomic", "Hypotension", "Decongestant"], {**_alpha, "ind": [("Hypotension (intravenous); decongestion (topical).", S(27))], "ae": [_ALPHA_AE, _EXTRAV],
+     "pt": [("Several days of nasal use can lead to rebound congestion.", "p. 157")]})
+card(2, "Midodrine", _ALPHA, S(27), ["Autonomic", "Orthostatic hypotension"], {**_alpha, "ind": [("Orthostatic hypotension (oral).", S(27))],
+     "ae": [("Severe supine hypertension.", S(28)), _ALPHA_AE], "pt": [("Avoid within four hours of bedtime.", S(28))]})
+card(2, "Dobutamine", "Beta-1 adrenergic receptor agonist", S(29), ["Autonomic", "Low output"], {
+     "moa": [("Increases contractility through beta-1 receptor activation.", S(29))], "ind": [("Short-term support in selected low-output states.", S(29))],
+     "ae": [("Tachycardia, arrhythmia, angina.", S(30))], "ix": [("Beta receptor antagonists reduce the effect.", S(30))],
+     "pt": [("Titrate to hemodynamic response with continuous monitoring.", S(30))]})
+_CA2 = "Central alpha-2 adrenergic receptor agonist"
+for _n, _t, _ind in (("Clonidine", ["Hypertension", "ADHD"], "Hypertension, attention-deficit/hyperactivity disorder, withdrawal symptoms (oral, transdermal)."),
+                     ("Guanfacine", ["Hypertension", "ADHD"], "Hypertension, attention-deficit/hyperactivity disorder (oral)."), ("Methyldopa", ["Hypertension"], "Hypertension (oral).")):
+    card(2, _n, _CA2, S(31), ["Autonomic", *_t], {
+         "moa": [("Reduces central sympathetic outflow.", S(31))], "ind": [(_ind, S(31))], "ae": [("Sedation, dry mouth, bradycardia, rebound hypertension.", S(32))],
+         "ix": [("Central depressants add sedation; rate-slowing medications add bradycardia.", S(32))], "pt": [("Taper rather than stop abruptly.", S(32))]})
+
+# ---- adrenergic antagonists
+_A1 = "Alpha-1 adrenergic receptor antagonist"
+
+
+def _alpha1(ind, pt):
+    return {"moa": [("Reduces vascular or genitourinary smooth-muscle contraction.", S(34))], "ind": [(ind, S(34))],
+            "ae": [("First-dose syncope, orthostasis, dizziness.", S(35))],
+            "ix": [("Other blood-pressure-lowering medications and phosphodiesterase type 5 inhibitors.", S(35))], "pt": [("Start cautiously to reduce orthostasis.", S(35)), *pt]}
+
+
+card(2, "Prazosin", _A1, S(34), ["Autonomic", "Hypertension", "BPH"], _alpha1("Hypertension, benign prostatic hyperplasia, selected trauma-related nightmares.", [("Short half-life, about 3 hours.", "p. 164")]))
+card(2, "Doxazosin", _A1, S(34), ["Autonomic", "Hypertension", "BPH"], _alpha1("Hypertension, benign prostatic hyperplasia.", [("Half-life about 22 hours.", "p. 164")]))
+card(2, "Tamsulosin", _A1, S(34), ["Autonomic", "BPH"], _alpha1("Benign prostatic hyperplasia.", [("More prostate-selective.", S(35)), ("Raises the risk of floppy iris syndrome in cataract surgery.", "p. 164")]))
+_NSA = "Nonselective alpha adrenergic receptor antagonist"
+_nsa = {"ind": [("Pheochromocytoma and catecholamine excess.", S(36))], "ae": [("Orthostasis, reflex tachycardia, nasal congestion.", S(37))], "ix": [("Other vasodilators.", S(37))],
+        "pt": [("Establish alpha blockade before beta blockade in pheochromocytoma.", S(37))]}
+card(2, "Phenoxybenzamine", _NSA, S(36), ["Autonomic", "Pheochromocytoma"], {**_nsa, "moa": [("Blocks alpha-1 and alpha-2 receptors irreversibly.", S(36))]})
+card(2, "Phentolamine", _NSA, S(36), ["Autonomic", "Pheochromocytoma"], {**_nsa, "moa": [("Blocks alpha-1 and alpha-2 receptors (intravenous).", S(36))]})
+card(2, "Yohimbine", "Alpha-2 antagonist (teaching example)", S(6), ["Autonomic"], {
+     "moa": [("Blocks alpha-2 receptors.", S(6))], "pt": [("A mechanistic example, not routine therapy.", S(6))]})
+_WD = ("Myocardial ischemia with abrupt withdrawal: taper.", S(39, 41))
+_BRADY = ("Other rate-slowing medications add bradycardia.", S(39, 41))
+_BHF = ("One of the three beta blockers shown to reduce mortality in chronic heart failure.", "p. 172")
+for _n, _pt in (("Metoprolol", [_WD, _BHF]), ("Atenolol", [_WD]), ("Bisoprolol", [_BHF]),
+                ("Esmolol", [("Intravenous.", S(38)), ("Half-life about 10 minutes.", "p. 171")])):
+    card(2, _n, "Beta-1-selective adrenergic receptor antagonist", S(38), ["Autonomic", "Hypertension", "Arrhythmia"], {
+         "moa": [("Preferentially blocks cardiac beta-1 receptors.", S(38))], "ind": [("Hypertension, ischemic heart disease, arrhythmia, and heart failure depending on agent.", S(38))],
+         "ae": [("Bradycardia, hypotension, fatigue, conduction block.", S(39))], "ix": [_BRADY], "pt": [("Selectivity is dose-dependent.", S(39)), *_pt]})
+for _n, _ind, _pt in (("Propranolol", "Hypertension, tremor, migraine prevention, portal hypertension.", [("Taper chronic systemic therapy.", S(41))]),
+                      ("Nadolol", "Hypertension, portal hypertension.", [_WD]),
+                      ("Timolol", "Glaucoma (ophthalmic).", [("Enough can be absorbed from the eye to affect the heart and airways.", "p. 173")])):
+    card(2, _n, "Nonselective beta adrenergic receptor antagonist", S(40), ["Autonomic", *(["Glaucoma"] if _n == "Timolol" else ["Hypertension"])], {
+         "moa": [("Blocks beta-1 and beta-2 receptors.", S(40))], "ind": [(_ind, S(40))], "contra": [("Asthma.", S(41))],
+         "ae": [("Bradycardia, hypotension, bronchospasm, fatigue.", S(41))], "ix": [("Beta-2 agonists are opposed; other rate-slowing medications add bradycardia.", S(41))], "pt": _pt})
+
+# ================================================================ Period 3: sedative-hypnotics and alcohol
+LEC = "L03"
+_BZ = "Benzodiazepine"
+_BZ_MOA = "Positive allosteric modulator of the GABA type A receptor: the chloride channel opens more often."
+_BZ_IX = ("Opioids, ethanol, antihistamines, and other central depressants add respiratory and cognitive toxicity.", S(10))
+_BZ_STOP = ("Taper after sustained use; stopping suddenly can cause seizures or delirium.", S(15))
+_BZ_OLD = ("Older adults: about half the usual adult dose.", "p. 410")
+_BZ_DEP = ("Dependence can develop within days to weeks, even when taken as prescribed.", S(10, 15))
+
+
+def _benzo(name, route, uses, pt=(), sleep=False, tags=()):
+    ae = [("Next-day impairment, amnesia, falls, airway obstruction, respiratory depression and arrest.", S(12))] if sleep else \
+         [("Sedation, psychomotor impairment, anterograde amnesia, falls.", S(10)), ("Abuse, misuse, addiction, dependence, and withdrawal.", S(10))]
+    ix = [("Opioids, ethanol, propofol, and other central depressants.", S(12))] if sleep else [_BZ_IX]
+    card(3, name, _BZ, S(11 if sleep else 9), ["Sedative-hypnotic", *tags], {
+         "moa": [(_BZ_MOA, S(5, 11 if sleep else 9))], "ind": uses, "ae": ae, "ix": ix,
+         "pt": [*pt, _BZ_DEP, _BZ_STOP, _BZ_OLD], "extra": [(route, S(11 if sleep else 9))]})
+
+
+_ANX = ("Short-term anxiety treatment and selected panic disorder.", S(9))
+_AWS = ("Alcohol withdrawal, seizure prevention, and withdrawal delirium.", S(38))
+_ACT = ("Has active metabolites that accumulate with repeated doses.", "p. 403")
+_NOACT = ("Relies less on oxidative liver metabolism and has no active metabolites: preferred in liver disease.", S(39) + "; p. 403")
+_benzo("Alprazolam", "Oral.", [_ANX], tags=["Anxiety"])
+_benzo("Lorazepam", "Oral for anxiety; also intravenous or intramuscular in withdrawal.", [_ANX, _AWS], [_NOACT], tags=["Anxiety", "Alcohol withdrawal"])
+_benzo("Diazepam", "Oral for anxiety; also intravenous in withdrawal.", [_ANX, _AWS], [("Longer-acting: smooths withdrawal when liver function and monitoring permit.", S(39)), _ACT], tags=["Anxiety", "Alcohol withdrawal"])
+_benzo("Clonazepam", "Oral.", [_ANX], tags=["Anxiety"])
+_benzo("Temazepam", "Oral.", [("Selected insomnia.", S(11))], [("Match the half-life to the purpose.", S(12))], sleep=True, tags=["Insomnia"])
+_benzo("Triazolam", "Oral.", [("Selected insomnia.", S(11))], [("Very short half-life, about 2–3 hours.", "p. 403")], sleep=True, tags=["Insomnia"])
+_benzo("Midazolam", "Intravenous or intramuscular for procedures.", [("Procedural sedation, premedication, and amnesia.", S(11))], [("Reduce exposure with obstructive sleep apnea or impaired clearance.", S(12))], sleep=True, tags=["Procedures"])
+for _n, _pt in (("Chlordiazepoxide", [("Longer-acting: smooths withdrawal when liver function and monitoring permit.", S(39)), _ACT]), ("Oxazepam", [_NOACT])):
+    card(3, _n, _BZ, S(38), ["Sedative-hypnotic", "Alcohol withdrawal"], {
+         "moa": [("Restores inhibition at the GABA type A receptor.", S(38))], "ind": [_AWS],
+         "ae": [("Sedation, respiratory depression, delirium from overexposure, falls.", S(39))], "ix": [("Opioids and other depressants add respiratory risk.", S(39))],
+         "pt": [*_pt, _BZ_OLD]})
+card(3, "Flumazenil", "Benzodiazepine-site antagonist", S(13), ["Antidote", "Benzodiazepine overdose"], {
+     "moa": [("Competitively blocks the benzodiazepine site on the GABA type A receptor.", S(13))], "ind": [("Reversal of selected benzodiazepine effects (intravenous).", S(13))],
+     "contra": [("Avoid in chronic benzodiazepine use, seizure disorders, or mixed proconvulsant overdose: it can precipitate seizures.", S(14))],
+     "ae": [("Seizures, withdrawal, resedation; arrhythmia in mixed overdose.", S(14))], "ix": [("Does not reverse barbiturates, opioids, or ethanol.", S(14))],
+     "pt": [("Half-life 0.7–1.3 hours, so sedation commonly returns.", "p. 408")]})
+for _n, _hl in (("Zolpidem", "Half-life 1.5–3.5 hours."), ("Zaleplon", "Shortest-acting of the group: half-life 1–2 hours."), ("Eszopiclone", "Half-life about 6 hours.")):
+    card(3, _n, "Nonbenzodiazepine hypnotic", S(17), ["Sedative-hypnotic", "Insomnia"], {
+         "moa": [("Preferentially modulates selected GABA type A receptors.", S(17))], "ind": [("Short-term treatment of selected sleep-onset or sleep-maintenance insomnia.", S(17))],
+         "contra": [("Any complex sleep behavior: stop and do not rechallenge.", S(18))], "ae": [("Next-day impairment, dizziness, amnesia, complex sleep behaviors.", S(18))],
+         "ix": [("Ethanol and other central depressants add toxicity; metabolism inhibitors alter exposure.", S(18))],
+         "pt": [("Use only when adequate sleep time remains.", S(18)), (_hl, "p. 404")]})
+card(3, "Buspirone", "Serotonin type 1A receptor partial agonist", S(19), ["Anxiety"], {
+     "moa": [("Partial agonist at serotonin type 1A receptors, with added dopaminergic metabolite effects.", S(19))], "ind": [("Generalized anxiety (oral).", S(19))],
+     "contra": [("Monoamine oxidase inhibitors.", S(20))], "ae": [("Dizziness, nausea, headache, restlessness.", S(20))],
+     "ix": [("Strong metabolism inhibitors raise exposure; rifampin lowers it.", S(20)), ("Grapefruit juice, erythromycin and ketoconazole raise levels.", "p. 403")],
+     "pt": [("Takes several weeks to work.", S(20)), ("Minimal sedation, no anticonvulsant effect, and no role in acute benzodiazepine withdrawal.", S(20))]})
+_mel = {"moa": [("Activates melatonin type 1 and type 2 receptors in circadian control.", S(21))],
+        "ae": [("Dizziness, somnolence, fatigue, abnormal dreams or endocrine effects.", S(22))]}
+card(3, "Ramelteon", "Melatonin receptor agonist", S(21), ["Insomnia"], {**_mel, "ind": [("Sleep-onset insomnia (oral).", S(21))], "contra": [("Fluvoxamine.", S(22))],
+     "ix": [("Fluvoxamine raises levels more than 50-fold.", "p. 402"), ("Rifampin reduces exposure.", S(22))], "pt": [("Little withdrawal or abuse liability.", S(22))]})
+card(3, "Tasimelteon", "Melatonin receptor agonist", S(21), ["Insomnia"], {**_mel, "ind": [("Non-24-hour sleep-wake disorder (oral).", S(21))],
+     "ix": [("Rifampin reduces exposure.", S(22))], "pt": [("Little withdrawal or abuse liability.", S(22))]})
+for _n in ("Suvorexant", "Lemborexant", "Daridorexant"):
+    card(3, _n, "Dual orexin receptor antagonist", S(23), ["Insomnia"], {
+         "moa": [("Blocks orexin-mediated wake signaling.", S(23))], "ind": [("Sleep-onset and sleep-maintenance insomnia (oral).", S(23))], "contra": [("Narcolepsy.", S(24))],
+         "ae": [("Somnolence, next-day impairment, sleep paralysis, abnormal dreams, complex sleep behaviors.", S(24))],
+         "ix": [("Strong metabolism inhibitors or inducers; other central depressants.", S(24))], "pt": [("Needs adequate sleep time; assess next-day driving risk.", S(24))]})
+for _n, _r, _pt in (("Phenobarbital", "Selected seizure applications.", [("Very long half-life, 4–5 days.", "p. 403")]), ("Pentobarbital", "Selected seizure and anesthesia applications.", []),
+                    ("Thiopental", "Selected anesthesia applications (intravenous).", [("Action ends quickly because the drug redistributes out of the brain.", "p. 407")])):
+    card(3, _n, "Barbiturate", S(25), ["Sedative-hypnotic", *(["Seizures"] if _n != "Thiopental" else ["Anesthesia"])], {
+         "moa": [("Prolongs GABA type A channel opening; at high exposure it opens the channel directly.", S(25))], "ind": [(_r + " Limited role in routine insomnia or anxiety.", S(25))],
+         "contra": [("Acute intermittent porphyria (absolute).", "p. 411")], "ae": [("Respiratory depression, hypotension, coma, tolerance, physical dependence.", S(26))],
+         "ix": [("Potent enzyme induction; opioids, ethanol, and other depressants add lethal toxicity.", S(26))],
+         "pt": [("Narrower safety margin than benzodiazepines. Overdose care is supportive; flumazenil does not help.", S(26)), *_pt]})
+for _n in ("Diphenhydramine", "Doxylamine"):
+    card(3, _n, "First-generation (sedating) antihistamine", S(30), ["Insomnia", "Anticholinergic"], {
+         "moa": [("Blocks histamine receptors, with antimuscarinic effects.", S(30))],
+         "ae": [("Next-day impairment, dry mouth, constipation, urinary retention.", S(30))],
+         "pt": [("Older adults: confusion and falls.", S(30)), ("Tolerance to the sedative effect develops.", S(30))]})
+card(3, "Thiamine", "Vitamin B1", S(40), ["Alcohol withdrawal"], {
+     "ind": [("Alcohol withdrawal or intoxication when deficiency risk is present.", S(40)), ("Prevents Wernicke-Korsakoff syndrome.", "p. 422")],
+     "pt": [("Do not delay urgent glucose for hypoglycemia.", S(40))]}, ["Vitamin B1"])
+card(3, "Naltrexone", "Opioid receptor antagonist", S(42), ["Alcohol use disorder", "Opioid use disorder"], {
+     "moa": [("Blocks opioid receptors and reduces alcohol reward and craving.", S(42))],
+     "ind": [("Alcohol use disorder; also opioid use disorder in an opioid-free patient (oral, intramuscular extended release).", S(42))],
+     "contra": [("Current physiologic opioid dependence.", S(43))], "ae": [("Nausea, headache, liver injury at high exposure, precipitated opioid withdrawal.", S(43))],
+     "ix": [("Opioid analgesics are blocked.", S(43)), ("Avoid with disulfiram: both can injure the liver.", "p. 423")],
+     "pt": [("Opioid-free for at least 7–10 days after short-acting opioids.", S(43)), ("Review liver disease and any need for opioid pain relief.", S(43))]})
+card(3, "Acamprosate", "Glutamate and GABA system modulator", S(44), ["Alcohol use disorder"], {
+     "moa": [("Helps stabilize excitatory and inhibitory signaling after drinking stops; exact mechanism not fully established.", S(44))],
+     "ind": [("Maintenance of abstinence in alcohol use disorder (oral).", S(44))], "contra": [("Creatinine clearance ≤30 milliliters/minute.", S(45))],
+     "ae": [("Diarrhea, anxiety, weakness.", S(45))], "ix": [("Few metabolism-based interactions.", S(45))],
+     "pt": [("Reduce the dose at creatinine clearance above 30–50 milliliters/minute.", S(45)), ("Works best after abstinence has begun. Liver disease may favor it.", S(45, 48))]})
+card(3, "Disulfiram", "Aldehyde dehydrogenase inhibitor", S(46), ["Alcohol use disorder"], {
+     "moa": [("Inhibits aldehyde dehydrogenase, so acetaldehyde accumulates after alcohol.", S(46))], "ind": [("Deterrent therapy for selected highly motivated patients (oral).", S(46))],
+     "contra": [("Metronidazole.", S(47)), ("Never give without the patient’s knowledge.", S(47))],
+     "ae": [("After alcohol: flushing, headache, nausea, hypotension.", S(47)), ("Hepatotoxicity, neuropathy.", S(47))],
+     "ix": [("Alcohol-containing products, warfarin, phenytoin, isoniazid.", S(47))], "pt": [("Alcohol reactions are possible for 14 days after stopping.", S(47))]})
+card(3, "Fomepizole", "Alcohol dehydrogenase inhibitor", "p. 424", ["Antidote", "Toxic alcohols"], {
+     "moa": [("Blocks alcohol dehydrogenase, so toxic metabolites do not form.", "p. 424")], "ind": [("Methanol and ethylene glycol poisoning.", "p. 424; p. 425")]})
+
+# ================================================================ Period 4: psychiatric
+LEC = "L04"
+_SUI = ("Boxed warning: suicidal thoughts in patients younger than 25.", "p. 574")
+_BIPO = ("Screen for bipolar disorder first; avoid antidepressant monotherapy in bipolar I disorder.", S(6, 25))
+_DEP = ["Antidepressant", "Depression"]
+_SSRI = "Selective serotonin reuptake inhibitor (SSRI)"
+for _n, _pt, _ix in (
+        ("Fluoxetine", [("Long half-life: fewest discontinuation symptoms, longest washout.", S(8) + "; p. 577")], [("Strong 2D6 inhibitor: raises tricyclic levels.", "p. 576")]),
+        ("Sertraline", [("Discontinuation symptoms are possible: short half-life.", "p. 574")], []), ("Escitalopram", [("Relatively free of metabolism interactions.", "p. 576")], []),
+        ("Citalopram", [("Cardiac repolarization concerns.", S(8)), ("Relatively free of metabolism interactions.", "p. 576")], []),
+        ("Paroxetine", [("Prominent discontinuation symptoms; linked to cardiac septal defects in first-trimester exposure.", "p. 574")], [("Strong 2D6 inhibitor: raises tricyclic levels.", "p. 576")]),
+        ("Fluvoxamine", [], [("Inhibits 1A2 and 3A4: many interactions.", "p. 576"), ("Contraindicated with ramelteon.", "P2 L03 S22")])):
+    card(4, _n, _SSRI, S(7), [*_DEP, "Anxiety"], {
+         "moa": [("Blocks the serotonin transporter and increases serotonin signaling.", S(7))],
+         "ind": [("Depressive, anxiety, obsessive-compulsive, trauma-related, and selected other disorders (oral).", S(7))], "contra": [("Monoamine oxidase inhibitors.", S(8))],
+         "ae": [_SUI, ("Gastrointestinal effects, sexual dysfunction, activation or insomnia, hyponatremia, bleeding risk.", S(8))],
+         "ix": [("Other serotonergic medications: serotonin syndrome.", S(8, 22)), *_ix], "pt": [*_pt, ("Clinical benefit is delayed.", S(8)), _BIPO]})
+for _n, _pt in (("Venlafaxine", [("Prominent discontinuation symptoms.", S(10))]), ("Desvenlafaxine", []), ("Duloxetine", [("Consider liver and kidney disease.", S(10))]), ("Levomilnacipran", [("Lower the dose with strong 3A4 inhibitors.", "p. 576")])):
+    card(4, _n, "Serotonin-norepinephrine reuptake inhibitor (SNRI)", S(9), [*_DEP, "Anxiety", "Pain"], {
+         "moa": [("Blocks serotonin and norepinephrine transporters.", S(9))], "ind": [("Depressive and anxiety disorders; selected pain indications (oral).", S(9))], "contra": [("Monoamine oxidase inhibitors.", S(10) + "; p. 576")],
+         "ae": [_SUI, ("Nausea, sexual dysfunction, activation, blood-pressure increase, discontinuation symptoms.", S(10))], "ix": [("Serotonergic medications; metabolism interactions vary.", S(10))],
+         "pt": [("Monitor blood pressure.", S(10)), *_pt, _BIPO]})
+for _n, _low in (("Amitriptyline", 0), ("Nortriptyline", 1), ("Imipramine", 0), ("Clomipramine", 0), ("Desipramine", 1)):
+    card(4, _n, "Tricyclic antidepressant", S(11), [*_DEP, "Pain", "Migraine"], {
+         "moa": [("Blocks serotonin and norepinephrine transporters, plus muscarinic, histamine, alpha-1, and cardiac sodium-channel effects.", S(11))],
+         "ind": [("Depression and selected pain, migraine, obsessive-compulsive, sleep, and enuresis uses (oral).", S(11))], "contra": [("Monoamine oxidase inhibitors.", S(12))],
+         "ae": [_SUI, ("Anticholinergic effects, sedation, orthostasis, weight gain, cardiac conduction toxicity, seizure.", S(12))],
+         "ix": [("Other anticholinergic, sedative, or cardiac-risk medications.", S(12)), ("Strong 2D6 inhibitors raise the level.", "p. 576")],
+         "pt": [("Overdose can be lethal; sodium bicarbonate is used in treatment.", S(12) + "; p. 576"), ("Less anticholinergic burden than the tertiary amines." if _low else "Tertiary amine: more anticholinergic burden.", S(12))]})
+for _n, _r in (("Phenelzine", "Oral."), ("Tranylcypromine", "Oral."), ("Selegiline", "Transdermal for depression.")):
+    card(4, _n, "Monoamine oxidase inhibitor", S(13), _DEP, {
+         "moa": [("Inhibits monoamine oxidase: less breakdown of serotonin, norepinephrine, and dopamine.", S(13))], "ind": [("Selected treatment-resistant or atypical depressive disorders.", S(13))],
+         "contra": [("Most other antidepressants.", S(14))], "ae": [_SUI, ("Hypertensive crisis, serotonin syndrome, orthostasis, weight gain, sexual dysfunction, sleep disturbance.", S(14))],
+         "ix": [("Serotonergic medications, sympathomimetics, and tyramine-containing foods.", S(14))],
+         "pt": [("Washout: 2 weeks from most serotonergic drugs, 4–5 weeks from fluoxetine.", "p. 577")], "extra": [(_r, S(13))]})
+card(4, "Bupropion", "Norepinephrine-dopamine reuptake inhibitor", S(15), [*_DEP, "Tobacco cessation"], {
+     "moa": [("Inhibits norepinephrine and dopamine reuptake.", S(15))], "ind": [("Depression, seasonal affective disorder, and tobacco cessation (oral).", S(15))],
+     "contra": [("Seizure disorders, current or prior anorexia or bulimia, and abrupt alcohol or sedative/antiepileptic withdrawal.", S(16))],
+     "ae": [_SUI, ("Insomnia, activation, dry mouth, hypertension, seizure risk.", S(16))], "ix": [("Monoamine oxidase inhibitors, other bupropion products, drugs that lower the seizure threshold.", S(16))],
+     "pt": [("Lower sexual adverse-effect burden.", S(16))]})
+card(4, "Mirtazapine", "Noradrenergic and specific serotonergic antidepressant", S(17), _DEP, {
+     "moa": [("Blocks presynaptic alpha-2 receptors and selected serotonin and histamine receptors.", S(17))], "ind": [("Depression, especially with insomnia or low appetite (oral).", S(17))],
+     "ae": [_SUI, ("Sedation, increased appetite, weight gain, dry mouth.", S(18))], "ix": [("Other central depressants add sedation.", S(18))], "pt": [("Monitor weight and metabolic consequences.", S(18))]})
+for _n, _ind, _pt in (("Trazodone", "Depression; insomnia (oral).", [("Orthostasis and priapism.", S(20)), ("The sleep dose is often below the antidepressant dose.", S(20))]), ("Vortioxetine", "Depression (oral).", []), ("Vilazodone", "Depression (oral).", [])):
+    card(4, _n, "Serotonin modulator", S(19), [*_DEP, *(["Insomnia"] if _n == "Trazodone" else [])], {
+         "moa": [("Combines serotonin-reuptake effects with its own serotonin-receptor actions.", S(19))], "ind": [(_ind, S(19))],
+         "ae": [_SUI, ("Gastrointestinal effects, dizziness; sexual effects vary.", S(20))], "ix": [("Other serotonergic medications; metabolism interactions.", S(20))], "pt": _pt})
+card(4, "Lithium", "Mood-stabilizing ion", S(29), ["Bipolar disorder"], {
+     "moa": [("Alters intracellular signaling and second-messenger pathways; the mechanism is multifactorial.", S(29))], "ind": [("Acute mania, maintenance, and selected bipolar depression or augmentation (oral).", S(29))],
+     "contra": [("Sick sinus syndrome.", "p. 554")], "ae": [("Tremor, gastrointestinal effects, polyuria, hypothyroidism, hyperparathyroidism, kidney effects.", S(30)), ("Toxicity: vomiting and coarse tremor, then ataxia and confusion, then seizures and coma.", S(28))],
+     "ix": [("Raised by thiazides, NSAIDs, ACE inhibitors, angiotensin II receptor blockers, dehydration, and sodium depletion.", S(28, 30))],
+     "pt": [("Monitor the level, kidney, thyroid, calcium, sodium and fluids, and pregnancy.", S(30)), ("Teratogenic and neonatal risks.", S(30)), ("Severe toxicity may require hemodialysis.", S(28, 30)), ("Draw the level 10–12 hours after the last dose.", "p. 553")]})
+card(4, "Valproate", "Antiseizure mood stabilizer", S(31), ["Bipolar disorder"], {"ind": [("Acute mania and maintenance.", S(31))], "ae": [("Liver, platelet, metabolic, and pancreatic risks.", S(31))],
+     "contra": [("Major reproductive risk: avoid when pregnancy is possible.", S(31))], "pt": [("May do better than lithium in mixed states and rapid cycling.", "p. 554")]}, ["Valproic acid", "Divalproex"])
+card(4, "Lamotrigine", "Antiseizure mood stabilizer", S(31), ["Bipolar disorder"], {"ind": [("Bipolar depression and maintenance.", S(31))], "ae": [("Serious skin reactions.", S(31))],
+     "pt": [("Titrate slowly; stop for a suspected drug-related rash.", S(31)), ("Not effective in acute mania.", "p. 555")]})
+card(4, "Carbamazepine", "Antiseizure mood stabilizer", S(31), ["Bipolar disorder"], {"ind": [("Selected acute mania and maintenance use.", S(31))], "ae": [("Sodium, blood, liver, and skin risks.", S(31))],
+     "ix": [("Enzyme induction lowers other drugs.", S(31))], "pt": [("Genetic risk for skin reactions.", S(31))]})
+_FGA = "First-generation antipsychotic"
+for _n, _pot in (("Haloperidol", 1), ("Fluphenazine", 1), ("Chlorpromazine", 0), ("Perphenazine", None)):
+    card(4, _n, _FGA, S(35), ["Antipsychotic", "Schizophrenia"], {
+         "moa": [("Prominent dopamine type 2 receptor antagonism.", S(35))], "ind": [("Schizophrenia and other psychotic disorders; selected acute agitation or antiemetic uses.", S(35))],
+         "ae": [("Movement disorders, hyperprolactinemia, neuroleptic malignant syndrome, cardiac repolarization prolongation.", S(36))],
+         "ix": [("Other dopamine blockers, cardiac-risk medications, central depressants.", S(36))],
+         "pt": [*([("High potency: more movement effects.", S(36) + "; p. 549")] if _pot else [("Low potency: more anticholinergic, sedative, and orthostatic effects.", S(36) + "; p. 549")] if _pot == 0 else []),
+                *([("Long-acting injection available.", "p. 547")] if _pot else [])]})
+_SGA = "Second-generation antipsychotic"
+for _n, _pt in (("Risperidone", [("Raises prolactin.", "p. 555"), ("Long-acting injection available.", "p. 547")]), ("Olanzapine", [("Large increases in weight and lipids.", "p. 546")]), ("Quetiapine", [("Low risk of tardive dyskinesia.", "p. 548"), ("Used in bipolar depression.", "p. 552")]),
+                ("Ziprasidone", [("Least weight gain of the group; prolongs the QT interval.", "p. 546; p. 555")]), ("Lurasidone", [("Small increases in weight and lipids; used in bipolar depression.", "p. 546; p. 552")]), ("Paliperidone", [("Long-acting injection available.", "p. 547")])):
+    card(4, _n, _SGA, S(37), ["Antipsychotic", "Schizophrenia", "Bipolar disorder"], {
+         "moa": [("Dopamine and serotonin receptor antagonism or inverse agonism.", S(37))], "ind": [("Schizophrenia, bipolar disorder, psychotic depression, and selected other indications.", S(37))],
+         "ae": [("Weight and metabolic effects, movement disorders, hyperprolactinemia, sedation, orthostasis.", S(38))], "ix": [("Other dopamine blockers, metabolism inhibitors or inducers, central depressants.", S(38))],
+         "pt": [*_pt, ("Weigh at every visit; glucose and lipids every 3–6 months.", "p. 549")]})
+for _n in ("Aripiprazole", "Brexpiprazole", "Cariprazine"):
+    card(4, _n, "Dopamine partial agonist antipsychotic", S(39), ["Antipsychotic", "Schizophrenia", "Bipolar disorder"], {
+         "moa": [("Partial dopamine receptor agonism with serotonin-receptor effects.", S(39))], "ind": [("Schizophrenia, bipolar disorder, and selected antidepressant augmentation.", S(39))],
+         "ae": [("Akathisia, activation or insomnia, nausea, impulse-control symptoms.", S(40))], "ix": [("Metabolism inhibitors or inducers.", S(40))],
+         "pt": [("Lower prolactin and metabolic burden for some agents.", S(40)), *([("Long-acting injection available.", "p. 547")] if _n == "Aripiprazole" else [])]})
+card(4, "Clozapine", _SGA, S(46), ["Antipsychotic", "Schizophrenia"], {
+     "moa": [("Complex dopamine and serotonin effects with low striatal type 2 occupancy.", S(46))], "ind": [("Treatment-resistant schizophrenia; recurrent suicidal behavior in schizophrenia or schizoaffective disorder (oral).", S(46))],
+     "ae": [("Severe neutropenia, myocarditis and cardiomyopathy, seizure.", S(47)), ("Severe constipation and ileus, metabolic effects, sialorrhea, orthostasis.", S(47))],
+     "ix": [("Marrow-suppressive, sedating, anticholinergic, or seizure-threshold-lowering drugs; smoking changes metabolism.", S(47))],
+     "pt": [("Requires absolute neutrophil count monitoring.", S(47)), ("Fever, chest pain, or constipation needs same-day attention.", S(48)), ("Titrate slowly.", S(47))]})
+for _n in ("Valbenazine", "Deutetrabenazine"):
+    card(4, _n, "Vesicular monoamine transporter type 2 inhibitor", "p. 548", ["Tardive dyskinesia"], {
+         "moa": [("Reversibly reduces dopamine release.", "p. 548")], "ind": [("Tardive dyskinesia.", S(42) + "; p. 548")], "ae": [("Fatigue, somnolence, headache; less often QT prolongation.", "p. 548")]})
+_ADHD = ["ADHD"]
+for _n, _rt in (("Methylphenidate", "Oral; transdermal for selected products."), ("Dexmethylphenidate", "Oral.")):
+    card(4, _n, "Central nervous system stimulant", S(50), _ADHD, {
+         "moa": [("Blocks norepinephrine and dopamine transporters.", S(50))], "ind": [("Attention-deficit/hyperactivity disorder and selected narcolepsy.", S(50))],
+         "ae": [("Reduced appetite, insomnia, higher heart rate and blood pressure, anxiety; tics may change.", S(51))], "ix": [("Monoamine oxidase inhibitors; other sympathomimetics.", S(51))],
+         "pt": [("Monitor growth, appetite, sleep, blood pressure, pulse, diversion, and misuse.", S(51))], "extra": [(_rt, S(50))]})
+for _n, _rt in (("Mixed amphetamine salts", "Oral."), ("Dextroamphetamine", "Oral or transdermal."), ("Lisdexamfetamine", "Oral.")):
+    card(4, _n, "Amphetamine stimulant", S(52), _ADHD, {
+         "moa": [("Increases catecholamine release and reverses the transporter.", S(52))], "ind": [("Attention-deficit/hyperactivity disorder and selected narcolepsy.", S(52))],
+         "ae": [("Reduced appetite, insomnia, higher heart rate and blood pressure, anxiety, psychosis or mania.", S(53))], "ix": [("Monoamine oxidase inhibitors; other sympathomimetics; urine pH changes elimination.", S(53))],
+         "pt": [("Monitor growth, sleep, mood, psychosis, diversion, and misuse.", S(53))], "extra": [(_rt, S(52))]})
+card(4, "Atomoxetine", "Selective norepinephrine reuptake inhibitor", S(54), _ADHD, {
+     "moa": [("Blocks norepinephrine transporters.", S(54))], "ind": [("Attention-deficit/hyperactivity disorder (oral).", S(54))], "contra": [("Monoamine oxidase inhibitors.", S(55))],
+     "ae": [("Suicidal ideation in children and adolescents; liver injury warning.", S(55)), ("Gastrointestinal effects, reduced appetite, sleepiness or insomnia, higher heart rate and blood pressure.", S(55))],
+     "ix": [("Strong 2D6 inhibitors increase exposure.", S(55))], "pt": [("Delayed benefit compared with stimulants.", S(55))]})
+card(4, "Viloxazine", "Serotonergic-noradrenergic nonstimulant", S(56), _ADHD, {
+     "moa": [("Modulates norepinephrine and serotonin signaling.", S(56))], "ind": [("Attention-deficit/hyperactivity disorder (oral, extended release).", S(56))],
+     "contra": [("Monoamine oxidase inhibitors; sensitive or narrow-therapeutic-index 1A2 substrates.", S(57))], "ae": [("Suicidal thoughts and behaviors, somnolence, fatigue, reduced appetite, insomnia, heart-rate increase.", S(57))],
+     "pt": [("Monitor suicidal thoughts, blood pressure, pulse, sleep, and mood activation.", S(57))]})
+for _n in ("Guanfacine", "Clonidine"):
+    card(4, _n, "Central alpha-2 adrenergic receptor agonist", S(58), _ADHD, {
+         "ind": [("Attention-deficit/hyperactivity disorder (extended release), especially with tics, poor sleep, or hyperarousal.", S(58))], "moa": [("Strengthens prefrontal cortical regulation.", S(58))],
+         "ae": [("Sedation, hypotension, bradycardia, dizziness, dry mouth.", S(59))], "pt": [("Taper; monitor blood pressure, pulse, sedation, and school-day function.", S(59))]})

@@ -207,7 +207,7 @@ body { background-image: radial-gradient(1100px 560px at 8% -8%, rgba(62,162,255
 
 .part-sec h2 { position: relative; }
 .part-sec h2::after { content: ""; display: block; width: 64px; height: 4px; border-radius: 4px; margin-top: 12px; background: linear-gradient(90deg, var(--pc), color-mix(in srgb, var(--pc) 30%, transparent)); }
-.pnum { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--pc); color: #fff; font-size: 12px; margin-right: 8px; vertical-align: 1px; letter-spacing: 0; }
+.pnum { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in srgb, var(--pc) 78%, #000); color: #fff; font-size: 12px; margin-right: 8px; vertical-align: 1px; letter-spacing: 0; }
 .part-sec .chip { background: color-mix(in srgb, var(--pc) 16%, transparent); color: var(--pc); }
 
 .callout.hy { border-left-color: var(--warn); } .callout.trap { border-left-color: var(--bad); } .callout.clin { border-left-color: var(--good); }
@@ -530,7 +530,10 @@ a.upcard { transition: transform .2s, box-shadow .2s; } a.upcard:hover { transfo
 .unit-row[open] .unit-chev { transform: rotate(225deg); margin-bottom: -2px; }
 .unit-cards { padding: 0 20px 20px; }
 .unit-row.later:not([open]) { opacity: .8; }
-@media (max-width: 600px) { .unit-exam { display: none; } .unit-row summary { gap: 12px; padding: 14px 16px; } .unit-cards { padding: 0 14px 14px; } }
+@media (max-width: 600px) { .unit-exam { display: none; } .unit-badge { padding: 3px 8px; font-size: 11px; } .unit-row summary { gap: 12px; padding: 14px 16px; } .unit-cards { padding: 0 14px 14px; } 
+  /* the badge gets its own line on phones, so it never sits on the class date */
+  .unit-row summary:has(.unit-badge) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; row-gap: 6px; }
+  .unit-row summary:has(.unit-badge) .unit-badge { grid-column: 2 / -1; grid-row: 2; justify-self: start; } }
 
 /* scroll reveal (respects reduced motion) */
 .js .appear { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1) var(--d, 0s), transform .8s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
@@ -600,8 +603,10 @@ body.focus .focus-btn { background: var(--accent-soft) !important; color: var(--
 .topic-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
 .topic-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 7px; border-radius: 980px; background: var(--surface); box-shadow: var(--shadow); color: var(--text); font-size: 14.5px; font-weight: 550; transition: transform .2s, box-shadow .2s; }
 .topic-chip:hover { text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow), 0 0 0 1px var(--accent); }
-.topic-chip span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); }
-.topic-chip:nth-child(6n+2) span { background: var(--p1); } .topic-chip:nth-child(6n+3) span { background: var(--p2); } .topic-chip:nth-child(6n+4) span { background: var(--p3); } .topic-chip:nth-child(6n+5) span { background: var(--p4); } .topic-chip:nth-child(6n) span { background: var(--p5); }
+.topic-chip span { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); }
+.topic-chip:nth-child(6n+2) span { background: color-mix(in srgb, var(--p1) 78%, #000); } .topic-chip:nth-child(6n+3) span { background: color-mix(in srgb, var(--p2) 78%, #000); } .topic-chip:nth-child(6n+4) span { background: color-mix(in srgb, var(--p3) 62%, #000); } .topic-chip:nth-child(6n+5) span { background: color-mix(in srgb, var(--p4) 62%, #000); } .topic-chip:nth-child(6n) span { background: color-mix(in srgb, var(--p5) 78%, #000); }
+/* two-digit part numbers are real text: orange and green need a darker disc for white numerals (WCAG AA) */
+.part-sec[style*="--p3"] .pnum, .part-sec[style*="--p4"] .pnum { background: color-mix(in srgb, var(--pc) 62%, #000); }
 .now-grid { display: grid; gap: 16px; grid-template-columns: 1.35fr 1fr 0.95fr; align-items: start; }
 @media (max-width: 960px) { .now-grid { grid-template-columns: 1fr 1fr; } .now-hy { grid-column: 1 / -1; } }
 @media (max-width: 600px) { .now-grid { grid-template-columns: 1fr; } }

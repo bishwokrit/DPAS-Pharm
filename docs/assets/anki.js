@@ -135,7 +135,7 @@
     app.innerHTML = `<div class="ak-main">
       <section class="ak-step"><div class="ak-sh"><span class="ak-n">1</span><div><h2 class="ak-h">What to cover</h2><p>Whole lectures or single parts. Everything stays cited.</p></div>
         <div class="ak-quick"><button data-all>All</button><button data-none>None</button></div></div>
-        ${units.map((u) => `<div class="ak-unit"><div class="ak-uh">Unit ${u} · ${esc(D.units[u] || "")}</div>${D.lectures.filter((l) => l.unit === u).map((l) => {
+        ${units.map((u) => `<div class="ak-unit"><div class="ak-uh">Period ${u} · ${esc(D.units[u] || "")}</div>${D.lectures.filter((l) => l.unit === u).map((l) => {
           const on = lids.has(l.id), ps = S.parts[l.id] || [];
           return `<div class="ak-lec${on ? " on" : ""}"><button class="ak-lrow" data-lec="${l.id}">${chk(on)}<span><strong>${l.id} · ${esc(l.title.replace(/^.*—\s*/, ""))}</strong><small>${esc(l.title.split(" — ")[0])} · ${l.parts.length} parts</small></span></button>
             <button class="ak-exp${open.has(l.id) ? " open" : ""}" data-exp="${l.id}" aria-label="Choose parts of ${l.id}">${ps.length < l.parts.length ? `${ps.length}/${l.parts.length} parts` : "All parts"}<i></i></button>

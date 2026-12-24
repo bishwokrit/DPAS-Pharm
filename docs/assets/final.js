@@ -52,7 +52,7 @@
     btn.addEventListener("click", () => { const on = t.classList.toggle("hide"); t.querySelectorAll("td.show").forEach((td) => td.classList.remove("show")); btn.textContent = on ? "Show answers" : "Hide answers"; });
     t.addEventListener("click", (e) => { const tr = e.target.closest("tbody tr"); if (tr && t.classList.contains("hide")) tr.lastElementChild.classList.toggle("show"); });
   });
-  // open the unit a link points at
+  // open the period a link points at
   const openHash = () => { const el = location.hash && document.querySelector(location.hash); if (el?.tagName === "DETAILS") el.open = true; };
   addEventListener("hashchange", openHash); openHash();
 })();

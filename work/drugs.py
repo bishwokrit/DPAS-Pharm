@@ -972,3 +972,23 @@ for _lec in ("L03", "L04", "L05", "L06", "L07", "L08", "L09", "L10", "L11", "L12
         CLASS_SOURCES.setdefault(_p["name"], _c)
         if not _d.get("cls_src"):
             _d["cls_src"] = CLASS_SOURCES[_p["name"]]
+
+# ---------------------------------------------------------------- Pharmacology 2: its cards live in drugs_p2.py and join the
+# library only when a semester with its own citation tag is being built, so last semester's archive never changes.
+import sys as _sys
+from pathlib import Path as _Path
+
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent / "pipeline"))
+import sem as _sem
+
+if _sem.TAG == "P2":
+    import drugs_p2 as _p2
+    _p2.merge(DRUGS, SECTIONS)
+    # the drug list is filed by this semester's periods; cards only last semester taught are period 0 ("From Pharmacology 1")
+    for _d in DRUGS:
+        _d["unit"] = _d.get("period", 0)
+    # last semester's lecture numbers restart this semester, so its citations say which course they came from
+    for _d in DRUGS:
+        for _f in [*_d["facts"], _d]:
+            _k = "cls_src" if _f is _d else "src"
+            _f[_k] = re.sub(r"(?<!P2 )(?<!P1 )\b(L\d\d)\b", r"P1 \1", _f.get(_k, "") or "")

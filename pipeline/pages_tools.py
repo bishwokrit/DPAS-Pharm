@@ -7,7 +7,7 @@ import sys
 from urllib.parse import quote
 
 from build_site import DOCS, ROOT, SITE_NAME, slug, page, SEARCH_ICON  # shared helpers
-from sem import WORK, INPUTS, OUTPUTS, SHARED  # this semester's folders
+from sem import WORK, INPUTS, OUTPUTS, SHARED, UNIT, TAG, ALL as SEMESTERS, S as SEM  # this semester's folders
 
 
 # ---------------------------------------------------------------- site-wide search index
@@ -16,10 +16,12 @@ def stamp_versions():
     instead of browsers reusing yesterday's copy."""
     import hashlib
     h = hashlib.sha1()
-    for f in sorted([*(DOCS / "assets").rglob("*.*"), *DOCS.rglob("*.json")]):
+    others = [s["path"] for s in SEMESTERS if s["path"] and s["id"] != SEM["id"]]  # another semester's pages stay untouched
+    mine = lambda f: not any(f.relative_to(DOCS).as_posix().startswith(p) for p in others)  # noqa: E731
+    for f in sorted([*(DOCS / "assets").rglob("*.*"), *filter(mine, DOCS.rglob("*.json"))]):
         h.update(f.read_bytes())
     v = h.hexdigest()[:10]
-    for page_ in DOCS.rglob("*.html"):
+    for page_ in filter(mine, DOCS.rglob("*.html")):
         t = page_.read_text()
         t2 = re.sub(r'(assets/[\w\-/]+\.(?:css|js|mjs|svg))(\?v=\w+)?"', rf'\1?v={v}"', t)
         t2 = re.sub(r'<html lang="en"( data-v="\w+")?', f'<html lang="en" data-v="{v}"', t2, count=1)
@@ -45,14 +47,14 @@ def global_kb(syl, sched, built, exams):
     g["pages"] = [{"t": x["t"], "u": x["u"]} for x in search_index(syl, sched, built, exams) if x.get("g") == "Pages"] + [
         {"t": "Drug index — every drug, cited, with compare and quiz", "u": "drugs/index.html"},
         {"t": "Insight — Daily 10, retry misses, weakest topics, scores by unit, saved notes", "u": "review/index.html"},
-        {"t": "Prepare — practice exams, self-tests, Drug of the Day, Anki decks and final prep", "u": "practice/index.html"},
+        {"t": "Prepare — practice exams, self-tests, Drug of the Day and Anki decks", "u": "practice/index.html"},
         {"t": "Anki — build flashcard decks from any lecture, drug or question", "u": "anki/index.html"},
         {"t": "What you need on the final", "u": "syllabus/index.html#final"}, {"t": "Week-by-week schedule", "u": "syllabus/index.html#schedule"}]
     cal = [f"{c['date']}: class — {c['topic']}" for c in sched["classes"]] + [f"{d['date']}: {d['kind']} — {d['label']}" + (f" (note: {d['note']})" if d.get("note") else "") for d in sched["due"]]
     gr = sched["grading"]
     g["course"] = ("COURSE CALENDAR (from the syllabus):\n" + "\n".join(sorted(cal)) + "\n\nGRADING: " +
                    "; ".join(f"{i['label']} {i['weight']}% ({i['count']} × {round(i['points_each'], 2)} pts)" for i in gr["items"]) +
-                   f"; bonus: {gr['bonus']['rule']}\nSCALE: " + ", ".join(f"{L} ≥ {p / 10:g}%" for L, p, _ in gr["scale"] if p) +
+                   (f"; bonus: {gr['bonus']['rule']}" if gr.get("bonus") else "") + (f"\nNOTE: {gr['draft']}" if gr.get("draft") else "") + "\nSCALE: " + ", ".join(f"{L} ≥ {p / 10:g}%" for L, p, _ in gr["scale"] if p) +
                    "\nRULES: " + " ".join(gr["rules"]))
     return g
 
@@ -93,7 +95,7 @@ def search_index(syl, sched, built, exams):
     for d in sched["due"]:
         out.append({"t": f"{d['label']} — {date.fromisoformat(d['date']).strftime('%a, %b %-d')}", "g": "Schedule", "u": "syllabus/index.html#schedule"})
     for u, r in sched["readings"].items():
-        out.append({"t": f"Unit {u} reading: {r}", "g": "Syllabus", "u": "syllabus/index.html#units"})
+        out.append({"t": f"{UNIT} {u} reading: {r}", "g": "Syllabus", "u": "syllabus/index.html#units"})
     for r in sched["grading"]["rules"]:
         out.append({"t": r, "g": "Syllabus · rules", "u": "syllabus/index.html#grading"})
     return out
@@ -103,7 +105,7 @@ def search_index(syl, sched, built, exams):
 def review_page(syl, built, exams):
     cfg = json.dumps({"lectures": [{"id": lid, "title": b["title"], "unit": int(b["unit"]), "parts": [{"n": i, "name": n, "anchor": an} for i, n, an in b["parts"]]} for lid, b in built.items()],
                       "exams": [{"id": e["id"], "title": e["title"], "unit": int(e.get("unit") or 0)} for e in exams],
-                      "units": syl["units"],
+                      "units": syl["units"], "assess": "quiz" if any(e.get("kind") == "quiz" for e in syl.get("exams", [])) else "exam",
                       "upcoming": [{"label": e["label"], "date": e["date"], "time": e["time"], "unit": e["unit"]} for e in syl.get("exams", [])]}).replace("</", "<\\/")
     body = f"""<header class="hero wrap rv-hero"><p class="eyebrow">Insight</p><h1>Read the levels. Skip the guesswork.</h1>
 <p class="lede">Practice that adapts to you. Every answer is a reading, and your next session is dosed to match: this unit, or everything so far for the final.</p>
@@ -158,6 +160,10 @@ def drug_data(built):
 def drugs_page(built, exams):
     data = drug_data(built)
     tags = sorted({t for d in data for t in d["tags"]})
+    if TAG:  # cards only last semester taught are grouped under that course
+        prev = next(s["name"] for s in SEMESTERS if s["status"] == "archive")
+        for d in data:
+            d["group"] = f'{UNIT} {d["unit"]}' if d["unit"] else f"From {prev}"
     cfg = json.dumps({"drugs": data, "lectures": list(built), "exams": [e["id"] for e in exams]}, ensure_ascii=False).replace("</", "<\\/")
     body = f"""<header class="hero wrap"><p class="eyebrow appear">Drug index · cumulative</p>
 <h1 class="appear" style="--d:.05s">Every drug, <span class="accent-text">one place.</span></h1>
@@ -258,7 +264,7 @@ def flashcards_page(built, data):
         lids = [lid for lid, kb in kbs.items() if any(pat.search(ch["text"]) for ch in kb["chunks"])]
         drugs.append({"n": d["name"], "c": d["cls"], "cs": d.get("cls_src", ""), "a": d["aliases"], "u": int(d["unit"]), "t": d["tags"], "l": lids,
                       "sg": bool(d["sg"]), "f": [[f.get("sec") or "extra", f["text"], f.get("src", ""), bool(f.get("tb"))] for f in d["facts"]]})
-    cfg = json.dumps({"drugs": drugs, "lectures": lectures, "units": syl["units"]}, ensure_ascii=False).replace("</", "<\\/")
+    cfg = json.dumps({"drugs": drugs, "lectures": lectures, "units": {**({"0": "From Pharmacology 1"} if TAG else {}), **syl["units"]}}, ensure_ascii=False).replace("</", "<\\/")
     body = f"""<header class="hero wrap fc-hero"><p class="eyebrow appear"><a href="index.html">Drugs</a> · Flashcards</p>
 <h1 class="appear" style="--d:.05s">Drug flashcards, <span class="accent-text">Anki-style.</span></h1>
 <p class="lede appear" style="--d:.12s">Choose the drugs and exactly what each card asks. Grade yourself Again, Hard, Good or Easy and the cards come back just before you'd forget them. Works hands-free with a Bluetooth remote ring.</p></header>

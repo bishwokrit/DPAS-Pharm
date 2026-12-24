@@ -12,6 +12,7 @@
   const letterOf = (pts) => (D.scale.find(([, min]) => pts >= min) || D.scale[D.scale.length - 1]);
   const trunc1 = (x) => (Math.floor(x * 10 + 1e-7) / 10).toFixed(1);  // the syllabus never rounds up (the tiny nudge only absorbs floating-point error: 799.99999… is 800)
   let S = load();
+  const MIN = D.finalMin ?? 75, PTS = D.points !== false, B = D.bonus;  // lowest passing final (0 = none), points or plain percents, bonus work (or none)
 
   // ---------------------------------------------------------------- donut: where the points come from
   const donut = document.getElementById("donut"), legend = document.getElementById("legend"), center = document.getElementById("donut-center");
@@ -29,8 +30,8 @@
       donut.classList.toggle("focus", !!key);
       donut.querySelectorAll(".donut-seg").forEach((s) => s.classList.toggle("on", s.dataset.key === key));
       legend.querySelectorAll("li").forEach((li) => li.classList.toggle("on", li.dataset.key === key));
-      center.innerHTML = it ? `<strong>${it.weight}%</strong><span>${it.label}<br>${Math.round(it.weight * 10)} pts</span>`
-        : key === "bonus" ? `<strong>+30</strong><span>bonus points<br>max</span>` : `<strong>1,000</strong><span>points</span>`;
+      center.innerHTML = it ? `<strong>${it.weight}%</strong><span>${it.label}${PTS ? `<br>${Math.round(it.weight * 10)} pts` : ""}</span>`
+        : key === "bonus" ? `<strong>+30</strong><span>bonus points<br>max</span>` : PTS ? `<strong>1,000</strong><span>points</span>` : `<strong>100%</strong><span>of the grade</span>`;
     };
     donut.querySelectorAll(".donut-seg").forEach((s) => { s.addEventListener("mouseenter", () => show(s.dataset.key)); s.addEventListener("mouseleave", () => show(null)); });
     legend.querySelectorAll("li").forEach((li) => { li.addEventListener("mouseenter", () => show(li.dataset.key)); li.addEventListener("mouseleave", () => show(null)); li.addEventListener("click", () => show(li.dataset.key)); });
@@ -46,13 +47,13 @@
   if (root) {
     const ticks = D.scale.filter(([, min]) => min > 0), final = D.items.find((i) => i.key === "final");
     const cats = D.items.filter((it) => it.key !== "final"), ASSUME = [75, 80, 85, 90, 95];
-    const SHORT = { exam: "Exams", quiz: "Quizzes", db: "Discussions", case: "Cases" };
+    const SHORT = { exam: "Exams", quiz: "Quizzes", db: "Discussions", case: "Cases", ...Object.fromEntries(D.items.filter((i) => i.short).map((i) => [i.key, i.short])) };
     root.innerHTML = `<div class="gs">
       <div class="gs-panel">${cats.map((it) => `<div class="gs-sec" style="--c:var(--c-${it.key})">
           <div class="gs-h"><span class="gs-dot"></span>${it.label}<span>${it.weight}%</span></div>
-          <div class="gs-in" style="--n:${it.count}">${Array.from({ length: it.count }, (_, i) => `<input type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="${NAMES[it.key](i).replace(/^(\w+) (\d+)$/, (m, a, n) => (it.key === "db" ? "DB " : a.slice(0, 1) + "") + n)}" aria-label="${NAMES[it.key](i)} percent" data-k="${it.key}" data-i="${i}">`).join("")}</div></div>`).join("")}
-        <div class="gs-sec" style="--c:var(--c-bonus)"><div class="gs-h"><span class="gs-dot"></span>Bonus checkpoints<span id="bonus-pts">+0</span></div>
-          <div class="gs-in gs-cpin" style="--n:${D.bonus.count}">${Array.from({ length: D.bonus.count }, (_, i) => `<input type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="CP${i + 1}" title="Checkpoint ${i + 1}: your highest score (≥90% earns ${D.bonus.points_each})" aria-label="Checkpoint ${i + 1} highest percent" data-cp="${i}">`).join("")}</div></div></div>
+          <div class="gs-in" style="--n:${it.count}">${Array.from({ length: it.count }, (_, i) => `<input type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="${it.count === 1 ? "%" : NAMES[it.key](i).replace(/^(\w+) (\d+)$/, (m, a, n) => (it.key === "db" ? "DB " : a.slice(0, 1) + "") + n)}" aria-label="${it.count === 1 ? it.label : NAMES[it.key](i)} percent" data-k="${it.key}" data-i="${i}">`).join("")}</div></div>`).join("")}
+        ${!B ? "</div>" : `<div class="gs-sec" style="--c:var(--c-bonus)"><div class="gs-h"><span class="gs-dot"></span>Bonus checkpoints<span id="bonus-pts">+0</span></div>
+          <div class="gs-in gs-cpin" style="--n:${D.bonus.count}">${Array.from({ length: D.bonus.count }, (_, i) => `<input type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="CP${i + 1}" title="Checkpoint ${i + 1}: your highest score (≥90% earns ${D.bonus.points_each})" aria-label="Checkpoint ${i + 1} highest percent" data-cp="${i}">`).join("")}</div></div></div>`}
       <div class="gs-chart">
         <div class="gs-sum"><div><div class="gs-big" id="pd-big" aria-live="polite">—</div><div class="gs-lbl">Projected grade</div></div><div class="gs-pct" id="pd-pct">—</div></div>
         <div class="gs-math" id="pd-math"></div>
@@ -68,7 +69,7 @@
         <div class="fs-right"><div class="fs-lbl">Course grade</div><div class="fs-num"><span id="fn-letter" aria-live="polite">—</span><small id="fn-total"></small></div><div class="fs-verdict" id="fn-verdict"></div></div></div>
       <div class="fs-track"><div class="fs-fill" id="fn-fill"></div><div class="fs-marks" id="fn-marks"></div><input type="range" min="0" max="100" step="1" id="fn-in" aria-label="Final exam score"></div>
       <div class="fs-need" id="fn-need"></div>
-      <div class="fs-bottom"><span>Drag to try a score. At least 75% is required to pass.</span><label>Actual score <input type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="—" aria-label="Final exam percent" data-k="final" data-i="0"></label></div></div>`;
+      <div class="fs-bottom"><span>Drag to try a score.${MIN ? ` At least ${MIN}% is required to pass.` : ""}</span><label>Actual score <input type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="—" aria-label="Final exam percent" data-k="final" data-i="0"></label></div></div>`;
 
     const all = document.querySelectorAll("#calcapp input[data-k], #finalapp input[data-k]");
     all.forEach((inp) => {
@@ -141,7 +142,7 @@
         const f1 = (x) => (Math.round(x * 10) / 10).toString();
         root.querySelector("#pd-prog").innerHTML = done ? `<div class="gs-prog-h"><span><strong>${f1(pct)}%</strong> of the semester graded</span><span><strong>${f1(left)}%</strong> still to come</span></div>
           <div class="gs-prog-bar" role="img" aria-label="${f1(pct)} percent of the course grade is graded, ${f1(left)} percent is still to come">${rows.filter((r) => r.done).map((r) => `<i style="width:${r.done / 10}%;--c:var(--c-${r.it.key})" title="${r.it.label}: ${r.n} of ${r.it.count} graded"></i>`).join("")}</div>
-          <div class="gs-prog-f">You have earned <strong>${f1(got)}</strong> of the ${f1(done)} points graded so far (${f1((got / done) * 100)}%). ${left > 0 ? `<strong>${f1(1000 - done)}</strong> points are still open: ${rows.filter((r) => r.n < r.it.count).map((r) => r.it.key === "final" ? "the final" : `${r.it.count - r.n} ${r.it.count - r.n === 1 ? (SHORT[r.it.key] || "final").replace(/(zes|s)$/, (m) => (m === "zes" ? "z" : "")).toLowerCase() : (SHORT[r.it.key] || "final").toLowerCase()}`).join(", ")}.` : "Everything is graded."}</div>`
+          <div class="gs-prog-f">You have earned <strong>${PTS ? f1(got) : f1(got / 10) + "%"}</strong> of the ${PTS ? f1(done) + " points" : f1(pct) + "%"} graded so far (${f1((got / done) * 100)}%). ${left > 0 ? `<strong>${PTS ? f1(1000 - done) : f1(left) + "%"}</strong> ${PTS ? "points are" : "is"} still open: ${rows.filter((r) => r.n < r.it.count).map((r) => r.it.key === "final" ? "the final" : `${r.it.count - r.n} ${r.it.count - r.n === 1 ? (SHORT[r.it.key] || "final").replace(/(zes|s)$/, (m) => (m === "zes" ? "z" : "")).toLowerCase() : (SHORT[r.it.key] || "final").toLowerCase()}`).join(", ")}.` : "Everything is graded."}</div>`
           : `<div class="gs-prog-f">Enter a score and this shows how much of the semester is graded and how much is still to come.</div>`;
       }
       root.querySelector("#gs-hint").hidden = D.items.some((it) => (S[it.key] || []).some((v) => v !== null && v !== undefined && v !== ""));
@@ -153,16 +154,16 @@
         if (ok) earned++;
         inp.classList.toggle("ok", ok); inp.classList.toggle("miss", has && !ok);
       });
-      const bonus = Math.min(D.bonus.max, earned * D.bonus.points_each);
-      root.querySelector("#bonus-pts").textContent = `+${+bonus.toFixed(2)} (${earned}/${D.bonus.count} at ≥90%)`;
-      const required = (f) => Math.round((projNoFinal + (f / 100) * final.points_each) * 1e6) / 1e6;  // drop floating-point noise before any cutoff
+      const bonus = B ? Math.min(B.max, earned * B.points_each) : 0;
+      if (B) root.querySelector("#bonus-pts").textContent = `+${+bonus.toFixed(2)} (${earned}/${D.bonus.count} at ≥90%)`;
+      const required = (f) => Math.round((projNoFinal + (f / 100) * final.weight * 10) * 1e6) / 1e6;  // drop floating-point noise before any cutoff
       const total = (f) => Math.min(1000, required(f) + bonus);
-      const letter = (f) => (f < 75 || total(f) < 750 ? "F" : letterOf(total(f))[0]);
+      const letter = (f) => (f < MIN || total(f) < 750 ? "F" : letterOf(total(f))[0]);
       const projF = hasFinal ? finalScore : assume, pl = letter(projF);
       const big = root.querySelector("#pd-big"); big.textContent = pl; big.style.color = LC[pl];
       root.querySelector("#pd-pct").textContent = `${trunc1(total(projF) / 10)}%`;
       const rq = required(projF), capped = rq + bonus > 1000;
-      root.querySelector("#pd-math").textContent = `Required ${trunc1(rq)} + bonus ${bonus.toFixed(2).replace(/\.?0+$/, "")} = ${trunc1(Math.min(1000, rq + bonus))} / 1,000${capped ? " (capped)" : ""}`;
+      root.querySelector("#pd-math").textContent = !PTS ? "" : `Required ${trunc1(rq)} + bonus ${bonus.toFixed(2).replace(/\.?0+$/, "")} = ${trunc1(Math.min(1000, rq + bonus))} / 1,000${capped ? " (capped)" : ""}`;
 
       if (!froot) return;
       const tryF = hasFinal ? finalScore : +fin.value, fl = letter(tryF);
@@ -177,11 +178,11 @@
         le.dataset.seen = 1;
       }
       froot.querySelector("#fn-total").textContent = `${trunc1(total(tryF) / 10)}%`;
-      froot.querySelector("#fn-verdict").textContent = fl === "F" ? (tryF < 75 ? "Below the 75% final minimum" : "Not passing") : (D.scale.find(([L]) => L === fl) || [])[2] || "";
+      froot.querySelector("#fn-verdict").textContent = fl === "F" ? (tryF < MIN ? `Below the ${MIN}% final minimum` : "Not passing") : (D.scale.find(([L]) => L === fl) || [])[2] || "";
       froot.querySelector("#fn-fill").style.width = `${tryF}%`;
       // marks on the track: the score needed for each letter (letters needing the same score share a mark)
       const need = {};
-      ticks.forEach(([L, min]) => { const r = Math.max(75, Math.ceil(((min - projNoFinal - bonus) / final.points_each) * 100)); (need[r > 100 ? "out" : r] ||= []).push(L); });
+      ticks.forEach(([L, min]) => { const r = Math.max(MIN, Math.ceil(((min - projNoFinal - bonus) / (final.weight * 10)) * 100)); (need[r > 100 ? "out" : r] ||= []).push(L); });
       froot.querySelector("#fn-marks").innerHTML = Object.entries(need).filter(([k]) => k !== "out").map(([k, Ls]) => `<i style="left:${k}%" class="${tryF >= +k ? "hit" : ""}"></i>`).join("");
       froot.querySelector("#fn-need").innerHTML = ticks.map(([L]) => {
         const k = Object.keys(need).find((x) => need[x].includes(L));

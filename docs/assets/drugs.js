@@ -14,7 +14,7 @@
   const SECS = [["moa", "Mechanism of action"], ["ind", "Indications"], ["contra", "Contraindications"], ["ae", "Adverse effects"],
     ["ix", "Clinically significant interactions"], ["pt", "Distinguishing characteristics / patient-specific factors"], ["extra", "Extra information"]];
   const NONE = '<p class="dx-none">Not covered in the lectures or assigned reading yet.</p>';
-  const clsLine = (d) => (d.cls === "Not covered in materials" ? '<span class="muted">Not covered yet — taught in a later unit</span>' : `${esc(d.cls)}${cite(d.cls_src)}`);
+  const clsLine = (d) => (d.cls === "Not covered in materials" ? '<span class="muted">Not covered yet — taught in a later period</span>' : `${esc(d.cls)}${cite(d.cls_src)}`);
   const secFacts = (d, k) => d.facts.filter((f) => (f.sec || "extra") === k && (showTb || !f.tb));  // textbook facts only when "Include textbook" is on
   const lis = (fs) => (fs.length ? `<ul>${fs.map((f) => `<li>${tb(f)}${md(f.text)}${cite(f.src)}</li>`).join("")}</ul>` : NONE);
   // the drug card: generic name (and brand names) · class · then each field
@@ -26,7 +26,7 @@
       ${SECS.some(([k]) => !secFacts(d, k).length) ? `<div class="dx-row dx-nonesum"><dt>Not covered yet</dt><dd><p class="dx-none">${SECS.filter(([k]) => !secFacts(d, k).length).map(([, l]) => l.toLowerCase().replace(/ \/ .*/, "")).join(" · ")}</p></dd></div>` : ""}
     </dl>`;
 
-  // ---- sorting: A–Z, Z–A, by drug class (grouped), by unit (grouped), most mentioned, most complete card; remembered per browser
+  // ---- sorting: A–Z, Z–A, by drug class (grouped), by period (grouped), most mentioned, most complete card; remembered per browser
   const sto = { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* */ } } };
   let sort = sto.get("dx:sort2", "unit");  // unit order is the default
   // textbook-only drugs: every fact comes from the assigned reading, none from a slide or the study guide
@@ -44,7 +44,7 @@
   // a short family name for grouping (the full class stays on each card)
   const family = (d) => {
     const c = d.cls;
-    if (c === "Not covered in materials") return "Class taught in a later unit";
+    if (c === "Not covered in materials") return "Class taught in a later period";
     if (/Biologic DMARD/.test(c)) return "Biologic DMARDs";
     if (/DMARD/.test(c)) return "Conventional & targeted DMARDs";
     if (/NSAID/.test(c) && !/not an NSAID/.test(c)) return "NSAIDs";
@@ -59,8 +59,8 @@
   const byName = (a, b) => a.name.localeCompare(b.name);
   const SORTS = {
     az: [byName, null], za: [(a, b) => b.name.localeCompare(a.name), null],
-    class: [(a, b) => (family(a) === "Class taught in a later unit") - (family(b) === "Class taught in a later unit") || family(a).localeCompare(family(b)) || byName(a, b), family],
-    unit: [(a, b) => a.unit - b.unit || byName(a, b), (d) => `Unit ${d.unit}`],
+    class: [(a, b) => (family(a) === "Class taught in a later period") - (family(b) === "Class taught in a later period") || family(a).localeCompare(family(b)) || byName(a, b), family],
+    unit: [(a, b) => (a.unit || 99) - (b.unit || 99) || byName(a, b), (d) => d.group || `Period ${d.unit}`],
     mentions: [(a, b) => b.n_mentions - a.n_mentions || byName(a, b), null],
     complete: [(a, b) => filled(b) - filled(a) || byName(a, b), null],
   };
@@ -81,7 +81,7 @@
       last = g;
       return head + `<button class="dx-tile appear in" style="--d:${Math.min(i, 12) * 0.025}s" data-name="${esc(d.name)}" id="${slug(d.name)}">
       <span class="dx-pick ${picked.includes(d.name) ? "on" : ""}" data-pick title="Add to compare">${picked.includes(d.name) ? "✓" : "+"}</span>
-      <span class="dx-unit">Unit ${d.unit}${tbOnly(d) ? ' <span class="tag tb" title="Textbook-only drug: from the assigned reading, not the slides">TB</span>' : ""}</span><span class="dx-name">${esc(d.name)}</span><span class="dx-cls">${d.cls === "Not covered in materials" ? "" : esc(d.cls)}</span>
+      <span class="dx-unit">${d.group || `Period ${d.unit}`}${tbOnly(d) ? ' <span class="tag tb" title="Textbook-only drug: from the assigned reading, not the slides">TB</span>' : ""}</span><span class="dx-name">${esc(d.name)}</span><span class="dx-cls">${d.cls === "Not covered in materials" ? "" : esc(d.cls)}</span>
       <span class="dx-tags-mini">${d.tags.slice(0, 3).map((t) => `<i>${esc(t)}</i>`).join("")}</span>
       <span class="dx-meta">${filled(d)} of 8 fields · ${d.n_mentions} mention${d.n_mentions === 1 ? "" : "s"} in lectures</span></button>`;
     }).join("");
@@ -193,13 +193,13 @@
     const d = DR.find((x) => x.name === name);
     if (!d) return;
     history.replaceState(null, "", "#" + slug(d.name));
-    sheet(`<div class="dx-sh-top"><div><div class="kicker">Unit ${d.unit}</div><h2>${esc(d.name)}</h2>
-      ${d.cls === "Not covered in materials" ? '<div class="muted small">Drug class: covered in a later unit</div>' : `<div class="muted">${esc(d.cls)}${cite(d.cls_src)}</div>`}</div><span class="dx-ctl"><button class="sk-x" data-expand aria-label="Expand to full screen" title="Full screen">⤢</button><button class="sk-x" data-close aria-label="Close">✕</button></span></div>
+    sheet(`<div class="dx-sh-top"><div><div class="kicker">${d.group || `Period ${d.unit}`}</div><h2>${esc(d.name)}</h2>
+      ${d.cls === "Not covered in materials" ? '<div class="muted small">Drug class: covered in a later period</div>' : `<div class="muted">${esc(d.cls)}${cite(d.cls_src)}</div>`}</div><span class="dx-ctl"><button class="sk-x" data-expand aria-label="Expand to full screen" title="Full screen">⤢</button><button class="sk-x" data-close aria-label="Close">✕</button></span></div>
       <div class="dx-tags-mini" style="margin:12px 0 4px">${d.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</div>
       <div class="dx-acts"><button class="btn small" data-quiz>Quiz me on ${esc(d.name)}</button><a class="btn ghost small dx-utd" href="${esc(d.utd)}" target="_blank" rel="noopener noreferrer" title="Opens UpToDate in a new tab (needs your school or personal subscription)">UpToDate ↗</a><select data-vs aria-label="Compare with another drug"><option value="">Compare with…</option>${DR.filter((x) => x.name !== d.name).map((x) => `<option>${esc(x.name)}</option>`).join("")}</select></div>
       <h4>Drug card</h4><div class="dx-facts">${card(d)}</div>
       <h4>In your lectures (${d.n_mentions})</h4>${d.mentions.length ? `<ul class="dx-ment">${d.mentions.filter((m) => showTb || !m.tb).map((m) => `<li><span class="small muted">${esc(m.lid)} · ${esc(m.where)}</span><div>${m.tb ? '<span class="tag tb">TB</span>' : ""}${md(m.text)}${cite(m.src)}</div><a class="jump" href="${esc(m.href)}">Open →</a></li>`).join("")}</ul>` : '<p class="muted small">Only in the assigned reading so far.</p>'}
-      <p class="small muted" style="margin-top:16px">Every field comes from the lecture slides or the assigned textbook pages (<span class="tag tb">TB</span> = textbook only). Fields fill in as later units teach the drug.</p><p class="dx-med"><strong>For studying only, not medical advice.</strong> Doses and warnings here are simplified for the exam; confirm with current official prescribing information before any clinical use. <a href="../legal/index.html#medical">Medical disclaimer</a></p>`, from);
+      <p class="small muted" style="margin-top:16px">Every field comes from the lecture slides or the assigned textbook pages (<span class="tag tb">TB</span> = textbook only). Fields fill in as later periods teach the drug.</p><p class="dx-med"><strong>For studying only, not medical advice.</strong> Doses and warnings here are simplified for the exam; confirm with current official prescribing information before any clinical use. <a href="../legal/index.html#medical">Medical disclaimer</a></p>`, from);
     const s = $("dx-sheet-in");
     window.dpasMolData?.("../").then((M) => { if (M[d.name] && s.querySelector("h2")?.textContent === d.name && !molKill) molKill = window.dpasMol3d($("dx-sheet"), $("dx-sheet"), M[d.name], { size: innerWidth < 700 ? 180 : 260 }); });
     // Sketch mode only: your one-line memory hook for this drug, editable right here

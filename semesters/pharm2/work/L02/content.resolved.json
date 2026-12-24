@@ -1,0 +1,6562 @@
+{
+ "lecture": {
+  "id": "L02",
+  "title": "Autonomic Pharmacology",
+  "date": "January 14, 2027"
+ },
+ "textbook_status": "included",
+ "objectives": [
+  {
+   "id": "P2.1",
+   "src": "Syllabus; S2",
+   "text": "Predict the effects of adrenergic and cholinergic receptor agonism or antagonism on major organ systems."
+  },
+  {
+   "id": "P2.2",
+   "src": "Syllabus; S2",
+   "text": "Distinguish appropriate autonomic therapies from high-risk combinations in anaphylaxis, cardiovascular, urinary, and other clinical contexts."
+  },
+  {
+   "id": "G1",
+   "src": "S2",
+   "text": "Classify representative medications by pharmacologic and therapeutic class and identify key exemplars."
+  },
+  {
+   "id": "G2",
+   "src": "S2",
+   "text": "Explain the molecular or receptor target, mechanism of action, and resulting physiologic/therapeutic effect."
+  },
+  {
+   "id": "G3",
+   "src": "S2",
+   "text": "Identify the principal clinical indications and situations in which a class is preferred or avoided."
+  },
+  {
+   "id": "G4",
+   "src": "S2",
+   "text": "Compare clinically important pharmacokinetic characteristics, routes, dosing considerations, and onset/duration."
+  },
+  {
+   "id": "G5",
+   "src": "S2",
+   "text": "Differentiate contraindications and precautions, including important patient-specific risk factors."
+  },
+  {
+   "id": "G6",
+   "src": "S2",
+   "text": "Recognize common and serious adverse effects, clinically significant interactions, and high-risk combinations."
+  },
+  {
+   "id": "G7",
+   "src": "S2",
+   "text": "Select appropriate baseline and follow-up monitoring, response measures, and reasons for reassessment."
+  },
+  {
+   "id": "G8",
+   "src": "S2",
+   "text": "Explain practical patient counseling: administration, adherence, precautions, warning signs, and follow-up."
+  }
+ ],
+ "about": [
+  {
+   "text": "Pharmacology II · Period 2, **Autonomic pharmacology and clinical applications**: cholinergic and adrenergic signaling, myasthenia gravis, Alzheimer disease.",
+   "src": "S1"
+  },
+  {
+   "text": "Five sections: **Autonomic Foundations** · **Cholinergic Pharmacology** · **Clinical Cholinergic Applications** · **Adrenergic Agonists** · **Adrenergic Antagonists**.",
+   "src": "S3; S7; S18; S24; S33"
+  },
+  {
+   "text": "Assigned reading: Katzung 16e, Ch. 6 (autonomic introduction), 7 and 8 (cholinergic drugs), 9 and 10 (adrenergic drugs).",
+   "src": "Syllabus"
+  }
+ ],
+ "classes": [
+  {
+   "name": "The Autonomic Map: Pathways & Receptors",
+   "template": "concept",
+   "objectives": [
+    "P2.1",
+    "G2"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Autonomic Nervous System Pharmacology Map:** every pathway starts with a central neuron that releases acetylcholine onto a nicotinic receptor. The last receptor decides the effect.",
+      "src": "S4"
+     },
+     {
+      "text": "**Muscarinic** receptors: G protein-coupled, five subtypes; heart, smooth muscle, glands, endothelium, brain.",
+      "src": "S5"
+     },
+     {
+      "text": "**Nicotinic** receptors: ligand-gated cation channels. Neuronal type in ganglia and brain; muscle type at the neuromuscular junction.",
+      "src": "S5"
+     }
+    ],
+    "how": [
+     {
+      "text": "Parasympathetic: acetylcholine at the ganglion, acetylcholine again at the organ → muscarinic receptors on heart, smooth muscle and glands.",
+      "src": "S4"
+     },
+     {
+      "text": "Sympathetic: acetylcholine at the ganglion, then norepinephrine at the organ → alpha and beta receptors.",
+      "src": "S4"
+     },
+     {
+      "text": "Two sympathetic exceptions: sweat glands use acetylcholine and muscarinic receptors; the adrenal medulla releases epinephrine and norepinephrine into the blood.",
+      "src": "S4"
+     },
+     {
+      "text": "Somatic motor: one neuron, straight to muscle, acetylcholine at muscle nicotinic receptors. It is not autonomic, but acetylcholinesterase inhibitors also affect it.",
+      "src": "S4"
+     },
+     {
+      "text": "**Adrenergic Receptors: Major Effects and Medication Logic.** Learn four receptors and you can predict every drug in this lecture.",
+      "src": "S6"
+     },
+     {
+      "text": "Clean-up differs: acetylcholinesterase breaks down acetylcholine, but norepinephrine is mostly taken back up into the nerve by its transporter (NET).",
+      "src": "p. 99; p. 101",
+      "tb": true
+     },
+     {
+      "text": "**Neurotransmitter uptake carriers** (transporters) recycle norepinephrine into the nerve. Block one and more transmitter stays in the synapse.",
+      "src": "p. 99; p. 101",
+      "tb": true
+     },
+     {
+      "text": "**Autonomic receptors** are named for what binds them: cholinoceptors (muscarinic, nicotinic) and adrenoceptors (alpha, beta), plus dopamine receptors.",
+      "src": "p. 102; p. 103",
+      "tb": true
+     }
+    ],
+    "clinical": [
+     {
+      "text": "Be clear on the pathway, receptor, location and tissue, and autonomic pharmacology becomes predictable.",
+      "src": "S42"
+     },
+     {
+      "text": "Select adrenergic agonists and antagonists by receptor and by route: both must be specific to the job.",
+      "src": "S42; S6"
+     },
+     {
+      "text": "Botulinum toxin works before the synapse: it blocks acetylcholine release at skeletal and autonomic cholinergic nerve endings.",
+      "src": "S4"
+     },
+     {
+      "text": "Baroreflex: a rise in pressure increases vagal outflow and slows the heart. It explains many drug effects on pulse.",
+      "src": "p. 104",
+      "tb": true
+     }
+    ],
+    "examples": [],
+    "traps": [
+     {
+      "text": "Receptor selectivity is dose-dependent: raise the dose and a selective drug starts to hit the other receptors.",
+      "src": "S6; S39"
+     },
+     {
+      "text": "Drugs that release stored catecholamines need full nerve stores. Reuptake inhibitors work differently and do not.",
+      "src": "S6"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L02_map.png",
+     "title": "One start, four endings",
+     "src": "S4; S5",
+     "caption": "Schematic (illustrative): every autonomic pathway starts with acetylcholine at a ganglion. The second neuron and the final receptor decide the effect, and that is where most drugs act.",
+     "viz": {
+      "type": "pathway",
+      "title": "autonomic pathways",
+      "h": 350,
+      "point": "Find the last receptor in the pathway and you can predict the drug.",
+      "nodes": [
+       {
+        "id": "cns",
+        "label": "Central\nneuron",
+        "x": 10,
+        "y": 140,
+        "w": 120,
+        "col": "deep",
+        "glyph": "signal"
+       },
+       {
+        "id": "gang",
+        "label": "Ganglion\n(nicotinic)",
+        "x": 170,
+        "y": 140,
+        "w": 130,
+        "col": "blue",
+        "glyph": "membrane"
+       },
+       {
+        "id": "para",
+        "label": "Acetylcholine\nat the organ",
+        "x": 340,
+        "y": 40,
+        "w": 140,
+        "col": "teal",
+        "glyph": "molecule"
+       },
+       {
+        "id": "symp",
+        "label": "Norepinephrine\nat the organ",
+        "x": 340,
+        "y": 240,
+        "w": 140,
+        "col": "coral",
+        "glyph": "molecule"
+       },
+       {
+        "id": "mus",
+        "label": "Muscarinic\nresponse",
+        "x": 510,
+        "y": 40,
+        "w": 120,
+        "col": "teal",
+        "glyph": "effect"
+       },
+       {
+        "id": "adr",
+        "label": "Alpha and beta\nresponse",
+        "x": 510,
+        "y": 240,
+        "w": 120,
+        "col": "coral",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "cns",
+        "gang"
+       ],
+       [
+        "gang",
+        "para"
+       ],
+       [
+        "gang",
+        "symp"
+       ],
+       [
+        "para",
+        "mus"
+       ],
+       [
+        "symp",
+        "adr"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Bethanechol",
+        "at": "mus",
+        "more": [
+         "mus"
+        ],
+        "note": "A muscarinic agonist acts on the organ directly and does not need the nerve. (S4; S8)"
+       },
+       {
+        "label": "Atropine",
+        "at": "para>mus",
+        "off": [
+         "mus"
+        ],
+        "note": "Blocks the muscarinic receptor, so acetylcholine has no effect there. (S4; S12)"
+       },
+       {
+        "label": "Epinephrine",
+        "at": "adr",
+        "more": [
+         "adr"
+        ],
+        "note": "Activates alpha and beta receptors directly. (S25)"
+       },
+       {
+        "label": "Propranolol",
+        "at": "symp>adr",
+        "less": [
+         "adr"
+        ],
+        "note": "Blocks the beta receptors; alpha receptors still respond. (S6; S40)"
+       }
+      ],
+      "read": "Pick a drug and watch which ending changes."
+     }
+    },
+    {
+     "image": "P2L02_receptors.png",
+     "title": "Four adrenergic receptors, four jobs",
+     "src": "S6",
+     "caption": "Schematic (illustrative): what each adrenergic receptor does when it is activated, with a representative agonist.",
+     "viz": {
+      "type": "pathway",
+      "chart": true,
+      "title": "adrenergic receptor effects",
+      "h": 330,
+      "point": "An agonist does what is in the right-hand box; an antagonist does the opposite.",
+      "nodes": [
+       {
+        "id": "a1",
+        "label": "Alpha-1",
+        "x": 10,
+        "y": 10,
+        "w": 150,
+        "col": "coral"
+       },
+       {
+        "id": "a2",
+        "label": "Alpha-2",
+        "x": 10,
+        "y": 90,
+        "w": 150,
+        "col": "amber"
+       },
+       {
+        "id": "b1",
+        "label": "Beta-1",
+        "x": 10,
+        "y": 170,
+        "w": 150,
+        "col": "blue"
+       },
+       {
+        "id": "b2",
+        "label": "Beta-2",
+        "x": 10,
+        "y": 250,
+        "w": 150,
+        "col": "teal"
+       },
+       {
+        "id": "e1",
+        "label": "Vessels, prostate and\nbladder neck contract",
+        "x": 330,
+        "y": 10,
+        "w": 290,
+        "col": "coral"
+       },
+       {
+        "id": "e2",
+        "label": "Less norepinephrine release,\nless central outflow",
+        "x": 330,
+        "y": 90,
+        "w": 290,
+        "col": "amber"
+       },
+       {
+        "id": "e3",
+        "label": "Heart rate, contractility\nand renin go up",
+        "x": 330,
+        "y": 170,
+        "w": 290,
+        "col": "blue"
+       },
+       {
+        "id": "e4",
+        "label": "Airway, some vessels\nand uterus relax",
+        "x": 330,
+        "y": 250,
+        "w": 290,
+        "col": "teal"
+       }
+      ],
+      "edges": [
+       [
+        "a1",
+        "e1"
+       ],
+       [
+        "a2",
+        "e2"
+       ],
+       [
+        "b1",
+        "e3"
+       ],
+       [
+        "b2",
+        "e4"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Phenylephrine",
+        "at": "a1",
+        "on": [
+         "e1"
+        ],
+        "note": "Representative alpha-1 agonist. Prazosin is the matching antagonist. (S6)"
+       },
+       {
+        "label": "Clonidine",
+        "at": "a2",
+        "on": [
+         "e2"
+        ],
+        "note": "Representative alpha-2 agonist: reduces sympathetic outflow. Yohimbine blocks the receptor; it is a teaching example, not routine therapy. (S6)"
+       },
+       {
+        "label": "Dobutamine",
+        "at": "b1",
+        "on": [
+         "e3"
+        ],
+        "note": "Representative beta-1 agonist. Metoprolol is the matching antagonist. (S6)"
+       },
+       {
+        "label": "Albuterol",
+        "at": "b2",
+        "on": [
+         "e4"
+        ],
+        "note": "Representative beta-2 agonist. Propranolol blocks both beta receptors. (S6)"
+       }
+      ],
+      "read": "Pick an agonist to see its receptor and its effect."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Adrenergic receptors at a glance",
+     "columns": [
+      "Receptor",
+      "Activation does",
+      "Agonist",
+      "Antagonist"
+     ],
+     "rows": [
+      [
+       "Alpha-1 (Gq)",
+       "Contracts vessels, prostate, bladder neck",
+       "Phenylephrine",
+       "Prazosin"
+      ],
+      [
+       "Alpha-2 (Gi)",
+       "Cuts norepinephrine release and central sympathetic outflow",
+       "Clonidine",
+       "Yohimbine (not routine therapy)"
+      ],
+      [
+       "Beta-1 (Gs)",
+       "Raises heart rate, contractility, renin release",
+       "Dobutamine",
+       "Metoprolol"
+      ],
+      [
+       "Beta-2 (Gs)",
+       "Relaxes airway, some vessels, uterus",
+       "Albuterol",
+       "Propranolol (blocks beta-1 too)"
+      ]
+     ],
+     "src": "S6"
+    },
+    {
+     "title": "Muscarinic vs. nicotinic",
+     "columns": [
+      "",
+      "Muscarinic",
+      "Nicotinic"
+     ],
+     "rows": [
+      [
+       "Type",
+       "G protein-coupled, five subtypes",
+       "Ligand-gated cation channel"
+      ],
+      [
+       "Where",
+       "Heart, smooth muscle, glands, endothelium, brain",
+       "Ganglia, brain, neuromuscular junction"
+      ],
+      [
+       "Too much looks like",
+       "Secretions, bradycardia, bronchoconstriction, diarrhea",
+       "Fasciculations, weakness, paralysis"
+      ]
+     ],
+     "src": "S5; S16"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "mnemonic",
+     "text": "Beta-**1**: you have **1** heart. Beta-**2**: you have **2** lungs.",
+     "src": "S6"
+    },
+    {
+     "kind": "why",
+     "text": "Why does a sympathetic drug not switch sweating off? Sweat glands are the odd branch: sympathetic nerve, but acetylcholine and a muscarinic receptor. Atropine dries them.",
+     "src": "S4"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Alpha-1 squeezes, alpha-2 turns the signal down, beta-1 drives the heart and renin, beta-2 relaxes.",
+     "src": "S6"
+    },
+    {
+     "text": "Muscarinic = organs. Nicotinic = ganglia and skeletal muscle.",
+     "src": "S5"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A new drug raises heart rate, contractility and renin release but has no effect on the airway. Which receptor does it activate?",
+     "correct": "Beta-1",
+     "why_correct": "Beta-1 raises heart rate, contractility and renin (S6).",
+     "distractors": [
+      {
+       "text": "Alpha-1",
+       "why": "Contracts vessels, prostate and bladder neck (S6)."
+      },
+      {
+       "text": "Alpha-2",
+       "why": "Reduces norepinephrine release and outflow (S6)."
+      },
+      {
+       "text": "Beta-2",
+       "why": "Relaxes the airway (S6)."
+      },
+      {
+       "text": "Muscarinic",
+       "why": "Slows the heart (S16)."
+      }
+     ],
+     "src": "S6",
+     "number": 1,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Muscarinic",
+       "why": "Slows the heart (S16).",
+       "correct": false
+      },
+      "B": {
+       "text": "Beta-2",
+       "why": "Relaxes the airway (S6).",
+       "correct": false
+      },
+      "C": {
+       "text": "Beta-1",
+       "why": "Beta-1 raises heart rate, contractility and renin (S6).",
+       "correct": true
+      },
+      "D": {
+       "text": "Alpha-1",
+       "why": "Contracts vessels, prostate and bladder neck (S6).",
+       "correct": false
+      },
+      "E": {
+       "text": "Alpha-2",
+       "why": "Reduces norepinephrine release and outflow (S6).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which pathway is sympathetic but uses acetylcholine at the target organ?",
+     "correct": "Sweat glands",
+     "why_correct": "Eccrine sweat glands have muscarinic receptors on a sympathetic pathway (S4).",
+     "distractors": [
+      {
+       "text": "Heart muscle",
+       "why": "Norepinephrine at beta receptors (S4)."
+      },
+      {
+       "text": "Blood vessels",
+       "why": "Norepinephrine at alpha and beta receptors (S4)."
+      },
+      {
+       "text": "Skeletal muscle",
+       "why": "Somatic, not autonomic (S4)."
+      },
+      {
+       "text": "Liver tissue",
+       "why": "Alpha and beta receptors (S4)."
+      }
+     ],
+     "src": "S4",
+     "number": 2,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Sweat glands",
+       "why": "Eccrine sweat glands have muscarinic receptors on a sympathetic pathway (S4).",
+       "correct": true
+      },
+      "B": {
+       "text": "Blood vessels",
+       "why": "Norepinephrine at alpha and beta receptors (S4).",
+       "correct": false
+      },
+      "C": {
+       "text": "Heart muscle",
+       "why": "Norepinephrine at beta receptors (S4).",
+       "correct": false
+      },
+      "D": {
+       "text": "Liver tissue",
+       "why": "Alpha and beta receptors (S4).",
+       "correct": false
+      },
+      "E": {
+       "text": "Skeletal muscle",
+       "why": "Somatic, not autonomic (S4).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient receives a drug that causes fasciculations and then weakness. Which receptor is being overstimulated?",
+     "correct": "Nicotinic, at the neuromuscular junction",
+     "why_correct": "Muscle nicotinic receptors sit at the neuromuscular junction (S5; S16).",
+     "distractors": [
+      {
+       "text": "Muscarinic, at the neuromuscular junction",
+       "why": "The junction uses nicotinic receptors (S5)."
+      },
+      {
+       "text": "Muscarinic, on the heart and glands",
+       "why": "That gives bradycardia and secretions (S16)."
+      },
+      {
+       "text": "Alpha-1, on the blood vessel wall",
+       "why": "That gives vasoconstriction (S6)."
+      },
+      {
+       "text": "Beta-2, in the airway smooth muscle",
+       "why": "That gives bronchodilation (S6)."
+      }
+     ],
+     "src": "S5; S16",
+     "number": 3,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Muscarinic, on the heart and glands",
+       "why": "That gives bradycardia and secretions (S16).",
+       "correct": false
+      },
+      "B": {
+       "text": "Muscarinic, at the neuromuscular junction",
+       "why": "The junction uses nicotinic receptors (S5).",
+       "correct": false
+      },
+      "C": {
+       "text": "Alpha-1, on the blood vessel wall",
+       "why": "That gives vasoconstriction (S6).",
+       "correct": false
+      },
+      "D": {
+       "text": "Beta-2, in the airway smooth muscle",
+       "why": "That gives bronchodilation (S6).",
+       "correct": false
+      },
+      "E": {
+       "text": "Nicotinic, at the neuromuscular junction",
+       "why": "Muscle nicotinic receptors sit at the neuromuscular junction (S5; S16).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does botulinum toxin differ from atropine?",
+     "correct": "It stops acetylcholine release instead of blocking the receptor",
+     "why_correct": "Botulinum toxin acts presynaptically on release (S4).",
+     "distractors": [
+      {
+       "text": "It blocks the muscarinic receptor for a longer time",
+       "why": "That is still receptor blockade (S12)."
+      },
+      {
+       "text": "It breaks down acetylcholine inside the synaptic cleft",
+       "why": "That is acetylcholinesterase (S16)."
+      },
+      {
+       "text": "It activates presynaptic alpha-2 receptors on the nerve",
+       "why": "That is clonidine (S6)."
+      },
+      {
+       "text": "It blocks norepinephrine release in the ganglion only",
+       "why": "It acts at cholinergic endings (S4)."
+      }
+     ],
+     "src": "S4",
+     "number": 4,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "It blocks the muscarinic receptor for a longer time",
+       "why": "That is still receptor blockade (S12).",
+       "correct": false
+      },
+      "B": {
+       "text": "It breaks down acetylcholine inside the synaptic cleft",
+       "why": "That is acetylcholinesterase (S16).",
+       "correct": false
+      },
+      "C": {
+       "text": "It stops acetylcholine release instead of blocking the receptor",
+       "why": "Botulinum toxin acts presynaptically on release (S4).",
+       "correct": true
+      },
+      "D": {
+       "text": "It activates presynaptic alpha-2 receptors on the nerve",
+       "why": "That is clonidine (S6).",
+       "correct": false
+      },
+      "E": {
+       "text": "It blocks norepinephrine release in the ganglion only",
+       "why": "It acts at cholinergic endings (S4).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How is most released norepinephrine cleared from the synapse?",
+     "correct": "Reuptake into the nerve",
+     "why_correct": "Its transporter takes it back up (p. 101).",
+     "distractors": [
+      {
+       "text": "Breakdown by acetylcholinesterase",
+       "why": "That clears acetylcholine (p. 99)."
+      },
+      {
+       "text": "Filtration by the kidney",
+       "why": "Not the main route (p. 101)."
+      },
+      {
+       "text": "Binding to nicotinic receptors",
+       "why": "It binds adrenergic receptors (S6)."
+      },
+      {
+       "text": "Destruction by pralidoxime",
+       "why": "That is an antidote (S16)."
+      }
+     ],
+     "src": "p. 99; p. 101",
+     "tb": true,
+     "number": 5,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Breakdown by acetylcholinesterase",
+       "why": "That clears acetylcholine (p. 99).",
+       "correct": false
+      },
+      "B": {
+       "text": "Binding to nicotinic receptors",
+       "why": "It binds adrenergic receptors (S6).",
+       "correct": false
+      },
+      "C": {
+       "text": "Filtration by the kidney",
+       "why": "Not the main route (p. 101).",
+       "correct": false
+      },
+      "D": {
+       "text": "Reuptake into the nerve",
+       "why": "Its transporter takes it back up (p. 101).",
+       "correct": true
+      },
+      "E": {
+       "text": "Destruction by pralidoxime",
+       "why": "That is an antidote (S16).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Predict any autonomic drug",
+     "steps": [
+      "Which pathway?",
+      "Which receptor is last?",
+      "Where is it: heart, vessel, airway, gland, bladder?",
+      "Agonist: do its job. Antagonist: do the opposite"
+     ],
+     "src": "S6; S42"
+    }
+   ],
+   "deeper": {
+    "chapter": 6,
+    "first": 93,
+    "last": 109,
+    "why": "Autonomic anatomy, transmitters, receptors and reflexes"
+   }
+  },
+  {
+   "name": "Cholinergic Drugs & Toxicity",
+   "template": "drug_class",
+   "objectives": [
+    "P2.1",
+    "P2.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Direct Muscarinic Receptor Agonists act on the organ itself: more secretion, more smooth-muscle tone, a slower heart.",
+      "src": "S8; S9"
+     },
+     {
+      "text": "**Acetylcholinesterase Inhibition: Benefit and Toxicology.** Block the enzyme and acetylcholine builds up at every cholinergic synapse. A little is treatment; a lot is poisoning.",
+      "src": "S16"
+     },
+     {
+      "text": "Acetylcholinesterase inhibitors amplify muscarinic and nicotinic signaling.",
+      "src": "S42"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Bethanechol** (oral): nonobstructive urinary retention.",
+      "src": "S8"
+     },
+     {
+      "text": "**Pilocarpine** (oral, ophthalmic) for xerostomia and glaucoma; **cevimeline** (oral) for xerostomia.",
+      "src": "S8"
+     },
+     {
+      "text": "**Methacholine** (inhalation): bronchial challenge testing.",
+      "src": "S8"
+     },
+     {
+      "text": "**Pyridostigmine** (oral): long-term symptomatic therapy for myasthenia gravis.",
+      "src": "S10; S11"
+     },
+     {
+      "text": "**Neostigmine** (intravenous): reverses nondepolarizing neuromuscular blockade, given with an antimuscarinic.",
+      "src": "S10; S16"
+     },
+     {
+      "text": "**Physostigmine** (intravenous, intramuscular): enters the brain, so it is used for selected antimuscarinic toxicity.",
+      "src": "S10; S11"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Directly activate muscarinic receptors.",
+      "src": "S8"
+     },
+     {
+      "text": "Reversible Acetylcholinesterase Inhibitors reduce acetylcholine breakdown at muscarinic and nicotinic synapses.",
+      "src": "S10"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Clinical use: nonobstructive urinary retention, xerostomia, glaucoma, bronchial challenge.",
+      "src": "S8"
+     },
+     {
+      "text": "Myasthenia gravis, nondepolarizing neuromuscular-blockade reversal, selected antimuscarinic toxicity.",
+      "src": "S10"
+     },
+     {
+      "text": "**Clinical pharmacology of the cholinomimetics:** eye (glaucoma), gut and bladder tone, the neuromuscular junction, and rarely atropine overdose.",
+      "src": "p. 122",
+      "tb": true
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Sweating, salivation, diarrhea, bronchoconstriction, and bradycardia.",
+      "src": "S9"
+     },
+     {
+      "text": "Methacholine: severe bronchoconstriction.",
+      "src": "S9"
+     },
+     {
+      "text": "Muscarinic excess, fasciculations, weakness, bradycardia.",
+      "src": "S11"
+     },
+     {
+      "text": "**Muscarinic toxicity:** salivation, lacrimation, bronchoconstriction, bradycardia, diarrhea, urination, miosis.",
+      "src": "S16"
+     },
+     {
+      "text": "**Nicotinic toxicity:** fasciculations, weakness, paralysis. **Central:** agitation, confusion, seizures, coma, if the drug enters the brain.",
+      "src": "S16"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Avoid when bronchoconstriction, bradycardia, obstruction, or ulcer disease creates risk.",
+      "src": "S9"
+     },
+     {
+      "text": "Rule out mechanical obstruction first: a cholinomimetic can make it worse or cause a perforation.",
+      "src": "p. 123",
+      "tb": true
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Antimuscarinic medications oppose effects.",
+      "src": "S9"
+     },
+     {
+      "text": "Other cholinergic therapies add toxicity.",
+      "src": "S11"
+     }
+    ],
+    "pk": [],
+    "monitoring": [
+     {
+      "text": "**Atropine** blocks the muscarinic effects of cholinergic poisoning. It does not reverse skeletal muscle paralysis.",
+      "src": "S16"
+     },
+     {
+      "text": "**Pralidoxime** can reactivate acetylcholinesterase after organophosphate exposure, if given before the enzyme ages.",
+      "src": "S16"
+     },
+     {
+      "text": "Supportive care: airway and ventilation, safe decontamination, and protection for the people helping.",
+      "src": "S16"
+     },
+     {
+      "text": "**Treatment of anticholinesterase poisoning:** atropine 1–2 mg IV every 5–15 minutes until signs reverse. Pralidoxime does not enter the brain and is not used for carbamates.",
+      "src": "p. 136; p. 137",
+      "tb": true
+     }
+    ],
+    "pearls": [
+     {
+      "text": "“Nonobstructive” is the key word: never push against a blocked bladder or bowel.",
+      "src": "S8; S9"
+     },
+     {
+      "text": "Too much inhibitor causes weakness, the same symptom it treats.",
+      "src": "S11; S16"
+     },
+     {
+      "text": "**Indirect-acting cholinomimetics** is the textbook’s name for the acetylcholinesterase inhibitors: they raise acetylcholine rather than act on the receptor.",
+      "src": "p. 119",
+      "tb": true
+     },
+     {
+      "text": "Mushroom poisoning of the rapid type (Inocybe) is muscarinic: treat with atropine. Atropine does not help delayed Amanita poisoning.",
+      "src": "p. 137",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L02_ache.png",
+     "title": "Block the enzyme: benefit, then toxicity",
+     "src": "S10; S16",
+     "caption": "Schematic (illustrative): acetylcholinesterase clears acetylcholine. Inhibit it and both muscarinic and nicotinic signals grow. Atropine blocks only the muscarinic side.",
+     "viz": {
+      "type": "pathway",
+      "title": "acetylcholinesterase inhibition",
+      "h": 340,
+      "point": "Atropine treats the secretions and slow heart. It cannot treat the paralysis.",
+      "nodes": [
+       {
+        "id": "ach",
+        "label": "Acetylcholine\nin the synapse",
+        "x": 10,
+        "y": 140,
+        "w": 150,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "enz",
+        "label": "Acetyl-\ncholinesterase",
+        "x": 190,
+        "y": 250,
+        "w": 150,
+        "col": "amber",
+        "glyph": "enzyme"
+       },
+       {
+        "id": "mus",
+        "label": "Muscarinic\nreceptors",
+        "x": 260,
+        "y": 30,
+        "w": 140,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "nic",
+        "label": "Nicotinic\nreceptors",
+        "x": 260,
+        "y": 140,
+        "w": 140,
+        "col": "coral",
+        "glyph": "membrane"
+       },
+       {
+        "id": "sec",
+        "label": "Secretions,\nslow heart",
+        "x": 480,
+        "y": 30,
+        "w": 140,
+        "col": "teal",
+        "glyph": "effect"
+       },
+       {
+        "id": "mus2",
+        "label": "Muscle\nactivation",
+        "x": 480,
+        "y": 140,
+        "w": 140,
+        "col": "coral",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "ach",
+        "enz"
+       ],
+       [
+        "ach",
+        "mus"
+       ],
+       [
+        "ach",
+        "nic"
+       ],
+       [
+        "mus",
+        "sec"
+       ],
+       [
+        "nic",
+        "mus2"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Pyridostigmine",
+        "at": "enz",
+        "off": [
+         "enz"
+        ],
+        "more": [
+         "ach",
+         "nic",
+         "mus2",
+         "sec"
+        ],
+        "note": "Less breakdown, more acetylcholine at the neuromuscular junction: stronger muscle, with some muscarinic effects. (S10; S16)"
+       },
+       {
+        "label": "Atropine",
+        "at": "mus",
+        "off": [
+         "mus",
+         "sec"
+        ],
+        "note": "Blocks muscarinic effects; does not reverse skeletal muscle paralysis. (S16)"
+       },
+       {
+        "label": "Pralidoxime",
+        "at": "enz",
+        "on": [
+         "enz"
+        ],
+        "less": [
+         "ach"
+        ],
+        "note": "After an organophosphate, it can reactivate the enzyme if given before aging. (S16)"
+       }
+      ],
+      "read": "Pick a drug to see which side of the synapse it reaches."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Which direct agonist for what?",
+     "columns": [
+      "Drug",
+      "Route",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Bethanechol",
+       "Oral",
+       "Nonobstructive urinary retention"
+      ],
+      [
+       "Pilocarpine",
+       "Oral, ophthalmic",
+       "Dry mouth, glaucoma"
+      ],
+      [
+       "Cevimeline",
+       "Oral",
+       "Dry mouth"
+      ],
+      [
+       "Methacholine",
+       "Inhalation",
+       "Bronchial challenge test"
+      ]
+     ],
+     "src": "S8"
+    },
+    {
+     "title": "Three inhibitors, three jobs",
+     "columns": [
+      "Drug",
+      "Where it works",
+      "Use",
+      "Remember"
+     ],
+     "rows": [
+      [
+       "Pyridostigmine",
+       "Neuromuscular junction",
+       "Myasthenia gravis, long term",
+       "Oral"
+      ],
+      [
+       "Neostigmine",
+       "Neuromuscular junction",
+       "Reverse nondepolarizing blockade",
+       "Give with an antimuscarinic"
+      ],
+      [
+       "Physostigmine",
+       "Body and brain",
+       "Selected antimuscarinic toxicity",
+       "Enters the brain"
+      ],
+      [
+       "Donepezil, rivastigmine, galantamine",
+       "Brain",
+       "Alzheimer disease symptoms",
+       "Watch weight and pulse"
+      ]
+     ],
+     "src": "S10; S11; S16; S20; S21"
+    },
+    {
+     "title": "Antidotes in cholinergic poisoning",
+     "columns": [
+      "Treatment",
+      "Fixes",
+      "Does not fix"
+     ],
+     "rows": [
+      [
+       "Atropine",
+       "Muscarinic effects: secretions, bronchoconstriction, bradycardia",
+       "Skeletal muscle paralysis"
+      ],
+      [
+       "Pralidoxime",
+       "The blocked enzyme, before aging",
+       "Enzyme that has already aged"
+      ],
+      [
+       "Ventilation",
+       "Breathing while the muscles recover",
+       "The poison itself"
+      ]
+     ],
+     "src": "S16"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "mnemonic",
+     "text": "**Beth**anechol for the **b**ladder and **b**owel; **pilo**carpine makes you **spit** and shrinks the pupil.",
+     "src": "S8; p. 123; p. 109"
+    },
+    {
+     "kind": "why",
+     "text": "Why can too much pyridostigmine look like worse myasthenia? Constant nicotinic stimulation ends in weakness. Diarrhea, drooling and small pupils point to the drug.",
+     "src": "S11; S16"
+    },
+    {
+     "kind": "mnemonic",
+     "text": "**Pyrido**stigmine for the **perido**d of years; **neo**stigmine in the operating room; **physo**stigmine crosses into the **psyche**.",
+     "src": "S10; S11; S16"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Bethanechol only when there is no obstruction.",
+     "src": "S8; S9"
+    },
+    {
+     "text": "Asthma, slow pulse, blockage or ulcer: avoid muscarinic agonists.",
+     "src": "S9"
+    },
+    {
+     "text": "Atropine for the muscarinic half, pralidoxime (early) for the enzyme, a ventilator for the paralysis.",
+     "src": "S16"
+    },
+    {
+     "text": "Physostigmine enters the brain; pyridostigmine and neostigmine work at the muscle.",
+     "src": "S11; S16"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "Two days after surgery, a woman cannot void. Ultrasound shows a full bladder and no blockage. Which drug directly stimulates the bladder?",
+     "correct": "Bethanechol",
+     "why_correct": "It treats nonobstructive urinary retention (S8).",
+     "distractors": [
+      {
+       "text": "Oxybutynin",
+       "why": "It relaxes the bladder and worsens retention (S15)."
+      },
+      {
+       "text": "Midodrine",
+       "why": "Alpha agonists can cause retention (S28)."
+      },
+      {
+       "text": "Scopolamine",
+       "why": "Antimuscarinics cause retention (S13)."
+      },
+      {
+       "text": "Methacholine",
+       "why": "It is an inhaled test agent (S8)."
+      }
+     ],
+     "src": "S8",
+     "number": 6,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Bethanechol",
+       "why": "It treats nonobstructive urinary retention (S8).",
+       "correct": true
+      },
+      "B": {
+       "text": "Midodrine",
+       "why": "Alpha agonists can cause retention (S28).",
+       "correct": false
+      },
+      "C": {
+       "text": "Oxybutynin",
+       "why": "It relaxes the bladder and worsens retention (S15).",
+       "correct": false
+      },
+      "D": {
+       "text": "Methacholine",
+       "why": "It is an inhaled test agent (S8).",
+       "correct": false
+      },
+      "E": {
+       "text": "Scopolamine",
+       "why": "Antimuscarinics cause retention (S13).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man with a large prostate and a blocked urinary outlet is given bethanechol. Why is this unsafe?",
+     "correct": "It contracts the bladder against an obstruction",
+     "why_correct": "Obstruction is a reason to avoid muscarinic agonists (S9).",
+     "distractors": [
+      {
+       "text": "It relaxes the bladder and hides the obstruction",
+       "why": "It stimulates the bladder (S8)."
+      },
+      {
+       "text": "It blocks alpha-1 receptors and lowers pressure",
+       "why": "That is an alpha-1 antagonist (S34)."
+      },
+      {
+       "text": "It tightens the prostate through its alpha effect",
+       "why": "That is an alpha-1 agonist effect (S6)."
+      },
+      {
+       "text": "It dries secretions and causes acute confusion",
+       "why": "That is antimuscarinic (S13)."
+      }
+     ],
+     "src": "S9",
+     "number": 7,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "It blocks alpha-1 receptors and lowers pressure",
+       "why": "That is an alpha-1 antagonist (S34).",
+       "correct": false
+      },
+      "B": {
+       "text": "It contracts the bladder against an obstruction",
+       "why": "Obstruction is a reason to avoid muscarinic agonists (S9).",
+       "correct": true
+      },
+      "C": {
+       "text": "It dries secretions and causes acute confusion",
+       "why": "That is antimuscarinic (S13).",
+       "correct": false
+      },
+      "D": {
+       "text": "It relaxes the bladder and hides the obstruction",
+       "why": "It stimulates the bladder (S8).",
+       "correct": false
+      },
+      "E": {
+       "text": "It tightens the prostate through its alpha effect",
+       "why": "That is an alpha-1 agonist effect (S6).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why can pilocarpine relieve a dry mouth?",
+     "correct": "It activates muscarinic receptors on salivary glands",
+     "why_correct": "Direct muscarinic agonists increase secretions (S4; S8; S9).",
+     "distractors": [
+      {
+       "text": "It blocks the breakdown of acetylcholine in saliva",
+       "why": "That is an enzyme inhibitor (S10)."
+      },
+      {
+       "text": "It blocks alpha-1 receptors in the gland vessels",
+       "why": "That is prazosin (S34)."
+      },
+      {
+       "text": "It releases norepinephrine from the gland nerves",
+       "why": "Not its action (S8)."
+      },
+      {
+       "text": "It activates nicotinic receptors on the tongue",
+       "why": "It acts on muscarinic receptors (S8)."
+      }
+     ],
+     "src": "S4; S8; S9",
+     "number": 8,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "It activates muscarinic receptors on salivary glands",
+       "why": "Direct muscarinic agonists increase secretions (S4; S8; S9).",
+       "correct": true
+      },
+      "B": {
+       "text": "It activates nicotinic receptors on the tongue",
+       "why": "It acts on muscarinic receptors (S8).",
+       "correct": false
+      },
+      "C": {
+       "text": "It releases norepinephrine from the gland nerves",
+       "why": "Not its action (S8).",
+       "correct": false
+      },
+      "D": {
+       "text": "It blocks the breakdown of acetylcholine in saliva",
+       "why": "That is an enzyme inhibitor (S10).",
+       "correct": false
+      },
+      "E": {
+       "text": "It blocks alpha-1 receptors in the gland vessels",
+       "why": "That is prazosin (S34).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "During a bronchial challenge test, a patient begins to wheeze severely. Which drug was inhaled?",
+     "correct": "Methacholine",
+     "why_correct": "Methacholine can cause severe bronchoconstriction (S9).",
+     "distractors": [
+      {
+       "text": "Pilocarpine",
+       "why": "Oral or ophthalmic (S8)."
+      },
+      {
+       "text": "Epinephrine",
+       "why": "It relaxes the airway (S25)."
+      },
+      {
+       "text": "Ipratropium",
+       "why": "It blocks muscarinic receptors in the airway (p. 135)."
+      },
+      {
+       "text": "Albuterol",
+       "why": "It relaxes the airway (S6)."
+      }
+     ],
+     "src": "S8; S9",
+     "number": 9,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Epinephrine",
+       "why": "It relaxes the airway (S25).",
+       "correct": false
+      },
+      "B": {
+       "text": "Albuterol",
+       "why": "It relaxes the airway (S6).",
+       "correct": false
+      },
+      "C": {
+       "text": "Ipratropium",
+       "why": "It blocks muscarinic receptors in the airway (p. 135).",
+       "correct": false
+      },
+      "D": {
+       "text": "Methacholine",
+       "why": "Methacholine can cause severe bronchoconstriction (S9).",
+       "correct": true
+      },
+      "E": {
+       "text": "Pilocarpine",
+       "why": "Oral or ophthalmic (S8).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which set of effects fits a direct muscarinic agonist?",
+     "correct": "Sweating, salivation, diarrhea, bradycardia",
+     "why_correct": "These are signs of muscarinic activation (S9).",
+     "distractors": [
+      {
+       "text": "Dry mouth, confusion, urinary retention",
+       "why": "Antimuscarinic effects (S13)."
+      },
+      {
+       "text": "Tremor, tachycardia, high blood pressure",
+       "why": "Epinephrine effects (S26)."
+      },
+      {
+       "text": "Sedation, dry mouth, rebound hypertension",
+       "why": "Clonidine effects (S32)."
+      },
+      {
+       "text": "Orthostasis, dizziness, first-dose syncope",
+       "why": "Alpha-1 antagonist effects (S35)."
+      }
+     ],
+     "src": "S9",
+     "number": 10,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Sedation, dry mouth, rebound hypertension",
+       "why": "Clonidine effects (S32).",
+       "correct": false
+      },
+      "B": {
+       "text": "Tremor, tachycardia, high blood pressure",
+       "why": "Epinephrine effects (S26).",
+       "correct": false
+      },
+      "C": {
+       "text": "Orthostasis, dizziness, first-dose syncope",
+       "why": "Alpha-1 antagonist effects (S35).",
+       "correct": false
+      },
+      "D": {
+       "text": "Dry mouth, confusion, urinary retention",
+       "why": "Antimuscarinic effects (S13).",
+       "correct": false
+      },
+      "E": {
+       "text": "Sweating, salivation, diarrhea, bradycardia",
+       "why": "These are signs of muscarinic activation (S9).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A farmworker is found drooling with small pupils, wheezing, a pulse of 42 and muscle twitching after spraying a field. Which drug treats the secretions and slow pulse?",
+     "correct": "Atropine",
+     "why_correct": "Atropine blocks muscarinic effects (S16).",
+     "distractors": [
+      {
+       "text": "Neostigmine",
+       "why": "It would add acetylcholine (S10)."
+      },
+      {
+       "text": "Bethanechol",
+       "why": "It is a muscarinic agonist (S8)."
+      },
+      {
+       "text": "Pralidoxime",
+       "why": "It reactivates the enzyme; it does not block receptors (S16)."
+      },
+      {
+       "text": "Physostigmine",
+       "why": "It would add acetylcholine (S10)."
+      }
+     ],
+     "src": "S16",
+     "number": 11,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Physostigmine",
+       "why": "It would add acetylcholine (S10).",
+       "correct": false
+      },
+      "B": {
+       "text": "Pralidoxime",
+       "why": "It reactivates the enzyme; it does not block receptors (S16).",
+       "correct": false
+      },
+      "C": {
+       "text": "Atropine",
+       "why": "Atropine blocks muscarinic effects (S16).",
+       "correct": true
+      },
+      "D": {
+       "text": "Neostigmine",
+       "why": "It would add acetylcholine (S10).",
+       "correct": false
+      },
+      "E": {
+       "text": "Bethanechol",
+       "why": "It is a muscarinic agonist (S8).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "The same patient’s secretions clear after atropine, but he is still weak and breathing poorly. Why?",
+     "correct": "Atropine does not reverse nicotinic paralysis",
+     "why_correct": "Paralysis is nicotinic at skeletal muscle (S16).",
+     "distractors": [
+      {
+       "text": "The dose of atropine has blocked his ganglia",
+       "why": "Atropine is antimuscarinic (S12)."
+      },
+      {
+       "text": "Atropine has crossed into the skeletal muscle",
+       "why": "It has no action at the junction (S16)."
+      },
+      {
+       "text": "Pralidoxime was given before the enzyme aged",
+       "why": "That timing helps (S16)."
+      },
+      {
+       "text": "His muscarinic receptors have become resistant",
+       "why": "His secretions cleared (S16)."
+      }
+     ],
+     "src": "S16",
+     "number": 12,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Pralidoxime was given before the enzyme aged",
+       "why": "That timing helps (S16).",
+       "correct": false
+      },
+      "B": {
+       "text": "Atropine does not reverse nicotinic paralysis",
+       "why": "Paralysis is nicotinic at skeletal muscle (S16).",
+       "correct": true
+      },
+      "C": {
+       "text": "His muscarinic receptors have become resistant",
+       "why": "His secretions cleared (S16).",
+       "correct": false
+      },
+      "D": {
+       "text": "The dose of atropine has blocked his ganglia",
+       "why": "Atropine is antimuscarinic (S12).",
+       "correct": false
+      },
+      "E": {
+       "text": "Atropine has crossed into the skeletal muscle",
+       "why": "It has no action at the junction (S16).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why must pralidoxime be given early after organophosphate exposure?",
+     "correct": "It works only before the enzyme ages",
+     "why_correct": "It can reactivate acetylcholinesterase before aging (S16).",
+     "distractors": [
+      {
+       "text": "It blocks absorption through the skin",
+       "why": "Decontamination does that (S16)."
+      },
+      {
+       "text": "It needs muscarinic receptors to be empty",
+       "why": "It acts on the enzyme (S16)."
+      },
+      {
+       "text": "It is destroyed quickly by atropine",
+       "why": "They are used together (S16)."
+      },
+      {
+       "text": "It works only while the pupils are small",
+       "why": "Pupil size is a sign, not a rule (S16)."
+      }
+     ],
+     "src": "S16",
+     "number": 13,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "It works only before the enzyme ages",
+       "why": "It can reactivate acetylcholinesterase before aging (S16).",
+       "correct": true
+      },
+      "B": {
+       "text": "It is destroyed quickly by atropine",
+       "why": "They are used together (S16).",
+       "correct": false
+      },
+      "C": {
+       "text": "It blocks absorption through the skin",
+       "why": "Decontamination does that (S16).",
+       "correct": false
+      },
+      "D": {
+       "text": "It needs muscarinic receptors to be empty",
+       "why": "It acts on the enzyme (S16).",
+       "correct": false
+      },
+      "E": {
+       "text": "It works only while the pupils are small",
+       "why": "Pupil size is a sign, not a rule (S16).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "After surgery, an anesthetist reverses a nondepolarizing muscle relaxant with neostigmine. What should be given with it, and why?",
+     "correct": "An antimuscarinic, to prevent bradycardia and secretions",
+     "why_correct": "Neostigmine is given with an antimuscarinic (S16).",
+     "distractors": [
+      {
+       "text": "A second inhibitor, to make the reversal last longer",
+       "why": "Other cholinergic therapies add toxicity (S11)."
+      },
+      {
+       "text": "A beta blocker, to protect the heart from tachycardia",
+       "why": "The risk is bradycardia (S11)."
+      },
+      {
+       "text": "Pralidoxime, to reactivate the muscle’s enzyme",
+       "why": "That is for organophosphates (S16)."
+      },
+      {
+       "text": "Physostigmine, to wake the patient up faster",
+       "why": "That adds cholinergic toxicity (S11)."
+      }
+     ],
+     "src": "S16; S11",
+     "number": 14,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Physostigmine, to wake the patient up faster",
+       "why": "That adds cholinergic toxicity (S11).",
+       "correct": false
+      },
+      "B": {
+       "text": "Pralidoxime, to reactivate the muscle’s enzyme",
+       "why": "That is for organophosphates (S16).",
+       "correct": false
+      },
+      "C": {
+       "text": "A beta blocker, to protect the heart from tachycardia",
+       "why": "The risk is bradycardia (S11).",
+       "correct": false
+      },
+      "D": {
+       "text": "A second inhibitor, to make the reversal last longer",
+       "why": "Other cholinergic therapies add toxicity (S11).",
+       "correct": false
+      },
+      "E": {
+       "text": "An antimuscarinic, to prevent bradycardia and secretions",
+       "why": "Neostigmine is given with an antimuscarinic (S16).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which feature lets physostigmine, unlike pyridostigmine, treat antimuscarinic delirium?",
+     "correct": "It enters the brain",
+     "why_correct": "Physostigmine enters the brain (S11).",
+     "distractors": [
+      {
+       "text": "It is given by mouth",
+       "why": "It is IV or IM (S10)."
+      },
+      {
+       "text": "It blocks nicotinic receptors",
+       "why": "It raises acetylcholine (S10)."
+      },
+      {
+       "text": "It binds to atropine",
+       "why": "It inhibits the enzyme (S10)."
+      },
+      {
+       "text": "It activates receptors itself",
+       "why": "That is a direct agonist (S8)."
+      }
+     ],
+     "src": "S11",
+     "number": 15,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "It binds to atropine",
+       "why": "It inhibits the enzyme (S10).",
+       "correct": false
+      },
+      "B": {
+       "text": "It is given by mouth",
+       "why": "It is IV or IM (S10).",
+       "correct": false
+      },
+      "C": {
+       "text": "It activates receptors itself",
+       "why": "That is a direct agonist (S8).",
+       "correct": false
+      },
+      "D": {
+       "text": "It enters the brain",
+       "why": "Physostigmine enters the brain (S11).",
+       "correct": true
+      },
+      "E": {
+       "text": "It blocks nicotinic receptors",
+       "why": "It raises acetylcholine (S10).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Muscarinic agonist",
+     "steps": [
+      "Muscarinic receptor activated",
+      "Glands secrete, bladder and bowel squeeze",
+      "Heart slows, airway narrows"
+     ],
+     "src": "S8; S9"
+    },
+    {
+     "title": "Suspected organophosphate poisoning",
+     "steps": [
+      "Protect yourself and decontaminate",
+      "Airway and ventilation",
+      "Atropine for the muscarinic signs",
+      "Pralidoxime before the enzyme ages"
+     ],
+     "src": "S16"
+    }
+   ],
+   "deeper": {
+    "chapter": 7,
+    "first": 111,
+    "last": 125,
+    "why": "Cholinomimetics organ by organ, toxicity and uses"
+   }
+  },
+  {
+   "name": "Antimuscarinics, Bladder Drugs & Burden",
+   "template": "drug_class",
+   "objectives": [
+    "P2.1",
+    "P2.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Nonselective Antimuscarinic Medications switch off “rest and digest”: dry, fast, dilated, slow gut, full bladder.",
+      "src": "S12; S13"
+     },
+     {
+      "text": "Bladder Antimuscarinic Medications calm an overactive detrusor. The price is the same dry mouth, constipation and confusion as any antimuscarinic.",
+      "src": "S14; S15"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Atropine** (intravenous, intramuscular, ophthalmic): bradycardia and cholinergic toxicity.",
+      "src": "S12"
+     },
+     {
+      "text": "**Scopolamine** (transdermal): motion sickness.",
+      "src": "S12"
+     },
+     {
+      "text": "**Oxybutynin** (oral, transdermal), **tolterodine**, **solifenacin**, and **trospium** (oral).",
+      "src": "S14"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Competitively block muscarinic receptors.",
+      "src": "S12"
+     },
+     {
+      "text": "Reduce detrusor muscarinic receptor activation, so the bladder contracts less.",
+      "src": "S14"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Bradycardia, cholinergic toxicity, motion sickness, secretion reduction.",
+      "src": "S12"
+     },
+     {
+      "text": "Overactive bladder and urge urinary incontinence.",
+      "src": "S14"
+     },
+     {
+      "text": "**Therapeutic applications:** motion sickness, pupil dilation, COPD (ipratropium, tiotropium), bladder urgency, and cholinergic poisoning.",
+      "src": "p. 134; p. 135; p. 136",
+      "tb": true
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Dry mouth, blurred vision, tachycardia, urinary retention, confusion.",
+      "src": "S13"
+     },
+     {
+      "text": "Dry mouth, constipation, urinary retention, cognitive effects.",
+      "src": "S15"
+     },
+     {
+      "text": "Atropine poisoning: “dry as a bone, blind as a bat, red as a beet, mad as a hatter.” Infants and children can overheat dangerously.",
+      "src": "p. 137",
+      "tb": true
+     }
+    ],
+    "contra": [
+     {
+      "text": "Scopolamine contraindicated in angle-closure glaucoma.",
+      "src": "S13"
+     },
+     {
+      "text": "Caution with retention, obstruction, and cognitive impairment.",
+      "src": "S13"
+     },
+     {
+      "text": "Contraindicated in urinary retention, gastric retention, and uncontrolled narrow-angle glaucoma.",
+      "src": "S15"
+     },
+     {
+      "text": "Use with caution in prostatic hyperplasia: an antimuscarinic can tip an older man into retention.",
+      "src": "p. 138",
+      "tb": true
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Other antimuscarinic medications add toxicity.",
+      "src": "S13"
+     },
+     {
+      "text": "Other antimuscarinic medications add to the burden.",
+      "src": "S15"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Darifenacin and solifenacin have long half-lives and are taken once daily.",
+      "src": "p. 136",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "**Cumulative Anticholinergic Burden:** effects add across prescriptions and nonprescription products.",
+      "src": "S17"
+     },
+     {
+      "text": "Go through the whole list together: antihistamines, bladder medications, antidepressants, antipsychotics, muscle-spasm therapies.",
+      "src": "S17"
+     },
+     {
+      "text": "Balance bladder benefit against cumulative anticholinergic burden.",
+      "src": "S15"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Watch for a gradual slide: cognitive impairment, delirium, falls, constipation, urinary retention and blurred vision may emerge.",
+      "src": "S17"
+     },
+     {
+      "text": "Most vulnerable: older adults and patients with dementia.",
+      "src": "S17"
+     },
+     {
+      "text": "Antimuscarinic effects accumulate across medication classes.",
+      "src": "S42"
+     },
+     {
+      "text": "Trospium has limited brain penetration.",
+      "src": "S15"
+     },
+     {
+      "text": "Not tolerating the tablets? Botulinum toxin A injected into the bladder can reduce incontinence for several months.",
+      "src": "p. 136",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L02_burden.png",
+     "title": "Small doses, one big burden",
+     "src": "S13; S17",
+     "caption": "Schematic (illustrative): each medicine blocks some muscarinic signaling. Together they add up to confusion, retention and constipation, which can appear gradually.",
+     "viz": {
+      "type": "pathway",
+      "title": "cumulative anticholinergic burden",
+      "h": 330,
+      "point": "No single drug looks guilty. Add them up at every visit.",
+      "nodes": [
+       {
+        "id": "ach",
+        "label": "Acetylcholine",
+        "x": 10,
+        "y": 130,
+        "w": 140,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "mus",
+        "label": "Muscarinic\nreceptors",
+        "x": 200,
+        "y": 130,
+        "w": 140,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "brain",
+        "label": "Clear thinking",
+        "x": 420,
+        "y": 20,
+        "w": 180,
+        "col": "deep",
+        "glyph": "effect"
+       },
+       {
+        "id": "blad",
+        "label": "Bladder\nemptying",
+        "x": 420,
+        "y": 130,
+        "w": 180,
+        "col": "amber",
+        "glyph": "effect"
+       },
+       {
+        "id": "gut",
+        "label": "Bowel\nmovement",
+        "x": 420,
+        "y": 240,
+        "w": 180,
+        "col": "sage",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "ach",
+        "mus"
+       ],
+       [
+        "mus",
+        "brain"
+       ],
+       [
+        "mus",
+        "blad"
+       ],
+       [
+        "mus",
+        "gut"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Scopolamine patch",
+        "at": "mus",
+        "less": [
+         "mus",
+         "brain",
+         "blad",
+         "gut"
+        ],
+        "note": "One antimuscarinic: dry mouth, blurred vision, some retention or confusion. (S13)"
+       },
+       {
+        "label": "Oxybutynin",
+        "at": "mus",
+        "less": [
+         "mus",
+         "brain",
+         "blad",
+         "gut"
+        ],
+        "note": "A bladder medicine counts toward the same total: retention, constipation, cognitive effects. (S15; S17)"
+       },
+       {
+        "label": "Several together",
+        "at": "ach>mus",
+        "off": [
+         "mus",
+         "brain",
+         "blad",
+         "gut"
+        ],
+        "note": "Antihistamine + bladder drug + antidepressant: delirium, falls, constipation and retention may emerge gradually. (S17)"
+       }
+      ],
+      "read": "Pick one drug, then pick several together."
+     }
+    },
+    {
+     "image": "P2L02_bladder.png",
+     "title": "Squeeze the bladder or open the outlet?",
+     "src": "S6; S8; S14; S34",
+     "caption": "Schematic (illustrative): acetylcholine squeezes the detrusor; norepinephrine closes the outlet through alpha-1 receptors. Urge problems and flow problems need opposite drugs.",
+     "viz": {
+      "type": "pathway",
+      "title": "bladder control",
+      "h": 330,
+      "point": "Too much squeeze: block muscarinic receptors. Tight outlet: block alpha-1 receptors.",
+      "nodes": [
+       {
+        "id": "ach",
+        "label": "Acetylcholine",
+        "x": 10,
+        "y": 40,
+        "w": 140,
+        "col": "teal",
+        "glyph": "molecule"
+       },
+       {
+        "id": "det",
+        "label": "Detrusor\nsqueeze",
+        "x": 210,
+        "y": 40,
+        "w": 150,
+        "col": "teal",
+        "glyph": "effect"
+       },
+       {
+        "id": "urge",
+        "label": "Urge to\nvoid",
+        "x": 430,
+        "y": 40,
+        "w": 180,
+        "col": "amber",
+        "glyph": "effect"
+       },
+       {
+        "id": "ne",
+        "label": "Norepinephrine",
+        "x": 10,
+        "y": 220,
+        "w": 140,
+        "col": "coral",
+        "glyph": "molecule"
+       },
+       {
+        "id": "neck",
+        "label": "Prostate and\nbladder neck tone",
+        "x": 210,
+        "y": 220,
+        "w": 150,
+        "col": "coral",
+        "glyph": "effect"
+       },
+       {
+        "id": "block",
+        "label": "Outlet\nresistance",
+        "x": 430,
+        "y": 220,
+        "w": 180,
+        "col": "deep",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "ach",
+        "det"
+       ],
+       [
+        "det",
+        "urge"
+       ],
+       [
+        "ne",
+        "neck"
+       ],
+       [
+        "neck",
+        "block"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Oxybutynin",
+        "at": "ach>det",
+        "less": [
+         "det",
+         "urge"
+        ],
+        "note": "Overactive bladder and urge incontinence. Contraindicated in urinary retention. (S14; S15)"
+       },
+       {
+        "label": "Bethanechol",
+        "at": "det",
+        "more": [
+         "det"
+        ],
+        "note": "Nonobstructive retention only: never against a blocked outlet. (S8; S9)"
+       },
+       {
+        "label": "Tamsulosin",
+        "at": "ne>neck",
+        "less": [
+         "neck",
+         "block"
+        ],
+        "note": "More prostate-selective alpha-1 antagonist for benign prostatic hyperplasia. (S34; S35)"
+       }
+      ],
+      "read": "Pick a drug: does it change the squeeze or the outlet?"
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Too much vs. too little muscarinic signal",
+     "columns": [
+      "Sign",
+      "Cholinergic excess",
+      "Antimuscarinic excess"
+     ],
+     "rows": [
+      [
+       "Mouth and skin",
+       "Salivation, sweating",
+       "Dry mouth"
+      ],
+      [
+       "Heart",
+       "Bradycardia",
+       "Tachycardia"
+      ],
+      [
+       "Pupils and vision",
+       "Miosis",
+       "Blurred vision"
+      ],
+      [
+       "Bladder",
+       "Urination",
+       "Retention"
+      ],
+      [
+       "Treatment idea",
+       "Atropine",
+       "Stop the drugs; physostigmine only in selected cases"
+      ]
+     ],
+     "src": "S9; S10; S12; S13; S16"
+    },
+    {
+     "title": "Which bladder problem, which drug?",
+     "columns": [
+      "Problem",
+      "Drug",
+      "Avoid if"
+     ],
+     "rows": [
+      [
+       "Urgency, urge incontinence",
+       "Oxybutynin, tolterodine, solifenacin, trospium",
+       "Urinary or gastric retention, uncontrolled narrow-angle glaucoma"
+      ],
+      [
+       "Retention without obstruction",
+       "Bethanechol",
+       "Obstruction, asthma, bradycardia, ulcer"
+      ],
+      [
+       "Weak flow from an enlarged prostate",
+       "Tamsulosin, doxazosin, prazosin",
+       "Marked orthostasis"
+      ]
+     ],
+     "src": "S8; S9; S14; S15; S34; S35"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does an older patient become confused after months on the same pills? A new antihistamine or bladder drug pushed the total over the line. The burden is the sum.",
+     "src": "S17"
+    },
+    {
+     "kind": "mnemonic",
+     "text": "**Tro**spium has **tro**uble getting into the brain.",
+     "src": "S15"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "New confusion, falls or retention in an older adult: add up the anticholinergic drugs, including over-the-counter ones.",
+     "src": "S17"
+    },
+    {
+     "text": "Angle-closure glaucoma: no scopolamine.",
+     "src": "S13"
+    },
+    {
+     "text": "Urge = antimuscarinic. Retention = never an antimuscarinic.",
+     "src": "S14; S15"
+    },
+    {
+     "text": "Trospium has limited brain penetration.",
+     "src": "S15"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "An 81-year-old on oxybutynin and an antidepressant starts an over-the-counter antihistamine for sleep. Within a week she is confused and constipated. What is the best first step?",
+     "correct": "Review and reduce the anticholinergic drugs",
+     "why_correct": "Effects add across prescription and nonprescription products (S17).",
+     "distractors": [
+      {
+       "text": "Add a laxative and a second drug for sleep",
+       "why": "This treats the effects and adds more drugs (S17)."
+      },
+      {
+       "text": "Start donepezil for new Alzheimer disease",
+       "why": "Antimuscarinics oppose its benefit (S21)."
+      },
+      {
+       "text": "Give atropine to restore acetylcholine action",
+       "why": "Atropine adds to the block (S12)."
+      },
+      {
+       "text": "Raise the oxybutynin to improve her sleep",
+       "why": "More of a cause (S15)."
+      }
+     ],
+     "src": "S17",
+     "number": 16,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Give atropine to restore acetylcholine action",
+       "why": "Atropine adds to the block (S12).",
+       "correct": false
+      },
+      "B": {
+       "text": "Raise the oxybutynin to improve her sleep",
+       "why": "More of a cause (S15).",
+       "correct": false
+      },
+      "C": {
+       "text": "Review and reduce the anticholinergic drugs",
+       "why": "Effects add across prescription and nonprescription products (S17).",
+       "correct": true
+      },
+      "D": {
+       "text": "Add a laxative and a second drug for sleep",
+       "why": "This treats the effects and adds more drugs (S17).",
+       "correct": false
+      },
+      "E": {
+       "text": "Start donepezil for new Alzheimer disease",
+       "why": "Antimuscarinics oppose its benefit (S21).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A traveler with a history of angle-closure glaucoma asks for a patch for seasickness. What should you say?",
+     "correct": "Scopolamine is contraindicated for you",
+     "why_correct": "Scopolamine is contraindicated in angle-closure glaucoma (S13).",
+     "distractors": [
+      {
+       "text": "Scopolamine is safe if used under 3 days",
+       "why": "The contraindication is not about time (S13)."
+      },
+      {
+       "text": "Scopolamine lowers the pressure in the eye",
+       "why": "It can precipitate angle closure (S13)."
+      },
+      {
+       "text": "Scopolamine is fine if the mouth stays wet",
+       "why": "Dry mouth is not the concern (S13)."
+      },
+      {
+       "text": "Scopolamine works only if you are already ill",
+       "why": "It is used for motion sickness (S12)."
+      }
+     ],
+     "src": "S13",
+     "number": 17,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Scopolamine works only if you are already ill",
+       "why": "It is used for motion sickness (S12).",
+       "correct": false
+      },
+      "B": {
+       "text": "Scopolamine is contraindicated for you",
+       "why": "Scopolamine is contraindicated in angle-closure glaucoma (S13).",
+       "correct": true
+      },
+      "C": {
+       "text": "Scopolamine is safe if used under 3 days",
+       "why": "The contraindication is not about time (S13).",
+       "correct": false
+      },
+      "D": {
+       "text": "Scopolamine lowers the pressure in the eye",
+       "why": "It can precipitate angle closure (S13).",
+       "correct": false
+      },
+      "E": {
+       "text": "Scopolamine is fine if the mouth stays wet",
+       "why": "Dry mouth is not the concern (S13).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does atropine raise a slow heart rate?",
+     "correct": "It blocks vagal acetylcholine at muscarinic receptors",
+     "why_correct": "It competitively blocks muscarinic receptors (S12; S4).",
+     "distractors": [
+      {
+       "text": "It activates beta-1 receptors on the sinus node directly",
+       "why": "That is dobutamine or epinephrine (S6)."
+      },
+      {
+       "text": "It blocks alpha-2 receptors and frees norepinephrine",
+       "why": "That is yohimbine (S6)."
+      },
+      {
+       "text": "It inhibits acetylcholinesterase in the heart muscle",
+       "why": "That would slow the heart (S11)."
+      },
+      {
+       "text": "It releases epinephrine from the adrenal medulla",
+       "why": "That needs ganglion signaling (S4)."
+      }
+     ],
+     "src": "S4; S12",
+     "number": 18,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "It inhibits acetylcholinesterase in the heart muscle",
+       "why": "That would slow the heart (S11).",
+       "correct": false
+      },
+      "B": {
+       "text": "It releases epinephrine from the adrenal medulla",
+       "why": "That needs ganglion signaling (S4).",
+       "correct": false
+      },
+      "C": {
+       "text": "It blocks alpha-2 receptors and frees norepinephrine",
+       "why": "That is yohimbine (S6).",
+       "correct": false
+      },
+      "D": {
+       "text": "It activates beta-1 receptors on the sinus node directly",
+       "why": "That is dobutamine or epinephrine (S6).",
+       "correct": false
+      },
+      "E": {
+       "text": "It blocks vagal acetylcholine at muscarinic receptors",
+       "why": "It competitively blocks muscarinic receptors (S12; S4).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why does an antimuscarinic drug cause urinary retention?",
+     "correct": "The bladder muscle cannot respond to acetylcholine",
+     "why_correct": "Detrusor contraction depends on muscarinic receptors (S13; S14).",
+     "distractors": [
+      {
+       "text": "The bladder neck is squeezed by alpha-1 receptors",
+       "why": "That is an alpha agonist (S28)."
+      },
+      {
+       "text": "The kidneys stop filtering urine for some hours",
+       "why": "The urine is made but held (S13)."
+      },
+      {
+       "text": "The bladder contracts too often to fill properly",
+       "why": "That is overactivity (S14)."
+      },
+      {
+       "text": "The sphincter nicotinic receptors are destroyed",
+       "why": "Not its target (S12)."
+      }
+     ],
+     "src": "S13; S14",
+     "number": 19,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "The bladder muscle cannot respond to acetylcholine",
+       "why": "Detrusor contraction depends on muscarinic receptors (S13; S14).",
+       "correct": true
+      },
+      "B": {
+       "text": "The bladder neck is squeezed by alpha-1 receptors",
+       "why": "That is an alpha agonist (S28).",
+       "correct": false
+      },
+      "C": {
+       "text": "The bladder contracts too often to fill properly",
+       "why": "That is overactivity (S14).",
+       "correct": false
+      },
+      "D": {
+       "text": "The kidneys stop filtering urine for some hours",
+       "why": "The urine is made but held (S13).",
+       "correct": false
+      },
+      "E": {
+       "text": "The sphincter nicotinic receptors are destroyed",
+       "why": "Not its target (S12).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "Which patient is at highest risk of delirium from a new antimuscarinic drug?",
+     "correct": "An 84-year-old man with dementia",
+     "why_correct": "Older adults and patients with dementia are especially vulnerable (S17).",
+     "distractors": [
+      {
+       "text": "A 24-year-old man with sore throat",
+       "why": "Low vulnerability (S17)."
+      },
+      {
+       "text": "A 40-year-old woman with migraine",
+       "why": "Low vulnerability (S17)."
+      },
+      {
+       "text": "A 35-year-old man with tremor",
+       "why": "Low vulnerability (S17)."
+      },
+      {
+       "text": "A 52-year-old woman with asthma",
+       "why": "Not a taught risk for delirium (S17)."
+      }
+     ],
+     "src": "S17",
+     "number": 20,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "A 52-year-old woman with asthma",
+       "why": "Not a taught risk for delirium (S17).",
+       "correct": false
+      },
+      "B": {
+       "text": "A 40-year-old woman with migraine",
+       "why": "Low vulnerability (S17).",
+       "correct": false
+      },
+      "C": {
+       "text": "A 35-year-old man with tremor",
+       "why": "Low vulnerability (S17).",
+       "correct": false
+      },
+      "D": {
+       "text": "An 84-year-old man with dementia",
+       "why": "Older adults and patients with dementia are especially vulnerable (S17).",
+       "correct": true
+      },
+      "E": {
+       "text": "A 24-year-old man with sore throat",
+       "why": "Low vulnerability (S17).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 79-year-old woman with mild memory loss needs treatment for urge incontinence. Which antimuscarinic enters the brain least?",
+     "correct": "Trospium",
+     "why_correct": "Trospium has limited brain penetration (S15).",
+     "distractors": [
+      {
+       "text": "Oxybutynin",
+       "why": "Cognitive effects are a class risk (S15)."
+      },
+      {
+       "text": "Tolterodine",
+       "why": "Cognitive effects are a class risk (S15)."
+      },
+      {
+       "text": "Solifenacin",
+       "why": "Cognitive effects are a class risk (S15)."
+      },
+      {
+       "text": "Scopolamine",
+       "why": "Not a bladder drug; confusion (S13)."
+      }
+     ],
+     "src": "S15",
+     "number": 21,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Solifenacin",
+       "why": "Cognitive effects are a class risk (S15).",
+       "correct": false
+      },
+      "B": {
+       "text": "Oxybutynin",
+       "why": "Cognitive effects are a class risk (S15).",
+       "correct": false
+      },
+      "C": {
+       "text": "Trospium",
+       "why": "Trospium has limited brain penetration (S15).",
+       "correct": true
+      },
+      "D": {
+       "text": "Scopolamine",
+       "why": "Not a bladder drug; confusion (S13).",
+       "correct": false
+      },
+      "E": {
+       "text": "Tolterodine",
+       "why": "Cognitive effects are a class risk (S15).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man taking solifenacin comes in with lower abdominal pain and has not voided for 14 hours. What should happen to the drug?",
+     "correct": "Stop it: retention is a contraindication",
+     "why_correct": "Contraindicated in urinary retention (S15).",
+     "distractors": [
+      {
+       "text": "Continue it: retention means it is working",
+       "why": "Retention is harm, not benefit (S15)."
+      },
+      {
+       "text": "Double it: the bladder is still overactive",
+       "why": "The bladder is not emptying (S15)."
+      },
+      {
+       "text": "Switch to oxybutynin, which works faster",
+       "why": "Same class, same risk (S15)."
+      },
+      {
+       "text": "Add scopolamine to relax the bladder neck",
+       "why": "Adds antimuscarinic toxicity (S13)."
+      }
+     ],
+     "src": "S15",
+     "number": 22,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Add scopolamine to relax the bladder neck",
+       "why": "Adds antimuscarinic toxicity (S13).",
+       "correct": false
+      },
+      "B": {
+       "text": "Stop it: retention is a contraindication",
+       "why": "Contraindicated in urinary retention (S15).",
+       "correct": true
+      },
+      "C": {
+       "text": "Continue it: retention means it is working",
+       "why": "Retention is harm, not benefit (S15).",
+       "correct": false
+      },
+      "D": {
+       "text": "Double it: the bladder is still overactive",
+       "why": "The bladder is not emptying (S15).",
+       "correct": false
+      },
+      "E": {
+       "text": "Switch to oxybutynin, which works faster",
+       "why": "Same class, same risk (S15).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does tolterodine reduce urgency?",
+     "correct": "It reduces muscarinic activation of the detrusor",
+     "why_correct": "Bladder antimuscarinics act on detrusor muscarinic receptors (S14).",
+     "distractors": [
+      {
+       "text": "It blocks alpha-1 receptors in the bladder neck",
+       "why": "That is tamsulosin (S34)."
+      },
+      {
+       "text": "It stimulates muscarinic receptors in the bladder",
+       "why": "That is bethanechol (S8)."
+      },
+      {
+       "text": "It inhibits acetylcholinesterase in the bladder",
+       "why": "That raises acetylcholine (S10)."
+      },
+      {
+       "text": "It blocks nicotinic receptors on the sphincter",
+       "why": "Not its target (S14)."
+      }
+     ],
+     "src": "S14",
+     "number": 23,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "It stimulates muscarinic receptors in the bladder",
+       "why": "That is bethanechol (S8).",
+       "correct": false
+      },
+      "B": {
+       "text": "It inhibits acetylcholinesterase in the bladder",
+       "why": "That raises acetylcholine (S10).",
+       "correct": false
+      },
+      "C": {
+       "text": "It blocks alpha-1 receptors in the bladder neck",
+       "why": "That is tamsulosin (S34).",
+       "correct": false
+      },
+      "D": {
+       "text": "It reduces muscarinic activation of the detrusor",
+       "why": "Bladder antimuscarinics act on detrusor muscarinic receptors (S14).",
+       "correct": true
+      },
+      "E": {
+       "text": "It blocks nicotinic receptors on the sphincter",
+       "why": "Not its target (S14).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Older adult with new confusion",
+     "steps": [
+      "List every drug, including over-the-counter",
+      "Mark each antimuscarinic",
+      "Stop or swap the least needed",
+      "Reassess thinking, bladder and bowel"
+     ],
+     "src": "S17"
+    },
+    {
+     "title": "Overactive bladder",
+     "steps": [
+      "Confirm no retention and no uncontrolled narrow-angle glaucoma",
+      "Add up the current anticholinergic burden",
+      "Choose the drug",
+      "Recheck dry mouth, constipation, retention and thinking"
+     ],
+     "src": "S14; S15"
+    }
+   ],
+   "deeper": {
+    "chapter": 8,
+    "first": 129,
+    "last": 138,
+    "why": "Antimuscarinic drugs, uses and poisoning"
+   }
+  },
+  {
+   "name": "Myasthenia Gravis & Alzheimer Disease",
+   "template": "drug_class",
+   "objectives": [
+    "P2.1",
+    "P2.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Two diseases, one idea: raise acetylcholine to ease symptoms. In myasthenia gravis the target is the muscle; in Alzheimer disease it is the brain. Neither drug treats the cause.",
+      "src": "S19; S20; S42"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Pyridostigmine** for myasthenia gravis: it treats the symptoms, not the autoimmune disease.",
+      "src": "S42"
+     },
+     {
+      "text": "Central Acetylcholinesterase Inhibitors: **donepezil**, **galantamine** (oral), **rivastigmine** (oral, transdermal).",
+      "src": "S20"
+     },
+     {
+      "text": "**Memantine** (oral): N-Methyl-D-Aspartate (NMDA) Receptor Antagonist.",
+      "src": "S22"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Myasthenia gravis, cholinergic therapy: raises acetylcholine at the neuromuscular junction, improves fatigable weakness, does not correct autoimmunity.",
+      "src": "S19"
+     },
+     {
+      "text": "Myasthenia gravis, immunotherapy: targets the autoimmune disease; separate from cholinergic symptom relief.",
+      "src": "S19"
+     },
+     {
+      "text": "Donepezil, rivastigmine, galantamine: increase central acetylcholine.",
+      "src": "S20"
+     },
+     {
+      "text": "Memantine produces low-affinity, use-dependent blockade of excessive glutamate signaling.",
+      "src": "S22"
+     }
+    ],
+    "indications": [
+     {
+      "text": "**Myasthenia Gravis Treatment Strategies:** a symptom drug for the weakness, immunotherapy for the disease. Rapid therapies are used in crisis.",
+      "src": "S19"
+     },
+     {
+      "text": "Central inhibitors: symptomatic treatment of Alzheimer disease.",
+      "src": "S20"
+     },
+     {
+      "text": "Memantine: moderate to severe Alzheimer disease.",
+      "src": "S22"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Central inhibitors: gastrointestinal effects, weight loss, bradycardia, syncope, sleep disturbance.",
+      "src": "S21"
+     },
+     {
+      "text": "Memantine: dizziness, confusion, headache, constipation.",
+      "src": "S23"
+     },
+     {
+      "text": "**Myasthenic or cholinergic crisis?** Severe weakness can mean too little drug or too much. Check for muscarinic signs, and support breathing.",
+      "src": "p. 123",
+      "tb": true
+     }
+    ],
+    "contra": [
+     {
+      "text": "Aminoglycoside antibiotics can worsen myasthenic weakness.",
+      "src": "p. 123",
+      "tb": true
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Central inhibitors: heart-rate-lowering medications add bradycardia; antimuscarinic medications oppose benefit.",
+      "src": "S21"
+     },
+     {
+      "text": "Memantine: urine alkalinization can reduce elimination.",
+      "src": "S23"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Memantine: adjust in severe kidney impairment.",
+      "src": "S23"
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Central inhibitors: monitor weight, pulse, syncope, function, gastrointestinal tolerance, and adherence.",
+      "src": "S21"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "In Alzheimer disease, memantine and the central acetylcholinesterase inhibitors have different roles.",
+      "src": "S42"
+     },
+     {
+      "text": "Memantine may be combined with an acetylcholinesterase inhibitor.",
+      "src": "S23"
+     },
+     {
+      "text": "Lambert-Eaton syndrome is different: too little acetylcholine is released. Amifampridine increases release.",
+      "src": "p. 124",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L02_mg.png",
+     "title": "Myasthenia: relieve the weakness, treat the cause",
+     "src": "S10; S19",
+     "caption": "Schematic (illustrative): antibodies reduce working receptors at the neuromuscular junction. Pyridostigmine adds signal; immunotherapy targets the autoimmune process.",
+     "viz": {
+      "type": "pathway",
+      "title": "myasthenia gravis treatment",
+      "h": 320,
+      "point": "Pyridostigmine is a louder signal, not a repaired receptor.",
+      "nodes": [
+       {
+        "id": "ach",
+        "label": "Acetylcholine\nreleased",
+        "x": 10,
+        "y": 30,
+        "w": 150,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "rec",
+        "label": "Muscle nicotinic\nreceptors",
+        "x": 230,
+        "y": 30,
+        "w": 160,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "str",
+        "label": "Muscle\nstrength",
+        "x": 470,
+        "y": 30,
+        "w": 150,
+        "col": "sage",
+        "glyph": "effect"
+       },
+       {
+        "id": "imm",
+        "label": "Autoimmune\nattack",
+        "x": 230,
+        "y": 210,
+        "w": 160,
+        "col": "coral",
+        "glyph": "cell"
+       }
+      ],
+      "edges": [
+       [
+        "ach",
+        "rec"
+       ],
+       [
+        "rec",
+        "str"
+       ],
+       [
+        "imm",
+        "rec"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Pyridostigmine",
+        "at": "ach",
+        "more": [
+         "ach",
+         "str"
+        ],
+        "note": "Slows acetylcholine breakdown: improves fatigable weakness, does not correct autoimmunity. (S10; S19)"
+       },
+       {
+        "label": "Immunotherapy",
+        "at": "imm",
+        "less": [
+         "imm"
+        ],
+        "note": "Targets the autoimmune disease. Rapid therapies are used in crisis. (S19)"
+       }
+      ],
+      "read": "Pick a treatment: symptom or cause?"
+     }
+    },
+    {
+     "image": "P2L02_alz.png",
+     "title": "Two different targets in Alzheimer disease",
+     "src": "S20; S22",
+     "caption": "Schematic (illustrative): one class raises acetylcholine; memantine quiets excessive glutamate. They can be combined because the targets differ.",
+     "viz": {
+      "type": "pathway",
+      "title": "Alzheimer drug targets",
+      "h": 320,
+      "point": "Different targets, so they can be used together. An antimuscarinic drug works against the first one.",
+      "nodes": [
+       {
+        "id": "ach",
+        "label": "Brain\nacetylcholine",
+        "x": 10,
+        "y": 30,
+        "w": 160,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "mem",
+        "label": "Cholinergic\nsignaling",
+        "x": 250,
+        "y": 30,
+        "w": 160,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "sym",
+        "label": "Symptom\nrelief",
+        "x": 470,
+        "y": 120,
+        "w": 150,
+        "col": "sage",
+        "glyph": "effect"
+       },
+       {
+        "id": "glu",
+        "label": "Excess\nglutamate",
+        "x": 10,
+        "y": 210,
+        "w": 160,
+        "col": "coral",
+        "glyph": "molecule"
+       },
+       {
+        "id": "nmda",
+        "label": "NMDA receptor\noveractivity",
+        "x": 250,
+        "y": 210,
+        "w": 160,
+        "col": "coral",
+        "glyph": "membrane"
+       }
+      ],
+      "edges": [
+       [
+        "ach",
+        "mem"
+       ],
+       [
+        "mem",
+        "sym"
+       ],
+       [
+        "glu",
+        "nmda"
+       ],
+       [
+        "nmda",
+        "sym"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Donepezil",
+        "at": "ach",
+        "more": [
+         "ach",
+         "mem",
+         "sym"
+        ],
+        "note": "Increases central acetylcholine. Watch weight, pulse and syncope. (S20; S21)"
+       },
+       {
+        "label": "Memantine",
+        "at": "glu>nmda",
+        "less": [
+         "nmda"
+        ],
+        "note": "Use-dependent block of excessive glutamate signaling: moderate to severe disease. Adjust in severe kidney impairment. (S22; S23)"
+       },
+       {
+        "label": "Oxybutynin",
+        "at": "ach>mem",
+        "less": [
+         "mem",
+         "sym"
+        ],
+        "note": "Antimuscarinic medications oppose the benefit of an acetylcholinesterase inhibitor. (S21)"
+       }
+      ],
+      "read": "Pick a drug to see its target."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Donepezil group vs. memantine",
+     "columns": [
+      "",
+      "Donepezil, rivastigmine, galantamine",
+      "Memantine"
+     ],
+     "rows": [
+      [
+       "Target",
+       "Acetylcholinesterase in the brain",
+       "NMDA (glutamate) receptor"
+      ],
+      [
+       "Stage",
+       "Symptomatic treatment",
+       "Moderate to severe"
+      ],
+      [
+       "Main effects to watch",
+       "GI, weight loss, bradycardia, syncope, sleep",
+       "Dizziness, confusion, headache, constipation"
+      ],
+      [
+       "Interaction",
+       "Rate-slowing drugs; antimuscarinics oppose",
+       "Alkaline urine reduces elimination"
+      ],
+      [
+       "Kidney",
+       "—",
+       "Adjust in severe impairment"
+      ]
+     ],
+     "src": "S20; S21; S22; S23"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why is donepezil plus oxybutynin a losing pair? One raises acetylcholine; the other blocks its receptor. The patient gets both sets of side effects and little benefit.",
+     "src": "S15; S21"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Pyridostigmine relieves symptoms; immunotherapy treats the disease.",
+     "src": "S19; S42"
+    },
+    {
+     "text": "Donepezil + weight loss, slow pulse or fainting: suspect the drug.",
+     "src": "S21"
+    },
+    {
+     "text": "Never pair a central acetylcholinesterase inhibitor with an antimuscarinic.",
+     "src": "S21"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A 34-year-old with myasthenia gravis feels stronger on pyridostigmine and asks if she is cured. What is the best answer?",
+     "correct": "It eases weakness but not the autoimmune disease",
+     "why_correct": "It improves fatigable weakness and does not correct autoimmunity (S19).",
+     "distractors": [
+      {
+       "text": "It removes the antibodies if taken for a year",
+       "why": "It has no immune action (S19)."
+      },
+      {
+       "text": "It replaces the receptors that she has lost",
+       "why": "It raises acetylcholine (S19)."
+      },
+      {
+       "text": "It cures the disease in most young patients",
+       "why": "It is symptomatic therapy (S11)."
+      },
+      {
+       "text": "It works only while she is in a crisis",
+       "why": "Rapid therapies are for crisis (S19)."
+      }
+     ],
+     "src": "S19; S42",
+     "number": 24,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "It eases weakness but not the autoimmune disease",
+       "why": "It improves fatigable weakness and does not correct autoimmunity (S19).",
+       "correct": true
+      },
+      "B": {
+       "text": "It replaces the receptors that she has lost",
+       "why": "It raises acetylcholine (S19).",
+       "correct": false
+      },
+      "C": {
+       "text": "It cures the disease in most young patients",
+       "why": "It is symptomatic therapy (S11).",
+       "correct": false
+      },
+      "D": {
+       "text": "It works only while she is in a crisis",
+       "why": "Rapid therapies are for crisis (S19).",
+       "correct": false
+      },
+      "E": {
+       "text": "It removes the antibodies if taken for a year",
+       "why": "It has no immune action (S19).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "An 80-year-old on donepezil and metoprolol faints twice. His pulse is 44. Which explanation is best?",
+     "correct": "Two drugs that slow the heart are adding up",
+     "why_correct": "Heart-rate-lowering drugs interact with central inhibitors (S21; S39).",
+     "distractors": [
+      {
+       "text": "Donepezil has blocked his beta-1 receptors",
+       "why": "Metoprolol does that (S38)."
+      },
+      {
+       "text": "Metoprolol raised his donepezil level",
+       "why": "The taught problem is additive slowing (S21)."
+      },
+      {
+       "text": "Donepezil withdrawal has slowed his heart",
+       "why": "He is still taking it (S21)."
+      },
+      {
+       "text": "Memantine toxicity from alkaline urine",
+       "why": "He does not take memantine (S23)."
+      }
+     ],
+     "src": "S21; S39",
+     "number": 25,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Donepezil withdrawal has slowed his heart",
+       "why": "He is still taking it (S21).",
+       "correct": false
+      },
+      "B": {
+       "text": "Memantine toxicity from alkaline urine",
+       "why": "He does not take memantine (S23).",
+       "correct": false
+      },
+      "C": {
+       "text": "Donepezil has blocked his beta-1 receptors",
+       "why": "Metoprolol does that (S38).",
+       "correct": false
+      },
+      "D": {
+       "text": "Metoprolol raised his donepezil level",
+       "why": "The taught problem is additive slowing (S21).",
+       "correct": false
+      },
+      "E": {
+       "text": "Two drugs that slow the heart are adding up",
+       "why": "Heart-rate-lowering drugs interact with central inhibitors (S21; S39).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with moderate Alzheimer disease on donepezil is declining. Which addition acts on a different target?",
+     "correct": "Memantine",
+     "why_correct": "It blocks glutamate signaling and may be combined (S22; S23).",
+     "distractors": [
+      {
+       "text": "Galantamine",
+       "why": "Same class as donepezil (S20)."
+      },
+      {
+       "text": "Rivastigmine",
+       "why": "Same class as donepezil (S20)."
+      },
+      {
+       "text": "Oxybutynin",
+       "why": "It opposes donepezil (S21)."
+      },
+      {
+       "text": "Pyridostigmine",
+       "why": "It is used for myasthenia (S11)."
+      }
+     ],
+     "src": "S22; S23",
+     "number": 26,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Pyridostigmine",
+       "why": "It is used for myasthenia (S11).",
+       "correct": false
+      },
+      "B": {
+       "text": "Memantine",
+       "why": "It blocks glutamate signaling and may be combined (S22; S23).",
+       "correct": true
+      },
+      "C": {
+       "text": "Galantamine",
+       "why": "Same class as donepezil (S20).",
+       "correct": false
+      },
+      "D": {
+       "text": "Oxybutynin",
+       "why": "It opposes donepezil (S21).",
+       "correct": false
+      },
+      "E": {
+       "text": "Rivastigmine",
+       "why": "Same class as donepezil (S20).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does memantine work?",
+     "correct": "Use-dependent block of excess glutamate signaling",
+     "why_correct": "Low-affinity use-dependent NMDA blockade (S22).",
+     "distractors": [
+      {
+       "text": "Reversible block of brain acetylcholinesterase",
+       "why": "That is donepezil (S20)."
+      },
+      {
+       "text": "Direct activation of brain muscarinic receptors",
+       "why": "That is a direct agonist (S8)."
+      },
+      {
+       "text": "Block of dopamine reuptake in the frontal lobe",
+       "why": "Not taught for memantine (S22)."
+      },
+      {
+       "text": "Stimulation of central alpha-2 receptors",
+       "why": "That is clonidine (S31)."
+      }
+     ],
+     "src": "S22",
+     "number": 27,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Direct activation of brain muscarinic receptors",
+       "why": "That is a direct agonist (S8).",
+       "correct": false
+      },
+      "B": {
+       "text": "Reversible block of brain acetylcholinesterase",
+       "why": "That is donepezil (S20).",
+       "correct": false
+      },
+      "C": {
+       "text": "Use-dependent block of excess glutamate signaling",
+       "why": "Low-affinity use-dependent NMDA blockade (S22).",
+       "correct": true
+      },
+      "D": {
+       "text": "Block of dopamine reuptake in the frontal lobe",
+       "why": "Not taught for memantine (S22).",
+       "correct": false
+      },
+      "E": {
+       "text": "Stimulation of central alpha-2 receptors",
+       "why": "That is clonidine (S31).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why does oxybutynin cancel out donepezil?",
+     "correct": "It blocks the receptors donepezil needs",
+     "why_correct": "Antimuscarinic medications oppose benefit (S21).",
+     "distractors": [
+      {
+       "text": "It speeds the clearance of donepezil",
+       "why": "Not the taught mechanism (S21)."
+      },
+      {
+       "text": "It blocks brain glutamate receptors",
+       "why": "That is memantine (S22)."
+      },
+      {
+       "text": "It destroys brain acetylcholinesterase",
+       "why": "Donepezil inhibits it (S20)."
+      },
+      {
+       "text": "It keeps donepezil out of the brain",
+       "why": "Not taught (S21)."
+      }
+     ],
+     "src": "S13; S21",
+     "number": 28,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "It keeps donepezil out of the brain",
+       "why": "Not taught (S21).",
+       "correct": false
+      },
+      "B": {
+       "text": "It blocks the receptors donepezil needs",
+       "why": "Antimuscarinic medications oppose benefit (S21).",
+       "correct": true
+      },
+      "C": {
+       "text": "It speeds the clearance of donepezil",
+       "why": "Not the taught mechanism (S21).",
+       "correct": false
+      },
+      "D": {
+       "text": "It blocks brain glutamate receptors",
+       "why": "That is memantine (S22).",
+       "correct": false
+      },
+      "E": {
+       "text": "It destroys brain acetylcholinesterase",
+       "why": "Donepezil inhibits it (S20).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient on memantine starts large daily doses of an antacid that makes the urine alkaline. What could happen?",
+     "correct": "Memantine could build up",
+     "why_correct": "Urine alkalinization can reduce elimination (S23).",
+     "distractors": [
+      {
+       "text": "Memantine could clear faster",
+       "why": "Elimination falls (S23)."
+      },
+      {
+       "text": "Memantine could turn inactive",
+       "why": "Not taught (S23)."
+      },
+      {
+       "text": "Donepezil could become toxic",
+       "why": "The interaction is with memantine (S23)."
+      },
+      {
+       "text": "Nothing: it is cleared in bile",
+       "why": "Kidney clearance matters (S23)."
+      }
+     ],
+     "src": "S23",
+     "number": 29,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Memantine could turn inactive",
+       "why": "Not taught (S23).",
+       "correct": false
+      },
+      "B": {
+       "text": "Memantine could clear faster",
+       "why": "Elimination falls (S23).",
+       "correct": false
+      },
+      "C": {
+       "text": "Donepezil could become toxic",
+       "why": "The interaction is with memantine (S23).",
+       "correct": false
+      },
+      "D": {
+       "text": "Memantine could build up",
+       "why": "Urine alkalinization can reduce elimination (S23).",
+       "correct": true
+      },
+      "E": {
+       "text": "Nothing: it is cleared in bile",
+       "why": "Kidney clearance matters (S23).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with myasthenia gravis develops severe weakness, drooling and diarrhea after doubling the pyridostigmine. What is the likely problem?",
+     "correct": "Cholinergic crisis from too much drug",
+     "why_correct": "Excess drug causes weakness with muscarinic signs (p. 123; S16).",
+     "distractors": [
+      {
+       "text": "Myasthenic crisis from too little drug",
+       "why": "Muscarinic signs point to excess (p. 123)."
+      },
+      {
+       "text": "Antimuscarinic toxicity from the drug",
+       "why": "That is dry, not wet (S13)."
+      },
+      {
+       "text": "Withdrawal of immunotherapy too early",
+       "why": "The dose was doubled (S19)."
+      },
+      {
+       "text": "Rebound of sympathetic outflow",
+       "why": "That is clonidine (S32)."
+      }
+     ],
+     "src": "p. 123",
+     "tb": true,
+     "number": 30,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Rebound of sympathetic outflow",
+       "why": "That is clonidine (S32).",
+       "correct": false
+      },
+      "B": {
+       "text": "Myasthenic crisis from too little drug",
+       "why": "Muscarinic signs point to excess (p. 123).",
+       "correct": false
+      },
+      "C": {
+       "text": "Antimuscarinic toxicity from the drug",
+       "why": "That is dry, not wet (S13).",
+       "correct": false
+      },
+      "D": {
+       "text": "Withdrawal of immunotherapy too early",
+       "why": "The dose was doubled (S19).",
+       "correct": false
+      },
+      "E": {
+       "text": "Cholinergic crisis from too much drug",
+       "why": "Excess drug causes weakness with muscarinic signs (p. 123; S16).",
+       "correct": true
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Alzheimer treatment",
+     "steps": [
+      "Central acetylcholinesterase inhibitor for symptoms",
+      "Moderate to severe: memantine, alone or added",
+      "Monitor weight, pulse, syncope and function",
+      "Remove antimuscarinics that oppose the benefit"
+     ],
+     "src": "S20; S21; S22; S23"
+    }
+   ]
+  },
+  {
+   "name": "Epinephrine, Vasopressors & Dobutamine",
+   "template": "drug_class",
+   "objectives": [
+    "P2.1",
+    "P2.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Pick by receptor: epinephrine hits all four, norepinephrine and phenylephrine mainly squeeze vessels, dobutamine mainly pushes the heart.",
+      "src": "S25; S27; S29"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Epinephrine** (intramuscular, intravenous, local): Nonselective Adrenergic Agonist.",
+      "src": "S25"
+     },
+     {
+      "text": "Predominantly Alpha Adrenergic Agonists: **norepinephrine** (intravenous), **phenylephrine** (intravenous, topical), **midodrine** (oral).",
+      "src": "S27"
+     },
+     {
+      "text": "**Dobutamine** (intravenous): Beta-1 Adrenergic Receptor Agonist.",
+      "src": "S29"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Epinephrine activates alpha-1, alpha-2, beta-1, and beta-2 receptors.",
+      "src": "S25"
+     },
+     {
+      "text": "Alpha agonists increase vascular tone through alpha receptor activation.",
+      "src": "S27"
+     },
+     {
+      "text": "Dobutamine increases contractility through beta-1 receptor activation.",
+      "src": "S29"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Epinephrine: anaphylaxis, cardiac arrest, severe bronchospasm.",
+      "src": "S25"
+     },
+     {
+      "text": "Alpha agonists: shock, hypotension, orthostatic hypotension, or decongestion.",
+      "src": "S27"
+     },
+     {
+      "text": "Dobutamine: short-term support in selected low-output states.",
+      "src": "S29"
+     },
+     {
+      "text": "**Shock:** give volume first. Norepinephrine is the usual first-choice vasopressor; dopamine causes more arrhythmias.",
+      "src": "p. 156",
+      "tb": true
+     },
+     {
+      "text": "Local anesthetics are often mixed with epinephrine: it constricts vessels and prolongs the block.",
+      "src": "p. 157",
+      "tb": true
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Epinephrine: tachycardia, arrhythmia, hypertension, tremor.",
+      "src": "S26"
+     },
+     {
+      "text": "Alpha agonists: hypertension, reflex bradycardia, ischemia, urinary retention.",
+      "src": "S28"
+     },
+     {
+      "text": "Midodrine: severe supine hypertension.",
+      "src": "S28"
+     },
+     {
+      "text": "Dobutamine: tachycardia, arrhythmia, angina.",
+      "src": "S30"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Intravenous extravasation can injure tissue.",
+      "src": "S28"
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Beta receptor antagonists alter the response to epinephrine and reduce the effect of dobutamine.",
+      "src": "S26; S30"
+     },
+     {
+      "text": "Alpha agonists: other sympathomimetics add to them; alpha antagonists oppose them.",
+      "src": "S28"
+     },
+     {
+      "text": "An MAO inhibitor plus tyramine-rich food releases stored norepinephrine: a dangerous rise in blood pressure.",
+      "src": "p. 155",
+      "tb": true
+     }
+    ],
+    "pk": [
+     {
+      "text": "Anaphylaxis: 0.3–0.5 mg intramuscular, repeated if needed. At-risk patients should carry an autoinjector.",
+      "src": "p. 157",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Match receptor profile to hemodynamic goal.",
+      "src": "S28"
+     },
+     {
+      "text": "Dobutamine: titrate to hemodynamic response with continuous monitoring.",
+      "src": "S30"
+     },
+     {
+      "text": "Avoid midodrine within four hours of bedtime.",
+      "src": "S28"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "**Intramuscular use is preferred for anaphylaxis.**",
+      "src": "S26"
+     },
+     {
+      "text": "Route and concentration of epinephrine must match the indication.",
+      "src": "S26"
+     },
+     {
+      "text": "Decongestants: several days of nasal spray leads to rebound congestion when stopped.",
+      "src": "p. 157",
+      "tb": true
+     },
+     {
+      "text": "**Indirect-acting sympathomimetics:** cocaine and atomoxetine work by blocking norepinephrine reuptake; amphetamines release stored catecholamines.",
+      "src": "p. 155; p. 156",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L02_ana.png",
+     "title": "One drug, three fixes in anaphylaxis",
+     "src": "S6; S25; S26; p. 157",
+     "caption": "Schematic (illustrative): anaphylaxis drops blood pressure, swells tissue and closes the airway. Epinephrine answers with alpha-1, beta-1 and beta-2 at once.",
+     "viz": {
+      "type": "pathway",
+      "title": "epinephrine in anaphylaxis",
+      "h": 340,
+      "point": "Albuterol opens only the airway. Epinephrine treats the whole reaction.",
+      "nodes": [
+       {
+        "id": "trig",
+        "label": "Allergic\nreaction",
+        "x": 10,
+        "y": 135,
+        "w": 130,
+        "col": "coral",
+        "glyph": "cell"
+       },
+       {
+        "id": "ves",
+        "label": "Vessels leak\nand dilate",
+        "x": 190,
+        "y": 20,
+        "w": 160,
+        "col": "amber",
+        "glyph": "effect"
+       },
+       {
+        "id": "air",
+        "label": "Bronchospasm",
+        "x": 190,
+        "y": 235,
+        "w": 160,
+        "col": "blue",
+        "glyph": "effect"
+       },
+       {
+        "id": "bp",
+        "label": "Shock and\nswelling",
+        "x": 440,
+        "y": 20,
+        "w": 180,
+        "col": "coral",
+        "glyph": "effect"
+       },
+       {
+        "id": "br",
+        "label": "Trouble\nbreathing",
+        "x": 440,
+        "y": 235,
+        "w": 180,
+        "col": "coral",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "trig",
+        "ves"
+       ],
+       [
+        "trig",
+        "air"
+       ],
+       [
+        "ves",
+        "bp"
+       ],
+       [
+        "air",
+        "br"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Epinephrine (intramuscular)",
+        "at": "trig",
+        "less": [
+         "ves",
+         "air",
+         "bp",
+         "br"
+        ],
+        "note": "Alpha-1 tightens vessels, beta-1 supports the heart, beta-2 opens the airway. (S6; S25; S26)"
+       },
+       {
+        "label": "Albuterol",
+        "at": "air",
+        "less": [
+         "air",
+         "br"
+        ],
+        "note": "Beta-2 only: relaxes the airway and leaves the vessels untreated. (S6)"
+       },
+       {
+        "label": "Phenylephrine",
+        "at": "ves",
+        "less": [
+         "ves"
+        ],
+        "note": "Alpha only: raises vascular tone and leaves the airway untreated. (S6; S27)"
+       }
+      ],
+      "read": "Pick a drug: how many problems does it answer?"
+     }
+    },
+    {
+     "image": "P2L02_reflex.png",
+     "title": "Why a pressor slows the pulse",
+     "src": "S27; S28; p. 104; p. 149",
+     "caption": "Schematic (illustrative): when vessels tighten and pressure climbs, the baroreflex answers with more vagal tone, and the heart slows.",
+     "viz": {
+      "type": "pathway",
+      "title": "baroreflex",
+      "h": 320,
+      "point": "The slow pulse is the body’s reply to the pressure, not a direct effect of the drug.",
+      "nodes": [
+       {
+        "id": "a1",
+        "label": "Alpha-1\nreceptors",
+        "x": 10,
+        "y": 30,
+        "w": 130,
+        "col": "coral",
+        "glyph": "membrane"
+       },
+       {
+        "id": "tone",
+        "label": "Vascular\ntone",
+        "x": 180,
+        "y": 30,
+        "w": 130,
+        "col": "coral",
+        "glyph": "effect"
+       },
+       {
+        "id": "bp",
+        "label": "Blood\npressure",
+        "x": 350,
+        "y": 30,
+        "w": 130,
+        "col": "amber",
+        "glyph": "effect"
+       },
+       {
+        "id": "vag",
+        "label": "Vagal\ntone",
+        "x": 350,
+        "y": 210,
+        "w": 130,
+        "col": "teal",
+        "glyph": "signal"
+       },
+       {
+        "id": "hr",
+        "label": "Heart\nrate",
+        "x": 140,
+        "y": 210,
+        "w": 130,
+        "col": "blue",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "a1",
+        "tone"
+       ],
+       [
+        "tone",
+        "bp"
+       ],
+       [
+        "bp",
+        "vag"
+       ],
+       [
+        "vag",
+        "hr"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Phenylephrine",
+        "at": "a1",
+        "more": [
+         "a1",
+         "tone",
+         "bp",
+         "vag"
+        ],
+        "less": [
+         "hr"
+        ],
+        "note": "Alpha activation raises pressure; the reflex slows the heart. (S27; S28)"
+       },
+       {
+        "label": "Atropine",
+        "at": "vag>hr",
+        "more": [
+         "hr"
+        ],
+        "note": "Blocks the vagal signal to the heart, so the pulse climbs. (S12; S13)"
+       }
+      ],
+      "read": "Pick phenylephrine and follow the loop to the heart rate."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Match the receptor to the goal",
+     "columns": [
+      "Goal",
+      "Drug",
+      "Receptors",
+      "Watch for"
+     ],
+     "rows": [
+      [
+       "Reverse anaphylaxis",
+       "Epinephrine, intramuscular",
+       "Alpha and beta",
+       "Tachycardia, arrhythmia, hypertension, tremor"
+      ],
+      [
+       "Raise vascular tone in shock",
+       "Norepinephrine, IV",
+       "Mainly alpha",
+       "Ischemia, extravasation injury"
+      ],
+      [
+       "Short-term pressure or decongestion",
+       "Phenylephrine",
+       "Alpha",
+       "Reflex bradycardia"
+      ],
+      [
+       "Prevent fainting on standing",
+       "Midodrine, oral",
+       "Alpha",
+       "Severe supine hypertension"
+      ],
+      [
+       "Push a weak heart",
+       "Dobutamine, IV",
+       "Beta-1",
+       "Tachycardia, arrhythmia, angina"
+      ]
+     ],
+     "src": "S25; S26; S27; S28; S29; S30"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why no midodrine near bedtime? It raises pressure while the patient is flat. Keep the last dose more than four hours before lying down.",
+     "src": "S28"
+    },
+    {
+     "kind": "mnemonic",
+     "text": "**Dob**utamine **do**es the **b**eat (beta-1).",
+     "src": "S29"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Anaphylaxis = intramuscular epinephrine, first.",
+     "src": "S25; S26"
+    },
+    {
+     "text": "Midodrine: last dose at least four hours before bed.",
+     "src": "S28"
+    },
+    {
+     "text": "Dobutamine = contractility; norepinephrine = vascular tone.",
+     "src": "S27; S29"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "Minutes after a bee sting, a 28-year-old has hives, wheezing and a blood pressure of 78/40. What is the first drug and route?",
+     "correct": "Epinephrine, intramuscular",
+     "why_correct": "Intramuscular use is preferred for anaphylaxis (S26).",
+     "distractors": [
+      {
+       "text": "Albuterol, by inhalation",
+       "why": "It opens only the airway (S6)."
+      },
+      {
+       "text": "Phenylephrine, intravenous",
+       "why": "It does not open the airway (S27)."
+      },
+      {
+       "text": "Dobutamine, intravenous",
+       "why": "It supports contractility only (S29)."
+      },
+      {
+       "text": "Midodrine, by mouth",
+       "why": "Too slow; for orthostatic hypotension (S27)."
+      }
+     ],
+     "src": "S25; S26",
+     "number": 31,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Epinephrine, intramuscular",
+       "why": "Intramuscular use is preferred for anaphylaxis (S26).",
+       "correct": true
+      },
+      "B": {
+       "text": "Dobutamine, intravenous",
+       "why": "It supports contractility only (S29).",
+       "correct": false
+      },
+      "C": {
+       "text": "Albuterol, by inhalation",
+       "why": "It opens only the airway (S6).",
+       "correct": false
+      },
+      "D": {
+       "text": "Midodrine, by mouth",
+       "why": "Too slow; for orthostatic hypotension (S27).",
+       "correct": false
+      },
+      "E": {
+       "text": "Phenylephrine, intravenous",
+       "why": "It does not open the airway (S27).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 72-year-old takes midodrine for fainting when he stands. His wife finds his nighttime blood pressure is 210/110 in bed. What should change?",
+     "correct": "Take the last dose over four hours before bed",
+     "why_correct": "Avoid midodrine within four hours of bedtime (S28).",
+     "distractors": [
+      {
+       "text": "Take the whole daily dose just before sleep",
+       "why": "This raises supine pressure (S28)."
+      },
+      {
+       "text": "Lie flat after each dose until it wears off",
+       "why": "Supine position is the danger (S28)."
+      },
+      {
+       "text": "Add phenylephrine to steady the pressure",
+       "why": "Adds another alpha agonist (S28)."
+      },
+      {
+       "text": "Double the dose so that it wears off sooner",
+       "why": "More dose, more pressure (S28)."
+      }
+     ],
+     "src": "S28",
+     "number": 32,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Lie flat after each dose until it wears off",
+       "why": "Supine position is the danger (S28).",
+       "correct": false
+      },
+      "B": {
+       "text": "Take the whole daily dose just before sleep",
+       "why": "This raises supine pressure (S28).",
+       "correct": false
+      },
+      "C": {
+       "text": "Take the last dose over four hours before bed",
+       "why": "Avoid midodrine within four hours of bedtime (S28).",
+       "correct": true
+      },
+      "D": {
+       "text": "Double the dose so that it wears off sooner",
+       "why": "More dose, more pressure (S28).",
+       "correct": false
+      },
+      "E": {
+       "text": "Add phenylephrine to steady the pressure",
+       "why": "Adds another alpha agonist (S28).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient in shock gets norepinephrine through a hand vein. The skin around the site turns cold, pale and painful. What happened?",
+     "correct": "Extravasation is injuring the tissue",
+     "why_correct": "Intravenous extravasation can injure tissue (S28).",
+     "distractors": [
+      {
+       "text": "An allergy to norepinephrine began",
+       "why": "Not the taught problem (S28)."
+      },
+      {
+       "text": "Reflex bradycardia slowed the flow",
+       "why": "That affects the pulse (S28)."
+      },
+      {
+       "text": "The vein dilated through beta-2",
+       "why": "Alpha effects dominate (S27)."
+      },
+      {
+       "text": "The drug was cleared too quickly",
+       "why": "This is local ischemia (S28)."
+      }
+     ],
+     "src": "S28",
+     "number": 33,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "An allergy to norepinephrine began",
+       "why": "Not the taught problem (S28).",
+       "correct": false
+      },
+      "B": {
+       "text": "Reflex bradycardia slowed the flow",
+       "why": "That affects the pulse (S28).",
+       "correct": false
+      },
+      "C": {
+       "text": "The drug was cleared too quickly",
+       "why": "This is local ischemia (S28).",
+       "correct": false
+      },
+      "D": {
+       "text": "Extravasation is injuring the tissue",
+       "why": "Intravenous extravasation can injure tissue (S28).",
+       "correct": true
+      },
+      "E": {
+       "text": "The vein dilated through beta-2",
+       "why": "Alpha effects dominate (S27).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "A pure alpha agonist raises blood pressure and the pulse falls. Why?",
+     "correct": "A reflex slows the heart when pressure rises",
+     "why_correct": "Reflex bradycardia is expected (S28).",
+     "distractors": [
+      {
+       "text": "The drug blocks beta-1 receptors on the heart",
+       "why": "It activates alpha receptors (S27)."
+      },
+      {
+       "text": "The drug activates muscarinic receptors itself",
+       "why": "It is adrenergic (S27)."
+      },
+      {
+       "text": "The drug opens airways and lowers heart demand",
+       "why": "No beta-2 action (S6)."
+      },
+      {
+       "text": "The drug uses up the heart’s norepinephrine",
+       "why": "Not taught (S27)."
+      }
+     ],
+     "src": "S28",
+     "number": 34,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "The drug blocks beta-1 receptors on the heart",
+       "why": "It activates alpha receptors (S27).",
+       "correct": false
+      },
+      "B": {
+       "text": "The drug uses up the heart’s norepinephrine",
+       "why": "Not taught (S27).",
+       "correct": false
+      },
+      "C": {
+       "text": "The drug activates muscarinic receptors itself",
+       "why": "It is adrenergic (S27).",
+       "correct": false
+      },
+      "D": {
+       "text": "The drug opens airways and lowers heart demand",
+       "why": "No beta-2 action (S6).",
+       "correct": false
+      },
+      "E": {
+       "text": "A reflex slows the heart when pressure rises",
+       "why": "Reflex bradycardia is expected (S28).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which receptor actions make epinephrine right for anaphylaxis?",
+     "correct": "Alpha-1, beta-1 and beta-2",
+     "why_correct": "It activates alpha and beta receptors (S25; S6).",
+     "distractors": [
+      {
+       "text": "Alpha-1 receptors only",
+       "why": "The airway would stay closed (S6)."
+      },
+      {
+       "text": "Beta-1 receptors only",
+       "why": "Vessels and airway untreated (S6)."
+      },
+      {
+       "text": "Muscarinic and nicotinic",
+       "why": "It is adrenergic (S25)."
+      },
+      {
+       "text": "Alpha-2 receptors only",
+       "why": "That lowers outflow (S6)."
+      }
+     ],
+     "src": "S6; S25",
+     "number": 35,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Muscarinic and nicotinic",
+       "why": "It is adrenergic (S25).",
+       "correct": false
+      },
+      "B": {
+       "text": "Alpha-2 receptors only",
+       "why": "That lowers outflow (S6).",
+       "correct": false
+      },
+      "C": {
+       "text": "Alpha-1, beta-1 and beta-2",
+       "why": "It activates alpha and beta receptors (S25; S6).",
+       "correct": true
+      },
+      "D": {
+       "text": "Beta-1 receptors only",
+       "why": "Vessels and airway untreated (S6).",
+       "correct": false
+      },
+      "E": {
+       "text": "Alpha-1 receptors only",
+       "why": "The airway would stay closed (S6).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with severe low-output heart failure is cool and weak but not in need of vasoconstriction. Which drug gives short-term support by raising contractility?",
+     "correct": "Dobutamine",
+     "why_correct": "It raises contractility through beta-1 receptors (S29).",
+     "distractors": [
+      {
+       "text": "Phenylephrine",
+       "why": "It raises vascular tone (S27)."
+      },
+      {
+       "text": "Midodrine",
+       "why": "Oral alpha agonist (S27)."
+      },
+      {
+       "text": "Clonidine",
+       "why": "It lowers sympathetic outflow (S31)."
+      },
+      {
+       "text": "Esmolol",
+       "why": "It lowers contractility (S38)."
+      }
+     ],
+     "src": "S29",
+     "number": 36,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Dobutamine",
+       "why": "It raises contractility through beta-1 receptors (S29).",
+       "correct": true
+      },
+      "B": {
+       "text": "Phenylephrine",
+       "why": "It raises vascular tone (S27).",
+       "correct": false
+      },
+      "C": {
+       "text": "Clonidine",
+       "why": "It lowers sympathetic outflow (S31).",
+       "correct": false
+      },
+      "D": {
+       "text": "Midodrine",
+       "why": "Oral alpha agonist (S27).",
+       "correct": false
+      },
+      "E": {
+       "text": "Esmolol",
+       "why": "It lowers contractility (S38).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient in septic shock stays at 74/38 after adequate fluids. Which vasopressor is usually chosen first?",
+     "correct": "Norepinephrine",
+     "why_correct": "Norepinephrine is the usual first-choice vasopressor (p. 156).",
+     "distractors": [
+      {
+       "text": "Dopamine infusion",
+       "why": "More arrhythmias (p. 156)."
+      },
+      {
+       "text": "Clonidine",
+       "why": "Lowers sympathetic outflow (S31)."
+      },
+      {
+       "text": "Midodrine",
+       "why": "Oral, for orthostatic hypotension (S27)."
+      },
+      {
+       "text": "Dobutamine",
+       "why": "Mainly contractility (S29)."
+      }
+     ],
+     "src": "p. 156",
+     "tb": true,
+     "number": 37,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Dobutamine",
+       "why": "Mainly contractility (S29).",
+       "correct": false
+      },
+      "B": {
+       "text": "Norepinephrine",
+       "why": "Norepinephrine is the usual first-choice vasopressor (p. 156).",
+       "correct": true
+      },
+      "C": {
+       "text": "Clonidine",
+       "why": "Lowers sympathetic outflow (S31).",
+       "correct": false
+      },
+      "D": {
+       "text": "Dopamine infusion",
+       "why": "More arrhythmias (p. 156).",
+       "correct": false
+      },
+      "E": {
+       "text": "Midodrine",
+       "why": "Oral, for orthostatic hypotension (S27).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why does tyramine-rich food endanger a patient on an MAO inhibitor?",
+     "correct": "It releases a flood of stored norepinephrine",
+     "why_correct": "Tyramine releases stored norepinephrine; without MAO its effect is much greater (p. 155).",
+     "distractors": [
+      {
+       "text": "It blocks alpha-1 receptors on the vessels",
+       "why": "Blocking them lowers pressure (S34)."
+      },
+      {
+       "text": "It inhibits the breakdown of acetylcholine",
+       "why": "That is an acetylcholinesterase inhibitor (S10)."
+      },
+      {
+       "text": "It activates central alpha-2 receptors",
+       "why": "That lowers pressure (S31)."
+      },
+      {
+       "text": "It blocks beta-1 receptors on the heart",
+       "why": "That is metoprolol (S38)."
+      }
+     ],
+     "src": "p. 155",
+     "tb": true,
+     "number": 38,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "It blocks alpha-1 receptors on the vessels",
+       "why": "Blocking them lowers pressure (S34).",
+       "correct": false
+      },
+      "B": {
+       "text": "It inhibits the breakdown of acetylcholine",
+       "why": "That is an acetylcholinesterase inhibitor (S10).",
+       "correct": false
+      },
+      "C": {
+       "text": "It blocks beta-1 receptors on the heart",
+       "why": "That is metoprolol (S38).",
+       "correct": false
+      },
+      "D": {
+       "text": "It releases a flood of stored norepinephrine",
+       "why": "Tyramine releases stored norepinephrine; without MAO its effect is much greater (p. 155).",
+       "correct": true
+      },
+      "E": {
+       "text": "It activates central alpha-2 receptors",
+       "why": "That lowers pressure (S31).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Choosing a catecholamine",
+     "steps": [
+      "Anaphylaxis → epinephrine, intramuscular",
+      "Low vascular tone → norepinephrine",
+      "Weak heart, low output → dobutamine",
+      "Fainting on standing → midodrine, daytime only"
+     ],
+     "src": "S26; S27; S28; S29"
+    }
+   ],
+   "deeper": {
+    "chapter": 9,
+    "first": 142,
+    "last": 158,
+    "why": "Every sympathomimetic and its clinical use"
+   }
+  },
+  {
+   "name": "Central Alpha-2 Agonists",
+   "template": "drug_class",
+   "objectives": [
+    "P2.1",
+    "P2.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Central Alpha-2 Adrenergic Receptor Agonists turn the sympathetic system down at its source, the brain.",
+      "src": "S31"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Clonidine** (oral, transdermal), **guanfacine** and **methyldopa** (oral).",
+      "src": "S31"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Reduce central sympathetic outflow.",
+      "src": "S31"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Hypertension, attention-deficit/hyperactivity disorder, withdrawal symptoms.",
+      "src": "S31"
+     },
+     {
+      "text": "**Central nervous system applications:** extended-release clonidine and guanfacine for ADHD, beside stimulants and atomoxetine.",
+      "src": "p. 158",
+      "tb": true
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Sedation, dry mouth, bradycardia, rebound hypertension.",
+      "src": "S32"
+     }
+    ],
+    "contra": [],
+    "interactions": [
+     {
+      "text": "Central depressants add sedation; rate-slowing medications add bradycardia.",
+      "src": "S32"
+     }
+    ],
+    "pk": [],
+    "monitoring": [
+     {
+      "text": "**Taper rather than stop abruptly.**",
+      "src": "S32"
+     }
+    ],
+    "pearls": []
+   },
+   "figures": [
+    {
+     "image": "P2L02_central.png",
+     "title": "Turning the signal down at the source",
+     "src": "S6; S31; S32",
+     "caption": "Schematic (illustrative): clonidine activates brain alpha-2 receptors, so less sympathetic signal reaches the heart and vessels. Stop it suddenly and the signal surges back.",
+     "viz": {
+      "type": "pathway",
+      "title": "central sympathetic outflow",
+      "h": 320,
+      "point": "An alpha-2 agonist lowers blood pressure because it works in the brain.",
+      "nodes": [
+       {
+        "id": "a2",
+        "label": "Brain alpha-2\nreceptors",
+        "x": 10,
+        "y": 30,
+        "w": 150,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "out",
+        "label": "Sympathetic\noutflow",
+        "x": 230,
+        "y": 30,
+        "w": 150,
+        "col": "coral",
+        "glyph": "signal"
+       },
+       {
+        "id": "hr",
+        "label": "Heart\nrate",
+        "x": 460,
+        "y": 30,
+        "w": 150,
+        "col": "blue",
+        "glyph": "effect"
+       },
+       {
+        "id": "bp",
+        "label": "Blood\npressure",
+        "x": 460,
+        "y": 210,
+        "w": 150,
+        "col": "amber",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "a2",
+        "out"
+       ],
+       [
+        "out",
+        "hr"
+       ],
+       [
+        "out",
+        "bp"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Clonidine",
+        "at": "a2",
+        "on": [
+         "a2"
+        ],
+        "less": [
+         "out",
+         "hr",
+         "bp"
+        ],
+        "note": "Less central sympathetic outflow: lower pressure, slower pulse, sedation. (S31; S32)"
+       },
+       {
+        "label": "Clonidine stopped suddenly",
+        "at": "a2>out",
+        "more": [
+         "out",
+         "bp"
+        ],
+        "note": "Rebound hypertension. Taper rather than stop abruptly. (S32)"
+       }
+      ],
+      "read": "Pick clonidine, then see what a sudden stop does."
+     }
+    }
+   ],
+   "comparisons": [],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does stopping clonidine send blood pressure up? The brake comes off all at once and sympathetic outflow surges. A taper lets it settle.",
+     "src": "S31; S32"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Clonidine: never stop abruptly; rebound hypertension.",
+     "src": "S32"
+    },
+    {
+     "text": "Sedation, dry mouth, slow pulse = central alpha-2 agonist.",
+     "src": "S32"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A man ran out of clonidine three days ago. He has a headache, a pounding heart and a blood pressure of 214/118. What is happening?",
+     "correct": "Rebound hypertension after a sudden stop",
+     "why_correct": "Abrupt withdrawal causes rebound hypertension (S32).",
+     "distractors": [
+      {
+       "text": "Clonidine toxicity from drug build-up",
+       "why": "Toxicity slows and sedates (S32)."
+      },
+      {
+       "text": "Reflex bradycardia from high pressure",
+       "why": "His heart is pounding (S32)."
+      },
+      {
+       "text": "First-dose syncope from an old tablet",
+       "why": "That is an alpha-1 antagonist (S35)."
+      },
+      {
+       "text": "Supine hypertension from an alpha drug",
+       "why": "That is midodrine (S28)."
+      }
+     ],
+     "src": "S32",
+     "number": 39,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Clonidine toxicity from drug build-up",
+       "why": "Toxicity slows and sedates (S32).",
+       "correct": false
+      },
+      "B": {
+       "text": "Reflex bradycardia from high pressure",
+       "why": "His heart is pounding (S32).",
+       "correct": false
+      },
+      "C": {
+       "text": "Rebound hypertension after a sudden stop",
+       "why": "Abrupt withdrawal causes rebound hypertension (S32).",
+       "correct": true
+      },
+      "D": {
+       "text": "Supine hypertension from an alpha drug",
+       "why": "That is midodrine (S28).",
+       "correct": false
+      },
+      "E": {
+       "text": "First-dose syncope from an old tablet",
+       "why": "That is an alpha-1 antagonist (S35).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "Which patient could benefit most from guanfacine?",
+     "correct": "A child with ADHD and mild hypertension",
+     "why_correct": "Uses include ADHD and hypertension (S31).",
+     "distractors": [
+      {
+       "text": "An adult with depression and fatigue",
+       "why": "Sedation would not help (S32)."
+      },
+      {
+       "text": "A man with bradycardia and syncope",
+       "why": "It slows the heart (S32)."
+      },
+      {
+       "text": "A woman with shock from an infection",
+       "why": "She needs vascular tone (S27)."
+      },
+      {
+       "text": "An elder who is sedated and falling",
+       "why": "It adds sedation (S32)."
+      }
+     ],
+     "src": "S31",
+     "number": 40,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "An adult with depression and fatigue",
+       "why": "Sedation would not help (S32).",
+       "correct": false
+      },
+      "B": {
+       "text": "A man with bradycardia and syncope",
+       "why": "It slows the heart (S32).",
+       "correct": false
+      },
+      "C": {
+       "text": "An elder who is sedated and falling",
+       "why": "It adds sedation (S32).",
+       "correct": false
+      },
+      "D": {
+       "text": "A woman with shock from an infection",
+       "why": "She needs vascular tone (S27).",
+       "correct": false
+      },
+      "E": {
+       "text": "A child with ADHD and mild hypertension",
+       "why": "Uses include ADHD and hypertension (S31).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How can activating an alpha receptor lower blood pressure?",
+     "correct": "Brain alpha-2 activation reduces sympathetic outflow",
+     "why_correct": "Central alpha-2 agonists reduce outflow (S31).",
+     "distractors": [
+      {
+       "text": "Vessel alpha-1 activation relaxes smooth muscle",
+       "why": "Alpha-1 contracts vessels (S6)."
+      },
+      {
+       "text": "Alpha-2 activation blocks beta-1 receptors directly",
+       "why": "It lowers release (S6)."
+      },
+      {
+       "text": "Alpha-2 activation increases release of acetylcholine",
+       "why": "Not taught (S6)."
+      },
+      {
+       "text": "Alpha-1 activation in the brain drives the vagus",
+       "why": "Not the taught mechanism (S31)."
+      }
+     ],
+     "src": "S6; S31",
+     "number": 41,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Vessel alpha-1 activation relaxes smooth muscle",
+       "why": "Alpha-1 contracts vessels (S6).",
+       "correct": false
+      },
+      "B": {
+       "text": "Brain alpha-2 activation reduces sympathetic outflow",
+       "why": "Central alpha-2 agonists reduce outflow (S31).",
+       "correct": true
+      },
+      "C": {
+       "text": "Alpha-2 activation blocks beta-1 receptors directly",
+       "why": "It lowers release (S6).",
+       "correct": false
+      },
+      "D": {
+       "text": "Alpha-1 activation in the brain drives the vagus",
+       "why": "Not the taught mechanism (S31).",
+       "correct": false
+      },
+      "E": {
+       "text": "Alpha-2 activation increases release of acetylcholine",
+       "why": "Not taught (S6).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why does blood pressure overshoot when clonidine is stopped suddenly?",
+     "correct": "Sympathetic outflow surges once the brake is gone",
+     "why_correct": "Clonidine reduces outflow; abrupt withdrawal causes rebound hypertension (S31; S32).",
+     "distractors": [
+      {
+       "text": "The drug keeps activating alpha-1 receptors in vessels",
+       "why": "Its effect is central alpha-2 (S31)."
+      },
+      {
+       "text": "The kidney stops excreting renin for several days",
+       "why": "Not taught (S32)."
+      },
+      {
+       "text": "Acetylcholine builds up at the neuromuscular junction",
+       "why": "That is an acetylcholinesterase inhibitor (S10)."
+      },
+      {
+       "text": "Beta receptors on the heart are blocked for good",
+       "why": "Clonidine does not block them (S31)."
+      }
+     ],
+     "src": "S31; S32",
+     "number": 42,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Sympathetic outflow surges once the brake is gone",
+       "why": "Clonidine reduces outflow; abrupt withdrawal causes rebound hypertension (S31; S32).",
+       "correct": true
+      },
+      "B": {
+       "text": "Beta receptors on the heart are blocked for good",
+       "why": "Clonidine does not block them (S31).",
+       "correct": false
+      },
+      "C": {
+       "text": "The kidney stops excreting renin for several days",
+       "why": "Not taught (S32).",
+       "correct": false
+      },
+      "D": {
+       "text": "Acetylcholine builds up at the neuromuscular junction",
+       "why": "That is an acetylcholinesterase inhibitor (S10).",
+       "correct": false
+      },
+      "E": {
+       "text": "The drug keeps activating alpha-1 receptors in vessels",
+       "why": "Its effect is central alpha-2 (S31).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient on clonidine and a sleep medicine is hard to wake and has a pulse of 46. Which effects explain this?",
+     "correct": "Added sedation and added slowing",
+     "why_correct": "Central depressants and rate-slowing drugs interact (S32).",
+     "distractors": [
+      {
+       "text": "Added tremor and fast heart rate",
+       "why": "Epinephrine effects (S26)."
+      },
+      {
+       "text": "Added dryness and high pressure",
+       "why": "Pressure falls on clonidine (S31)."
+      },
+      {
+       "text": "Added bronchospasm and wheezing",
+       "why": "Nonselective beta blockers (S41)."
+      },
+      {
+       "text": "Added diarrhea and salivation",
+       "why": "Cholinergic effects (S9)."
+      }
+     ],
+     "src": "S32",
+     "number": 43,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Added dryness and high pressure",
+       "why": "Pressure falls on clonidine (S31).",
+       "correct": false
+      },
+      "B": {
+       "text": "Added tremor and fast heart rate",
+       "why": "Epinephrine effects (S26).",
+       "correct": false
+      },
+      "C": {
+       "text": "Added bronchospasm and wheezing",
+       "why": "Nonselective beta blockers (S41).",
+       "correct": false
+      },
+      "D": {
+       "text": "Added diarrhea and salivation",
+       "why": "Cholinergic effects (S9).",
+       "correct": false
+      },
+      "E": {
+       "text": "Added sedation and added slowing",
+       "why": "Central depressants and rate-slowing drugs interact (S32).",
+       "correct": true
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Clonidine",
+     "steps": [
+      "Central alpha-2 receptors activated",
+      "Sympathetic outflow falls",
+      "Pressure and heart rate fall",
+      "Sudden stop → rebound hypertension"
+     ],
+     "src": "S31; S32"
+    }
+   ]
+  },
+  {
+   "name": "Alpha Antagonists & Pheochromocytoma",
+   "template": "drug_class",
+   "objectives": [
+    "P2.1",
+    "P2.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Block alpha-1 and smooth muscle relaxes: in vessels (lower pressure) and in the prostate (better flow).",
+      "src": "S6; S34"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Prazosin**, **doxazosin**, **tamsulosin** (oral): Alpha-1 Adrenergic Receptor Antagonists.",
+      "src": "S34"
+     },
+     {
+      "text": "Nonselective Alpha Adrenergic Receptor Antagonists: **phenoxybenzamine** (oral) and **phentolamine** (intravenous).",
+      "src": "S36"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Alpha-1 antagonists reduce vascular or genitourinary smooth-muscle contraction.",
+      "src": "S34"
+     },
+     {
+      "text": "Nonselective antagonists block alpha-1 and alpha-2 receptors; phenoxybenzamine is irreversible.",
+      "src": "S36"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Alpha-1 antagonists: hypertension, benign prostatic hyperplasia, selected trauma-related nightmares.",
+      "src": "S34"
+     },
+     {
+      "text": "Phenoxybenzamine, phentolamine: pheochromocytoma and catecholamine excess.",
+      "src": "S36"
+     },
+     {
+      "text": "**Hypertensive emergencies:** alpha blockers have a limited role, mainly when catecholamines are the cause.",
+      "src": "p. 166",
+      "tb": true
+     },
+     {
+      "text": "**Chronic hypertension:** alpha-1 blockers are not usually first-line; other classes better prevent heart failure and stroke.",
+      "src": "p. 166",
+      "tb": true
+     },
+     {
+      "text": "**Urinary obstruction:** prazosin, doxazosin and terazosin suit a man with an enlarged prostate who also has hypertension.",
+      "src": "p. 166",
+      "tb": true
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Alpha-1 antagonists: first-dose syncope, orthostasis, dizziness.",
+      "src": "S35"
+     },
+     {
+      "text": "Nonselective: orthostasis, reflex tachycardia, nasal congestion.",
+      "src": "S37"
+     }
+    ],
+    "contra": [
+     {
+      "text": "**Cataract surgery:** tamsulosin raises the risk of floppy iris syndrome. Ask before any eye surgery.",
+      "src": "p. 164",
+      "tb": true
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Alpha-1 antagonists: other blood-pressure-lowering medications and phosphodiesterase type 5 inhibitors.",
+      "src": "S35"
+     },
+     {
+      "text": "Nonselective: other vasodilators.",
+      "src": "S37"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Prazosin has a half-life of about 3 hours, doxazosin about 22 hours, so doxazosin can be taken once daily.",
+      "src": "p. 164",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Start cautiously to reduce orthostasis.",
+      "src": "S35"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Tamsulosin is more prostate-selective.",
+      "src": "S35"
+     },
+     {
+      "text": "**Establish alpha blockade before beta blockade in pheochromocytoma.**",
+      "src": "S37"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L02_pheo.png",
+     "title": "Pheochromocytoma: alpha first, then beta",
+     "src": "S6; S36; S37; p. 165",
+     "caption": "Schematic (illustrative): the tumor floods both receptor families. Block beta first and the vessels are left with unopposed alpha squeeze.",
+     "viz": {
+      "type": "pathway",
+      "title": "pheochromocytoma",
+      "h": 330,
+      "point": "Alpha blockade opens the vessels. Only then is it safe to slow the heart.",
+      "nodes": [
+       {
+        "id": "tum",
+        "label": "Tumor releases\ncatecholamines",
+        "x": 10,
+        "y": 120,
+        "w": 160,
+        "col": "coral",
+        "glyph": "cell"
+       },
+       {
+        "id": "a",
+        "label": "Alpha-1:\nvessels squeeze",
+        "x": 230,
+        "y": 30,
+        "w": 160,
+        "col": "amber",
+        "glyph": "membrane"
+       },
+       {
+        "id": "b",
+        "label": "Beta: heart races,\nsome vessels relax",
+        "x": 230,
+        "y": 210,
+        "w": 170,
+        "col": "blue",
+        "glyph": "membrane"
+       },
+       {
+        "id": "bp",
+        "label": "Blood\npressure",
+        "x": 470,
+        "y": 30,
+        "w": 150,
+        "col": "coral",
+        "glyph": "effect"
+       },
+       {
+        "id": "hr",
+        "label": "Heart\nrate",
+        "x": 470,
+        "y": 210,
+        "w": 150,
+        "col": "blue",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "tum",
+        "a"
+       ],
+       [
+        "tum",
+        "b"
+       ],
+       [
+        "a",
+        "bp"
+       ],
+       [
+        "b",
+        "hr"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Phenoxybenzamine first",
+        "at": "tum>a",
+        "less": [
+         "a",
+         "bp"
+        ],
+        "note": "Irreversible alpha blockade controls the pressure. Reflex tachycardia can follow. (S36; S37)"
+       },
+       {
+        "label": "Propranolol first (wrong)",
+        "at": "tum>b",
+        "less": [
+         "b",
+         "hr"
+        ],
+        "more": [
+         "bp"
+        ],
+        "note": "Beta-2 relaxation is lost, alpha squeeze is unopposed and pressure can climb. (S37; p. 165)"
+       }
+      ],
+      "read": "Try each order and watch the blood pressure."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Alpha blockers side by side",
+     "columns": [
+      "Drug",
+      "Blocks",
+      "Use",
+      "Watch for"
+     ],
+     "rows": [
+      [
+       "Prazosin",
+       "Alpha-1",
+       "Hypertension, prostate, trauma-related nightmares",
+       "First-dose syncope"
+      ],
+      [
+       "Doxazosin",
+       "Alpha-1",
+       "Hypertension, prostate",
+       "First-dose syncope, orthostasis"
+      ],
+      [
+       "Tamsulosin",
+       "Alpha-1, more prostate-selective",
+       "Benign prostatic hyperplasia",
+       "Dizziness; PDE-5 inhibitors"
+      ],
+      [
+       "Phenoxybenzamine",
+       "Alpha-1 and alpha-2, irreversible",
+       "Pheochromocytoma",
+       "Orthostasis, reflex tachycardia, nasal congestion"
+      ],
+      [
+       "Phentolamine",
+       "Alpha-1 and alpha-2",
+       "Catecholamine excess (IV)",
+       "Reflex tachycardia"
+      ]
+     ],
+     "src": "S34; S35; S36; S37"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "mnemonic",
+     "text": "Pheo: **A** before **B**. Alpha blockade, then beta blockade.",
+     "src": "S37"
+    },
+    {
+     "kind": "why",
+     "text": "Why take the first dose of prazosin at bedtime? The first dose can drop standing pressure sharply. In bed, there is nowhere to fall.",
+     "src": "S35"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Pheochromocytoma: alpha blocker first, beta blocker second.",
+     "src": "S37"
+    },
+    {
+     "text": "First-dose syncope = alpha-1 antagonist.",
+     "src": "S35"
+    },
+    {
+     "text": "Tamsulosin: prostate more than pressure.",
+     "src": "S35"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A patient with a pheochromocytoma has a pulse of 130 and pressure of 200/120. A colleague orders propranolol alone. What is the risk?",
+     "correct": "Unopposed alpha squeeze and a higher pressure",
+     "why_correct": "Establish alpha blockade before beta blockade (S37).",
+     "distractors": [
+      {
+       "text": "Severe low pressure from too much relaxation",
+       "why": "Beta blockade alone can raise it (S37)."
+      },
+      {
+       "text": "Rebound pressure from a sudden clonidine stop",
+       "why": "He is not on clonidine (S32)."
+      },
+      {
+       "text": "Loss of alpha blockade by phenoxybenzamine",
+       "why": "It was not given (S36)."
+      },
+      {
+       "text": "Tissue injury from an extravasated infusion",
+       "why": "Propranolol is not a pressor (S40)."
+      }
+     ],
+     "src": "S37",
+     "number": 44,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Loss of alpha blockade by phenoxybenzamine",
+       "why": "It was not given (S36).",
+       "correct": false
+      },
+      "B": {
+       "text": "Severe low pressure from too much relaxation",
+       "why": "Beta blockade alone can raise it (S37).",
+       "correct": false
+      },
+      "C": {
+       "text": "Rebound pressure from a sudden clonidine stop",
+       "why": "He is not on clonidine (S32).",
+       "correct": false
+      },
+      "D": {
+       "text": "Unopposed alpha squeeze and a higher pressure",
+       "why": "Establish alpha blockade before beta blockade (S37).",
+       "correct": true
+      },
+      "E": {
+       "text": "Tissue injury from an extravasated infusion",
+       "why": "Propranolol is not a pressor (S40).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 66-year-old man with an enlarged prostate and low-normal blood pressure wants better urine flow. Which drug fits best?",
+     "correct": "Tamsulosin",
+     "why_correct": "It is more prostate-selective (S35).",
+     "distractors": [
+      {
+       "text": "Prazosin",
+       "why": "More vascular effect (S34)."
+      },
+      {
+       "text": "Phenoxybenzamine",
+       "why": "For pheochromocytoma (S36)."
+      },
+      {
+       "text": "Oxybutynin",
+       "why": "It can cause retention (S15)."
+      },
+      {
+       "text": "Midodrine",
+       "why": "It can cause retention (S28)."
+      }
+     ],
+     "src": "S34; S35",
+     "number": 45,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Tamsulosin",
+       "why": "It is more prostate-selective (S35).",
+       "correct": true
+      },
+      "B": {
+       "text": "Prazosin",
+       "why": "More vascular effect (S34).",
+       "correct": false
+      },
+      "C": {
+       "text": "Midodrine",
+       "why": "It can cause retention (S28).",
+       "correct": false
+      },
+      "D": {
+       "text": "Oxybutynin",
+       "why": "It can cause retention (S15).",
+       "correct": false
+      },
+      "E": {
+       "text": "Phenoxybenzamine",
+       "why": "For pheochromocytoma (S36).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "An hour after his first doxazosin tablet, a man stands up quickly and faints. What is the most likely cause?",
+     "correct": "First-dose orthostatic hypotension",
+     "why_correct": "First-dose syncope is a known effect (S35).",
+     "distractors": [
+      {
+       "text": "Reflex bradycardia from high pressure",
+       "why": "That is an alpha agonist (S28)."
+      },
+      {
+       "text": "Bronchospasm from beta-2 blockade",
+       "why": "Doxazosin blocks alpha-1 (S34)."
+      },
+      {
+       "text": "Heart block from calcium blockade",
+       "why": "Not its action (S34)."
+      },
+      {
+       "text": "Rebound pressure from withdrawal",
+       "why": "He just started it (S35)."
+      }
+     ],
+     "src": "S35",
+     "number": 46,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Reflex bradycardia from high pressure",
+       "why": "That is an alpha agonist (S28).",
+       "correct": false
+      },
+      "B": {
+       "text": "Heart block from calcium blockade",
+       "why": "Not its action (S34).",
+       "correct": false
+      },
+      "C": {
+       "text": "First-dose orthostatic hypotension",
+       "why": "First-dose syncope is a known effect (S35).",
+       "correct": true
+      },
+      "D": {
+       "text": "Rebound pressure from withdrawal",
+       "why": "He just started it (S35).",
+       "correct": false
+      },
+      "E": {
+       "text": "Bronchospasm from beta-2 blockade",
+       "why": "Doxazosin blocks alpha-1 (S34).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does tamsulosin improve urine flow?",
+     "correct": "It relaxes smooth muscle in the prostate",
+     "why_correct": "Alpha-1 blockade reduces genitourinary smooth-muscle contraction (S34; S35).",
+     "distractors": [
+      {
+       "text": "It strengthens the squeeze of the bladder",
+       "why": "That is bethanechol (S8)."
+      },
+      {
+       "text": "It calms an overactive detrusor muscle",
+       "why": "That is oxybutynin (S14)."
+      },
+      {
+       "text": "It shrinks the prostate through hormones",
+       "why": "Not its action (S34)."
+      },
+      {
+       "text": "It increases the volume of urine made",
+       "why": "Not its action (S34)."
+      }
+     ],
+     "src": "S34; S35",
+     "number": 47,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "It shrinks the prostate through hormones",
+       "why": "Not its action (S34).",
+       "correct": false
+      },
+      "B": {
+       "text": "It relaxes smooth muscle in the prostate",
+       "why": "Alpha-1 blockade reduces genitourinary smooth-muscle contraction (S34; S35).",
+       "correct": true
+      },
+      "C": {
+       "text": "It increases the volume of urine made",
+       "why": "Not its action (S34).",
+       "correct": false
+      },
+      "D": {
+       "text": "It calms an overactive detrusor muscle",
+       "why": "That is oxybutynin (S14).",
+       "correct": false
+      },
+      "E": {
+       "text": "It strengthens the squeeze of the bladder",
+       "why": "That is bethanechol (S8).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man on doxazosin asks for sildenafil. What should you warn him about?",
+     "correct": "A large drop in blood pressure",
+     "why_correct": "PDE-5 inhibitors interact with alpha-1 antagonists (S35).",
+     "distractors": [
+      {
+       "text": "A sharp rise in blood pressure",
+       "why": "Both lower it (S35)."
+      },
+      {
+       "text": "Severe wheezing with exercise",
+       "why": "Beta-blocker issue (S41)."
+      },
+      {
+       "text": "Loss of the effect of sildenafil",
+       "why": "Not taught (S35)."
+      },
+      {
+       "text": "Urinary retention within a day",
+       "why": "Doxazosin improves flow (S34)."
+      }
+     ],
+     "src": "S35",
+     "number": 48,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Loss of the effect of sildenafil",
+       "why": "Not taught (S35).",
+       "correct": false
+      },
+      "B": {
+       "text": "A sharp rise in blood pressure",
+       "why": "Both lower it (S35).",
+       "correct": false
+      },
+      "C": {
+       "text": "Urinary retention within a day",
+       "why": "Doxazosin improves flow (S34).",
+       "correct": false
+      },
+      "D": {
+       "text": "A large drop in blood pressure",
+       "why": "PDE-5 inhibitors interact with alpha-1 antagonists (S35).",
+       "correct": true
+      },
+      "E": {
+       "text": "Severe wheezing with exercise",
+       "why": "Beta-blocker issue (S41).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "What makes phenoxybenzamine different from phentolamine?",
+     "correct": "Its alpha blockade is irreversible",
+     "why_correct": "Phenoxybenzamine is irreversible (S36).",
+     "distractors": [
+      {
+       "text": "It blocks only alpha-2 receptors",
+       "why": "It blocks alpha-1 and alpha-2 (S36)."
+      },
+      {
+       "text": "It blocks beta receptors as well",
+       "why": "It is an alpha antagonist (S36)."
+      },
+      {
+       "text": "It is used only for the prostate",
+       "why": "It is for pheochromocytoma (S36)."
+      },
+      {
+       "text": "It raises vascular tone directly",
+       "why": "It lowers it (S36)."
+      }
+     ],
+     "src": "S36",
+     "number": 49,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "It blocks only alpha-2 receptors",
+       "why": "It blocks alpha-1 and alpha-2 (S36).",
+       "correct": false
+      },
+      "B": {
+       "text": "It is used only for the prostate",
+       "why": "It is for pheochromocytoma (S36).",
+       "correct": false
+      },
+      "C": {
+       "text": "It blocks beta receptors as well",
+       "why": "It is an alpha antagonist (S36).",
+       "correct": false
+      },
+      "D": {
+       "text": "It raises vascular tone directly",
+       "why": "It lowers it (S36).",
+       "correct": false
+      },
+      "E": {
+       "text": "Its alpha blockade is irreversible",
+       "why": "Phenoxybenzamine is irreversible (S36).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 70-year-old man on tamsulosin is booked for cataract surgery. Why must the surgeon know?",
+     "correct": "Risk of floppy iris syndrome",
+     "why_correct": "Tamsulosin raises the risk of intraoperative floppy iris syndrome (p. 164).",
+     "distractors": [
+      {
+       "text": "Risk of heavy eye bleeding",
+       "why": "Not the taught risk (p. 164)."
+      },
+      {
+       "text": "Risk of anesthetic failure",
+       "why": "Not taught (p. 164)."
+      },
+      {
+       "text": "Risk of a severe bronchospasm",
+       "why": "Beta-blocker effect (S41)."
+      },
+      {
+       "text": "Risk of angle-closure attack",
+       "why": "Antimuscarinic risk (S13)."
+      }
+     ],
+     "src": "p. 164",
+     "tb": true,
+     "number": 50,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Risk of heavy eye bleeding",
+       "why": "Not the taught risk (p. 164).",
+       "correct": false
+      },
+      "B": {
+       "text": "Risk of anesthetic failure",
+       "why": "Not taught (p. 164).",
+       "correct": false
+      },
+      "C": {
+       "text": "Risk of floppy iris syndrome",
+       "why": "Tamsulosin raises the risk of intraoperative floppy iris syndrome (p. 164).",
+       "correct": true
+      },
+      "D": {
+       "text": "Risk of a severe bronchospasm",
+       "why": "Beta-blocker effect (S41).",
+       "correct": false
+      },
+      "E": {
+       "text": "Risk of angle-closure attack",
+       "why": "Antimuscarinic risk (S13).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Pheochromocytoma",
+     "steps": [
+      "Block alpha first (phenoxybenzamine)",
+      "Pressure controlled",
+      "Then add a beta blocker for the heart rate"
+     ],
+     "src": "S36; S37"
+    }
+   ],
+   "deeper": {
+    "chapter": 10,
+    "first": 161,
+    "last": 166,
+    "why": "Alpha antagonists and pheochromocytoma"
+   }
+  },
+  {
+   "name": "Beta Antagonists",
+   "template": "drug_class",
+   "objectives": [
+    "P2.1",
+    "P2.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Beta blockers slow and protect the heart. The question is what else they block: beta-2 in the airway.",
+      "src": "S38; S40"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "Beta-1-Selective Adrenergic Receptor Antagonists: **metoprolol**, **atenolol**, **bisoprolol** (oral), **esmolol** (intravenous).",
+      "src": "S38"
+     },
+     {
+      "text": "Nonselective Beta Adrenergic Receptor Antagonists: **propranolol** and **nadolol** (oral), **timolol** (ophthalmic). Propranolol also comes intravenous.",
+      "src": "S40"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Selective: preferentially block cardiac beta-1 receptors.",
+      "src": "S38"
+     },
+     {
+      "text": "Nonselective: block beta-1 and beta-2 receptors.",
+      "src": "S40"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Beta-1-selective: hypertension, ischemic heart disease, arrhythmia, and heart failure depending on agent.",
+      "src": "S38"
+     },
+     {
+      "text": "Nonselective: hypertension, tremor, migraine prevention, portal hypertension, glaucoma.",
+      "src": "S40"
+     },
+     {
+      "text": "**Ischemic heart disease:** beta blockers reduce angina and prolong survival after a myocardial infarction.",
+      "src": "p. 171",
+      "tb": true
+     },
+     {
+      "text": "**Heart failure:** only metoprolol, bisoprolol and carvedilol reduce mortality in chronic heart failure.",
+      "src": "p. 172",
+      "tb": true
+     },
+     {
+      "text": "**Neurologic diseases** and thyroid: propranolol for migraine prevention, tremor, performance anxiety and hyperthyroidism.",
+      "src": "p. 173",
+      "tb": true
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Beta-1-selective: bradycardia, hypotension, fatigue, conduction block.",
+      "src": "S39"
+     },
+     {
+      "text": "Nonselective: bradycardia, hypotension, bronchospasm, fatigue.",
+      "src": "S41"
+     },
+     {
+      "text": "**Atenolol, metoprolol, nadolol:** myocardial ischemia with abrupt withdrawal.",
+      "src": "S39; S41"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Nonselective beta blockers are contraindicated in asthma.",
+      "src": "S41"
+     },
+     {
+      "text": "Beta blockers can mask the early warning signs of hypoglycemia: a fast pulse, sweating and anxiety.",
+      "src": "p. 174",
+      "tb": true
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Other rate-slowing medications add bradycardia.",
+      "src": "S39; S41"
+     },
+     {
+      "text": "Nonselective: beta-2 agonists are opposed.",
+      "src": "S41"
+     },
+     {
+      "text": "Verapamil plus a beta blocker, even timolol eye drops, can cause severe bradycardia and heart block.",
+      "src": "p. 173; p. 174",
+      "tb": true
+     }
+    ],
+    "pk": [
+     {
+      "text": "Esmolol has a half-life of about 10 minutes: useful when you may need to stop fast. Labetalol and carvedilol also block alpha-1.",
+      "src": "p. 171; p. 164",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Taper chronic systemic therapy.",
+      "src": "S41"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Selectivity is dose-dependent: high-dose metoprolol starts to block beta-2.",
+      "src": "S39"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L02_beta.png",
+     "title": "Selective or not: what happens to the airway",
+     "src": "S6; S38; S40; S41",
+     "caption": "Schematic (illustrative): beta-1 drives the heart and renin; beta-2 keeps the airway open. A nonselective blocker affects both.",
+     "viz": {
+      "type": "pathway",
+      "title": "beta blockade",
+      "h": 340,
+      "point": "Both slow the heart. Only one is dangerous in asthma.",
+      "nodes": [
+       {
+        "id": "ne",
+        "label": "Norepinephrine,\nepinephrine",
+        "x": 10,
+        "y": 130,
+        "w": 150,
+        "col": "coral",
+        "glyph": "molecule"
+       },
+       {
+        "id": "b1",
+        "label": "Beta-1",
+        "x": 220,
+        "y": 40,
+        "w": 130,
+        "col": "blue",
+        "glyph": "membrane"
+       },
+       {
+        "id": "b2",
+        "label": "Beta-2",
+        "x": 220,
+        "y": 230,
+        "w": 130,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "hr",
+        "label": "Heart rate,\nforce, renin",
+        "x": 440,
+        "y": 40,
+        "w": 180,
+        "col": "blue",
+        "glyph": "effect"
+       },
+       {
+        "id": "air",
+        "label": "Airway\nopening",
+        "x": 440,
+        "y": 230,
+        "w": 180,
+        "col": "teal",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "ne",
+        "b1"
+       ],
+       [
+        "ne",
+        "b2"
+       ],
+       [
+        "b1",
+        "hr"
+       ],
+       [
+        "b2",
+        "air"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Metoprolol",
+        "at": "ne>b1",
+        "off": [
+         "b1"
+        ],
+        "less": [
+         "hr"
+        ],
+        "note": "Preferentially beta-1. Selectivity fades as the dose rises. (S38; S39)"
+       },
+       {
+        "label": "Propranolol",
+        "at": "ne",
+        "off": [
+         "b1",
+         "b2"
+        ],
+        "less": [
+         "hr",
+         "air"
+        ],
+        "note": "Blocks both: bronchospasm risk, contraindicated in asthma. (S40; S41)"
+       },
+       {
+        "label": "Albuterol",
+        "at": "b2",
+        "more": [
+         "b2",
+         "air"
+        ],
+        "note": "Opens the airway through beta-2; propranolol opposes it. (S6; S41)"
+       }
+      ],
+      "read": "Pick a blocker and watch the airway."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Beta-1-selective vs. nonselective",
+     "columns": [
+      "",
+      "Beta-1-selective",
+      "Nonselective"
+     ],
+     "rows": [
+      [
+       "Drugs",
+       "Metoprolol, atenolol, bisoprolol, esmolol",
+       "Propranolol, nadolol, timolol"
+      ],
+      [
+       "Extra uses",
+       "Ischemia, arrhythmia, heart failure (by agent)",
+       "Tremor, migraine, portal hypertension, glaucoma"
+      ],
+      [
+       "Asthma",
+       "Caution: selectivity fades with dose",
+       "Contraindicated"
+      ],
+      [
+       "Stopping",
+       "Taper: ischemia (atenolol, metoprolol)",
+       "Taper: ischemia (nadolol)"
+      ]
+     ],
+     "src": "S38; S39; S40; S41"
+    },
+    {
+     "title": "Which beta blocker for which patient?",
+     "columns": [
+      "Patient",
+      "Choose",
+      "Why"
+     ],
+     "rows": [
+      [
+       "Chronic heart failure",
+       "Metoprolol, bisoprolol or carvedilol",
+       "Shown to reduce mortality"
+      ],
+      [
+       "Critically ill, may need to stop fast",
+       "Esmolol, IV",
+       "Half-life about 10 minutes"
+      ],
+      [
+       "Migraine, tremor, performance anxiety",
+       "Propranolol",
+       "Neurologic uses"
+      ],
+      [
+       "Esophageal varices, portal hypertension",
+       "Propranolol or nadolol",
+       "Lowers the risk of bleeding"
+      ],
+      [
+       "Open-angle glaucoma",
+       "Timolol eye drops",
+       "Reduces aqueous humor; still absorbed"
+      ]
+     ],
+     "src": "p. 170; p. 171; p. 172; p. 173"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "mnemonic",
+     "text": "Beta-1-selective: **A** to **M** (atenolol, bisoprolol, esmolol, metoprolol). **N** onward is **n**onselective (nadolol, propranolol, timolol).",
+     "src": "S38; S40"
+    },
+    {
+     "kind": "why",
+     "text": "Why can stopping a beta blocker cause a heart attack? The heart has adapted to the block. Take it away at once and the full sympathetic drive hits. Taper.",
+     "src": "S39; S41"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Asthma: no propranolol, nadolol or timolol.",
+     "src": "S41"
+    },
+    {
+     "text": "Never stop a beta blocker abruptly.",
+     "src": "S39; S41"
+    },
+    {
+     "text": "Selective does not mean specific: high doses reach beta-2.",
+     "src": "S39"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A 45-year-old with asthma and essential tremor is offered propranolol. Why is this a problem?",
+     "correct": "It blocks beta-2 and can cause bronchospasm",
+     "why_correct": "Nonselective beta blockers are contraindicated in asthma (S41).",
+     "distractors": [
+      {
+       "text": "It activates beta-2 and speeds the heart",
+       "why": "It is an antagonist (S40)."
+      },
+      {
+       "text": "It worsens tremor by a direct muscle effect",
+       "why": "It treats tremor (S40)."
+      },
+      {
+       "text": "It blocks muscarinic receptors in the lung",
+       "why": "It blocks beta receptors (S40)."
+      },
+      {
+       "text": "It causes severe pressure when lying flat",
+       "why": "That is midodrine (S28)."
+      }
+     ],
+     "src": "S41",
+     "number": 51,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "It causes severe pressure when lying flat",
+       "why": "That is midodrine (S28).",
+       "correct": false
+      },
+      "B": {
+       "text": "It blocks beta-2 and can cause bronchospasm",
+       "why": "Nonselective beta blockers are contraindicated in asthma (S41).",
+       "correct": true
+      },
+      "C": {
+       "text": "It worsens tremor by a direct muscle effect",
+       "why": "It treats tremor (S40).",
+       "correct": false
+      },
+      "D": {
+       "text": "It activates beta-2 and speeds the heart",
+       "why": "It is an antagonist (S40).",
+       "correct": false
+      },
+      "E": {
+       "text": "It blocks muscarinic receptors in the lung",
+       "why": "It blocks beta receptors (S40).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man with angina runs out of metoprolol and stops suddenly. Two days later he has chest pain at rest. What best explains it?",
+     "correct": "Ischemia from abrupt withdrawal",
+     "why_correct": "Metoprolol: myocardial ischemia with abrupt withdrawal (S39).",
+     "distractors": [
+      {
+       "text": "Bronchospasm from beta-2 block",
+       "why": "The drug has stopped (S39)."
+      },
+      {
+       "text": "Conduction block from overdose",
+       "why": "He has no drug (S39)."
+      },
+      {
+       "text": "First-dose drop in pressure",
+       "why": "Alpha-1 antagonist effect (S35)."
+      },
+      {
+       "text": "Reflex slowing of the heart",
+       "why": "Alpha agonist effect (S28)."
+      }
+     ],
+     "src": "S39",
+     "number": 52,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Ischemia from abrupt withdrawal",
+       "why": "Metoprolol: myocardial ischemia with abrupt withdrawal (S39).",
+       "correct": true
+      },
+      "B": {
+       "text": "Conduction block from overdose",
+       "why": "He has no drug (S39).",
+       "correct": false
+      },
+      "C": {
+       "text": "Bronchospasm from beta-2 block",
+       "why": "The drug has stopped (S39).",
+       "correct": false
+      },
+      "D": {
+       "text": "First-dose drop in pressure",
+       "why": "Alpha-1 antagonist effect (S35).",
+       "correct": false
+      },
+      "E": {
+       "text": "Reflex slowing of the heart",
+       "why": "Alpha agonist effect (S28).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with glaucoma and asthma starts timolol eye drops and begins to wheeze. What is the lesson?",
+     "correct": "Eye drops can reach the lungs",
+     "why_correct": "Timolol is nonselective; bronchospasm and asthma warnings apply (S40; S41).",
+     "distractors": [
+      {
+       "text": "Timolol is selective for beta-1",
+       "why": "It is nonselective (S40)."
+      },
+      {
+       "text": "Wheeze shows an eye infection",
+       "why": "The drug explains it (S41)."
+      },
+      {
+       "text": "Drops cannot cause systemic harm",
+       "why": "They can (p. 173)."
+      },
+      {
+       "text": "Timolol acts on muscarinic sites",
+       "why": "It blocks beta receptors (S40)."
+      }
+     ],
+     "src": "S40; S41; p. 173",
+     "number": 53,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Timolol is selective for beta-1",
+       "why": "It is nonselective (S40).",
+       "correct": false
+      },
+      "B": {
+       "text": "Wheeze shows an eye infection",
+       "why": "The drug explains it (S41).",
+       "correct": false
+      },
+      "C": {
+       "text": "Eye drops can reach the lungs",
+       "why": "Timolol is nonselective; bronchospasm and asthma warnings apply (S40; S41).",
+       "correct": true
+      },
+      "D": {
+       "text": "Timolol acts on muscarinic sites",
+       "why": "It blocks beta receptors (S40).",
+       "correct": false
+      },
+      "E": {
+       "text": "Drops cannot cause systemic harm",
+       "why": "They can (p. 173).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why can high-dose metoprolol cause wheezing?",
+     "correct": "Selectivity is dose-dependent",
+     "why_correct": "At higher doses it also blocks beta-2 (S39).",
+     "distractors": [
+      {
+       "text": "It turns into propranolol",
+       "why": "Not taught (S39)."
+      },
+      {
+       "text": "It activates muscarinic sites",
+       "why": "It blocks beta receptors (S38)."
+      },
+      {
+       "text": "It blocks alpha-1 receptors",
+       "why": "It is a beta-1 blocker (S38)."
+      },
+      {
+       "text": "It releases histamine",
+       "why": "Not taught (S39)."
+      }
+     ],
+     "src": "S39",
+     "number": 54,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "It blocks alpha-1 receptors",
+       "why": "It is a beta-1 blocker (S38).",
+       "correct": false
+      },
+      "B": {
+       "text": "It activates muscarinic sites",
+       "why": "It blocks beta receptors (S38).",
+       "correct": false
+      },
+      "C": {
+       "text": "It turns into propranolol",
+       "why": "Not taught (S39).",
+       "correct": false
+      },
+      "D": {
+       "text": "Selectivity is dose-dependent",
+       "why": "At higher doses it also blocks beta-2 (S39).",
+       "correct": true
+      },
+      "E": {
+       "text": "It releases histamine",
+       "why": "Not taught (S39).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which effect of propranolol comes from blocking beta-2 rather than beta-1?",
+     "correct": "Bronchospasm",
+     "why_correct": "Beta-2 receptors keep the airway relaxed (S6; S41).",
+     "distractors": [
+      {
+       "text": "Bradycardia",
+       "why": "Beta-1 on the heart (S6)."
+      },
+      {
+       "text": "Lower renin",
+       "why": "Beta-1 (S6)."
+      },
+      {
+       "text": "Conduction block",
+       "why": "Cardiac beta-1 (S39)."
+      },
+      {
+       "text": "Weaker contraction",
+       "why": "Beta-1 (S6)."
+      }
+     ],
+     "src": "S6; S41",
+     "number": 55,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Conduction block",
+       "why": "Cardiac beta-1 (S39).",
+       "correct": false
+      },
+      "B": {
+       "text": "Weaker contraction",
+       "why": "Beta-1 (S6).",
+       "correct": false
+      },
+      "C": {
+       "text": "Bradycardia",
+       "why": "Beta-1 on the heart (S6).",
+       "correct": false
+      },
+      "D": {
+       "text": "Lower renin",
+       "why": "Beta-1 (S6).",
+       "correct": false
+      },
+      "E": {
+       "text": "Bronchospasm",
+       "why": "Beta-2 receptors keep the airway relaxed (S6; S41).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "Which patient is the best candidate for a nonselective beta blocker?",
+     "correct": "One with cirrhosis and portal hypertension",
+     "why_correct": "Portal hypertension is a use of nonselective agents (S40).",
+     "distractors": [
+      {
+       "text": "One with asthma and frequent wheezing",
+       "why": "Contraindicated (S41)."
+      },
+      {
+       "text": "One with a pulse of 45 and dizziness",
+       "why": "It slows the heart (S41)."
+      },
+      {
+       "text": "One with an untreated pheochromocytoma",
+       "why": "Alpha blockade first (S37)."
+      },
+      {
+       "text": "One in shock who needs an IV infusion",
+       "why": "It lowers pressure (S41)."
+      }
+     ],
+     "src": "S40",
+     "number": 56,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "One with asthma and frequent wheezing",
+       "why": "Contraindicated (S41).",
+       "correct": false
+      },
+      "B": {
+       "text": "One with cirrhosis and portal hypertension",
+       "why": "Portal hypertension is a use of nonselective agents (S40).",
+       "correct": true
+      },
+      "C": {
+       "text": "One with an untreated pheochromocytoma",
+       "why": "Alpha blockade first (S37).",
+       "correct": false
+      },
+      "D": {
+       "text": "One in shock who needs an IV infusion",
+       "why": "It lowers pressure (S41).",
+       "correct": false
+      },
+      "E": {
+       "text": "One with a pulse of 45 and dizziness",
+       "why": "It slows the heart (S41).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with type 1 diabetes starts a beta blocker. Which counseling point matters most?",
+     "correct": "A racing heart may no longer warn of low glucose",
+     "why_correct": "Beta blockers mask early adrenergic signs of hypoglycemia (p. 174).",
+     "distractors": [
+      {
+       "text": "Insulin will stop working within several weeks",
+       "why": "Not taught (p. 174)."
+      },
+      {
+       "text": "Low glucose can no longer occur on this drug",
+       "why": "It is masked, not prevented (p. 174)."
+      },
+      {
+       "text": "Glucose tablets will no longer raise the sugar",
+       "why": "Not taught (p. 174)."
+      },
+      {
+       "text": "Tremor and sweating will become much stronger",
+       "why": "Warning signs are masked (p. 174)."
+      }
+     ],
+     "src": "p. 174",
+     "tb": true,
+     "number": 57,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "A racing heart may no longer warn of low glucose",
+       "why": "Beta blockers mask early adrenergic signs of hypoglycemia (p. 174).",
+       "correct": true
+      },
+      "B": {
+       "text": "Glucose tablets will no longer raise the sugar",
+       "why": "Not taught (p. 174).",
+       "correct": false
+      },
+      "C": {
+       "text": "Tremor and sweating will become much stronger",
+       "why": "Warning signs are masked (p. 174).",
+       "correct": false
+      },
+      "D": {
+       "text": "Low glucose can no longer occur on this drug",
+       "why": "It is masked, not prevented (p. 174).",
+       "correct": false
+      },
+      "E": {
+       "text": "Insulin will stop working within several weeks",
+       "why": "Not taught (p. 174).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Choosing a beta blocker",
+     "steps": [
+      "Asthma? Avoid nonselective agents",
+      "Slow pulse or other rate-slowing drugs? Recheck",
+      "Match the agent to the indication",
+      "Stopping? Taper"
+     ],
+     "src": "S38; S39; S40; S41"
+    }
+   ],
+   "deeper": {
+    "chapter": 10,
+    "first": 166,
+    "last": 174,
+    "why": "Beta blockers: kinetics, uses, choice and toxicity"
+   }
+  }
+ ],
+ "notebooklm": {
+  "patient": "Walter, 74, takes oxybutynin, donepezil, tamsulosin and metoprolol, carries an epinephrine autoinjector for bee stings, and has started an over-the-counter sleep aid. He is confused and nearly fainted this morning.",
+  "suggested_questions": [
+   "Which of Walter’s drugs work against each other, and why?",
+   "Walk me through the four adrenergic receptors with one agonist and one antagonist each.",
+   "In organophosphate poisoning, what does atropine fix and what does it not fix?",
+   "Why is alpha blockade started before beta blockade in pheochromocytoma?",
+   "Compare donepezil and memantine by target, side effects and monitoring.",
+   "Which vasopressor matches which hemodynamic goal?",
+   "What happens if clonidine or metoprolol is stopped suddenly?"
+  ]
+ },
+ "audit_skip": [
+  {
+   "ref": "S2",
+   "starts_with": "General Instructional",
+   "reason": "a heading above the objectives, not a fact"
+  }
+ ],
+ "guide": {
+  "summary": [
+   {
+    "text": "Find the **last receptor** and you can predict the drug. Muscarinic: organs. Nicotinic: ganglia and muscle. Alpha-1 squeezes, alpha-2 turns the signal down, beta-1 drives the heart, beta-2 relaxes.",
+    "src": "S4; S5; S6"
+   },
+   {
+    "text": "**Cholinergic excess** is wet, slow and tight. **Atropine** fixes the muscarinic part, **pralidoxime** (early) frees the enzyme, and nothing but breathing support covers the paralysis until it recovers.",
+    "src": "S16"
+   },
+   {
+    "text": "**Anticholinergic burden adds up** across prescription and over-the-counter drugs. New confusion, falls, constipation or retention in an older adult is a medication review first.",
+    "src": "S17"
+   },
+   {
+    "text": "**Pyridostigmine** eases myasthenia weakness but does not treat the immune disease. **Donepezil** raises brain acetylcholine; **memantine** quiets glutamate; they can be combined.",
+    "src": "S19; S20; S22; S23"
+   },
+   {
+    "text": "**Epinephrine, intramuscular,** for anaphylaxis. Norepinephrine for vascular tone, **dobutamine** for contractility, **midodrine** never within four hours of bedtime.",
+    "src": "S26; S27; S28; S29"
+   },
+   {
+    "text": "**Taper, never stop:** clonidine (rebound hypertension) and beta blockers (ischemia). Pheochromocytoma: **alpha before beta**. Asthma: no nonselective beta blocker.",
+    "src": "S32; S37; S39; S41"
+   }
+  ],
+  "teaser": "Today: four adrenergic receptors and two cholinergic ones, and how every drug follows from them. Cholinergic poisoning, anticholinergic burden, myasthenia, Alzheimer drugs, pressors, alpha blockers and beta blockers.",
+  "cram": [
+   {
+    "prompt": "Alpha-1",
+    "answer": "Contracts vessels, prostate, bladder neck",
+    "src": "S6"
+   },
+   {
+    "prompt": "Alpha-2",
+    "answer": "Less norepinephrine release, less central outflow",
+    "src": "S6"
+   },
+   {
+    "prompt": "Beta-1",
+    "answer": "Heart rate, contractility, renin",
+    "src": "S6"
+   },
+   {
+    "prompt": "Beta-2",
+    "answer": "Relaxes airway, some vessels, uterus",
+    "src": "S6"
+   },
+   {
+    "prompt": "Sweat glands",
+    "answer": "Sympathetic, but muscarinic",
+    "src": "S4"
+   },
+   {
+    "prompt": "Botulinum toxin",
+    "answer": "Blocks acetylcholine release",
+    "src": "S4"
+   },
+   {
+    "prompt": "Bethanechol",
+    "answer": "Nonobstructive urinary retention",
+    "src": "S8"
+   },
+   {
+    "prompt": "Pilocarpine, cevimeline",
+    "answer": "Dry mouth; pilocarpine also glaucoma",
+    "src": "S8"
+   },
+   {
+    "prompt": "Methacholine",
+    "answer": "Bronchial challenge; severe bronchoconstriction",
+    "src": "S8; S9"
+   },
+   {
+    "prompt": "Pyridostigmine",
+    "answer": "Myasthenia symptoms, not autoimmunity",
+    "src": "S11; S19"
+   },
+   {
+    "prompt": "Neostigmine",
+    "answer": "Reverses nondepolarizing block; add an antimuscarinic",
+    "src": "S16"
+   },
+   {
+    "prompt": "Physostigmine",
+    "answer": "Enters the brain; antimuscarinic toxicity",
+    "src": "S10; S11"
+   },
+   {
+    "prompt": "Muscarinic toxicity",
+    "answer": "Salivation, tears, wheeze, slow pulse, diarrhea, miosis",
+    "src": "S16"
+   },
+   {
+    "prompt": "Nicotinic toxicity",
+    "answer": "Fasciculations, weakness, paralysis",
+    "src": "S16"
+   },
+   {
+    "prompt": "Atropine in poisoning",
+    "answer": "Muscarinic only, not paralysis",
+    "src": "S16"
+   },
+   {
+    "prompt": "Pralidoxime",
+    "answer": "Reactivates the enzyme before aging",
+    "src": "S16"
+   },
+   {
+    "prompt": "Scopolamine",
+    "answer": "Motion sickness; not in angle-closure glaucoma",
+    "src": "S12; S13"
+   },
+   {
+    "prompt": "Anticholinergic burden",
+    "answer": "Adds up across all products",
+    "src": "S17"
+   },
+   {
+    "prompt": "Oxybutynin",
+    "answer": "Urge incontinence; not in retention",
+    "src": "S14; S15"
+   },
+   {
+    "prompt": "Trospium",
+    "answer": "Limited brain penetration",
+    "src": "S15"
+   },
+   {
+    "prompt": "Donepezil",
+    "answer": "Weight, pulse, syncope; antimuscarinics oppose it",
+    "src": "S21"
+   },
+   {
+    "prompt": "Rivastigmine",
+    "answer": "Comes as a patch",
+    "src": "S20"
+   },
+   {
+    "prompt": "Memantine",
+    "answer": "NMDA; moderate to severe; kidney; alkaline urine",
+    "src": "S22; S23"
+   },
+   {
+    "prompt": "Anaphylaxis",
+    "answer": "Epinephrine, intramuscular",
+    "src": "S26"
+   },
+   {
+    "prompt": "Norepinephrine, phenylephrine",
+    "answer": "Vascular tone; reflex bradycardia, extravasation",
+    "src": "S27; S28"
+   },
+   {
+    "prompt": "Midodrine",
+    "answer": "Supine hypertension; not within 4 h of bed",
+    "src": "S28"
+   },
+   {
+    "prompt": "Dobutamine",
+    "answer": "Beta-1; short-term low output",
+    "src": "S29"
+   },
+   {
+    "prompt": "Clonidine",
+    "answer": "Sedation, dry mouth; taper or rebound",
+    "src": "S32"
+   },
+   {
+    "prompt": "Prazosin, doxazosin",
+    "answer": "First-dose syncope",
+    "src": "S35"
+   },
+   {
+    "prompt": "Tamsulosin",
+    "answer": "More prostate-selective; PDE-5 caution",
+    "src": "S35"
+   },
+   {
+    "prompt": "Phenoxybenzamine",
+    "answer": "Irreversible; alpha before beta",
+    "src": "S36; S37"
+   },
+   {
+    "prompt": "Beta-1-selective",
+    "answer": "Metoprolol, atenolol, bisoprolol, esmolol",
+    "src": "S38"
+   },
+   {
+    "prompt": "Nonselective beta blocker",
+    "answer": "Propranolol, nadolol, timolol; not in asthma",
+    "src": "S40; S41"
+   },
+   {
+    "prompt": "Stopping a beta blocker",
+    "answer": "Taper: ischemia",
+    "src": "S39; S41"
+   },
+   {
+    "prompt": "Shock: first vasopressor",
+    "answer": "Volume first, then norepinephrine",
+    "src": "p. 156",
+    "tb": true
+   },
+   {
+    "prompt": "Tamsulosin and cataract surgery",
+    "answer": "Floppy iris syndrome",
+    "src": "p. 164",
+    "tb": true
+   },
+   {
+    "prompt": "Beta blocker and diabetes",
+    "answer": "Masks early signs of hypoglycemia",
+    "src": "p. 174",
+    "tb": true
+   },
+   {
+    "prompt": "Beta blocker + verapamil",
+    "answer": "Bradycardia, heart block",
+    "src": "p. 173; p. 174",
+    "tb": true
+   },
+   {
+    "prompt": "Heart failure beta blockers",
+    "answer": "Metoprolol, bisoprolol, carvedilol",
+    "src": "p. 172",
+    "tb": true
+   },
+   {
+    "prompt": "Atropine poisoning",
+    "answer": "Dry, blind, red, mad",
+    "src": "p. 137",
+    "tb": true
+   }
+  ],
+  "discrepancies": [
+   {
+    "text": "**Yohimbine:** the slides show yohimbine only to teach the alpha-2 receptor. The textbook agrees it has little clinical use. Do not offer it as therapy.",
+    "src": "S6; p. 166"
+   },
+   {
+    "text": "**Beta blockers and asthma:** the slides call nonselective agents contraindicated. The textbook adds that even beta-1-selective agents need great caution.",
+    "src": "S41; p. 170"
+   },
+   {
+    "text": "**Pheochromocytoma:** both sources say alpha before beta. The textbook phrase “unopposed beta blockade” means unopposed alpha squeeze.",
+    "src": "S37; p. 165"
+   }
+  ]
+ }
+}

@@ -12,7 +12,7 @@ import html
 import json
 
 from build_site import ROOT, DOCS, SITE_NAME, md, cite, fact, table_html, slug, part_finder, page, viz_attrs
-from sem import WORK, INPUTS, OUTPUTS, SHARED  # this semester's folders
+from sem import WORK, INPUTS, OUTPUTS, SHARED, UNIT, TAG, lectures_in  # this semester's folders
 
 
 def _lectures(u, built):
@@ -30,6 +30,7 @@ def cram_page(u, syl, built, exams_built):
     exam = next((e for e in syl.get("exams", []) if str(e.get("unit")) == str(u)), {})
     pools = [e["id"] for e in exams_built if str(e.get("unit")) == str(u)]
     name = syl["units"].get(str(u), "")
+    A = "Quiz" if exam.get("kind") == "quiz" else "Exam"  # what closes this unit
     up = "../../"
 
     # 2. know it cold
@@ -85,12 +86,12 @@ def cram_page(u, syl, built, exams_built):
     _sys.path.insert(0, str(SHARED))
     import drugs as _DR
     lids = [lid for lid, _, _ in lecs]
-    own = lambda f: any(_re.search(rf"\b{l}\b", f.get("src", "")) for l in lids) or f"SG U{u}-" in f.get("src", "")
+    own = lambda f: bool(lectures_in(f.get("src", "")) & set(lids)) or (not TAG and f"SG U{u}-" in f.get("src", ""))
     first = lambda d, sec, n=1: [f for f in d["facts"] if f["sec"] == sec and own(f) and not f.get("tb")][:n]
     # a mechanism is the same in every unit: when this unit's lectures don't restate it, use the card's own cited one
     mech = lambda d: first(d, "moa") or [f for f in d["facts"] if f["sec"] == "moa" and not f.get("tb")][:1] or [f for f in d["facts"] if f["sec"] == "moa"][:1]
     cell = lambda fs: "".join(f'<div class="cr-dc">{"<span class=\'tag tb\'>TB</span>" if f.get("tb") else ""}{md(f["text"])}{cite(f["src"])}</div>' for f in fs) or '<span class="muted">—</span>'
-    order = lambda d: min([lids.index(m) for f in d["facts"] for m in lids if _re.search(rf"\b{m}\b", f.get("src", ""))] or [99])
+    order = lambda d: min([lids.index(m) for f in d["facts"] for m in lids if m in lectures_in(f.get("src", ""))] or [99])
     dl = sorted([d for d in _DR.DRUGS if any(own(f) for f in d["facts"])], key=order)
     drows = "".join(f'<tr><td><strong>{html.escape(d["name"])}</strong><div class="cr-dcls">{html.escape(d.get("cls", ""))}</div></td>'
                     f'<td>{cell(mech(d))}</td><td>{cell(first(d, "ind"))}</td><td>{cell(first(d, "ae", 2))}</td><td>{cell(first(d, "contra") + first(d, "ix"))}</td></tr>' for d in dl)
@@ -117,7 +118,7 @@ def cram_page(u, syl, built, exams_built):
         from datetime import date
         d = date.fromisoformat(exam["date"])
         when = f'{d.strftime("%a, %b")} {d.day} · {html.escape(exam.get("time", ""))}'
-    data = json.dumps({"pools": pools, "unit": str(u), "exam": exam.get("date", ""), "time": exam.get("time", "")}).replace("</", "<\\/")
+    data = json.dumps({"pools": pools, "unit": str(u), "label": f"{A} {u}", "exam": exam.get("date", ""), "time": exam.get("time", "")}).replace("</", "<\\/")
     # the 2-hour plan: test first, then active recall, then the tables, then test again (minutes from the start)
     PLAN = [(0, 10, "#crq", "Quick 15 quiz", "Cold, no notes. It shows you where the gaps are, so the next 100 minutes go to them."),
             (10, 30, "#know", "Know it cold", "Read each must-know once, cover it, say it out loud. Can't say it? Read it again."),
@@ -130,9 +131,9 @@ def cram_page(u, syl, built, exams_built):
     plan = "".join(f'<li class="cr-pl" data-a="{a}" data-b="{b}"><a href="{href}"><span class="cr-pt">{a // 60}:{a % 60:02d}–{b // 60}:{b % 60:02d}</span>'
                    f'<span class="cr-pw"><strong>{t}</strong><small>{d}</small></span><span class="cr-pm">{b - a} min</span></a></li>' for a, b, href, t, d in PLAN)
     nav = '<a href="#plan">2-hour plan</a><a href="#crq">Cram quiz</a><a href="#know">Know it cold</a><a href="#sheet">Cram sheet</a><a href="#drugs">Every drug</a><a href="#apart">Tell them apart</a>' + ('<a href="#traps">Traps</a>' if traps else "") + '<a href="#figs">Diagrams</a>'
-    body = f"""<header class="hero wrap cr-hero"><p class="eyebrow appear">Unit {u} · {html.escape(name)}{f" · exam {when}" if when else ""}</p>
-<h1 class="appear" style="--d:.05s">Exam {u} cram</h1>
-<p class="lede appear" style="--d:.1s">The whole unit on one page, in the order to study it the day of the exam: quiz first to find the gaps, then the must-knows, the cram sheet, the tables that tell drugs apart, and the traps.</p>
+    body = f"""<header class="hero wrap cr-hero"><p class="eyebrow appear">Unit {u} · {html.escape(name)}{f" · {A.lower()} {when}" if when else ""}</p>
+<h1 class="appear" style="--d:.05s">{A} {u} cram</h1>
+<p class="lede appear" style="--d:.1s">The whole unit on one page, in the order to study it the day of the {A.lower()}: quiz first to find the gaps, then the must-knows, the cram sheet, the tables that tell drugs apart, and the traps.</p>
 <div class="cr-steps appear" style="--d:.15s">
 <a href="#crq"><b>1</b><span>Cram quiz</span><small>find the gaps</small></a>
 <a href="#know"><b>2</b><span>Know it cold</span><small>{sum(len(c.get("guide", {}).get("summary", [])) + sum(len(cl.get("high_yield", [])) for cl in c["classes"]) for _, _, c in lecs)} must-knows</small></a>
@@ -168,9 +169,9 @@ def cram_page(u, syl, built, exams_built):
 <div class="cr-apart">{"".join(apart)}</div></div></section>
 {f'<section class="section" id="traps"><div class="wrap"><p class="kicker">6 · Traps</p><h2>Where exam questions catch people</h2><div class="cr-know">{"".join(traps)}</div></div></section>' if traps else ""}
 <div class="cr-dock noprint" id="cr-dock" aria-live="polite"><span class="cr-cd" id="cr-cd"></span><span class="cr-now" id="cr-now"></span><a class="cr-dock-go" href="#plan" id="cr-dock-go">Plan</a></div>
-{f'<section class="section" id="figs"><div class="wrap"><p class="kicker">{7 if traps else 6} · Diagrams</p><h2>Every diagram, {n_fig} in all</h2><p class="muted">The interactive figures from both lectures, in order. Add a drug to each and say what happens next before you look.</p>{"".join(figs)}</div></section>' if figs else ""}
+{f'<section class="section" id="figs"><div class="wrap"><p class="kicker">{7 if traps else 6} · Diagrams</p><h2>Every diagram, {n_fig} in all</h2><p class="muted">The interactive figures{" from both lectures" if len(lecs) > 1 else ""}, in order. Add a drug to each and say what happens next before you look.</p>{"".join(figs)}</div></section>' if figs else ""}
 <script src="{up}assets/cram.js"></script>"""
-    return page(f"Exam {u} cram · {SITE_NAME}", body, depth=2, nav_links=nav, active="practice", subtitle=f"Exam {u} cram")
+    return page(f"{A} {u} cram · {SITE_NAME}", body, depth=2, nav_links=nav, active="practice", subtitle=f"{A} {u} cram")
 
 
 def cram_pages(syl, built, exams_built):

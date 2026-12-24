@@ -5,18 +5,23 @@ The owner is not a programmer: explain in plain language, keep replies short, an
 ## Semesters (read first)
 `semesters.json` lists them. **Pharmacology 2 is current** (site root, sources in `semesters/pharm2/`); **Pharmacology 1
 (Fall 2026) is the archive** (`docs/pharm-1/`, sources in the original `work/`, `inputs/`, `outputs/`). Every command builds
-the current semester; `./run.sh --sem pharm1 …` targets the archive; `./run.sh site all` rebuilds both (do this after
-changing shared code, CSS or JS). Paths below like `work/L05/` mean the semester's own work folder
+the current semester; `./run.sh --sem pharm1 …` targets the archive; `./run.sh site all` rebuilds both. Paths below like `work/L05/` mean the semester's own work folder
 (`semesters/pharm2/work/L05/` for Pharm 2). Shared by all semesters: `work/drugs.py` (drug library), diagram engines,
 `work/textbook_meta.json`. Each semester saves student progress separately (Pharm 2 keys are prefixed `p2:` in the
 browser; settings, AI key, drug library and drug flashcards are shared). Lecture numbers restart at L01 each semester.
-- **First Pharm 2 upload:** put the syllabus in `semesters/pharm2/inputs/syllabus/` and build `syllabus.json`,
-  `schedule.json`, `class_stats.json` in `semesters/pharm2/work/` (copy the Pharm 1 shapes). Set the `term` in
-  `semesters.json`. Until a syllabus exists, the root shows a "starts soon" page and old addresses redirect to the archive.
-- Practice exams for Pharm 2 are listed in `semesters/pharm2/work/exams/catalog.json` (same fields as `EXAMS` in
-  `pipeline/build_exam.py`, which is Pharm 1's list). Drug cards still go in the shared `work/drugs.py`; cite Pharm 2
-  slides as `P2 L01 S12` so they never clash with Pharm 1's `L01 S12`. (To do once Pharm 2 has lectures: the drug
-  library's "mentioned in" links come only from the semester being built; merge in the archive's mentions.)
+- **Leave the Pharm 1 archive as it is** (owner's decision): do not rebuild or edit `docs/pharm-1/`. Use `./run.sh site`, not
+  `site all`, unless the owner asks for the archive to change.
+- **Pharm 2 originals are private.** The professor's slides, slide pictures, extracted slide text, author briefs and audits
+  never go in this public repo or on the site (`.gitignore` blocks them; the originals live in `dpas-textbook/pharm2/`).
+  Our own decks, guides and diagrams are public. Teach every slide line, but in our own words: only lines the slides show
+  fully in bold stay word for word (the audit needs them).
+- Pharm 2 is organized by **Period** (one class = one Period = one lecture; weekly quiz), not Unit. `sem.py` holds the wording
+  (`UNIT`, `TAG`, `FINAL_PREP`). Its practice quizzes are listed in `semesters/pharm2/work/exams/catalog.json`.
+- Pharm 2 drug cards go in `work/drugs_p2.py` (set `LEC = "L05"`, then `card(period, name, …)`; `S(8, 9)` cites the slides).
+  They join the shared library only when Pharm 2 is built; Pharm 1 citations then read `P1 L01 …`.
+- Pharm 2 author files use the helpers in `semesters/pharm2/work/authoring.py` (copy the shape of `L04/`: `names_`, `author_`,
+  `guide_`, `textbook_L04.py`). Diagrams are `"type": "pathway"` (`"chart": True` for ladders and decision charts), named
+  `P2L04_*.png`; `pipeline/draw_pathways.py` draws the still pictures (delete a png to redraw it).
 - A new semester after that: add an entry to `semesters.json` (status current, new `ns` prefix), set the old one to
   archive with a `path` like `pharm-2/`, and build both.
 

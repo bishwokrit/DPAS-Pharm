@@ -20,7 +20,7 @@
     const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
     const d = pool[day % pool.length];
     const qs = d.qs.map((q) => ({ ...q, link: q.link ? { ...q.link, href: root + q.link.href } : null }));
-    const cls = d.cls === "Not covered in materials" ? "Drug class: covered in a later unit" : d.cls;
+    const cls = d.cls === "Not covered in materials" ? "Drug class: covered in a later period" : d.cls;
 
     function paint() {
       const s = store.get("dotd", {}), done = s.last === today, streak = s.last === today || s.last === yesterday ? s.streak || 0 : 0;

@@ -553,9 +553,9 @@
   };
   const RULES = [
     [/membrane|phospholipid/i, "cell"],
-    [/cox|enzyme|ase\b|ase |reductase|oxidase|dhfr|dhodh|cyp|aromatase|synthase|kinase|ace\b|\(ace\)|renin|pde5|vkor|guanylate|tpo|organification|hydroxylase|conjugation|glucuronid|sulfation|uricase|plc|phospholipase/i, "enzyme"],
+    [/cox|enzyme|ase\b|ase |reductase|oxidase|dhfr|dhodh|cyp|aromatase|synthase|kinase|ace\b|\(ace\)|^[^a-z]*renin|plasma renin|pde5|vkor|guanylate|tpo|organification|hydroxylase|conjugation|glucuronid|sulfation|uricase|plc|phospholipase/i, "enzyme"],
     [/receptor|\bR\b|\bAT1\b|\bGR\b|\bMR\b|\bER\b|D2|5-HT|nk1|h1|m3|alpha|beta|casr|ksatp|k-atp|channel|sglt|ncc|nkcc|enac|transporter|urat|integrin|α4β7|cd20|cd28/i, "receptor"],
-    [/liver|hepat|gluconeo/i, "liver"], [/kidney|renal|nephr|glomer|urine|tubul|duct|creatinine|gfr/i, "kidney"], [/heart|cardi|afterload|preload|contractil|heart rate/i, "heart"],
+    [/liver|hepat|gluconeo/i, "liver"], [/kidney|renal|(?:^|[^i])nephr|glomer|urine|tubul|duct|creatinine|gfr/i, "kidney"], [/heart|cardi|afterload|preload|contractil|heart rate/i, "heart"],
     [/brain|cns|central|hypothal|cortex|ctz|spinal|brainstem|psych|confusion/i, "brain"], [/pituitary|somatotroph|lactotroph/i, "gland"], [/thyroid/i, "thyroid"], [/adrenal|cortisol/i, "gland"],
     [/stomach|gastric|parietal/i, "stomach"], [/gut|bowel|colon|intestin|ileum|lumen|stool|peristal|enteric|mucosa|diarrhea/i, "gut"], [/bone|osteo|fracture/i, "bone"], [/joint|synov|cartilage|arthr/i, "joint"],
     [/vessel|arteriol|vaso|blood pressure|\bbp\b|vascular|venodil|plasma volume|hypotension|syncope/i, "vessel"], [/nerve|neuron|vagus|motor|sympath|parasymp|nanc|acetylcholine released|norepinephrine/i, "nerve"],
@@ -597,7 +597,7 @@
       read(S) {
         const d = drugs.find((x) => S.on.has(x.id));
         const lv = terminal.map((id) => `${by[id].label.replace(/\n/g, " ")}: <b>${Math.round(level(S, id) * 100)}%</b>`).join(" · ");
-        return `${d ? `<b>${esc(d.label)}.</b> ${d.note || ""}` : esc(cfg.read || "Drag a drug onto the picture to see where it acts and what goes quiet downstream.")}${d ? `<span class="vz-meter-t">${lv}</span>` : ""}`;
+        return `${d ? `<b>${esc(d.label)}.</b> ${d.note || ""}` : esc(cfg.read || "Drag a drug onto the picture to see where it acts and what goes quiet downstream.")}${d && !cfg.chart ? `<span class="vz-meter-t">${lv}</span>` : ""}`;
       },
     });
     const { svg } = st;
@@ -620,12 +620,17 @@
       const col = COLV[n.col] || "var(--vz-1)", g = mk("g", { class: "vz-fx-node", transform: `translate(${n.x},${n.y})` }, L.nodes);
       const term = terminal.includes(n.id), r = NH / 2;
       mk("rect", { width: n.w, height: NH, rx: 18, class: "vz-fx-card", style: `--c:${col}` }, g);
-      const ic = mk("g", { transform: `translate(${r},${r}) scale(${narrow ? 1.05 : 0.9})` }, g); ic.innerHTML = ICON[iconFor(n)](col);
+      const ic = mk("g", { transform: `translate(${r},${r}) scale(${narrow ? 1.05 : 0.9})` }, g); if (cfg.chart) ic.remove(); else ic.innerHTML = ICON[iconFor(n)](col);  // "chart": a decision or a ladder, not a pathway: no icons, no gauges
       const ls = String(n.label).split("\n"), tx = r * 2 + (n.w - r * 2) / 2 - 2;
       const t = mk("text", { x: tx, y: r, "text-anchor": "middle", class: `vz-fx-t${narrow ? " lg" : ""}` }, g);
       ls.forEach((l, i) => { const sp = mk("tspan", { x: tx, dy: i ? "1.15em" : `${0.35 - (ls.length - 1) * 0.58}em` }, t); sp.textContent = l; });
+      let wide = 0; try { wide = t.getBBox().width; } catch {}
+      if (cfg.chart || wide > n.w - r * 2 - 4) {  // a long label takes the icon's place instead of running over the edge
+        ic.remove(); t.setAttribute("x", n.w / 2); [...t.children].forEach((sp) => sp.setAttribute("x", n.w / 2));
+        if (wide > n.w - 14) t.style.fontSize = `${Math.max(0.82, (n.w - 14) / wide) * parseFloat(getComputedStyle(t).fontSize)}px`;
+      }
       let ring = null;
-      if (term) {  // the end result: a gauge that drains when the pathway is cut
+      if (term && !cfg.chart) {  // the end result: a gauge that drains when the pathway is cut
         const gx = n.w - 2, gy = -2;
         mk("circle", { cx: gx, cy: gy, r: 13, class: "vz-fx-gt" }, g);
         ring = mk("circle", { cx: gx, cy: gy, r: 13, class: "vz-fx-gr", "stroke-dasharray": `${2 * Math.PI * 13}`, transform: `rotate(-90 ${gx} ${gy})` }, g);

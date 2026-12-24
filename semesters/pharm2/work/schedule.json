@@ -1,0 +1,241 @@
+{
+ "source": "Course syllabus, Spring 2027. Schedule and grade weights are marked as subject to approval.",
+ "classes": [
+  {
+   "date": "2027-01-07",
+   "topic": "Period 1: Pulmonary",
+   "lecture": "L01"
+  },
+  {
+   "date": "2027-01-14",
+   "topic": "Period 2: Autonomic",
+   "lecture": "L02"
+  },
+  {
+   "date": "2027-01-21",
+   "topic": "Period 3: Sedative-Hypnotics & Alcohol",
+   "lecture": "L03"
+  },
+  {
+   "date": "2027-01-28",
+   "topic": "Period 4: Psychiatric",
+   "lecture": "L04"
+  },
+  {
+   "date": "2027-02-04",
+   "topic": "Period 5: Seizure & Migraine",
+   "lecture": "L05"
+  },
+  {
+   "date": "2027-02-11",
+   "topic": "Period 6: Movement & Neurologic Disorders",
+   "lecture": "L06"
+  },
+  {
+   "date": "2027-02-18",
+   "topic": "Period 7: Opioids & Substance Use",
+   "lecture": "L07"
+  },
+  {
+   "date": "2027-02-25",
+   "topic": "Period 8: Blood & Clotting",
+   "lecture": "L08"
+  },
+  {
+   "date": "2027-03-04",
+   "topic": "Midterm exam"
+  },
+  {
+   "date": "2027-03-11",
+   "topic": "Period 9: Cancer & Immune Therapy",
+   "lecture": "L09"
+  },
+  {
+   "date": "2027-03-18",
+   "topic": "No class listed",
+   "tentative": 1
+  },
+  {
+   "date": "2027-03-25",
+   "topic": "Period 10: Toxicology & Antidotes",
+   "lecture": "L10"
+  },
+  {
+   "date": "2027-04-01",
+   "topic": "Period 11: Hypertension & Lipids",
+   "lecture": "L11"
+  },
+  {
+   "date": "2027-04-08",
+   "topic": "Period 12: Ischemic Heart Disease & Heart Failure",
+   "lecture": "L12"
+  },
+  {
+   "date": "2027-04-15",
+   "topic": "Period 13: Arrhythmias",
+   "lecture": "L13"
+  },
+  {
+   "date": "2027-04-19",
+   "topic": "Final exam"
+  }
+ ],
+ "due": [
+  {
+   "date": "2027-01-14",
+   "kind": "quiz",
+   "label": "Quiz 1 (Period 1) · 20 questions, in class"
+  },
+  {
+   "date": "2027-01-21",
+   "kind": "quiz",
+   "label": "Quiz 2 (Period 2) · 20 questions, in class"
+  },
+  {
+   "date": "2027-01-28",
+   "kind": "quiz",
+   "label": "Quiz 3 (Period 3) · 20 questions, in class"
+  },
+  {
+   "date": "2027-02-04",
+   "kind": "quiz",
+   "label": "Quiz 4 (Period 4) · 20 questions, in class"
+  },
+  {
+   "date": "2027-02-11",
+   "kind": "quiz",
+   "label": "Quiz 5 (Period 5) · 20 questions, in class"
+  },
+  {
+   "date": "2027-02-18",
+   "kind": "quiz",
+   "label": "Quiz 6 (Period 6) · 20 questions, in class"
+  },
+  {
+   "date": "2027-02-25",
+   "kind": "quiz",
+   "label": "Quiz 7 (Period 7) · 20 questions, in class"
+  },
+  {
+   "date": "2027-03-04",
+   "kind": "exam",
+   "label": "Midterm · Periods 1–7 · 50 questions"
+  },
+  {
+   "date": "2027-03-11",
+   "kind": "quiz",
+   "label": "Quiz 8 (Period 8) · 20 questions, in class"
+  },
+  {
+   "date": "2027-03-25",
+   "kind": "quiz",
+   "label": "Quiz 9 (Period 9) · 20 questions, in class"
+  },
+  {
+   "date": "2027-04-01",
+   "kind": "quiz",
+   "label": "Quiz 10 (Period 10) · 20 questions, in class"
+  },
+  {
+   "date": "2027-04-08",
+   "kind": "quiz",
+   "label": "Quiz 11 (Period 11) · 20 questions, in class"
+  },
+  {
+   "date": "2027-04-15",
+   "kind": "quiz",
+   "label": "Quiz 12 (Period 12) · 20 questions, in class"
+  },
+  {
+   "date": "2027-04-19",
+   "kind": "final",
+   "label": "Cumulative final · Periods 1–13 · 50 questions",
+   "note": "One line of the syllabus still says “date TBD”; the schedule lists Monday, Apr 19."
+  }
+ ],
+ "readings": {
+  "1": "Katzung Ch. 15, 20, 47",
+  "2": "Katzung Ch. 6, 7, 8, 9, 10",
+  "3": "Katzung Ch. 22, 23",
+  "4": "Katzung Ch. 29, 30",
+  "5": "Katzung Ch. 21, 24",
+  "6": "Katzung Ch. 28, 31",
+  "7": "Katzung Ch. 32, 63",
+  "8": "Katzung Ch. 33, 34",
+  "9": "Katzung Ch. 54, 55",
+  "10": "Katzung Ch. 56, 57, 58",
+  "11": "Katzung Ch. 11, 17, 35",
+  "12": "Katzung Ch. 12, 13, 19",
+  "13": "Katzung Ch. 14"
+ },
+ "grading": {
+  "draft": "The syllabus marks these weights as a draft and gives two versions. This page uses the first: quizzes 20%, midterm 30%, final 40%, infographic 10%. The grade table in the same syllabus shows final 30% and infographic 20%. Check with the course before relying on a projected grade.",
+  "items": [
+   {
+    "key": "quiz",
+    "label": "Weekly quizzes",
+    "count": 12,
+    "points_each": 20,
+    "weight": 20,
+    "short": "Quizzes"
+   },
+   {
+    "key": "exam",
+    "label": "Midterm",
+    "count": 1,
+    "points_each": 50,
+    "weight": 30,
+    "short": "Midterm"
+   },
+   {
+    "key": "final",
+    "label": "Cumulative final",
+    "count": 1,
+    "points_each": 50,
+    "weight": 40,
+    "short": "Final"
+   },
+   {
+    "key": "db",
+    "label": "Drug-class infographic",
+    "count": 1,
+    "points_each": 20,
+    "weight": 10,
+    "short": "Infographic"
+   }
+  ],
+  "bonus": null,
+  "final_min": 0,
+  "scale": [
+   [
+    "A",
+    900,
+    "Excellent"
+   ],
+   [
+    "B",
+    800,
+    "Good"
+   ],
+   [
+    "C",
+    750,
+    "Pass"
+   ],
+   [
+    "F",
+    0,
+    "Not passing"
+   ]
+  ],
+  "rules": [
+   "Below 75% overall is an F. The syllabus lists no separate minimum score on the final.",
+   "Weekly quizzes: twelve 20-question multiple-choice quizzes, each on the period before (Periods 1–12), starting in Period 2.",
+   "Midterm: 50 five-option multiple-choice questions on Periods 1–7.",
+   "Final: 50 five-option multiple-choice questions on Periods 1–13. Period 13 has no quiz, so the final is the only place it is tested.",
+   "Infographic: one hand-drawn page on an assigned drug class with 2–4 drugs, two patient factors that change the choice, two serious safety risks and a short patient case, plus a review of a classmate’s.",
+   "Case discussions happen every period and are not graded."
+  ],
+  "points": false
+ }
+}

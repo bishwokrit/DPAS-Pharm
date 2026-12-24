@@ -5,7 +5,7 @@ import re
 from datetime import date
 
 from build_site import ROOT, DOCS, SITE_NAME, COURSE, md, page  # shared helpers
-from sem import WORK, INPUTS, OUTPUTS, SHARED, S as SEM  # this semester's folders
+from sem import WORK, INPUTS, OUTPUTS, SHARED, S as SEM, UNIT, FINAL_PREP  # this semester's folders
 _SEM_LABEL = COURSE + (" · " + SEM["term"] if SEM.get("term") else "")
 
 
@@ -31,6 +31,12 @@ def final_tile(up):
             '<h3>Final prep</h3><p>Every unit so far: by-unit scores, your misses, and a timed final mock.</p></div><span class="tile-go">Open →</span></a>')
 
 
+def assess(syl, u):
+    """What closes this unit: "Exam" (Pharm 1) or "Quiz" (a weekly quiz), and its date entry."""
+    e = next((e for e in syl.get("exams", []) if str(e.get("unit")) == str(u)), None)
+    return ("Quiz" if e and e.get("kind") == "quiz" else "Exam"), e
+
+
 def final_exam_tile(up):
     if not (DOCS / "exams" / "final" / "index.html").exists():
         return ""
@@ -43,10 +49,10 @@ def unit_tiles(u, syl, built, exams_built, up="", full=False):
     every practice exam, every lecture self-test, and the cumulative card."""
     lecs = [(lid, b) for lid, b in built.items() if str(b["unit"]) == u]
     exs = [e for e in exams_built if str(e.get("unit")) == u]
-    tiles = []
+    tiles, A = [], assess(syl, u)[0]
     if lecs:
-        tiles.append(f'<a class="tile appear" href="{up}cram/u{u}/index.html"><span class="tile-ic">{icon("check")}</span><div><div class="tile-k">Unit {u} · exam day</div>'
-                     f'<h3>Exam {u} cram</h3><p>Cram quiz, must-knows, the cram sheet, tell-them-apart tables and traps, on one page.</p></div><span class="tile-go">Cram →</span></a>')
+        tiles.append(f'<a class="tile appear" href="{up}cram/u{u}/index.html"><span class="tile-ic">{icon("check")}</span><div><div class="tile-k">Unit {u} · {A.lower()} day</div>'
+                     f'<h3>{A} {u} cram</h3><p>Cram quiz, must-knows, the cram sheet, tell-them-apart tables and traps, on one page.</p></div><span class="tile-go">Cram →</span></a>')
     if lecs or exs:
         tiles.append(f'<a class="tile appear" href="{up}review/index.html?scope=unit"><span class="tile-ic">{icon("review")}</span><div><div class="tile-k">Unit {u} · everything in one place</div>'
                      f'<h3>Unit {u} review</h3><p>Daily 10, your misses, and a timed mix, from Unit {u} only.</p></div><span class="tile-go">Open →</span></a>')
@@ -100,8 +106,9 @@ def practice_page(syl, built, exams_built):
     sched = json.loads((WORK / "schedule.json").read_text())
     fmt = next((r for r in sched["grading"].get("rules", []) if "quiz" in r.lower()), "")
     quizzes = [{"date": d["date"], "label": d["label"].split(" · ")[0], "time": (d["label"].split(" · ") + [""])[1],
-                "unit": int(re.search(r"Unit (\d+)", d["label"]).group(1))} for d in sched["due"] if d["kind"] == "quiz" and re.search(r"Unit \d+", d["label"])]
-    qp = {"quizzes": quizzes, "format": fmt,
+                "unit": int(re.search(UNIT + r" (\d+)", d["label"]).group(1))} for d in sched["due"] if d["kind"] == "quiz" and re.search(UNIT + r" \d+", d["label"])]
+    q0 = next((i for i in sched["grading"]["items"] if i["key"] == "quiz"), {}) if UNIT != "Unit" else {}
+    qp = {"quizzes": quizzes, "format": fmt, **({"n": round(q0["points_each"]), "minutes": round(q0["points_each"])} if q0 else {}),
           "lectures": [{"id": lid, "unit": b["unit"]} for lid, b in built.items()],
           "exams": [{"slug": e["id"], "unit": e.get("unit")} for e in exams_built]}
     qp_json = json.dumps(qp, ensure_ascii=False).replace("</", "<\\/")
@@ -115,6 +122,7 @@ def practice_page(syl, built, exams_built):
              '<p>Pick the drugs and every field on the card, then study Anki-style. Hands-free with a Bluetooth remote ring.</p></div><span class="tile-go">Study →</span></a>'
              f'<a class="tile appear" style="--d:.06s" href="../review/index.html">{ic("review")}<div><div class="tile-k">5 minutes a day</div><h3>Daily 10</h3>'
              '<p>Ten questions weighted toward what you missed, with a streak. Lives in Insight with your scores.</p></div><span class="tile-go">Start →</span></a>')
+    final_prep = f"""<a class="tile appear" href="../cram/final/index.html"><span class="tile-ic">{icon("timer")}</span><div><div class="tile-k">Countdown · plan · predicted final</div><h3>Final prep</h3><p>What the final will likely look like, a day-by-day plan, a predicted 50-question final and a pass-level study guide.</p></div><span class="tile-go">Open →</span></a>""" if FINAL_PREP else ""
     body = f"""<header class="hero wrap"><p class="eyebrow appear">Prepare</p><h1 class="appear" style="--d:.05s">Pull it out of memory. That's how it sticks.</h1>
 <p class="lede appear pr-quote" id="pr-quote" style="--d:.12s" tabindex="0"><span class="pr-t">{html.escape(LINES[0]["t"])}</span><span class="pr-by">{html.escape(LINES[0].get("by", ""))}</span></p>
 <script type="application/json" id="pr-lines">{json.dumps(LINES, ensure_ascii=False)}</script>
@@ -124,7 +132,7 @@ def practice_page(syl, built, exams_built):
 <script type="application/json" id="qp-data">{qp_json}</script>
 <section class="section" id="tools"><div class="wrap"><p class="kicker">Tools</p><h2>Cards and quick sets</h2><div class="bento bento-2">{tools}</div></div></section>
 <div id="pr-units">{secs}</div>
-<section class="section" id="final"><div class="wrap"><p class="kicker">Cumulative</p><h2>Final prep</h2><div class="bento bento-2"><a class="tile appear" href="../cram/final/index.html"><span class="tile-ic">{icon("timer")}</span><div><div class="tile-k">Countdown · plan · predicted final</div><h3>Final prep</h3><p>What the final will likely look like, a day-by-day plan, a predicted 50-question final and a pass-level study guide.</p></div><span class="tile-go">Open →</span></a>{final_tile("../")}{final_exam_tile("../")}</div></div></section>
+<section class="section" id="final"><div class="wrap"><p class="kicker">Cumulative</p><h2>Final prep</h2><div class="bento bento-2">{final_prep}{final_tile("../")}{final_exam_tile("../") if FINAL_PREP else ""}</div></div></section>
 <script type="application/json" id="practice-data">{upnext}</script>
 <script src="../assets/mol3d.js"></script><script src="../assets/dotd.js"></script><script src="../assets/quizprep.js"></script>"""
     return page(f"Prepare · {SITE_NAME}", body, depth=1, active="practice")
@@ -194,7 +202,7 @@ def home_page(syl, built, exams_built):
         return archive_home(syl, built, exams_built)
     sched = json.loads((WORK / "schedule.json").read_text())
     teasers = [{"date": l["date"], "text": built[l["id"]]["teaser"]} for l in syl["lectures"] if l["id"] in built and built[l["id"]].get("teaser")]
-    upnext = json.dumps({"exams": syl.get("exams", []), "due": sched["due"]}).replace("</", "<\\/")
+    upnext = json.dumps({"exams": syl.get("exams", []), "due": sched["due"], **({} if FINAL_PREP else {"finalPrep": False})}).replace("</", "<\\/")
     hero = f"""<section class="first-screen">
 <header class="hero home-hero wrap">
 <p class="eyebrow appear">{html.escape(_SEM_LABEL)}</p>
@@ -241,6 +249,8 @@ X.innerHTML='<div class="sd-burst" aria-hidden="true">'+sp+'</div>'+(AV?'<div cl
 <script type="application/json" id="home-data">{upnext}</script></div>
 <a class="scroll-cue" href="#now" aria-label="Scroll to this week's lecture"><span></span></a>
 </section>"""
+    if not FINAL_PREP:  # final week and semester-complete screens belong to a semester whose final prep is switched on
+        hero = re.sub(r'<div class="fx-track" id="final-track".*?(?=</header>)', "", hero, flags=re.S)
     # practice follows the calendar: the browser shows the unit whose exam is next (Unit 1 until its exam, then
     # Unit 2, ...). The home page keeps it to two cards; everything else lives on the Practice page.
     groups = ""
@@ -248,17 +258,18 @@ X.innerHTML='<div class="sd-burst" aria-hidden="true">'+sp+'</div>'+(AV?'<div cl
         tiles, n_all = unit_tiles(u, syl, built, exams_built), len(unit_tiles(u, syl, built, exams_built, full=True))
         more = n_all - len(tiles)
         groups += (f'<div class="bento bento-2" data-unit="{u}" hidden>{"".join(tiles)}</div>'
-                   f'<p class="pr-more" data-unit="{u}" hidden><a href="practice/index.html">{f"{more} more for Unit {u}, Anki decks and final prep" if more > 0 else "Anki decks and final prep"} →</a></p>')
+                   f'<p class="pr-more" data-unit="{u}" hidden><a href="practice/index.html">{(f"{more} more for Unit {u}, " if more > 0 else "") + ("Anki decks and final prep" if FINAL_PREP else "Anki decks and all practice")} →</a></p>')
     groups += (f'<div class="bento bento-2" data-unit="final" hidden>{final_tile("")}</div>')
     practice = (f'<section class="section" id="practice"><div class="wrap"><p class="kicker appear">Prepare</p><h2 class="appear">Test yourself. Then test yourself again.</h2>'
                 f'<p class="pr-sub appear" id="pr-sub"></p><div class="dotd appear" id="dotd" hidden></div>{groups}</div></section>')
     # course roadmap: one compact row per unit; the current unit opens with its lecture cards
     today = date.today().isoformat()
-    exam_of = {str(e["unit"]): e for e in syl.get("exams", [])}
+    exam_of = {str(e["unit"]): e for e in syl.get("exams", []) if e.get("unit") is not None}
     current = next((u for u in syl["units"] if exam_of.get(u, {}).get("date", "9999") >= today), None)
     rows = []
     for k, (u, name) in enumerate(syl["units"].items()):
         lecs = [l for l in syl["lectures"] if str(l["unit"]) == u]
+        one = UNIT != "Unit"  # one lecture per period: "Period 3 · Jan 21", no session numbers
         ex = exam_of.get(u)
         state = "done" if ex and ex["date"] < today else ("now" if u == current else "later")
         badge = {"done": "Done", "now": "Current unit", "later": ""}[state]
@@ -269,14 +280,14 @@ X.innerHTML='<div class="sd-burst" aria-hidden="true">'+sp+'</div>'+(AV?'<div cl
                 b = built[l["id"]]
                 links = "".join(f'<a href="{href}">{label}</a>' for label, href in b["links"])
                 cards.append(f'<div class="card lec" data-progress="lecture" data-lid="{l["id"]}" data-objs="{b["objs"]}" data-cards="{b["cards"]}" data-qs="{b["qs"]}">'
-                             f'<div class="small muted">Session {l["session"]} · {d}</div><h3 style="margin:2px 0"><a class="stretch" href="{l["id"]}/index.html" style="color:inherit">{html.escape(b["title"])}</a></h3>'
+                             f'<div class="small muted">{f"{UNIT} {u}" if one else f"Session {l['session']}"} · {d}</div><h3 style="margin:2px 0"><a class="stretch" href="{l["id"]}/index.html" style="color:inherit">{html.escape(b["title"])}</a></h3>'
                              f'<div class="meta">{b["meta"]}</div><div class="progress"></div><div class="links">{links}</div></div>')
             else:
-                cards.append(f'<div class="card lec soon"><div class="small muted">Session {l["session"]} · {d}</div><h3 style="margin:2px 0">Session {l["session"]}</h3><div class="meta">Available after the lecture</div></div>')
+                cards.append(f'<div class="card lec soon"><div class="small muted">{d if one else f"Session {l['session']} · {d}"}</div><h3 style="margin:2px 0">{html.escape(name) if one else f"Session {l['session']}"}</h3><div class="meta">Available after the lecture</div></div>')
         sessions = " · ".join(date.fromisoformat(l["date"]).strftime("%b %-d") for l in lecs)
         rows.append(f'<details class="unit-row {state} appear" data-exam="{ex["date"] if ex else ""}" style="--d:{.05 * k:.2f}s"{" open" if state == "now" else ""}>'
-                    f'<summary><span class="unit-num">{u}</span><span class="unit-name"><strong>{html.escape(name)}</strong><span class="small muted">Sessions {sessions}</span></span>'
-                    f'<span class="unit-badge"{"" if badge else " hidden"}>{badge}</span><span class="unit-exam small">{("Exam " + date.fromisoformat(ex["date"]).strftime("%a, %b %-d")) if ex else ""}</span><span class="unit-chev" aria-hidden="true"></span></summary>'
+                    f'<summary><span class="unit-num">{u}</span><span class="unit-name"><strong>{html.escape(name)}</strong><span class="small muted">{"Class" if one else "Sessions"} {sessions}</span></span>'
+                    f'<span class="unit-badge"{"" if badge else " hidden"}>{badge}</span><span class="unit-exam small">{(assess(syl, u)[0] + " " + date.fromisoformat(ex["date"]).strftime("%a, %b %-d")) if ex else ""}</span><span class="unit-chev" aria-hidden="true"></span></summary>'
                     f'<div class="grid unit-cards">{"".join(cards)}</div></details>')
     study = f'<section class="section" id="study"><div class="wrap"><p class="kicker appear">Study</p><h2 class="appear">Your course, one unit at a time.</h2><div class="roadmap">{"".join(rows)}</div></div></section>'
     final_panel = (f'''<section class="section fh" id="final-home" hidden><div class="wrap"><p class="kicker">Final prep</p><h2>Everything for the final, in one place</h2>
@@ -290,7 +301,7 @@ X.innerHTML='<div class="sd-burst" aria-hidden="true">'+sp+'</div>'+(AV?'<div cl
 <div class="fh-units">{"".join(f'<a href="cram/u{u}/index.html"><b>Unit {u}</b><span>{html.escape(syl["units"][u])}</span></a>' for u in syl["units"] if any(str(b["unit"]) == u for b in built.values()))}</div>
 </div></section>
 ''')
-    return page(f"{SITE_NAME} · {COURSE}", hero + _wrapped(syl, built, exams_built) + final_panel + now_section(syl, built, sched) + study + practice
+    return page(f"{SITE_NAME} · {COURSE}", hero + (_wrapped(syl, built, exams_built) + final_panel if FINAL_PREP else "") + now_section(syl, built, sched) + study + practice
                 + '<script src="assets/mol3d.js"></script><script src="assets/dotd.js"></script>')
 
 
@@ -304,6 +315,8 @@ def now_section(syl, built, sched):
         week_end = (d.toordinal() + 7)
         due = [x for x in sched["due"] if d.toordinal() <= date.fromisoformat(x["date"]).toordinal() <= week_end and x["kind"] not in ("exam", "final")][:3]
         ex = exam_of.get(b["unit"])
+        if ex and ex.get("kind") == "quiz":  # the weekly quiz is already in the due list; show the next big exam instead
+            ex = next((e for e in syl["exams"] if e.get("kind") != "quiz" and e["date"] >= b["date"]), None)
         due_html = "".join(f'<li><span class="small muted">{date.fromisoformat(x["date"]).strftime("%a %b %-d")}</span> {html.escape(x["label"].split(" · ")[0])}</li>' for x in due)
         if ex:
             due_html += f'<li><span class="small muted">{date.fromisoformat(ex["date"]).strftime("%a %b %-d")}</span> <strong>{html.escape(ex["label"])}</strong></li>'
@@ -320,7 +333,7 @@ def now_section(syl, built, sched):
         panels.append(f"""<article class="now-panel" data-date="{b['date']}" hidden>
 <div class="now-head"><div><p class="kicker" data-now-kicker>Current lecture</p>
 <h2>{html.escape(b['title'])}</h2>
-<p class="muted">Unit {b['unit']} · Session {b['session']} · {d.strftime('%A, %B %-d')}{f" · Katzung Ch. {b['readings']}" if b['readings'] else ""}</p></div>
+<p class="muted">{f"{UNIT} {b['unit']}" + (f" · Session {b['session']}" if UNIT == "Unit" else "")} · {d.strftime('%A, %B %-d')}{f" · Katzung Ch. {b['readings']}" if b['readings'] else ""}</p></div>
 <div class="now-acts"><a class="btn" href="{lid}/index.html">Open study guide</a><a class="btn ghost" href="{lid}/index.html?quiz=1">Focus quiz</a><a class="btn ghost" href="{lid}/index.html?sk=listen">Listen</a></div></div>
 <div class="topic-chips">{chips}</div>
 <div class="now-grid">
@@ -367,7 +380,7 @@ def syllabus_page(syl, sched, built):
     def tag(it):  # short name for a deadline chip
         n = re.search(r"\d+", it["label"].split(" · ")[0])
         n = n.group(0) if n else ""
-        return {"exam": f"Exam {n}", "final": "Final", "quiz": f"Quiz {n}", "db": f"DB {n}", "case": f"Case {n}", "checkpoint": f"CP {n}"}[it["kind"]]
+        return {"exam": f"Exam {n}" if n and not it["label"].startswith("Midterm") else "Midterm", "final": "Final", "quiz": f"Quiz {n}", "db": f"DB {n}", "case": f"Case {n}", "checkpoint": f"CP {n}"}[it["kind"]]
     wk_html = []
     for wn, (monday, its) in enumerate(weeks.items(), 1):
         friday = date.fromordinal(monday.toordinal() + 4)
@@ -396,30 +409,47 @@ def syllabus_page(syl, sched, built):
         wk_html.append(f'<details class="wk sch-week" data-week="{monday.isoformat()}" data-end="{date.fromordinal(monday.toordinal() + 6).isoformat()}">'
                        f'<summary><span class="wk-when"><b>{span}</b><span>{f"{len(due)} due" if due else "Classes only"}</span></span><span class="wk-tags">{chips_}</span><span class="wk-chev" aria-hidden="true"></span></summary>'
                        f'<div class="wk-body">{"".join(rows)}</div></details>')
+    kinds = {it["kind"] for it in items} | {"all"}
     chips = "".join(f'<button class="sch-chip{" on" if k == "all" else ""}" data-filter="{k}">{lbl}</button>'
-                    for k, lbl in [("all", "All"), ("exam", "Exams"), ("quiz", "Quizzes"), ("db", "Discussions"), ("case", "Cases"), ("checkpoint", "Bonus"), ("class", "Classes")])
+                    for k, lbl in [("all", "All"), ("exam", "Exams"), ("quiz", "Quizzes"), ("db", "Discussions"), ("case", "Cases"), ("checkpoint", "Bonus"), ("class", "Classes")] if k in kinds)
     legend = "".join(f'<li data-key="{it["key"]}" style="--c:var(--c-{it["key"]})"><span class="lg-dot"></span><span class="lg-name">{html.escape(it["label"])}</span>'
                      f'<span class="lg-w">{it["weight"]}%</span><span class="lg-pts">{it["count"]} × {round(it["points_each"], 2):g} pts</span></li>' for it in g["items"])
+    bonus, by_pts = g.get("bonus"), g.get("points", True)  # Pharm 1 grades on 1,000 points; a weighted course shows percents
     sc = g["scale"]
     def band(i):
         lo, hi = sc[i][1], (sc[i - 1][1] if i else 1000)
         pct = f"{lo // 10}–100%" if not i else (f"Below {hi // 10}%" if not lo else f"{lo // 10}–{hi / 10 - 0.01:.2f}%")
         pts = f"{lo:,}–1,000" if not i else (f"Below {hi:,}" if not lo else f"{lo:,}–{hi - 0.1:,.1f}")
         return pct, pts
-    scale = "".join(f'<div class="scale-row s-{L}"><b>{L}</b><span class="sr-pct">{band(i)[0]}</span><span class="sr-pts">{band(i)[1]} pts</span><em>{st}</em></div>'
+    scale = "".join(f'<div class="scale-row s-{L}"><b>{L}</b><span class="sr-pct">{band(i)[0]}</span>{f"<span class=sr-pts>{band(i)[1]} pts</span>" if by_pts else ""}<em>{st}</em></div>'
                     for i, (L, pts, st) in enumerate(sc))
     units = []
     for u, name in syl["units"].items():
         objs = {o["id"]: o["text"] for l in syl["lectures"] if str(l["unit"]) == u for o in l["objectives"]}
-        exam = next((e for e in syl["exams"] if str(e["unit"]) == u), None)
+        kind_, exam = assess(syl, u)
         units.append(f'<details class="card unit"><summary><span class="part">Unit {u}</span><strong>{html.escape(name)}</strong>'
-                     f'<span class="muted small">{("Exam " + when(exam["date"])) if exam else ""}</span></summary>'
+                     f'<span class="muted small">{(kind_ + " " + when(exam["date"])) if exam else ""}</span></summary>'
                      f'<p class="small"><strong>Reading:</strong> {html.escape(sched["readings"].get(u, ""))}</p>'
                      + (f'<ul>{"".join(f"<li><strong>{k}</strong> {html.escape(v)}</li>" for k, v in objs.items())}</ul>' if objs else '<p class="small muted">Objectives listed in the syllabus PDF.</p>') + "</details>")
-    data = json.dumps({"items": g["items"], "bonus": g["bonus"], "scale": g["scale"], "due": sched["due"]}, ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps({"items": g["items"], "bonus": bonus, "scale": g["scale"], "finalMin": g.get("final_min", 75), "points": by_pts, "due": sched["due"]}, ensure_ascii=False).replace("</", "<\\/")
     cstats = (WORK / "class_stats.json").read_text().replace("</", "<\\/")
-    facts = [("3", "credit hours"), ("2×", "a week · 2.5 h"), ("1,000", "points"), ("6 + 1", "unit exams + final"), ("75%", "to pass")]
-    body = f"""<header class="hero wrap syl-hero"><p class="eyebrow appear">Syllabus · v5 · October 9, 2026</p>
+    facts = syl.get("facts") or [("3", "credit hours"), ("2×", "a week · 2.5 h"), ("1,000", "points"), ("6 + 1", "unit exams + final"), ("75%", "to pass")]
+    draft = f'<div class="callout disc"><div class="label">Weights not final yet</div><p style="margin:0">{html.escape(g["draft"])}</p></div>' if g.get("draft") else ""
+    has_stats = bool(json.loads((WORK / "class_stats.json").read_text()).get("assessments"))
+    foot = {"db": "DB = discussion board", "case": "PTX = pharmacotherapy", "checkpoint": "Bonus = optional checkpoint quiz (Brightspace, 2 attempts)"}
+    foot = " · ".join(v for k, v in foot.items() if k in kinds)
+    class_sec = ("""<section class="section" id="class"><div class="wrap"><p class="kicker">Class performance</p><h2>How the class has done</h2>
+<p class="muted">Class-wide numbers from course announcements, compared side by side. Curves, counts and percentiles are statistical models — never real student scores.</p>
+<div id="csapp"></div>
+<script type="application/json" id="class-stats-data">""" + cstats + "</script></div></section>") if has_stats else (
+        '<section class="section" id="class"><div class="wrap"><p class="kicker">Class performance</p><h2>How the class has done</h2>'
+        '<p class="muted">Class averages appear here once the first quiz results are announced.</p></div></section>')
+    bonus_row = f'<li class="lg-bonus" data-key="bonus" style="--c:var(--c-bonus)"><span class="lg-dot"></span><span class="lg-name">Bonus checkpoints</span><span class="lg-w">+3%</span><span class="lg-pts">8 × 3.75 pts, max 30</span></li>' if bonus else ""
+    policies = syl.get("policies") or ([] if UNIT != "Unit" else [
+        "Program policies (attendance, grading, progression): PA Studies Student Program Guide.", "Religious observances: notify the course in the first week.",
+        "Accommodations: contact your disability services office first, then share your letter with the course.",
+        "Grade concerns go to the course first. AI use: follow each assignment's instructions.", "Class cancellations are announced through official email."])
+    body = f"""<header class="hero wrap syl-hero"><p class="eyebrow appear">{"Syllabus · v5 · October 9, 2026" if UNIT == "Unit" else "Syllabus"}</p>
 <h1 class="appear" style="--d:.05s">{html.escape(COURSE.rsplit(" ", 2)[0])}<br><span class="accent-text">{html.escape(" ".join(COURSE.rsplit(" ", 2)[1:]))}</span></h1>
 <p class="lede appear" style="--d:.12s">{html.escape(_SEM_LABEL)} · schedule, grading, a grade calculator and class stats in one place.</p>
 <div class="fact-pills appear" style="--d:.2s">{"".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in facts)}</div>
@@ -428,34 +458,29 @@ def syllabus_page(syl, sched, built):
 <section class="section" id="schedule"><div class="wrap"><p class="kicker">Schedule</p><h2>Week by week</h2><p class="muted">From the course syllabus; subject to revision. Any material covered in lecture or assigned as reading is testable.</p>
 <div class="sch-chips noprint">{chips}</div>
 <div class="wk-list" id="sch-list">{"".join(wk_html)}</div>
-<p class="small muted">DB = discussion board · PTX = pharmacotherapy · Bonus = optional checkpoint quiz (Brightspace, 2 attempts).</p></div></section>
-<section class="section" id="grading"><div class="wrap"><p class="kicker">Grading</p><h2>Where your 1,000 points come from</h2>
-<p class="muted">Each 1% of the grade is 10 points. Hover a slice or a row.</p>
+{f'<p class="small muted">{foot}.</p>' if foot else ""}</div></section>
+<section class="section" id="grading"><div class="wrap"><p class="kicker">Grading</p><h2>{"Where your 1,000 points come from" if by_pts else "Where your grade comes from"}</h2>
+<p class="muted">{"Each 1% of the grade is 10 points. Hover a slice or a row." if by_pts else "Hover a slice or a row."}</p>{draft}
 <div class="grade-split"><div class="donut-wrap"><svg class="donut" viewBox="0 0 200 200" id="donut" aria-label="Grade weights"></svg>
-<div class="donut-center" id="donut-center"><strong>1,000</strong><span>points</span></div></div>
-<ul class="legend" id="legend">{legend}<li class="lg-bonus" data-key="bonus" style="--c:var(--c-bonus)"><span class="lg-dot"></span><span class="lg-name">Bonus checkpoints</span><span class="lg-w">+3%</span><span class="lg-pts">8 × 3.75 pts, max 30</span></li></ul></div>
-<div class="grid two grade-cards" style="margin-top:26px"><div class="card"><h3>Grading scale</h3><div class="scale">{scale}</div><p class="small muted scale-note">Out of 1,000 points. Grades are not rounded — 749.9 is an F.</p></div>
-<div class="card"><h3>Rules that matter</h3><ul>{"".join(f"<li>{html.escape(r)}</li>" for r in g["rules"])}<li><strong>Bonus:</strong> {html.escape(g["bonus"]["rule"])}</li></ul></div></div></div></section>
+<div class="donut-center" id="donut-center">{"<strong>1,000</strong><span>points</span>" if by_pts else "<strong>100%</strong><span>of the grade</span>"}</div></div>
+<ul class="legend" id="legend">{legend}{bonus_row}</ul></div>
+<div class="grid two grade-cards" style="margin-top:26px"><div class="card"><h3>Grading scale</h3><div class="scale">{scale}</div>{'<p class="small muted scale-note">Out of 1,000 points. Grades are not rounded — 749.9 is an F.</p>' if by_pts else ""}</div>
+<div class="card"><h3>Rules that matter</h3><ul>{"".join(f"<li>{html.escape(r)}</li>" for r in g["rules"])}{f"<li><strong>Bonus:</strong> {html.escape(bonus['rule'])}</li>" if bonus else ""}</ul></div></div></div></section>
 <section class="section" id="calc"><div class="wrap"><p class="kicker">Grade calculator</p><h2>Where your grade stands</h2>
 <p class="muted">Enter scores as you get them. Saved only in this browser.</p>
 <div id="calcapp"></div>
 <script type="application/json" id="grade-data">{data}</script></div></section>
 <section class="section" id="final"><div class="wrap"><p class="kicker">The final</p><h2>What you need on the final</h2>
 <div id="finalapp"></div></div></section>
-<section class="section" id="class"><div class="wrap"><p class="kicker">Class performance</p><h2>How the class has done</h2>
-<p class="muted">Class-wide numbers from course announcements, compared side by side. Curves, counts and percentiles are statistical models — never real student scores.</p>
-<div id="csapp"></div>
-<script type="application/json" id="class-stats-data">{cstats}</script></div></section>
+{class_sec}
 <section class="section" id="units"><div class="wrap"><p class="kicker">Units</p><h2>Readings &amp; objectives</h2><div class="grid two">{"".join(units)}</div></div></section>
 <section class="section" id="outcomes"><div class="wrap narrow"><p class="kicker">Outcomes</p><h2>Course goal &amp; outcomes</h2>
-<p>By the end of this course, students will integrate foundational pharmacologic principles with therapeutic reasoning to select, evaluate, and communicate safe, effective, evidence-based pharmacotherapy for common conditions encountered in clinical practice.</p>
-<ol class="summary">{"".join(f"<li>{html.escape(o)}</li>" for o in OUTCOMES)}</ol>
+<p>{html.escape(syl.get("goal") or "By the end of this course, students will integrate foundational pharmacologic principles with therapeutic reasoning to select, evaluate, and communicate safe, effective, evidence-based pharmacotherapy for common conditions encountered in clinical practice.")}</p>
+<ol class="summary">{"".join(f"<li>{html.escape(o)}</li>" for o in syl.get("outcomes") or OUTCOMES)}</ol>
 <h3 style="margin-top:28px">Texts</h3><ul><li><strong>Required:</strong> Katzung's Basic and Clinical Pharmacology, 16th ed. (Vanderah, 2025) — <a href="https://accessmedicine.mhmedical.com/book.aspx?bookid=3382" target="_blank" rel="noopener">AccessMedicine</a></li>
-<li><strong>Recommended:</strong> Pharmacotherapy Principles and Practice (Chisholm-Burns et al., 2022)</li></ul>
-<h3 style="margin-top:28px">Policies (summary)</h3><ul class="small"><li>Program policies (attendance, grading, progression): PA Studies Student Program Guide.</li>
-<li>Religious observances: notify the course in the first week.</li><li>Accommodations: contact your disability services office first, then share your letter with the course.</li>
-<li>Grade concerns go to the course first. AI use: follow each assignment's instructions.</li><li>Class cancellations are announced through official email.</li></ul></div></section>
-<script src="../assets/grades.js"></script><script src="../assets/classstats.js"></script>"""
+{'<li><strong>Recommended:</strong> Pharmacotherapy Principles and Practice (Chisholm-Burns et al., 2022)</li>' if UNIT == "Unit" else ""}</ul>
+{f'<h3 style="margin-top:28px">Policies (summary)</h3><ul class="small">{"".join(f"<li>{html.escape(x)}</li>" for x in policies)}</ul>' if policies else ""}</div></section>
+<script src="../assets/grades.js"></script>{'<script src="../assets/classstats.js"></script>' if has_stats else ""}"""
     nav = ("" if SEM["status"] == "archive" else '<a href="#next">Coming up</a>') + '<a href="#schedule">Schedule</a><a href="#grading">Grading</a><a href="#calc">Calculator</a><a href="#class">Class stats</a><a href="#units">Units</a><a href="#outcomes">Outcomes</a>'
     return page(f"Syllabus · {SITE_NAME}", body, depth=1, nav_links=nav, active="syllabus", subtitle="Syllabus")
 

@@ -230,7 +230,7 @@ function objectiveCoverage() {
 
 async function objectivesSlides() {
   const cov = objectiveCoverage();
-  const note = (o) => (o.thin ? "⚠ Thin coverage: " : "") + (o.thin_note ? o.thin_note + " · " : "") + (o.classes.length ? o.classes.map((c) => c.name).join(", ") : "No section covers this");
+  const note = (o) => (o.thin ? "⚠ Thin coverage: " : "") + (o.thin_note ? o.thin_note + " · " : "") + (o.classes.length === content.classes.length ? "Every part" : o.classes.length > 6 ? `${o.classes.length} of the ${content.classes.length} parts` : o.classes.length ? o.classes.map((c) => c.name).join(", ") : "No section covers this");
   const rowH = (o) => Math.max(0.62, lines(o.text, 6.8, 16) * lineH(16) + 0.3, lines(note(o), 3.9, 12) * lineH(12) + 0.25);
   const pages = paginate(cov, (arr) => arr.reduce((h, o) => h + rowH(o) + 0.12, 0) <= BOTTOM - TOP);
   for (const [pi, page] of pages.entries()) {
@@ -297,39 +297,51 @@ const CARD_HEAD = 0.95;
 const cardH = (facts, w) => CARD_HEAD + bulletsHeight(facts, w - 0.5, F.bodyPt) + 0.2;
 
 async function sectionSlides(c) {
+  // Each slide takes as many of the next cards as fit, in reading order: either two half-width columns (down the left, then
+  // the right) or full-width cards stacked. A section with no facts gets no card.
   const band = BOTTOM - TOP, gap = 0.3;
   const full = W - 2 * MX, half = (full - gap) / 2;
-  const secs = sectionsFor(c).map(([key, label, ic]) => {
-    const facts = (c.sections[key] || []).length ? c.sections[key] : notCovered();
-    return { key, label, ic, facts, color: T.section[key] };
-  });
-  const place = async (s, sec, x, y, w, h) => card(s, { x, y, w, h, label: sec.label, iconName: sec.ic, color: sec.color, facts: sec.facts });
-  let i = 0;
-  while (i < secs.length) {
-    const four = secs.slice(i, i + 4);
-    const rowH = (pair) => Math.max(...pair.map((sec) => cardH(sec.facts, half)));
-    if (four.length === 4 && rowH(four.slice(0, 2)) + rowH(four.slice(2)) + gap <= band) {
-      const s = base(c.name, `${four[0].label} → ${four[3].label}`, c.objectives);
-      const h1 = rowH(four.slice(0, 2)), h2 = rowH(four.slice(2));
-      for (const [k, sec] of four.entries()) await place(s, sec, MX + (k % 2) * (half + gap), k < 2 ? TOP : TOP + h1 + gap, half, k < 2 ? h1 : h2);
-      i += 4;
+  const secs = sectionsFor(c).filter(([key]) => (c.sections[key] || []).length).map(([key, label, ic]) => ({ label, ic, facts: c.sections[key], color: T.section[key] }));
+  const flow = (from) => { // two columns
+    const cols = [[], []]; let col = 0, used = 0, n = 0;
+    for (const x of secs.slice(from)) {
+      const h = cardH(x.facts, half);
+      if (h > band) break;
+      if (used + h > band) { if (col) break; col = 1; used = 0; }
+      cols[col].push(x); used += h + gap; n++;
+    }
+    return { cols, n, w: half };
+  };
+  const stack = (from) => { // one column
+    const list = []; let used = 0;
+    for (const x of secs.slice(from)) {
+      const h = cardH(x.facts, full);
+      if (used + h > band) break;
+      list.push(x); used += h + gap;
+    }
+    return { cols: [list, []], n: list.length, w: full };
+  };
+  for (let i = 0; i < secs.length;) {
+    const a = flow(i), b = stack(i), pick = a.cols[1].length && a.n >= b.n ? a : b;
+    if (!pick.n) { // one very long section: its own full-width slides
+      const x = secs[i++], pages = paginate(x.facts, (arr) => cardH(arr, full) <= band);
+      for (const [pi, page] of pages.entries()) {
+        const s = base(c.name, x.label + (pi ? " (cont.)" : ""), c.objectives);
+        await card(s, { x: MX, y: TOP, w: full, h: Math.max(cardH(page, full), 2.2), label: x.label + ` (${pi + 1}/${pages.length})`, iconName: x.ic, color: x.color, facts: page });
+      }
       continue;
     }
-    const two = secs.slice(i, i + 2);
-    if (two.length === 2 && rowH(two) <= band) {
-      const s = base(c.name, `${two[0].label} · ${two[1].label}`, c.objectives);
-      const h = Math.max(rowH(two), 2.2);
-      for (const [k, sec] of two.entries()) await place(s, sec, MX + k * (half + gap), TOP, half, h);
-      i += 2;
-      continue;
+    const all = pick.cols.flat();
+    const s = base(c.name, all.length < 3 ? all.map((x) => x.label).join(" · ") : `${all[0].label} → ${all[all.length - 1].label}`, c.objectives);
+    for (const [ci, list] of pick.cols.entries()) {
+      let y = TOP;
+      for (const x of list) {
+        const h = cardH(x.facts, pick.w);
+        await card(s, { x: MX + ci * (half + gap), y, w: pick.w, h, label: x.label, iconName: x.ic, color: x.color, facts: x.facts });
+        y += h + gap;
+      }
     }
-    const a = secs[i];
-    const pages = paginate(a.facts, (arr) => cardH(arr, full) <= band);
-    for (const [pi, page] of pages.entries()) {
-      const s = base(c.name, a.label + (pi ? " (cont.)" : ""), c.objectives);
-      await card(s, { x: MX, y: TOP, w: full, h: Math.max(cardH(page, full), 2.2), label: a.label + (pages.length > 1 ? ` (${pi + 1}/${pages.length})` : ""), iconName: a.ic, color: a.color, facts: page });
-    }
-    i += 1;
+    i += pick.n;
   }
 }
 
@@ -361,9 +373,9 @@ async function conflictSlides(c) {
 }
 
 const TPT = 16;
-async function comparisonSlides(c) {
-  for (const tbl of c.comparisons || []) {
-    const full = W - 2 * MX;
+async function compareAndRememberSlides(c) {
+  const full = W - 2 * MX, band = BOTTOM - TOP, CAP = 0.45, HEAD = 0.42, GAP = 0.2;
+  const plan = (c.comparisons || []).map((tbl) => {
     const nCol = tbl.columns.length;
     const firstW = Math.min(2.6, full / nCol), restW = (full - firstW) / (nCol - 1);
     const colW = [firstW, ...Array(nCol - 1).fill(restW)];
@@ -372,61 +384,62 @@ async function comparisonSlides(c) {
     for (pt of [TPT, 14]) {
       rowH = (row, head = false) => Math.max(...row.map((cell, j) => lines(String(cell), colW[j] - 0.25, pt, head || j === 0))) * lineH(pt) + 0.14;
       headH = rowH(tbl.columns, true);
-      pages = paginate(tbl.rows, (rows) => headH + rows.reduce((h, r) => h + rowH(r), 0) <= BOTTOM - TOP - 0.45);
+      pages = paginate(tbl.rows, (rows) => headH + rows.reduce((h, r) => h + rowH(r), 0) <= band - CAP);
       if (pages.length === 1) break;
     }
-    for (const [pi, rows] of pages.entries()) {
-      const s = base(c.name, "Compare: " + tbl.title + (pi ? " (cont.)" : ""), c.objectives);
-      const header = tbl.columns.map((h) => ({ text: h, options: { bold: true, color: "FFFFFF", fill: { color: T.accent }, fontSize: pt } }));
-      const body = rows.map((r, ri) => r.map((cell, j) => ({ text: richRuns(String(cell), { fontSize: pt, color: T.text, ...(j === 0 ? { bold: true } : {}) }), options: { fill: { color: ri % 2 ? T.bg : T.card } } })));
-      s.addTable([header, ...body], { x: MX, y: TOP, w: full, colW, border: { type: "solid", pt: 0.75, color: T.rule }, valign: "middle", margin: [4, 6, 4, 6], objectName: "Comparison table" });
-      const cap = [];
-      if (tbl.tb) cap.push(tbTag(14), { text: "  ", options: {} });
-      cap.push({ text: "Focus: what tells these apart.  Sources: " + (tbl.src || ""), options: { fontSize: 11, color: T.muted } });
-      const tblH = headH + rows.reduce((h, r) => h + rowH(r), 0);
-      s.addText(cap, { x: MX, y: Math.min(TOP + tblH + 0.15, BOTTOM - 0.3), w: full, h: 0.3, margin: 0, isTextBox: true, objectName: "Table sources" });
-    }
+    const height = (rows) => headH + rows.reduce((h, r) => h + rowH(r), 0);
+    return { tbl, colW, pt, pages, height };
+  });
+  const draw = (s, t, rows, y) => {
+    const { tbl, colW, pt } = t;
+    const header = tbl.columns.map((h) => ({ text: h, options: { bold: true, color: "FFFFFF", fill: { color: T.accent }, fontSize: pt } }));
+    const body = rows.map((r, ri) => r.map((cell, j) => ({ text: richRuns(String(cell), { fontSize: pt, color: T.text, ...(j === 0 ? { bold: true } : {}) }), options: { fill: { color: ri % 2 ? T.bg : T.card } } })));
+    s.addTable([header, ...body], { x: MX, y, w: full, colW, border: { type: "solid", pt: 0.75, color: T.rule }, valign: "middle", margin: [4, 6, 4, 6], objectName: "Comparison table" });
+    const cap = [];
+    if (tbl.tb) cap.push(tbTag(14), { text: "  ", options: {} });
+    cap.push({ text: "Focus: what tells these apart.  Sources: " + (tbl.src || ""), options: { fontSize: 11, color: T.muted } });
+    s.addText(cap, { x: MX, y: Math.min(y + t.height(rows) + 0.15, BOTTOM - 0.3), w: full, h: 0.3, margin: 0, isTextBox: true, objectName: "Table sources" });
+  };
+  // short tables, memory hooks and the high-yield card stack on shared slides, in that order
+  const blocks = [];
+  for (const t of plan) {
+    if (t.pages.length > 1) { blocks.push({ own: async () => { for (const [pi, rows] of t.pages.entries()) draw(base(c.name, "Compare: " + t.tbl.title + (pi ? " (cont.)" : ""), c.objectives), t, rows, TOP); } }); continue; }
+    blocks.push({ kind: "Compare", title: "Compare: " + t.tbl.title, h: HEAD + t.height(t.tbl.rows) + CAP, draw: async (s, y, alone) => {
+      if (!alone) s.addText(t.tbl.title, { x: MX, y, w: full, h: 0.36, fontSize: 16, bold: true, color: T.text, margin: 0, isTextBox: true });
+      draw(s, t, t.tbl.rows, alone ? y : y + HEAD);
+    } });
   }
-}
-
-async function hookSlides(c) {
-  const hooks = c.hooks || [];
-  if (!hooks.length) return;
-  const colW = (W - 2 * MX - 0.4) / 2;
-  const hookH = (h) => cardH([h], colW);
-  // fill two columns per slide
-  const pages = [];
-  let cur = [[], []], colHeights = [0, 0];
-  for (const h of hooks) {
-    const need = hookH(h) + 0.25;
-    let col = colHeights[0] <= colHeights[1] ? 0 : 1;
-    if (colHeights[col] + need > BOTTOM - TOP + 0.25) col = 1 - col;
-    if (colHeights[col] + need > BOTTOM - TOP + 0.25) { pages.push(cur); cur = [[], []]; colHeights = [0, 0]; col = 0; }
-    cur[col].push(h); colHeights[col] += need;
-  }
-  pages.push(cur);
-  for (const [pi, cols] of pages.entries()) {
-    const s = base(c.name, "Memory hooks" + (pi ? " (cont.)" : ""), c.objectives);
-    for (const [ci, col] of cols.entries()) {
-      let y = TOP;
-      for (const h of col) {
-        const hh = hookH(h), mn = h.kind === "mnemonic";
-        await card(s, { x: MX + ci * (colW + 0.4), y, w: colW, h: hh, label: mn ? "Mnemonic (memory aid)" : "Why it happens", iconName: mn ? "FaBrain" : "FaLightbulb", color: mn ? T.mnemonic : T.why, facts: [{ text: h.text, src: h.src, tb: h.tb }] });
-        y += hh + 0.25;
+  const hooks = c.hooks || [], hy = c.high_yield || [];
+  const colW = (full - 0.4) / 2;
+  for (let k = 0; k < hooks.length; k += 2) {
+    const pair = hooks.slice(k, k + 2), w = pair.length === 1 ? full : colW;
+    const h = Math.max(...pair.map((x) => cardH([x], w)));
+    blocks.push({ kind: "Remember", title: "Remember this", h, draw: async (s, y) => {
+      for (const [ci, x] of pair.entries()) {
+        const mn = x.kind === "mnemonic";
+        await card(s, { x: MX + ci * (colW + 0.4), y, w, h, label: mn ? "Mnemonic (memory aid)" : "Why it happens", iconName: mn ? "FaBrain" : "FaLightbulb", color: mn ? T.mnemonic : T.why, facts: [{ text: x.text, src: x.src, tb: x.tb }] });
       }
-    }
+    } });
   }
-}
-
-async function highYieldSlides(c) {
-  const facts = c.high_yield || [];
-  if (!facts.length) return;
-  const full = W - 2 * MX;
-  const pages = paginate(facts, (arr) => cardH(arr, full) <= BOTTOM - TOP);
-  for (const [pi, page] of pages.entries()) {
-    const s = base(c.name, "High-yield summary" + (pi ? " (cont.)" : ""), c.objectives);
-    await card(s, { x: MX, y: TOP, w: full, h: Math.max(cardH(page, full), 2.2), label: "If you remember nothing else", iconName: "FaStar", color: T.highYield, facts: page });
+  for (const page of paginate(hy, (arr) => cardH(arr, full) <= band)) {
+    const h = cardH(page, full);
+    blocks.push({ kind: "Remember", title: "High-yield summary", h, draw: async (s, y) => card(s, { x: MX, y, w: full, h, label: "If you remember nothing else", iconName: "FaStar", color: T.highYield, facts: page }) });
   }
+  let cur = [];
+  const flush = async () => {
+    if (!cur.length) return;
+    const alone = cur.length === 1, kinds = [...new Set(cur.map((b) => b.kind))];
+    const s = base(c.name, alone ? cur[0].title : kinds.length > 1 ? "Compare and remember" : kinds[0] === "Compare" ? "Compare" : "Remember this", c.objectives);
+    let y = TOP;
+    for (const b of cur) { await b.draw(s, y, alone); y += b.h + GAP; }
+    cur = [];
+  };
+  for (const b of blocks) {
+    if (b.own) { await flush(); await b.own(); continue; }
+    if (cur.length && cur.reduce((h, x) => h + x.h + GAP, 0) + b.h > band) await flush();
+    cur.push(b);
+  }
+  await flush();
 }
 
 // The deck stays lean: every lecture quick check, plus one new question per part (a vignette when there is one).
@@ -521,9 +534,7 @@ async function fixParagraphs(file) {
     await sectionSlides(c);
     await figureSlides(c);
     await conflictSlides(c);
-    await comparisonSlides(c);
-    await hookSlides(c);
-    await highYieldSlides(c);
+    await compareAndRememberSlides(c);
     await questionSlides(c);
   }
   await pres.writeFile({ fileName: outPath });

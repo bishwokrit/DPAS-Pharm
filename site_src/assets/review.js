@@ -197,13 +197,13 @@
     $("act").innerHTML =
       tile("daily", window.dpasIcon("sun"), "Daily 10", daily ? `Done today · ${daily.score}/${daily.of}. Go again anytime.` : "10 questions, about 5 minutes, weighted toward your weak spots", daily ? "Again →" : "Start →") +
       tile("misses", window.dpasIcon("retry"), "Retry misses", missed.length ? `${missed.length} question${missed.length === 1 ? "" : "s"} you got wrong` : "Nothing to retry yet", "Start →", !missed.length) +
-      (scope === "unit" ? tile("mixed", window.dpasIcon("timer"), `Timed ${uname} exam`, `40 questions at exam pace, ${uname} only`, "Start →", !SP.length)
+      (scope === "unit" ? tile("mixed", window.dpasIcon("timer"), `Timed ${uname} ${CFG.assess || "exam"}`, `40 questions at exam pace, ${uname} only`, "Start →", !SP.length)
         : tile("mixed", window.dpasIcon("timer"), "Final mock", "50 questions, timed, balanced across every unit so far", "Start →")) +
       tile("custom", window.dpasIcon("sliders"), "Build your own", "Pick size, topic, or misses only", "Set up →");
     const A = (k) => $("act").querySelector(`[data-a="${k}"]`);
     A("daily").onclick = startDaily;
     A("misses").onclick = () => missed.length && window.dpasQuiz.start(shuffle(missed.slice()), opts("Retry: all misses"));
-    A("mixed").onclick = () => scope === "unit" ? window.dpasQuiz.start(weighted(40), opts(`Timed ${uname} exam`, { timed: true, feedback: "end" }))
+    A("mixed").onclick = () => scope === "unit" ? window.dpasQuiz.start(weighted(40), opts(`Timed ${uname} ${CFG.assess || "exam"}`, { timed: true, feedback: "end" }))
       : window.dpasQuiz.start(finalMock(50), opts("Final mock", { timed: true, feedback: "end" }));
     A("custom").onclick = () => window.dpasQuiz.setup(SP, opts(scope === "unit" ? `Build your own · ${uname}` : "Build your own · all units", { missed: missed.map((q) => q.id) }));
 

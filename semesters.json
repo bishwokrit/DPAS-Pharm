@@ -22,10 +22,14 @@
    "status": "current",
    "path": "",
    "work": "semesters/pharm2/work",
-   "inputs": "semesters/pharm2/inputs",
+   "inputs": "../dpas-textbook/pharm2/inputs",
    "outputs": "semesters/pharm2/outputs",
    "ns": "p2:",
-   "short": "Pharm 2"
+   "short": "Pharm 2",
+   "private_slides": true,
+   "unit_word": "Period",
+   "src_tag": "P2",
+   "final_prep": false
   }
  ]
 }

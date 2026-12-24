@@ -81,7 +81,7 @@
   const blank = (d, s) => { const re = new RegExp(`\\b(${[d.n, ...d.a].map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "gi"); return s.replace(re, "_____"); };
   function faces(c) {
     const d = c.d;
-    if (c.kind === "whole") return [`<div class="fc-k">What do you know about</div><div class="fc-name">${esc(d.n)}</div><div class="fc-sub">Unit ${d.u}${S.fields.includes("cls") ? "" : d.c !== NOT ? " · " + esc(d.c) : ""}</div>`,
+    if (c.kind === "whole") return [`<div class="fc-k">What do you know about</div><div class="fc-name">${esc(d.n)}</div><div class="fc-sub">${d.u ? `Unit ${d.u}` : esc(CFG.units[0] || "")}${S.fields.includes("cls") ? "" : d.c !== NOT ? " · " + esc(d.c) : ""}</div>`,
       `<div class="fc-name sm">${esc(d.n)}</div>${S.fields.map((k) => { const h = k === "cls" ? d.c !== NOT : k === "brand" ? brands(d).length : factsOf(d, k).length; return h ? `<div class="fc-f"><div class="fc-fl">${LABEL[k]}</div>${fieldHtml(d, k)}</div>` : ""; }).join("")}`];
     if (c.kind === "field") return [`<div class="fc-k">${LABEL[c.k]}</div><div class="fc-name">${esc(d.n)}</div><div class="fc-sub">${c.k === "cls" ? "Which class?" : c.k === "brand" ? "Brand names?" : "What does the course teach?"}</div>`,
       `<div class="fc-k">${LABEL[c.k]} · ${esc(d.n)}</div>${fieldHtml(d, c.k)}`];

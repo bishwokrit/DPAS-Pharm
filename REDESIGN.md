@@ -96,6 +96,15 @@ Sidekick flip cards, settings panel grows from the gear, self-drawing checkboxes
 dissolves, shimmer + skeleton while the AI thinks, bookmark any self-test question (Insight → Your collections → Saved).
 All of it stops under reduced motion or the Animations switch.
 
+## Pharmacology 2 goes live (Dec 24, 2026)
+- Periods 1–4 (Pulmonary, Autonomic, Sedative-hypnotics and alcohol, Psychiatric): guide, deck, PDF, practice quiz, cram page,
+  drug cards, diagrams. Home, syllabus, quizzes and grades speak in Periods (`pipeline/sem.py`).
+- The professor's slides stay private, so every figure is our own: `pathway` diagrams, with still versions drawn by
+  `pipeline/draw_pathways.py` for the deck and PDF.
+- Leaner decks (`pipeline/build_deck.js`): section cards pack into columns, short tables, hooks and high-yield points share
+  slides. `check` runs its independent tests side by side.
+- Part-number discs are darker so two-digit numbers pass contrast.
+
 ## Rules of the road
 - Diagram facts come only from the slide the figure cites. Never infer a downstream effect: list it in `work/scenes.py`.
-- `./run.sh site all` (both semesters), then `./run.sh check` before every commit.
+- `./run.sh site` (current semester; the Pharm 1 archive stays frozen), then `./run.sh check` before every commit.

@@ -1,0 +1,5420 @@
+{
+ "lecture": {
+  "id": "L01",
+  "title": "Pulmonary Pharmacology",
+  "date": "January 7, 2027"
+ },
+ "textbook_status": "included",
+ "objectives": [
+  {
+   "id": "P1.1",
+   "src": "Syllabus; S2",
+   "text": "Compare asthma and COPD treatment goals and relate airway physiology to inhaler selection, technique, and escalation."
+  },
+  {
+   "id": "P1.2",
+   "src": "Syllabus; S2",
+   "text": "Explain how tuberculosis, cough, and tobacco-cessation therapy differ in treatment goal, safety, and follow-up."
+  },
+  {
+   "id": "G1",
+   "src": "S2",
+   "text": "Classify representative medications by pharmacologic and therapeutic class and identify key exemplars."
+  },
+  {
+   "id": "G2",
+   "src": "S2",
+   "text": "Explain the molecular or receptor target, mechanism of action, and resulting physiologic/therapeutic effect."
+  },
+  {
+   "id": "G3",
+   "src": "S2",
+   "text": "Identify the principal clinical indications and situations in which a class is preferred or avoided."
+  },
+  {
+   "id": "G4",
+   "src": "S2",
+   "text": "Compare clinically important pharmacokinetic characteristics, routes, dosing considerations, and onset/duration."
+  },
+  {
+   "id": "G5",
+   "src": "S2",
+   "text": "Differentiate contraindications and precautions, including important patient-specific risk factors."
+  },
+  {
+   "id": "G6",
+   "src": "S2",
+   "text": "Recognize common and serious adverse effects, clinically significant interactions, and high-risk combinations."
+  },
+  {
+   "id": "G7",
+   "src": "S2",
+   "text": "Select appropriate baseline and follow-up monitoring, response measures, and reasons for reassessment."
+  },
+  {
+   "id": "G8",
+   "src": "S2",
+   "text": "Explain practical patient counseling: administration, adherence, precautions, warning signs, and follow-up."
+  }
+ ],
+ "about": [
+  {
+   "text": "Pharmacology II · Period 1, Pulmonary pharmacology: obstructive airway disease, tuberculosis, tobacco cessation, cough, and specialized pulmonary therapy.",
+   "src": "S1"
+  },
+  {
+   "text": "Six sections: **Airway Targets** · **Combination Inhalers and Devices** · **Severe Asthma Biologics** · **Tuberculosis** · **Tobacco Cessation** · **Cough and Specialized Therapy**.",
+   "src": "S4; S28; S32; S41; S55; S63"
+  },
+  {
+   "text": "Assigned reading: Katzung 16e, Ch. 20 (asthma and COPD), Ch. 47 (antimycobacterial drugs) and Ch. 15 (diuretics). No slide covers diuretics, so they get one short part at the end.",
+   "src": "Syllabus"
+  },
+  {
+   "text": "Abbreviations: SABA/LABA short-/long-acting beta-2 agonist; SAMA/LAMA short-/long-acting muscarinic antagonist; ICS inhaled corticosteroid; COPD chronic obstructive pulmonary disease; TB tuberculosis; NRT nicotine replacement therapy; IgE immunoglobulin E; IL interleukin; TSLP thymic stromal lymphopoietin.",
+   "src": "S5; S8; S29"
+  }
+ ],
+ "classes": [
+  {
+   "name": "Asthma, COPD & Treatment Goals",
+   "template": "concept",
+   "objectives": [
+    "P1.1",
+    "G3"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Five pulmonary treatment goals:** OPEN (bronchodilation), CALM (reduce inflammation), CLEAR (mucus and airway hydration), ERADICATE (treat infection), PREVENT (cessation and prevention).",
+      "src": "S3"
+     },
+     {
+      "text": "**Asthma:** variable airflow obstruction, airway hyperresponsiveness, and inflammation at the center. Phenotypes differ.",
+      "src": "S6"
+     },
+     {
+      "text": "**Chronic obstructive pulmonary disease (COPD):** persistent airflow limitation. Bronchodilation is central; inflammation and exacerbation risk guide add-on therapy.",
+      "src": "S6"
+     }
+    ],
+    "how": [
+     {
+      "text": "**The treatment goal determines the class, route, device, and monitoring plan.**",
+      "src": "S3"
+     },
+     {
+      "text": "Four things narrow the airway: vagal acetylcholine at muscarinic receptors, leukotrienes, inflammatory cells, and mucus. Beta-2 receptors on the same smooth muscle relax it.",
+      "src": "S5"
+     },
+     {
+      "text": "Asthma ladder: ICS-containing maintenance → rapid bronchodilation for symptoms → add a long-acting bronchodilator or a phenotype-directed biologic in selected patients.",
+      "src": "S7"
+     },
+     {
+      "text": "COPD ladder: long-acting bronchodilator → add a second, complementary class for persistent symptoms → add ICS for exacerbation-prone patients → PDE-4 inhibitor for a chronic bronchitis phenotype.",
+      "src": "S7"
+     },
+     {
+      "text": "**Pathogenesis of asthma:** allergen crosslinks IgE on mast cells; histamine, tryptase, leukotrienes and prostaglandin D2 cause the early response. A late response follows in 3–6 hours.",
+      "src": "p. 364",
+      "tb": true
+     },
+     {
+      "text": "T2 cytokines (IL-4, IL-5, IL-13) drive the late phase: eosinophils, IgE and mucus.",
+      "src": "p. 364",
+      "tb": true
+     }
+    ],
+    "clinical": [
+     {
+      "text": "Both diseases share one foundation: inhaler technique, adherence, tobacco cessation, vaccination reinforcement, and an exacerbation action plan.",
+      "src": "S7"
+     },
+     {
+      "text": "**Asthma treatment targets airway inflammation, so it centers on therapy containing an inhaled corticosteroid.**",
+      "src": "S69"
+     },
+     {
+      "text": "**In chronic obstructive pulmonary disease (COPD), maintenance centers on a long-acting bronchodilator.**",
+      "src": "S69"
+     },
+     {
+      "text": "Step up when rescue is needed more than twice a week, night symptoms occur more than twice a month, or FEV1 is below 80% of predicted.",
+      "src": "p. 376",
+      "tb": true
+     },
+     {
+      "text": "**Management of acute asthma:** oxygen, frequent or continuous aerosolized albuterol, and a systemic steroid. Adding ipratropium to the nebulizer is recommended.",
+      "src": "p. 378; p. 383",
+      "tb": true
+     },
+     {
+      "text": "**COPD exacerbations** are treated much like asthma, plus routine antibiotics because bacterial infection is frequent.",
+      "src": "p. 379",
+      "tb": true
+     }
+    ],
+    "examples": [],
+    "traps": [
+     {
+      "text": "In asthma, a long-acting beta-2 agonist is never used alone. In COPD, a long-acting bronchodilator is where maintenance starts.",
+      "src": "S7; S11"
+     },
+     {
+      "text": "Quick relief is not control: symptom relief stays part of an ICS-containing plan.",
+      "src": "S7"
+     },
+     {
+      "text": "COPD is usually neutrophilic and answers poorly even to high-dose ICS. A high blood eosinophil count points to patients more likely to benefit.",
+      "src": "p. 378",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L01_ladders.png",
+     "title": "Asthma and COPD climb different ladders",
+     "src": "S7; S29",
+     "caption": "Schematic (illustrative): asthma maintenance starts with an inhaled corticosteroid; COPD maintenance starts with a long-acting bronchodilator. Each later step is added for selected patients.",
+     "viz": {
+      "type": "pathway",
+      "chart": true,
+      "title": "asthma and COPD treatment ladders",
+      "h": 330,
+      "point": "Same drugs, opposite order: asthma starts with the steroid, COPD starts with the bronchodilator.",
+      "nodes": [
+       {
+        "id": "a1",
+        "label": "Asthma: ICS\nmaintenance",
+        "x": 10,
+        "y": 30,
+        "w": 140,
+        "col": "coral"
+       },
+       {
+        "id": "a2",
+        "label": "Rapid relief\nin the plan",
+        "x": 172,
+        "y": 30,
+        "w": 140,
+        "col": "teal"
+       },
+       {
+        "id": "a3",
+        "label": "Add LABA\n(never alone)",
+        "x": 334,
+        "y": 30,
+        "w": 140,
+        "col": "blue"
+       },
+       {
+        "id": "a4",
+        "label": "Biologic by\nphenotype",
+        "x": 496,
+        "y": 30,
+        "w": 134,
+        "col": "sage"
+       },
+       {
+        "id": "c1",
+        "label": "COPD: LAMA\nor LABA",
+        "x": 10,
+        "y": 210,
+        "w": 140,
+        "col": "blue"
+       },
+       {
+        "id": "c2",
+        "label": "LAMA + LABA",
+        "x": 172,
+        "y": 210,
+        "w": 140,
+        "col": "blue"
+       },
+       {
+        "id": "c3",
+        "label": "Add ICS if\nexacerbations",
+        "x": 334,
+        "y": 210,
+        "w": 140,
+        "col": "coral"
+       },
+       {
+        "id": "c4",
+        "label": "PDE-4 inhibitor,\nchronic bronchitis",
+        "x": 496,
+        "y": 210,
+        "w": 134,
+        "col": "amber"
+       }
+      ],
+      "edges": [
+       [
+        "a1",
+        "a2"
+       ],
+       [
+        "a2",
+        "a3"
+       ],
+       [
+        "a3",
+        "a4"
+       ],
+       [
+        "c1",
+        "c2"
+       ],
+       [
+        "c2",
+        "c3"
+       ],
+       [
+        "c3",
+        "c4"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Budesonide (ICS)",
+        "at": "a1",
+        "on": [
+         "a1"
+        ],
+        "note": "The base of every asthma plan. In COPD it is a later add-on for exacerbation-prone patients. (S7; S12)"
+       },
+       {
+        "label": "Formoterol (LABA)",
+        "at": "a3",
+        "on": [
+         "a3"
+        ],
+        "note": "In asthma, only with an ICS: LABA monotherapy increases asthma-related death risk. (S7; S11)"
+       },
+       {
+        "label": "Tiotropium (LAMA)",
+        "at": "c1",
+        "on": [
+         "c1"
+        ],
+        "note": "Maintenance bronchodilation in COPD, and an add-on in selected asthma. (S18)"
+       },
+       {
+        "label": "Roflumilast",
+        "at": "c4",
+        "on": [
+         "c4"
+        ],
+        "note": "Reduces exacerbations in selected severe COPD with chronic bronchitis. (S7; S24)"
+       }
+      ],
+      "read": "Pick a drug to see which rung it belongs on."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Asthma vs. COPD",
+     "columns": [
+      "",
+      "Asthma",
+      "COPD"
+     ],
+     "rows": [
+      [
+       "Obstruction",
+       "Variable, hyperresponsive airway",
+       "Persistent airflow limitation"
+      ],
+      [
+       "What is central",
+       "Inflammation",
+       "Long-acting bronchodilation"
+      ],
+      [
+       "Maintenance starts with",
+       "ICS-containing therapy",
+       "LAMA or LABA"
+      ],
+      [
+       "Next step",
+       "Add LABA, or a biologic by phenotype",
+       "Add the second bronchodilator class"
+      ],
+      [
+       "Where ICS fits",
+       "Foundation",
+       "Selected exacerbation-prone patients"
+      ]
+     ],
+     "src": "S6; S7; S29"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does asthma start with a steroid and COPD with a bronchodilator? Each ladder starts with what is central to the disease: inflammation in asthma, fixed airflow limitation in COPD.",
+     "src": "S6; S7"
+    },
+    {
+     "kind": "mnemonic",
+     "text": "Five goals in order: **O**pen, **C**alm, **C**lear, **E**radicate, **P**revent.",
+     "src": "S3"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Asthma = inflammation first: ICS-containing therapy. COPD = bronchodilation first: LAMA, LABA, or both.",
+     "src": "S7; S69"
+    },
+    {
+     "text": "Name the goal (open, calm, clear, eradicate, prevent) before you name the drug.",
+     "src": "S3"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A 24-year-old with daily wheeze and nighttime cough has variable obstruction on spirometry. Which maintenance plan matches what is central to the disease?",
+     "correct": "An inhaled corticosteroid-containing regimen",
+     "why_correct": "Inflammation is central in asthma, so maintenance is ICS-containing (S6; S7).",
+     "distractors": [
+      {
+       "text": "A long-acting muscarinic antagonist by itself",
+       "why": "That is a COPD starting point (S7)."
+      },
+      {
+       "text": "A long-acting beta-2 agonist by itself",
+       "why": "LABA monotherapy raises asthma-related death risk (S11)."
+      },
+      {
+       "text": "An oral phosphodiesterase-4 inhibitor daily",
+       "why": "Roflumilast is for selected severe COPD (S24)."
+      },
+      {
+       "text": "Extended-release theophylline every night",
+       "why": "Theophylline is limited to adjunctive use (S26)."
+      }
+     ],
+     "src": "S6; S7"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 67-year-old with COPD still has exertional dyspnea on daily tiotropium but has had no exacerbations. What is the logical next step?",
+     "correct": "Add a long-acting beta-2 agonist",
+     "why_correct": "For persistent symptoms, add a second bronchodilator from a complementary class (S7; S29).",
+     "distractors": [
+      {
+       "text": "Add an inhaled corticosteroid only",
+       "why": "ICS is added for exacerbation-prone patients (S7)."
+      },
+      {
+       "text": "Replace tiotropium with ipratropium",
+       "why": "That trades a long-acting drug for a short-acting one of the same class (S16; S18)."
+      },
+      {
+       "text": "Add a second muscarinic antagonist",
+       "why": "Same class adds toxicity, not a new mechanism (S19)."
+      },
+      {
+       "text": "Begin a biologic aimed at IgE",
+       "why": "Omalizumab is for selected allergic asthma (S33)."
+      }
+     ],
+     "src": "S7; S29"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which pairing of treatment goal and approach is correct?",
+     "correct": "CLEAR: manage mucus and airway hydration",
+     "why_correct": "CLEAR means mucus and airway hydration (S3).",
+     "distractors": [
+      {
+       "text": "OPEN: suppress inflammatory gene output",
+       "why": "That is CALM; OPEN is bronchodilation (S3)."
+      },
+      {
+       "text": "CALM: relax the airway smooth muscle",
+       "why": "That is OPEN (S3)."
+      },
+      {
+       "text": "PREVENT: treat an established infection",
+       "why": "That is ERADICATE (S3)."
+      },
+      {
+       "text": "ERADICATE: support tobacco cessation",
+       "why": "Cessation is PREVENT (S3)."
+      }
+     ],
+     "src": "S3"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which item belongs to the shared foundation of both asthma and COPD care?",
+     "correct": "Inhaler technique and tobacco cessation",
+     "why_correct": "Technique, adherence, cessation, vaccination and an action plan are shared (S7).",
+     "distractors": [
+      {
+       "text": "Omalizumab matched to the IgE level",
+       "why": "Biologics are for selected severe asthma (S7)."
+      },
+      {
+       "text": "Roflumilast for frequent exacerbations",
+       "why": "Only selected COPD with chronic bronchitis (S24)."
+      },
+      {
+       "text": "Inhaled corticosteroid from day one",
+       "why": "In COPD, ICS is for selected patients (S7)."
+      },
+      {
+       "text": "Dual bronchodilator therapy at the start",
+       "why": "That is a COPD step-up, not a shared base (S7)."
+      }
+     ],
+     "src": "S7"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with severe acute asthma is hypoxemic and working hard to breathe. Which set of treatments fits the reading?",
+     "correct": "Oxygen, frequent albuterol, systemic steroid",
+     "why_correct": "Severe attacks require oxygen, frequent or continuous albuterol and systemic steroid (p. 378).",
+     "distractors": [
+      {
+       "text": "Oxygen, inhaled salmeterol, oral montelukast",
+       "why": "Neither drug is a rescue treatment (S10; S20)."
+      },
+      {
+       "text": "Omalizumab, oral theophylline, daily tiotropium",
+       "why": "None is acute rescue (S19; S33)."
+      },
+      {
+       "text": "Epinephrine inhaler, then observe at home",
+       "why": "Severe attacks need hospital care (p. 378)."
+      },
+      {
+       "text": "Inhaled budesonide alone, repeated hourly",
+       "why": "ICS do not relax the muscle (S13)."
+      }
+     ],
+     "src": "p. 378",
+     "tb": true
+    }
+   ],
+   "flows": [
+    {
+     "title": "From goal to prescription",
+     "steps": [
+      "Name the goal: open, calm, clear, eradicate, prevent",
+      "Choose the class",
+      "Choose the route and device",
+      "Plan the monitoring"
+     ],
+     "src": "S3"
+    }
+   ],
+   "conflicts": [
+    {
+     "topic": "Is albuterol alone ever enough in asthma?",
+     "slides": {
+      "text": "Symptom relief stays part of an ICS-containing plan.",
+      "src": "S7"
+     },
+     "textbook": {
+      "text": "Many patients with only occasional symptoms need no more than an as-needed bronchodilator; GINA recommends ICS at least as needed, and guidelines diverge.",
+      "src": "p. 376"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bronchodilators: Beta-2 Agonists & Muscarinic Antagonists",
+   "template": "drug_class",
+   "objectives": [
+    "P1.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Two inhaled classes open the airway: beta-2 agonists push relaxation, muscarinic antagonists remove vagal constriction. Each has a short-acting (relief) and a long-acting (maintenance) version.",
+      "src": "S5; S8; S16; S18"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Albuterol** is the short-acting beta-2 adrenergic receptor agonist (SABA) to know; levalbuterol is the other. Inhalation, with oral for selected products.",
+      "src": "S8"
+     },
+     {
+      "text": "Long-acting beta-2 agonists (LABA): salmeterol, formoterol, arformoterol, olodaterol, vilanterol. Inhalation only.",
+      "src": "S10"
+     },
+     {
+      "text": "Short-acting muscarinic receptor antagonist (SAMA): **ipratropium**, by inhalation.",
+      "src": "S16"
+     },
+     {
+      "text": "Long-acting muscarinic receptor antagonists (LAMA): **tiotropium**, umeclidinium, aclidinium, glycopyrrolate, by inhalation.",
+      "src": "S18"
+     }
+    ],
+    "moa": [
+     {
+      "text": "SABA: activate beta-2 receptors, increase cyclic adenosine monophosphate (cAMP), and relax airway smooth muscle.",
+      "src": "S8"
+     },
+     {
+      "text": "LABA: provide prolonged beta-2 receptor-mediated bronchodilation.",
+      "src": "S10"
+     },
+     {
+      "text": "SAMA: blocks airway muscarinic receptors and reduces vagal bronchoconstriction.",
+      "src": "S16"
+     },
+     {
+      "text": "LAMA: provide prolonged blockade of airway muscarinic receptors.",
+      "src": "S18"
+     }
+    ],
+    "indications": [
+     {
+      "text": "SABA: rapid relief of acute bronchoconstriction.",
+      "src": "S8"
+     },
+     {
+      "text": "LABA: maintenance bronchodilation in asthma or chronic obstructive pulmonary disease.",
+      "src": "S10"
+     },
+     {
+      "text": "Ipratropium: COPD (chronic obstructive pulmonary disease) symptom relief; add-on in acute severe asthma.",
+      "src": "S16"
+     },
+     {
+      "text": "LAMA: maintenance bronchodilation in chronic obstructive pulmonary disease; tiotropium add-on in selected asthma.",
+      "src": "S18"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Beta-2 agonists: tremor, tachycardia, palpitations, and hypokalemia at high exposure.",
+      "src": "S9; S11"
+     },
+     {
+      "text": "Ipratropium: dry mouth, urinary retention, and blurred vision if sprayed into the eyes.",
+      "src": "S17"
+     },
+     {
+      "text": "LAMA: dry mouth, constipation, urinary retention, and glaucoma symptoms if eye exposure occurs.",
+      "src": "S19"
+     },
+     {
+      "text": "Beta-2 agonists push potassium into cells and commonly raise lactic acid, which can add to dyspnea.",
+      "src": "p. 368",
+      "tb": true
+     }
+    ],
+    "contra": [
+     {
+      "text": "LABA **monotherapy increases asthma-related death risk**: in asthma, always pair it with an inhaled corticosteroid.",
+      "src": "S11; S7"
+     },
+     {
+      "text": "Ipratropium is not a substitute for inhaled corticosteroid treatment in asthma.",
+      "src": "S17"
+     },
+     {
+      "text": "Do not combine a short-acting with a long-acting inhaled antimuscarinic: side effects add up.",
+      "src": "p. 372",
+      "tb": true
+     },
+     {
+      "text": "Nirmatrelvir/ritonavir may raise salmeterol levels: do not use them together.",
+      "src": "p. 368",
+      "tb": true
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Nonselective beta receptor antagonists oppose the effect of beta-2 agonists; other sympathomimetics add toxicity.",
+      "src": "S9; S11"
+     },
+     {
+      "text": "Other antimuscarinic medications add to dry mouth, constipation, and urinary retention.",
+      "src": "S17; S19"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Formoterol has a rapid onset. That is why ICS-formoterol can be both maintenance and relief.",
+      "src": "S11; S29"
+     },
+     {
+      "text": "Inhaled albuterol peaks within 15 minutes and lasts 3–4 hours. A nebulizer needs a much higher dose and works no better than a metered-dose inhaler.",
+      "src": "p. 368",
+      "tb": true
+     },
+     {
+      "text": "Salmeterol and formoterol last 12 hours. Indacaterol, olodaterol and vilanterol are once daily.",
+      "src": "p. 368",
+      "tb": true
+     },
+     {
+      "text": "Tiotropium and umeclidinium last 24 hours; aclidinium lasts 12 hours and is taken twice daily.",
+      "src": "p. 371",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Frequent need for a SABA signals poor control: step up the controller, do not just refill the inhaler.",
+      "src": "S9"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Levalbuterol is not generally superior to racemic albuterol.",
+      "src": "S9"
+     },
+     {
+      "text": "LAMA maintenance therapy can reduce future exacerbations; it is not treatment of an active exacerbation.",
+      "src": "S19"
+     },
+     {
+      "text": "Home action plan for a severe attack: up to four puffs of albuterol every 20 minutes over 1 hour, and head for emergency care if the first four do not help.",
+      "src": "p. 376",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L01_airway.png",
+     "title": "What tightens and what opens the airway",
+     "src": "S5; S8; S16; S18; S20",
+     "caption": "Schematic (illustrative): vagal acetylcholine and leukotrienes tighten airway smooth muscle; beta-2 receptors raise cAMP and relax it. Each class works on one of these inputs.",
+     "viz": {
+      "type": "pathway",
+      "title": "airway smooth muscle control",
+      "h": 330,
+      "point": "Several signals squeeze the same muscle. Blocking one still leaves the others, which is why classes are combined.",
+      "nodes": [
+       {
+        "id": "ach",
+        "label": "Vagus releases\nacetylcholine",
+        "glyph": "signal",
+        "x": 10,
+        "y": 30,
+        "w": 160,
+        "col": "amber"
+       },
+       {
+        "id": "m3",
+        "label": "Muscarinic\nreceptor",
+        "glyph": "membrane",
+        "x": 220,
+        "y": 30,
+        "w": 150,
+        "col": "amber"
+       },
+       {
+        "id": "lt",
+        "label": "Leukotrienes",
+        "glyph": "signal",
+        "x": 10,
+        "y": 135,
+        "w": 160,
+        "col": "coral"
+       },
+       {
+        "id": "clt",
+        "label": "CysLT\nreceptor",
+        "glyph": "membrane",
+        "x": 220,
+        "y": 135,
+        "w": 150,
+        "col": "coral"
+       },
+       {
+        "id": "b2",
+        "label": "Beta-2\nreceptor",
+        "glyph": "membrane",
+        "x": 10,
+        "y": 240,
+        "w": 160,
+        "col": "teal"
+       },
+       {
+        "id": "camp",
+        "label": "cAMP relaxes\nthe muscle",
+        "glyph": "molecule",
+        "x": 220,
+        "y": 240,
+        "w": 150,
+        "col": "teal"
+       },
+       {
+        "id": "con",
+        "label": "Airway muscle\ntone",
+        "glyph": "effect",
+        "x": 450,
+        "y": 135,
+        "w": 170,
+        "col": "deep"
+       }
+      ],
+      "edges": [
+       [
+        "ach",
+        "m3"
+       ],
+       [
+        "lt",
+        "clt"
+       ],
+       [
+        "b2",
+        "camp"
+       ],
+       [
+        "m3",
+        "con"
+       ],
+       [
+        "clt",
+        "con"
+       ],
+       [
+        "camp",
+        "con"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Albuterol (SABA)",
+        "at": "b2",
+        "more": [
+         "camp"
+        ],
+        "less": [
+         "con"
+        ],
+        "note": "Turns on beta-2 receptors, raises cAMP and relaxes the muscle: rapid relief. (S8)"
+       },
+       {
+        "label": "Tiotropium (LAMA)",
+        "at": "ach>m3",
+        "off": [
+         "m3"
+        ],
+        "less": [
+         "con"
+        ],
+        "note": "Prolonged block of airway muscarinic receptors, so vagal constriction falls. Maintenance, not rescue. (S18; S19)"
+       },
+       {
+        "label": "Ipratropium (SAMA)",
+        "at": "ach>m3",
+        "off": [
+         "m3"
+        ],
+        "less": [
+         "con"
+        ],
+        "note": "Same receptor, short acting: COPD symptom relief and an add-on in acute severe asthma. (S16)"
+       },
+       {
+        "label": "Montelukast",
+        "at": "lt>clt",
+        "off": [
+         "clt"
+        ],
+        "less": [
+         "con"
+        ],
+        "note": "Blocks the cysteinyl leukotriene receptor: less bronchoconstriction, edema and mucus signaling. (S20)"
+       }
+      ],
+      "read": "Pick a drug to see which signal it changes."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Which bronchodilator is which?",
+     "columns": [
+      "Class",
+      "Drugs",
+      "Job",
+      "Remember"
+     ],
+     "rows": [
+      [
+       "SABA",
+       "Albuterol, levalbuterol",
+       "Rescue",
+       "Frequent use = poor control"
+      ],
+      [
+       "LABA",
+       "Salmeterol, formoterol, arformoterol, olodaterol, vilanterol",
+       "Maintenance",
+       "Never alone in asthma"
+      ],
+      [
+       "SAMA",
+       "Ipratropium",
+       "COPD relief; add-on in acute severe asthma",
+       "Not a substitute for ICS"
+      ],
+      [
+       "LAMA",
+       "Tiotropium, umeclidinium, aclidinium, glycopyrrolate",
+       "COPD maintenance",
+       "Prevents, does not treat, an exacerbation"
+      ]
+     ],
+     "src": "S8; S9; S10; S11; S16; S17; S18; S19"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why do beta-2 agonists cause tremor and a fast pulse? The same sympathetic drive that relaxes the airway also reaches skeletal muscle and heart, and the effects grow with exposure.",
+     "src": "S9; p. 366"
+    },
+    {
+     "kind": "mnemonic",
+     "text": "**-terol** opens by beta-2; **-tropium / -clidinium** opens by blocking acetylcholine.",
+     "src": "S8; S10; S16; S18"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "SABA for rescue; frequent need means poor control.",
+     "src": "S8; S9"
+    },
+    {
+     "text": "LABA alone in asthma raises asthma-related death risk.",
+     "src": "S11"
+    },
+    {
+     "text": "LAMA prevents COPD exacerbations; it does not treat one in progress.",
+     "src": "S19"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A 19-year-old with asthma refills albuterol monthly and uses it most days. What does this pattern tell you?",
+     "correct": "Control is poor and the controller needs review",
+     "why_correct": "Frequent SABA need signals poor control (S9).",
+     "distractors": [
+      {
+       "text": "The dose is too low and should be doubled daily",
+       "why": "More SABA does not treat inflammation (S9)."
+      },
+      {
+       "text": "Levalbuterol should replace it for better effect",
+       "why": "It is not generally superior (S9)."
+      },
+      {
+       "text": "Receptor block is present from an inhaled steroid",
+       "why": "Steroids do not block beta-2 receptors (S12)."
+      },
+      {
+       "text": "Ipratropium can now replace the inhaled steroid",
+       "why": "It is not a substitute for ICS (S17)."
+      }
+     ],
+     "src": "S9"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with asthma stops the ICS-LABA inhaler and fills salmeterol alone because it is cheaper. What is the main concern?",
+     "correct": "Higher risk of asthma-related death",
+     "why_correct": "LABA monotherapy increases asthma-related death risk (S11).",
+     "distractors": [
+      {
+       "text": "Loss of effect from tobacco exposure",
+       "why": "That is a theophylline clearance issue (S27)."
+      },
+      {
+       "text": "Rebound eosinophilia within hours",
+       "why": "Not taught for LABAs; eosinophilia is a dupilumab effect (S38)."
+      },
+      {
+       "text": "Oral candidiasis from the bronchodilator",
+       "why": "Candidiasis comes from the ICS (S13)."
+      },
+      {
+       "text": "Liver injury needing monthly enzymes",
+       "why": "That is zileuton (S23)."
+      }
+     ],
+     "src": "S11"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How do beta-2 agonists relax airway smooth muscle?",
+     "correct": "They raise cyclic AMP through beta-2 receptors",
+     "why_correct": "Beta-2 activation increases cAMP and relaxes smooth muscle (S8).",
+     "distractors": [
+      {
+       "text": "They block muscarinic receptors on the muscle",
+       "why": "That is ipratropium and tiotropium (S16; S18)."
+      },
+      {
+       "text": "They stop leukotriene synthesis by 5-lipoxygenase",
+       "why": "That is zileuton (S22)."
+      },
+      {
+       "text": "They switch off inflammatory gene transcription",
+       "why": "That is corticosteroids (S12)."
+      },
+      {
+       "text": "They anesthetize the airway stretch receptors",
+       "why": "That is benzonatate (S65)."
+      }
+     ],
+     "src": "S8"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with COPD in an acute flare takes extra puffs of tiotropium and gets no relief. What should you explain?",
+     "correct": "It prevents exacerbations but does not treat one",
+     "why_correct": "LAMA maintenance can reduce future exacerbations; it is not treatment of an active one (S19).",
+     "distractors": [
+      {
+       "text": "It works only after an inhaled steroid is added",
+       "why": "Not required for its effect (S18)."
+      },
+      {
+       "text": "It is a rescue drug but the device was not primed",
+       "why": "It is maintenance therapy (S18; S19)."
+      },
+      {
+       "text": "It needs a beta blocker on board to be effective",
+       "why": "Beta blockers oppose beta-2 agonists (S9)."
+      },
+      {
+       "text": "It should be swallowed for a faster onset of relief",
+       "why": "LAMAs are inhaled (S18)."
+      }
+     ],
+     "src": "S19"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man with COPD and an enlarged prostate starts umeclidinium. Which new symptom most likely comes from the drug?",
+     "correct": "Difficulty passing urine",
+     "why_correct": "LAMAs can cause urinary retention, dry mouth and constipation (S19).",
+     "distractors": [
+      {
+       "text": "Tremor with a fast pulse",
+       "why": "Beta-2 agonist effects (S9)."
+      },
+      {
+       "text": "Vivid, abnormal dreams",
+       "why": "Varenicline (S60)."
+      },
+      {
+       "text": "Hoarseness and oral thrush",
+       "why": "Inhaled corticosteroid effects (S13)."
+      },
+      {
+       "text": "Orange-colored urine",
+       "why": "Rifamycins (S47)."
+      }
+     ],
+     "src": "S19"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why does propranolol worsen the response to albuterol?",
+     "correct": "It blocks the receptor albuterol activates",
+     "why_correct": "Nonselective beta receptor antagonists oppose the effect (S9).",
+     "distractors": [
+      {
+       "text": "It speeds the hepatic clearance of albuterol",
+       "why": "Not the taught interaction (S9)."
+      },
+      {
+       "text": "It raises acetylcholine release in the airway",
+       "why": "Not taught; muscarinic drugs act there (S16)."
+      },
+      {
+       "text": "It drives potassium out of the smooth muscle",
+       "why": "Hypokalemia is an albuterol effect (S9)."
+      },
+      {
+       "text": "It increases leukotriene synthesis in mast cells",
+       "why": "Not taught; that step is 5-lipoxygenase (S22)."
+      }
+     ],
+     "src": "S9"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Beta-2 agonist",
+     "steps": [
+      "Beta-2 receptor activated",
+      "Cyclic AMP rises",
+      "Airway smooth muscle relaxes",
+      "Airway opens"
+     ],
+     "src": "S8"
+    },
+    {
+     "title": "Muscarinic antagonist",
+     "steps": [
+      "Vagus releases acetylcholine",
+      "Muscarinic receptor blocked",
+      "Less vagal bronchoconstriction"
+     ],
+     "src": "S16; S18"
+    }
+   ],
+   "deeper": {
+    "chapter": 20,
+    "first": 366,
+    "last": 372,
+    "why": "Beta agonists, methylxanthines and antimuscarinics in depth"
+   }
+  },
+  {
+   "name": "Corticosteroids: Inhaled & Systemic",
+   "template": "drug_class",
+   "objectives": [
+    "P1.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Corticosteroids calm the airway. Inhaled drugs are for daily control; systemic drugs are for exacerbations and selected severe disease.",
+      "src": "S12; S14"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Budesonide**, fluticasone, beclomethasone, and mometasone are inhaled corticosteroids (ICS).",
+      "src": "S12"
+     },
+     {
+      "text": "**Prednisone**, prednisolone, and methylprednisolone are systemic glucocorticoids, oral or intravenous.",
+      "src": "S14"
+     }
+    ],
+    "moa": [
+     {
+      "text": "ICS alter inflammatory gene transcription and reduce airway inflammation and hyperresponsiveness.",
+      "src": "S12"
+     },
+     {
+      "text": "Systemic glucocorticoids broadly suppress inflammatory and immune gene expression.",
+      "src": "S14"
+     },
+     {
+      "text": "These medications do not directly relax airway smooth muscle: they will not rescue an attack in minutes.",
+      "src": "S13"
+     }
+    ],
+    "indications": [
+     {
+      "text": "ICS: maintenance anti-inflammatory treatment in asthma, and selected chronic obstructive pulmonary disease patients.",
+      "src": "S12"
+     },
+     {
+      "text": "Systemic: moderate or severe asthma or chronic obstructive pulmonary disease exacerbations; selected severe disease.",
+      "src": "S14"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "ICS, local: oropharyngeal candidiasis and dysphonia.",
+      "src": "S13"
+     },
+     {
+      "text": "ICS: systemic effects rise with dose; pneumonia risk in COPD.",
+      "src": "S13"
+     },
+     {
+      "text": "Systemic: hyperglycemia, mood and sleep effects, infection, hypertension, and bone loss with repeated exposure.",
+      "src": "S15"
+     },
+     {
+      "text": "Long-term ICS may add osteoporosis and cataract risk; children grow about 1 cm less in the first year, with little effect on adult height.",
+      "src": "p. 372",
+      "tb": true
+     }
+    ],
+    "contra": [],
+    "interactions": [
+     {
+      "text": "Strong metabolism inhibitors may increase systemic exposure to an inhaled steroid.",
+      "src": "S13"
+     },
+     {
+      "text": "Systemic steroids: caution with other immunosuppressants, nonsteroidal anti-inflammatory drugs, and live vaccines.",
+      "src": "S15"
+     }
+    ],
+    "pk": [],
+    "monitoring": [
+     {
+      "text": "Use the shortest effective exposure for exacerbations.",
+      "src": "S15"
+     },
+     {
+      "text": "Repeated courses signal the need to reassess maintenance therapy.",
+      "src": "S15"
+     },
+     {
+      "text": "For a severe exacerbation: prednisone 30–60 mg a day by mouth; most patients can stop in 5–10 days.",
+      "src": "p. 372",
+      "tb": true
+     },
+     {
+      "text": "Moving from chronic oral to inhaled steroid: taper the oral drug slowly to avoid adrenal insufficiency.",
+      "src": "p. 372",
+      "tb": true
+     }
+    ],
+    "pearls": [
+     {
+      "text": "After every ICS dose: rinse, gargle, and spit; use a spacer when appropriate.",
+      "src": "S13"
+     },
+     {
+      "text": "ICS control asthma but do not cure it: symptoms usually return within weeks of stopping.",
+      "src": "p. 372",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L01_steroid.png",
+     "title": "How a steroid calms the airway",
+     "src": "S5; S12; S13; S14",
+     "caption": "Schematic (illustrative): corticosteroids change inflammatory gene transcription inside airway cells, so inflammation and hyperresponsiveness fall over time. They do not relax smooth muscle directly.",
+     "viz": {
+      "type": "pathway",
+      "title": "corticosteroid action",
+      "h": 250,
+      "point": "A steroid works in the nucleus, not on the muscle. That is why it controls asthma but cannot rescue an attack.",
+      "nodes": [
+       {
+        "id": "trig",
+        "label": "Trigger:\nallergen, virus",
+        "glyph": "signal",
+        "x": 10,
+        "y": 90,
+        "w": 140,
+        "col": "amber"
+       },
+       {
+        "id": "gene",
+        "label": "Inflammatory\ngene transcription",
+        "glyph": "cell",
+        "x": 180,
+        "y": 90,
+        "w": 160,
+        "col": "deep"
+       },
+       {
+        "id": "inf",
+        "label": "Airway\ninflammation",
+        "glyph": "cell",
+        "x": 370,
+        "y": 20,
+        "w": 140,
+        "col": "coral"
+       },
+       {
+        "id": "hyp",
+        "label": "Hyper-\nresponsiveness",
+        "glyph": "effect",
+        "x": 370,
+        "y": 160,
+        "w": 140,
+        "col": "coral"
+       },
+       {
+        "id": "sx",
+        "label": "Attacks",
+        "glyph": "effect",
+        "x": 540,
+        "y": 90,
+        "w": 92,
+        "col": "coral"
+       }
+      ],
+      "edges": [
+       [
+        "trig",
+        "gene"
+       ],
+       [
+        "gene",
+        "inf"
+       ],
+       [
+        "gene",
+        "hyp"
+       ],
+       [
+        "inf",
+        "sx"
+       ],
+       [
+        "hyp",
+        "sx"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Budesonide (ICS)",
+        "at": "gene",
+        "less": [
+         "inf",
+         "hyp",
+         "sx"
+        ],
+        "note": "Alters inflammatory gene transcription in the airway. Rinse, gargle and spit to prevent thrush. (S12; S13)"
+       },
+       {
+        "label": "Prednisone (systemic)",
+        "at": "gene",
+        "less": [
+         "inf",
+         "hyp",
+         "sx"
+        ],
+        "note": "Broad suppression through the whole body, for exacerbations: shortest effective course. Watch glucose, mood, sleep, infection and blood pressure. (S14; S15)"
+       }
+      ],
+      "read": "Pick a steroid to see what falls, and what it costs."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Inhaled vs. systemic steroid",
+     "columns": [
+      "",
+      "Inhaled (ICS)",
+      "Systemic"
+     ],
+     "rows": [
+      [
+       "Job",
+       "Daily maintenance",
+       "Exacerbations; selected severe disease"
+      ],
+      [
+       "Examples",
+       "Budesonide, fluticasone, beclomethasone, mometasone",
+       "Prednisone, prednisolone, methylprednisolone"
+      ],
+      [
+       "Harms",
+       "Thrush, hoarseness; pneumonia in COPD",
+       "Glucose, mood, sleep, infection, blood pressure, bone"
+      ],
+      [
+       "Counsel",
+       "Rinse, gargle, spit; spacer",
+       "Shortest effective course; no live vaccines"
+      ]
+     ],
+     "src": "S12; S13; S14; S15"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why rinse after an ICS? Drug left in the mouth and throat causes candidiasis and hoarseness; rinsing and spitting takes it away.",
+     "src": "S13; p. 372"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "ICS are controllers: they do not directly relax smooth muscle.",
+     "src": "S12; S13"
+    },
+    {
+     "text": "Rinse, gargle, and spit after every ICS dose.",
+     "src": "S13"
+    },
+    {
+     "text": "Repeated steroid bursts mean the maintenance plan is failing.",
+     "src": "S15"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A patient on fluticasone has white oral plaques and a hoarse voice. What should you counsel?",
+     "correct": "Rinse, gargle and spit after each dose",
+     "why_correct": "Candidiasis and dysphonia are local ICS effects (S13).",
+     "distractors": [
+      {
+       "text": "Stop the inhaler and use albuterol only",
+       "why": "That removes the controller (S12)."
+      },
+      {
+       "text": "Swallow the rinse to treat the esophagus",
+       "why": "Rinse, gargle and spit (S13)."
+      },
+      {
+       "text": "Change to prednisone tablets every day",
+       "why": "Systemic exposure adds harm (S15)."
+      },
+      {
+       "text": "Take the inhaler only when symptomatic",
+       "why": "Technique is the fix taught here (S13)."
+      }
+     ],
+     "src": "S13"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient has needed three prednisone bursts this year for asthma. What does this mean for the plan?",
+     "correct": "Maintenance therapy needs to be reassessed",
+     "why_correct": "Repeated courses signal need to reassess maintenance therapy (S15).",
+     "distractors": [
+      {
+       "text": "Prednisone should become the daily controller",
+       "why": "Repeated exposure causes bone loss and more (S15)."
+      },
+      {
+       "text": "The inhaled steroid is no longer required now",
+       "why": "ICS is the foundation (S12)."
+      },
+      {
+       "text": "Live vaccines should be given between bursts",
+       "why": "Live vaccines are an interaction concern (S15)."
+      },
+      {
+       "text": "Bursts can continue since they are each short",
+       "why": "They signal poor control (S15)."
+      }
+     ],
+     "src": "S15"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why does an inhaled corticosteroid fail to relieve an acute attack within minutes?",
+     "correct": "It changes gene transcription, not muscle tone",
+     "why_correct": "ICS alter inflammatory gene transcription and do not directly relax smooth muscle (S12; S13).",
+     "distractors": [
+      {
+       "text": "It must be activated by smoke-induced enzymes",
+       "why": "Not taught; smoke speeds theophylline clearance (S27)."
+      },
+      {
+       "text": "It blocks the beta-2 receptors albuterol needs",
+       "why": "Steroids do not block them (S12)."
+      },
+      {
+       "text": "It is absorbed only through the gastric lining",
+       "why": "ICS are inhaled (S12)."
+      },
+      {
+       "text": "It binds free IgE, which takes weeks to clear",
+       "why": "That is omalizumab (S33)."
+      }
+     ],
+     "src": "S12; S13"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 72-year-old with COPD and frequent exacerbations starts an ICS on top of two bronchodilators. Which added risk should you discuss?",
+     "correct": "Pneumonia",
+     "why_correct": "ICS carry a pneumonia risk in COPD (S13).",
+     "distractors": [
+      {
+       "text": "Optic neuritis",
+       "why": "Ethambutol (S51)."
+      },
+      {
+       "text": "Hyperuricemia",
+       "why": "Pyrazinamide (S49)."
+      },
+      {
+       "text": "Urinary retention",
+       "why": "Muscarinic antagonists (S19)."
+      },
+      {
+       "text": "Weight loss",
+       "why": "Roflumilast (S25)."
+      }
+     ],
+     "src": "S13"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which adverse effect is expected with a systemic glucocorticoid rather than a beta-2 agonist?",
+     "correct": "Hyperglycemia with poor sleep",
+     "why_correct": "Systemic glucocorticoids cause hyperglycemia and mood and sleep effects (S15).",
+     "distractors": [
+      {
+       "text": "Tremor with a rapid pulse",
+       "why": "Beta-2 agonists (S9)."
+      },
+      {
+       "text": "Palpitations soon after dosing",
+       "why": "Beta-2 agonists (S9)."
+      },
+      {
+       "text": "Low potassium at high exposure",
+       "why": "Listed for beta-2 agonists (S9)."
+      },
+      {
+       "text": "Dry mouth with blurred vision",
+       "why": "Ipratropium (S17)."
+      }
+     ],
+     "src": "S15; S9"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Inhaled corticosteroid",
+     "steps": [
+      "Inflammatory gene transcription altered",
+      "Less airway inflammation",
+      "Less hyperresponsiveness",
+      "Fewer attacks over time, not instant relief"
+     ],
+     "src": "S12; S13"
+    }
+   ],
+   "deeper": {
+    "chapter": 20,
+    "first": 372,
+    "last": 377,
+    "why": "Corticosteroid dosing, step-down and adherence"
+   }
+  },
+  {
+   "name": "Leukotriene Drugs, Roflumilast & Theophylline",
+   "template": "drug_class",
+   "objectives": [
+    "P1.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Four oral options sit behind the inhalers: leukotriene receptor antagonists, zileuton, roflumilast, and theophylline. All are alternatives or add-ons.",
+      "src": "S20; S22; S24; S26"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Montelukast** and zafirlukast: cysteinyl leukotriene receptor antagonists. Oral.",
+      "src": "S20"
+     },
+     {
+      "text": "**Zileuton:** 5-lipoxygenase inhibitor. Oral.",
+      "src": "S22"
+     },
+     {
+      "text": "**Roflumilast:** phosphodiesterase-4 inhibitor. Oral.",
+      "src": "S24"
+     },
+     {
+      "text": "**Theophylline:** methylxanthine bronchodilator. Oral, or intravenous as aminophylline.",
+      "src": "S26"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Montelukast, zafirlukast: block cysteinyl leukotriene receptors and reduce bronchoconstriction, edema, and mucus signaling.",
+      "src": "S20"
+     },
+     {
+      "text": "Zileuton: inhibits 5-lipoxygenase and reduces leukotriene synthesis, one step earlier.",
+      "src": "S22"
+     },
+     {
+      "text": "Roflumilast: raises cyclic adenosine monophosphate in inflammatory cells and reduces inflammation. It is not a direct bronchodilator.",
+      "src": "S24; S25"
+     },
+     {
+      "text": "Theophylline: inhibits phosphodiesterases and antagonizes adenosine receptors at therapeutic and toxic concentrations.",
+      "src": "S26"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Montelukast, zafirlukast: alternative or add-on asthma maintenance; exercise- and aspirin-related applications.",
+      "src": "S20"
+     },
+     {
+      "text": "Zileuton: alternative maintenance therapy in asthma.",
+      "src": "S22"
+     },
+     {
+      "text": "Roflumilast: reduce exacerbations in selected severe chronic obstructive pulmonary disease with chronic bronchitis.",
+      "src": "S24"
+     },
+     {
+      "text": "Theophylline: limited adjunctive bronchodilation.",
+      "src": "S26"
+     },
+     {
+      "text": "**Aspirin-exacerbated respiratory disease:** blocking COX-1 shifts arachidonic acid to leukotrienes, so any COX-1 NSAID can trigger it. Leukotriene drugs blunt the reaction.",
+      "src": "p. 373; p. 374",
+      "tb": true
+     },
+     {
+      "text": "Cromolyn and nedocromil prevent mast cell release but never bronchodilate. They are mostly of historic interest in asthma.",
+      "src": "p. 373",
+      "tb": true
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Montelukast carries a **boxed warning** (2020) for serious neuropsychiatric events, including suicidality, nightmares and behavior problems.",
+      "src": "p. 374",
+      "tb": true
+     },
+     {
+      "text": "Montelukast: **serious neuropsychiatric effects**; the class also causes headache, and liver effects vary.",
+      "src": "S21"
+     },
+     {
+      "text": "Zileuton: liver injury, dyspepsia, headache.",
+      "src": "S23"
+     },
+     {
+      "text": "Roflumilast: diarrhea, weight loss, insomnia, and mood or suicidal symptoms.",
+      "src": "S25"
+     },
+     {
+      "text": "Theophylline: nausea, tremor, insomnia, then arrhythmia and seizure.",
+      "src": "S27"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Zileuton: contraindicated in active liver disease or persistent ALT ≥3× normal.",
+      "src": "S23"
+     },
+     {
+      "text": "Roflumilast: contraindicated in moderate or severe hepatic impairment.",
+      "src": "S25"
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Zafirlukast has metabolism interactions; do a warfarin interaction review.",
+      "src": "S21"
+     },
+     {
+      "text": "Zileuton raises theophylline or warfarin exposure through metabolism interactions.",
+      "src": "S23"
+     },
+     {
+      "text": "Roflumilast: strong enzyme inducers reduce exposure; inhibitors increase exposure.",
+      "src": "S25"
+     },
+     {
+      "text": "Theophylline: many enzyme inhibitors or inducers change its level, and tobacco smoke increases clearance.",
+      "src": "S27"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Theophylline has a narrow therapeutic range.",
+      "src": "S27"
+     },
+     {
+      "text": "Montelukast is once daily, needs no liver monitoring, and is approved from 12 months of age.",
+      "src": "p. 373; p. 374",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Montelukast: discontinue for new neuropsychiatric symptoms.",
+      "src": "S21"
+     },
+     {
+      "text": "Zileuton: monitor liver enzymes.",
+      "src": "S23"
+     },
+     {
+      "text": "Roflumilast: monitor weight and neuropsychiatric symptoms.",
+      "src": "S25"
+     },
+     {
+      "text": "Theophylline: concentration monitoring and interaction review are essential.",
+      "src": "S27"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Leukotriene receptor antagonists are less effective than inhaled corticosteroids for most persistent asthma.",
+      "src": "S21"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L01_leuko.png",
+     "title": "Leukotriene pathway: two places to block",
+     "src": "S20; S22",
+     "caption": "Schematic (illustrative): zileuton stops leukotrienes from being made; montelukast and zafirlukast stop them from being heard at the receptor.",
+     "viz": {
+      "type": "pathway",
+      "title": "leukotriene pathway",
+      "h": 230,
+      "point": "Zileuton blocks the maker, montelukast blocks the receiver. Same result at the airway.",
+      "nodes": [
+       {
+        "id": "aa",
+        "label": "Arachidonic\nacid",
+        "glyph": "molecule",
+        "x": 10,
+        "y": 80,
+        "w": 130,
+        "col": "amber"
+       },
+       {
+        "id": "lox",
+        "label": "5-lipoxygenase",
+        "glyph": "enzyme",
+        "x": 170,
+        "y": 80,
+        "w": 150,
+        "col": "deep"
+       },
+       {
+        "id": "lt",
+        "label": "Leukotrienes",
+        "glyph": "signal",
+        "x": 350,
+        "y": 10,
+        "w": 130,
+        "col": "coral"
+       },
+       {
+        "id": "rec",
+        "label": "CysLT\nreceptor",
+        "glyph": "membrane",
+        "x": 350,
+        "y": 150,
+        "w": 130,
+        "col": "blue"
+       },
+       {
+        "id": "out",
+        "label": "Constriction,\nedema, mucus",
+        "glyph": "effect",
+        "x": 505,
+        "y": 80,
+        "w": 128,
+        "col": "coral"
+       }
+      ],
+      "edges": [
+       [
+        "aa",
+        "lox"
+       ],
+       [
+        "lox",
+        "lt"
+       ],
+       [
+        "lt",
+        "rec"
+       ],
+       [
+        "rec",
+        "out"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Zileuton",
+        "at": "lox",
+        "off": [
+         "lt"
+        ],
+        "less": [
+         "rec",
+         "out"
+        ],
+        "note": "Inhibits 5-lipoxygenase, so fewer leukotrienes are made. Monitor liver enzymes. (S22; S23)"
+       },
+       {
+        "label": "Montelukast",
+        "at": "lt>rec",
+        "off": [
+         "rec"
+        ],
+        "less": [
+         "out"
+        ],
+        "note": "Leukotrienes are still made but cannot act on the receptor. Stop it for new neuropsychiatric symptoms. (S20; S21)"
+       }
+      ],
+      "read": "Pick a drug to see which step it blocks."
+     }
+    },
+    {
+     "image": "P2L01_camp.png",
+     "title": "Three drugs, one messenger: cAMP",
+     "src": "S8; S24; S26",
+     "caption": "Schematic (illustrative): beta-2 agonists make more cAMP; theophylline and roflumilast slow its breakdown. Roflumilast acts in inflammatory cells, so it is not a bronchodilator.",
+     "viz": {
+      "type": "pathway",
+      "title": "cAMP and phosphodiesterase",
+      "h": 260,
+      "point": "Raise cAMP by making more of it or by breaking down less of it. Where it rises decides what you get.",
+      "nodes": [
+       {
+        "id": "b2",
+        "label": "Beta-2\nreceptor",
+        "glyph": "membrane",
+        "x": 10,
+        "y": 100,
+        "w": 130,
+        "col": "teal"
+       },
+       {
+        "id": "camp",
+        "label": "cAMP",
+        "glyph": "molecule",
+        "x": 190,
+        "y": 100,
+        "w": 120,
+        "col": "blue"
+       },
+       {
+        "id": "pde",
+        "label": "PDE breaks\ndown cAMP",
+        "glyph": "enzyme",
+        "x": 175,
+        "y": 195,
+        "w": 150,
+        "col": "coral"
+       },
+       {
+        "id": "sm",
+        "label": "Smooth muscle\nrelaxes",
+        "glyph": "effect",
+        "x": 400,
+        "y": 30,
+        "w": 170,
+        "col": "teal"
+       },
+       {
+        "id": "ic",
+        "label": "Inflammatory\ncells quiet",
+        "glyph": "cell",
+        "x": 400,
+        "y": 170,
+        "w": 170,
+        "col": "sage"
+       }
+      ],
+      "edges": [
+       [
+        "b2",
+        "camp"
+       ],
+       [
+        "camp",
+        "pde"
+       ],
+       [
+        "camp",
+        "sm"
+       ],
+       [
+        "camp",
+        "ic"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Albuterol",
+        "at": "b2",
+        "more": [
+         "camp"
+        ],
+        "on": [
+         "sm"
+        ],
+        "note": "Activates beta-2 receptors, increases cAMP and relaxes smooth muscle. (S8)"
+       },
+       {
+        "label": "Theophylline",
+        "at": "pde",
+        "off": [
+         "pde"
+        ],
+        "more": [
+         "camp"
+        ],
+        "on": [
+         "sm"
+        ],
+        "note": "Inhibits phosphodiesterases and blocks adenosine receptors. Narrow therapeutic range: monitor levels. (S26; S27)"
+       },
+       {
+        "label": "Roflumilast",
+        "at": "pde",
+        "off": [
+         "pde"
+        ],
+        "more": [
+         "camp"
+        ],
+        "on": [
+         "ic"
+        ],
+        "note": "Raises cAMP in inflammatory cells. Not a direct bronchodilator. (S24; S25)"
+       }
+      ],
+      "read": "Pick a drug to see how it raises cAMP."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Four oral add-ons, told apart",
+     "columns": [
+      "Drug",
+      "Target",
+      "Use",
+      "What stops you"
+     ],
+     "rows": [
+      [
+       "Montelukast",
+       "Leukotriene receptor",
+       "Asthma, exercise, aspirin-related",
+       "New neuropsychiatric symptoms"
+      ],
+      [
+       "Zileuton",
+       "5-lipoxygenase",
+       "Asthma alternative",
+       "Liver disease, ALT ≥3× normal"
+      ],
+      [
+       "Roflumilast",
+       "PDE-4",
+       "Severe COPD with chronic bronchitis",
+       "Moderate or severe hepatic impairment; weight loss, mood"
+      ],
+      [
+       "Theophylline",
+       "PDEs and adenosine receptors",
+       "Limited add-on bronchodilator",
+       "Narrow range: arrhythmia, seizure"
+      ]
+     ],
+     "src": "S20; S21; S22; S23; S24; S25; S26; S27"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does a smoker who quits become toxic on theophylline? Tobacco smoke speeds clearance; when smoking stops, clearance falls and the same dose gives a higher level.",
+     "src": "S27"
+    },
+    {
+     "kind": "mnemonic",
+     "text": "Zi**LEU**ton lowers **LEU**kotriene production and worries the **L**iver; monte**LUKAST** blocks the receptor.",
+     "src": "S20; S22; S23"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Montelukast: stop for new mood, sleep, or behavior change.",
+     "src": "S21"
+    },
+    {
+     "text": "Zileuton: monitor liver enzymes; contraindicated at ALT ≥3× normal.",
+     "src": "S23"
+    },
+    {
+     "text": "Theophylline: narrow range; smoking lowers the level, quitting raises it.",
+     "src": "S27"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A parent reports new nightmares and agitation in a child who began montelukast two weeks ago. What is the best response?",
+     "correct": "Stop montelukast and reassess",
+     "why_correct": "Discontinue for new neuropsychiatric symptoms (S21).",
+     "distractors": [
+      {
+       "text": "Continue it and recheck in months",
+       "why": "Serious neuropsychiatric effects need action now (S21)."
+      },
+      {
+       "text": "Add bupropion to treat the mood",
+       "why": "Not indicated here (S61)."
+      },
+      {
+       "text": "Double the dose to restore control",
+       "why": "This raises exposure (S21)."
+      },
+      {
+       "text": "Check a theophylline concentration",
+       "why": "The child is not taking theophylline (S27)."
+      }
+     ],
+     "src": "S21"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man stable on theophylline quits smoking. One week later he has nausea, tremor and palpitations. What happened?",
+     "correct": "Clearance fell and the level rose",
+     "why_correct": "Tobacco smoke increases theophylline clearance, so quitting raises the level (S27).",
+     "distractors": [
+      {
+       "text": "Clearance rose and the level fell",
+       "why": "The reverse of what quitting does (S27)."
+      },
+      {
+       "text": "Nicotine withdrawal blocked its uptake",
+       "why": "Not the taught mechanism (S27)."
+      },
+      {
+       "text": "Adenosine receptors became more active",
+       "why": "Theophylline antagonizes them (S26)."
+      },
+      {
+       "text": "The drug began to induce its enzymes",
+       "why": "Not taught (S27)."
+      }
+     ],
+     "src": "S27"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which drug lowers leukotriene synthesis rather than blocking the receptor?",
+     "correct": "Zileuton",
+     "why_correct": "Zileuton inhibits 5-lipoxygenase (S22).",
+     "distractors": [
+      {
+       "text": "Montelukast",
+       "why": "Receptor antagonist (S20)."
+      },
+      {
+       "text": "Zafirlukast",
+       "why": "Receptor antagonist (S20)."
+      },
+      {
+       "text": "Roflumilast",
+       "why": "PDE-4 inhibitor (S24)."
+      },
+      {
+       "text": "Omalizumab",
+       "why": "Binds free IgE (S33)."
+      }
+     ],
+     "src": "S22"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A thin patient with severe COPD and chronic bronchitis is a candidate for roflumilast. What needs follow-up?",
+     "correct": "Weight and neuropsychiatric symptoms",
+     "why_correct": "Monitor weight and neuropsychiatric symptoms (S25).",
+     "distractors": [
+      {
+       "text": "Serum level and smoking status",
+       "why": "Theophylline (S27)."
+      },
+      {
+       "text": "Visual acuity and color vision",
+       "why": "Ethambutol (S51)."
+      },
+      {
+       "text": "Uric acid and gout symptoms",
+       "why": "Pyrazinamide (S49)."
+      },
+      {
+       "text": "IgE level and body weight",
+       "why": "Omalizumab dosing, not roflumilast (S33)."
+      }
+     ],
+     "src": "S25"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why is roflumilast unsuitable for relief of acute bronchospasm?",
+     "correct": "It calms inflammatory cells, not smooth muscle",
+     "why_correct": "It raises cAMP in inflammatory cells and is not a direct bronchodilator (S24; S25).",
+     "distractors": [
+      {
+       "text": "It is inhaled as a powder that acts too slowly",
+       "why": "It is oral (S24)."
+      },
+      {
+       "text": "It blocks beta-2 receptors on the airway muscle",
+       "why": "It does not (S24)."
+      },
+      {
+       "text": "It works only when leukotriene levels are high",
+       "why": "It acts on PDE-4, not leukotrienes (S24)."
+      },
+      {
+       "text": "It must be given by vein with a loading dose",
+       "why": "Oral drug (S24)."
+      }
+     ],
+     "src": "S24; S25"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Leukotriene blockade",
+     "steps": [
+      "5-lipoxygenase makes leukotrienes (zileuton stops this)",
+      "Leukotrienes bind their receptor (montelukast stops this)",
+      "Less constriction, edema and mucus"
+     ],
+     "src": "S20; S22"
+    }
+   ]
+  },
+  {
+   "name": "Combination Inhalers & Devices",
+   "template": "concept",
+   "objectives": [
+    "P1.1",
+    "G4",
+    "G8"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Asthma combination:** inhaled corticosteroid plus long-acting beta-2 adrenergic receptor agonist.",
+      "src": "S29"
+     },
+     {
+      "text": "**MART/SMART:** ICS-formoterol used for maintenance and/or relief.",
+      "src": "S29"
+     },
+     {
+      "text": "**COPD dual bronchodilation:** long-acting muscarinic receptor antagonist plus long-acting beta-2 adrenergic receptor agonist.",
+      "src": "S29"
+     },
+     {
+      "text": "**Triple therapy:** inhaled corticosteroid plus both long-acting bronchodilator classes, for selected exacerbation-prone patients.",
+      "src": "S29"
+     }
+    ],
+    "how": [
+     {
+      "text": "**Metered-dose inhaler:** slow inhalation coordinated with actuation. A spacer may help.",
+      "src": "S30"
+     },
+     {
+      "text": "**Dry-powder inhaler:** forceful, deep inhalation. It depends on inspiratory flow.",
+      "src": "S30"
+     },
+     {
+      "text": "**Soft-mist inhaler:** slow inhalation through a mechanical mist.",
+      "src": "S30"
+     },
+     {
+      "text": "**Nebulizer:** tidal breathing, with a longer administration time.",
+      "src": "S30"
+     },
+     {
+      "text": "About 80–90% of an aerosol dose lands in the mouth and throat. A slow breath in and a hold of 5 seconds or more put more into the bronchi.",
+      "src": "p. 367",
+      "tb": true
+     }
+    ],
+    "clinical": [
+     {
+      "text": "Technique is part of the prescription: **identify the exact device**, then **prepare and prime as directed**.",
+      "src": "S31"
+     },
+     {
+      "text": "**Use the correct inhalation pattern** and **hold the breath when required**.",
+      "src": "S31"
+     },
+     {
+      "text": "**Rinse after inhaled corticosteroid**, **clean and store the device**, and **check the dose counter and refill plan**.",
+      "src": "S31"
+     },
+     {
+      "text": "**The prescription is not only the drug: device technique, adherence and tobacco cessation are part of it.**",
+      "src": "S69"
+     },
+     {
+      "text": "When a standard ICS dose is not enough, adding a LABA works better than doubling the ICS.",
+      "src": "p. 377",
+      "tb": true
+     }
+    ],
+    "examples": [],
+    "traps": [
+     {
+      "text": "A weak or very breathless patient may not pull a dry powder in: choose a device that does not depend on inspiratory flow.",
+      "src": "S30"
+     },
+     {
+      "text": "Slow for a metered-dose or soft-mist inhaler, fast and deep for a dry powder. Mixing them up wastes the dose.",
+      "src": "S30"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L01_device.png",
+     "title": "Match the breath to the device",
+     "src": "S30; S31",
+     "caption": "Schematic (illustrative): four devices, three breathing patterns. The wrong pattern wastes the dose even when the drug is right.",
+     "viz": {
+      "type": "pathway",
+      "chart": true,
+      "title": "device choice",
+      "h": 330,
+      "point": "Ask two things first: can this patient time a puff, and can they pull hard?",
+      "nodes": [
+       {
+        "id": "pt",
+        "label": "Can the patient\ntime a puff or\npull hard?",
+        "x": 10,
+        "y": 135,
+        "w": 170,
+        "col": "deep"
+       },
+       {
+        "id": "mdi",
+        "label": "Metered-dose:\nslow, timed breath",
+        "x": 250,
+        "y": 10,
+        "w": 180,
+        "col": "teal"
+       },
+       {
+        "id": "dpi",
+        "label": "Dry powder:\nforceful, deep",
+        "x": 250,
+        "y": 90,
+        "w": 180,
+        "col": "coral"
+       },
+       {
+        "id": "smi",
+        "label": "Soft mist:\nslow breath",
+        "x": 250,
+        "y": 170,
+        "w": 180,
+        "col": "blue"
+       },
+       {
+        "id": "neb",
+        "label": "Nebulizer:\nnormal breathing",
+        "x": 250,
+        "y": 250,
+        "w": 180,
+        "col": "sage"
+       },
+       {
+        "id": "lung",
+        "label": "Dose reaches\nthe airway",
+        "x": 490,
+        "y": 135,
+        "w": 140,
+        "col": "teal"
+       }
+      ],
+      "edges": [
+       [
+        "pt",
+        "mdi"
+       ],
+       [
+        "pt",
+        "dpi"
+       ],
+       [
+        "pt",
+        "smi"
+       ],
+       [
+        "pt",
+        "neb"
+       ],
+       [
+        "mdi",
+        "lung"
+       ],
+       [
+        "dpi",
+        "lung"
+       ],
+       [
+        "smi",
+        "lung"
+       ],
+       [
+        "neb",
+        "lung"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Cannot time the puff",
+        "at": null,
+        "less": [
+         "mdi"
+        ],
+        "note": "Coordination is the weak point of a metered-dose inhaler. A spacer may help. (S30)"
+       },
+       {
+        "label": "Weak inspiratory flow",
+        "at": null,
+        "less": [
+         "dpi"
+        ],
+        "note": "A dry-powder inhaler depends on inspiratory flow. (S30)"
+       },
+       {
+        "label": "Needs tidal breathing",
+        "at": null,
+        "on": [
+         "neb"
+        ],
+        "note": "A nebulizer works with normal breathing but takes longer. (S30)"
+       }
+      ],
+      "read": "Pick a patient problem to see which device suffers."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Device and breath",
+     "columns": [
+      "Device",
+      "How to breathe",
+      "Weak point"
+     ],
+     "rows": [
+      [
+       "Metered-dose inhaler",
+       "Slow, timed with actuation",
+       "Coordination (spacer may help)"
+      ],
+      [
+       "Dry-powder inhaler",
+       "Forceful and deep",
+       "Needs inspiratory flow"
+      ],
+      [
+       "Soft-mist inhaler",
+       "Slow",
+       "Mechanical mist must be loaded as directed"
+      ],
+      [
+       "Nebulizer",
+       "Tidal breathing",
+       "Longer administration time"
+      ]
+     ],
+     "src": "S30; S31"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why formoterol and not salmeterol for maintenance-and-relief? Relief needs a rapid onset, and formoterol has one.",
+     "src": "S11; S29"
+    },
+    {
+     "kind": "mnemonic",
+     "text": "**M**ist, **M**etered: slow. **P**owder: **P**ull hard.",
+     "src": "S30"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Dry powder = forceful, deep breath; metered-dose and soft mist = slow breath.",
+     "src": "S30"
+    },
+    {
+     "text": "ICS-formoterol can be both maintenance and reliever (MART/SMART).",
+     "src": "S29"
+    },
+    {
+     "text": "Watch the patient use the device before you escalate the drug.",
+     "src": "S31"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A frail patient with severe COPD cannot generate a strong breath in. Which device is the poorest fit?",
+     "correct": "Dry-powder inhaler",
+     "why_correct": "It depends on inspiratory flow (S30).",
+     "distractors": [
+      {
+       "text": "Soft-mist inhaler",
+       "why": "Slow inhalation of a mechanical mist (S30)."
+      },
+      {
+       "text": "Nebulizer with mask",
+       "why": "Tidal breathing is enough (S30)."
+      },
+      {
+       "text": "Metered-dose with spacer",
+       "why": "Slow inhalation; a spacer helps (S30)."
+      },
+      {
+       "text": "Nebulizer mouthpiece",
+       "why": "Tidal breathing is enough (S30)."
+      }
+     ],
+     "src": "S30"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with asthma wants one inhaler for daily control and quick relief. Which combination fits?",
+     "correct": "Budesonide with formoterol",
+     "why_correct": "ICS-formoterol can be used for maintenance and/or relief (S29; S11).",
+     "distractors": [
+      {
+       "text": "Fluticasone with salmeterol",
+       "why": "Salmeterol lacks the rapid onset taught for formoterol (S11)."
+      },
+      {
+       "text": "Umeclidinium with vilanterol",
+       "why": "Dual bronchodilation without an ICS (S29)."
+      },
+      {
+       "text": "Albuterol with ipratropium",
+       "why": "No anti-inflammatory component (S16)."
+      },
+      {
+       "text": "Tiotropium with olodaterol",
+       "why": "LAMA plus LABA is COPD logic (S29)."
+      }
+     ],
+     "src": "S29; S11"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which breathing pattern is correct for a metered-dose inhaler?",
+     "correct": "Slow inhalation timed with the actuation",
+     "why_correct": "Slow inhalation coordinated with actuation (S30).",
+     "distractors": [
+      {
+       "text": "Forceful, deep inhalation as fast as possible",
+       "why": "Dry-powder pattern (S30)."
+      },
+      {
+       "text": "Normal tidal breathing over several minutes",
+       "why": "Nebulizer pattern (S30)."
+      },
+      {
+       "text": "Rapid shallow breaths without any breath-hold",
+       "why": "Not a taught pattern (S30; S31)."
+      },
+      {
+       "text": "Exhale into the device, then inhale at once",
+       "why": "Not a taught step (S31)."
+      }
+     ],
+     "src": "S30"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with COPD on LAMA plus LABA is hospitalized twice for exacerbations. Which component does triple therapy add?",
+     "correct": "An inhaled corticosteroid",
+     "why_correct": "Triple therapy is ICS plus both long-acting bronchodilators for exacerbation-prone patients (S29).",
+     "distractors": [
+      {
+       "text": "An oral leukotriene blocker",
+       "why": "An asthma option (S20)."
+      },
+      {
+       "text": "A second muscarinic blocker",
+       "why": "Same class; adds toxicity (S19)."
+      },
+      {
+       "text": "An injected IgE antibody",
+       "why": "Selected allergic asthma (S33)."
+      },
+      {
+       "text": "A daily systemic steroid",
+       "why": "Shortest exposure, for exacerbations (S15)."
+      }
+     ],
+     "src": "S29"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Device check, every visit",
+     "steps": [
+      "Identify the exact device",
+      "Prepare and prime",
+      "Correct inhalation pattern",
+      "Hold the breath when required",
+      "Rinse after an ICS",
+      "Clean, store, check the dose counter"
+     ],
+     "src": "S31"
+    }
+   ]
+  },
+  {
+   "name": "Severe Asthma Biologics",
+   "template": "drug_class",
+   "objectives": [
+    "P1.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "**Severe-asthma biologics require phenotype and target matching.** They are add-ons for selected patients, never a replacement for controller therapy.",
+      "src": "S69; S7; S40"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Omalizumab** (subcutaneous): immunoglobulin E-targeted monoclonal antibody.",
+      "src": "S33"
+     },
+     {
+      "text": "**Mepolizumab, reslizumab, benralizumab:** interleukin-5 pathway biologics. Subcutaneous, or intravenous for reslizumab.",
+      "src": "S35; S36"
+     },
+     {
+      "text": "**Dupilumab** (subcutaneous): interleukin-4 receptor alpha-targeted antibody.",
+      "src": "S37"
+     },
+     {
+      "text": "**Tezepelumab** (subcutaneous): thymic stromal lymphopoietin-targeted antibody.",
+      "src": "S39"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Omalizumab binds free immunoglobulin E and reduces high-affinity receptor signaling.",
+      "src": "S33"
+     },
+     {
+      "text": "IL-5 agents target the interleukin-5 ligand or receptor and reduce eosinophilic inflammation.",
+      "src": "S35"
+     },
+     {
+      "text": "Benralizumab targets the receptor; mepolizumab and reslizumab target the ligand.",
+      "src": "S36"
+     },
+     {
+      "text": "Dupilumab blocks shared receptor signaling for interleukin-4 and interleukin-13.",
+      "src": "S37"
+     },
+     {
+      "text": "Tezepelumab blocks an upstream epithelial inflammatory signal.",
+      "src": "S39"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Omalizumab: selected allergic asthma.",
+      "src": "S33"
+     },
+     {
+      "text": "IL-5 pathway drugs: selected eosinophilic asthma.",
+      "src": "S35"
+     },
+     {
+      "text": "Dupilumab: selected type 2 inflammatory asthma.",
+      "src": "S37"
+     },
+     {
+      "text": "Tezepelumab: selected severe asthma across a broader phenotype range.",
+      "src": "S39"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Omalizumab: **anaphylaxis**, injection reactions, headache.",
+      "src": "S34"
+     },
+     {
+      "text": "IL-5 agents: injection or infusion reactions, hypersensitivity, headache. Reslizumab: anaphylaxis.",
+      "src": "S36"
+     },
+     {
+      "text": "Dupilumab: injection reactions, conjunctivitis, transient eosinophilia.",
+      "src": "S38"
+     },
+     {
+      "text": "Tezepelumab: injection reactions, pharyngitis, hypersensitivity.",
+      "src": "S40"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Mepolizumab has been linked to herpes zoster: consider the varicella-zoster vaccine 4 weeks before starting at age 50 or older.",
+      "src": "p. 378",
+      "tb": true
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Biologics have few major pharmacokinetic interactions.",
+      "src": "S34; S36; S38; S40"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Dosing: omalizumab every 2–4 weeks by IgE level and weight, dupilumab every other week, tezepelumab every 4 weeks.",
+      "src": "p. 374; p. 375",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Omalizumab: confirm eligibility; initiate in a healthcare setting.",
+      "src": "S34"
+     },
+     {
+      "text": "Dupilumab: do not stop systemic glucocorticoids abruptly; monitor phenotype and response.",
+      "src": "S38"
+     },
+     {
+      "text": "Tezepelumab: assess response and continue foundational asthma management.",
+      "src": "S40"
+     }
+    ],
+    "pearls": []
+   },
+   "figures": [
+    {
+     "image": "P2L01_biologics.png",
+     "title": "Where each biologic cuts the cascade",
+     "src": "S5; S33; S35; S36; S37; S39",
+     "caption": "Schematic (illustrative): an epithelial signal (TSLP) sits upstream; IL-4/IL-13, IL-5 and IgE are separate downstream arms. Blocking one arm helps only if that arm drives the patient’s asthma.",
+     "viz": {
+      "type": "pathway",
+      "title": "type 2 inflammation cascade",
+      "h": 330,
+      "point": "Upstream block (TSLP) is broad. Downstream blocks are precise, so the phenotype must match.",
+      "nodes": [
+       {
+        "id": "tslp",
+        "label": "Epithelium\nreleases TSLP",
+        "glyph": "signal",
+        "x": 10,
+        "y": 135,
+        "w": 150,
+        "col": "amber"
+       },
+       {
+        "id": "il4",
+        "label": "IL-4 / IL-13",
+        "glyph": "signal",
+        "x": 215,
+        "y": 30,
+        "w": 150,
+        "col": "blue"
+       },
+       {
+        "id": "il5",
+        "label": "IL-5",
+        "glyph": "signal",
+        "x": 215,
+        "y": 135,
+        "w": 150,
+        "col": "coral"
+       },
+       {
+        "id": "ige",
+        "label": "Free IgE",
+        "glyph": "signal",
+        "x": 215,
+        "y": 240,
+        "w": 150,
+        "col": "sage"
+       },
+       {
+        "id": "act",
+        "label": "Inflammatory\ncell activation",
+        "glyph": "cell",
+        "x": 440,
+        "y": 30,
+        "w": 180,
+        "col": "blue"
+       },
+       {
+        "id": "eos",
+        "label": "Eosinophils",
+        "glyph": "cell",
+        "x": 440,
+        "y": 135,
+        "w": 180,
+        "col": "coral"
+       },
+       {
+        "id": "mast",
+        "label": "Mast cell\nsignaling",
+        "glyph": "cell",
+        "x": 440,
+        "y": 240,
+        "w": 180,
+        "col": "sage"
+       }
+      ],
+      "edges": [
+       [
+        "tslp",
+        "il4"
+       ],
+       [
+        "tslp",
+        "il5"
+       ],
+       [
+        "tslp",
+        "ige"
+       ],
+       [
+        "il4",
+        "act"
+       ],
+       [
+        "il5",
+        "eos"
+       ],
+       [
+        "ige",
+        "mast"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Tezepelumab",
+        "at": "tslp",
+        "less": [
+         "il4",
+         "il5",
+         "ige"
+        ],
+        "note": "Blocks the upstream epithelial signal, so it fits a broader phenotype range. (S39)"
+       },
+       {
+        "label": "Dupilumab",
+        "at": "il4>act",
+        "less": [
+         "act"
+        ],
+        "note": "Blocks the receptor subunit shared by IL-4 and IL-13: type 2 inflammatory asthma. (S37)"
+       },
+       {
+        "label": "Mepolizumab, reslizumab",
+        "at": "il5",
+        "less": [
+         "eos"
+        ],
+        "note": "Bind the IL-5 ligand: eosinophilic asthma. Reslizumab is intravenous and can cause anaphylaxis. (S35; S36)"
+       },
+       {
+        "label": "Benralizumab",
+        "at": "il5>eos",
+        "less": [
+         "eos"
+        ],
+        "note": "Targets the IL-5 receptor, not the ligand. (S36)"
+       },
+       {
+        "label": "Omalizumab",
+        "at": "ige",
+        "less": [
+         "mast"
+        ],
+        "note": "Binds free IgE: allergic asthma. Start it in a healthcare setting because of anaphylaxis. (S33; S34)"
+       }
+      ],
+      "read": "Pick a biologic to see its target."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Match the biologic to the phenotype",
+     "columns": [
+      "Biologic",
+      "Target",
+      "Phenotype",
+      "Watch for"
+     ],
+     "rows": [
+      [
+       "Omalizumab",
+       "Free IgE",
+       "Allergic",
+       "Anaphylaxis: start in a healthcare setting"
+      ],
+      [
+       "Mepolizumab, reslizumab",
+       "IL-5 ligand",
+       "Eosinophilic",
+       "Reslizumab is IV: anaphylaxis"
+      ],
+      [
+       "Benralizumab",
+       "IL-5 receptor",
+       "Eosinophilic",
+       "Hypersensitivity, headache"
+      ],
+      [
+       "Dupilumab",
+       "IL-4 receptor alpha (IL-4, IL-13)",
+       "Type 2 inflammatory",
+       "Conjunctivitis, transient eosinophilia"
+      ],
+      [
+       "Tezepelumab",
+       "TSLP",
+       "Broader range",
+       "Pharyngitis"
+      ]
+     ],
+     "src": "S33; S34; S35; S36; S37; S38; S39; S40"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does tezepelumab fit more phenotypes? It blocks a signal at the top of the cascade, before the allergic and eosinophilic arms split.",
+     "src": "S39; S5"
+    },
+    {
+     "kind": "mnemonic",
+     "text": "**Ben**ralizumab goes for the re**cep**tor; me**poli**zumab and res**li**zumab grab the **li**gand.",
+     "src": "S36"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "IgE = omalizumab; IL-5 = mepolizumab, reslizumab, benralizumab; IL-4/13 = dupilumab; TSLP = tezepelumab.",
+     "src": "S33; S35; S37; S39"
+    },
+    {
+     "text": "Anaphylaxis: omalizumab and reslizumab.",
+     "src": "S34; S36"
+    },
+    {
+     "text": "Never stop systemic steroids abruptly when a biologic starts.",
+     "src": "S38"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A patient with severe asthma uncontrolled on ICS-LABA has a high blood eosinophil count and no allergic sensitization. Which drug matches the phenotype?",
+     "correct": "Mepolizumab",
+     "why_correct": "IL-5 pathway biologics are for selected eosinophilic asthma (S35).",
+     "distractors": [
+      {
+       "text": "Omalizumab",
+       "why": "For allergic asthma (S33)."
+      },
+      {
+       "text": "Roflumilast",
+       "why": "For severe COPD (S24)."
+      },
+      {
+       "text": "Zafirlukast",
+       "why": "A leukotriene antagonist (S20)."
+      },
+      {
+       "text": "Varenicline",
+       "why": "Tobacco cessation (S59)."
+      }
+     ],
+     "src": "S35"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does benralizumab differ from mepolizumab?",
+     "correct": "It targets the IL-5 receptor, not the ligand",
+     "why_correct": "Benralizumab targets the receptor; mepolizumab and reslizumab the ligand (S36).",
+     "distractors": [
+      {
+       "text": "It binds free IgE before it reaches mast cells",
+       "why": "Omalizumab (S33)."
+      },
+      {
+       "text": "It blocks the receptor shared by IL-4 and IL-13",
+       "why": "Dupilumab (S37)."
+      },
+      {
+       "text": "It neutralizes TSLP released by the epithelium",
+       "why": "Tezepelumab (S39)."
+      },
+      {
+       "text": "It inhibits 5-lipoxygenase within eosinophils",
+       "why": "Zileuton (S22)."
+      }
+     ],
+     "src": "S36"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient will receive the first dose of omalizumab. Where should it be given, and why?",
+     "correct": "In a healthcare setting, for anaphylaxis risk",
+     "why_correct": "Anaphylaxis is a listed effect; initiate in a healthcare setting (S34).",
+     "distractors": [
+      {
+       "text": "At home, since reactions are only at the site",
+       "why": "Anaphylaxis can occur (S34)."
+      },
+      {
+       "text": "In an infusion unit, since it is intravenous",
+       "why": "It is subcutaneous (S33)."
+      },
+      {
+       "text": "In an eye clinic, for baseline color vision",
+       "why": "Ethambutol monitoring (S51)."
+      },
+      {
+       "text": "In a lab, for liver enzymes before each dose",
+       "why": "Not taught for omalizumab (S34)."
+      }
+     ],
+     "src": "S34"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with steroid-dependent asthma starts dupilumab and plans to stop prednisone tomorrow. What do you advise?",
+     "correct": "Do not stop the prednisone abruptly",
+     "why_correct": "Do not stop systemic glucocorticoids abruptly (S38).",
+     "distractors": [
+      {
+       "text": "Stop it now to limit the drug interaction",
+       "why": "Few major interactions exist (S38)."
+      },
+      {
+       "text": "Switch the prednisone to a live vaccine",
+       "why": "Live vaccines are a steroid concern (S15)."
+      },
+      {
+       "text": "Double the prednisone for the first month",
+       "why": "Not taught (S38)."
+      },
+      {
+       "text": "Stop both if the eyes become irritated",
+       "why": "Conjunctivitis is a known effect to manage (S38)."
+      }
+     ],
+     "src": "S38"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which biologic acts furthest upstream in airway inflammation?",
+     "correct": "Tezepelumab",
+     "why_correct": "It blocks an upstream epithelial signal, TSLP (S39).",
+     "distractors": [
+      {
+       "text": "Omalizumab",
+       "why": "Acts on free IgE (S33)."
+      },
+      {
+       "text": "Reslizumab",
+       "why": "Acts on IL-5 (S36)."
+      },
+      {
+       "text": "Benralizumab",
+       "why": "Acts on the IL-5 receptor (S36)."
+      },
+      {
+       "text": "Dupilumab",
+       "why": "Acts on the IL-4 receptor (S37)."
+      }
+     ],
+     "src": "S39"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Choosing a biologic",
+     "steps": [
+      "Severe asthma despite foundational therapy",
+      "Identify the phenotype",
+      "Allergic → omalizumab; eosinophilic → IL-5 pathway",
+      "Type 2 inflammatory → dupilumab; broader range → tezepelumab",
+      "Assess response, keep the controller going"
+     ],
+     "src": "S33; S35; S37; S39; S40"
+    }
+   ],
+   "deeper": {
+    "chapter": 20,
+    "first": 374,
+    "last": 378,
+    "why": "Every asthma biologic with approvals and dosing"
+   }
+  },
+  {
+   "name": "First-Line Tuberculosis Drugs",
+   "template": "drug_class",
+   "objectives": [
+    "P1.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "First-line drugs for drug-susceptible tuberculosis: isoniazid, rifampin, pyrazinamide, and ethambutol.",
+      "src": "S42; S52"
+     },
+     {
+      "text": "TB is hard to treat: slow growth reduces susceptibility to many antibacterial medications, and lipid-rich cell walls limit medication penetration.",
+      "src": "S43"
+     },
+     {
+      "text": "Some organisms survive inside cells (intracellularly) or persist in less active states.",
+      "src": "S43"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Isoniazid:** mycolic acid synthesis inhibitor. Oral or intramuscular.",
+      "src": "S44"
+     },
+     {
+      "text": "**Rifampin**, rifapentine, rifabutin: rifamycins. Oral, with intravenous for rifampin.",
+      "src": "S46"
+     },
+     {
+      "text": "**Pyrazinamide:** oral.",
+      "src": "S48"
+     },
+     {
+      "text": "**Ethambutol:** arabinogalactan synthesis inhibitor. Oral.",
+      "src": "S50"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Isoniazid inhibits synthesis of mycolic acids required for the mycobacterial cell wall.",
+      "src": "S44; S42"
+     },
+     {
+      "text": "Rifamycins inhibit deoxyribonucleic acid-dependent ribonucleic acid polymerase (DNA-dependent RNA polymerase).",
+      "src": "S46; S42"
+     },
+     {
+      "text": "Pyrazinamide is converted to an active metabolite and has activity in acidic intracellular environments.",
+      "src": "S48; S42"
+     },
+     {
+      "text": "Ethambutol inhibits arabinosyl transferase and impairs cell-wall synthesis.",
+      "src": "S50; S42"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Isoniazid: active tuberculosis combination therapy; selected latent tuberculosis infection regimens.",
+      "src": "S44"
+     },
+     {
+      "text": "Rifamycins: active tuberculosis combination therapy; selected latent infection regimens.",
+      "src": "S46"
+     },
+     {
+      "text": "Pyrazinamide: intensive phase of active tuberculosis treatment.",
+      "src": "S48"
+     },
+     {
+      "text": "Ethambutol: initial active tuberculosis therapy until susceptibility permits narrowing.",
+      "src": "S50"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Isoniazid: potentially fatal hepatitis, peripheral neuropathy, and central nervous system toxicity.",
+      "src": "S45"
+     },
+     {
+      "text": "Rifamycins: hepatotoxicity, orange body fluids, flu-like syndrome, cytopenias.",
+      "src": "S47"
+     },
+     {
+      "text": "Pyrazinamide: hepatotoxicity, hyperuricemia, arthralgia, gastrointestinal effects.",
+      "src": "S49"
+     },
+     {
+      "text": "Ethambutol: optic neuritis with reduced visual acuity and red-green color discrimination change.",
+      "src": "S51"
+     },
+     {
+      "text": "Isoniazid hepatitis rises with age (2.3% at 50 and above) and alcohol use. A mild, symptom-free enzyme rise does not require stopping.",
+      "src": "p. 889",
+      "tb": true
+     },
+     {
+      "text": "Pyrazinamide raises uric acid in everyone: not a reason to stop if there are no symptoms.",
+      "src": "p. 891",
+      "tb": true
+     }
+    ],
+    "contra": [],
+    "interactions": [
+     {
+      "text": "Isoniazid inhibits metabolism of selected antiseizure medications; alcohol adds liver risk.",
+      "src": "S45"
+     },
+     {
+      "text": "Rifamycins: strong enzyme induction lowers exposure to many medications, including hormonal contraceptives.",
+      "src": "S47"
+     },
+     {
+      "text": "Pyrazinamide: other hepatotoxic medications and alcohol add risk.",
+      "src": "S49"
+     },
+     {
+      "text": "Ethambutol: aluminum-containing antacids reduce absorption.",
+      "src": "S51"
+     },
+     {
+      "text": "**Rifabutin** is a weaker inducer, so it often replaces rifampin in patients on HIV protease inhibitors or integrase inhibitors.",
+      "src": "p. 892",
+      "tb": true
+     }
+    ],
+    "pk": [
+     {
+      "text": "Isoniazid is cleared by acetylation. Slow acetylators have higher levels and more neuropathy.",
+      "src": "p. 887; p. 889",
+      "tb": true
+     },
+     {
+      "text": "Creatinine clearance below 30 mL/min: give ethambutol and pyrazinamide three times a week. Isoniazid and rifampin need no renal change.",
+      "src": "p. 887; p. 889; p. 890; p. 891",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Isoniazid: give pyridoxine when neuropathy risk is increased; monitor liver symptoms and adherence.",
+      "src": "S45"
+     },
+     {
+      "text": "Rifamycins: perform a complete interaction review.",
+      "src": "S47"
+     },
+     {
+      "text": "Pyrazinamide: monitor liver risk and gout symptoms.",
+      "src": "S49"
+     },
+     {
+      "text": "Ethambutol: obtain baseline and follow-up visual acuity and color vision; adjust for kidney function.",
+      "src": "S51"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Rifamycins: counsel about harmless body-fluid discoloration and contraception implications.",
+      "src": "S47"
+     },
+     {
+      "text": "Pyrazinamide shortens treatment when used in the intensive phase.",
+      "src": "S49"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L01_tb.png",
+     "title": "Four drugs, four targets in one bacillus",
+     "src": "S42; S44; S46; S48; S50",
+     "caption": "Schematic (illustrative): isoniazid and ethambutol attack different layers of the cell wall, rifampin stops RNA synthesis, and pyrazinamide works on organisms in acidic compartments inside cells.",
+     "viz": {
+      "type": "pathway",
+      "title": "tuberculosis drug targets",
+      "h": 330,
+      "point": "Each drug hits a different target, so a mutant that escapes one is still killed by another.",
+      "nodes": [
+       {
+        "id": "myc",
+        "label": "Mycolic acids\n(cell wall)",
+        "glyph": "membrane",
+        "x": 10,
+        "y": 20,
+        "w": 180,
+        "col": "blue"
+       },
+       {
+        "id": "ara",
+        "label": "Arabinogalactan\n(cell wall)",
+        "glyph": "membrane",
+        "x": 10,
+        "y": 100,
+        "w": 180,
+        "col": "teal"
+       },
+       {
+        "id": "rna",
+        "label": "RNA polymerase",
+        "glyph": "enzyme",
+        "x": 10,
+        "y": 180,
+        "w": 180,
+        "col": "coral"
+       },
+       {
+        "id": "acid",
+        "label": "Bacilli in acidic\ncompartments",
+        "glyph": "cell",
+        "x": 10,
+        "y": 260,
+        "w": 180,
+        "col": "amber"
+       },
+       {
+        "id": "wall",
+        "label": "Intact\ncell wall",
+        "glyph": "cell",
+        "x": 270,
+        "y": 60,
+        "w": 150,
+        "col": "blue"
+       },
+       {
+        "id": "live",
+        "label": "TB survives",
+        "glyph": "effect",
+        "x": 480,
+        "y": 140,
+        "w": 150,
+        "col": "deep"
+       }
+      ],
+      "edges": [
+       [
+        "myc",
+        "wall"
+       ],
+       [
+        "ara",
+        "wall"
+       ],
+       [
+        "wall",
+        "live"
+       ],
+       [
+        "rna",
+        "live"
+       ],
+       [
+        "acid",
+        "live"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Isoniazid",
+        "at": "myc",
+        "off": [
+         "myc"
+        ],
+        "less": [
+         "wall",
+         "live"
+        ],
+        "note": "Blocks mycolic acid synthesis. Hepatitis and neuropathy: give pyridoxine when risk is increased. (S44; S45)"
+       },
+       {
+        "label": "Ethambutol",
+        "at": "ara",
+        "off": [
+         "ara"
+        ],
+        "less": [
+         "wall",
+         "live"
+        ],
+        "note": "Blocks arabinosyl transferase. Check visual acuity and color vision. (S50; S51)"
+       },
+       {
+        "label": "Rifampin",
+        "at": "rna",
+        "off": [
+         "rna"
+        ],
+        "less": [
+         "live"
+        ],
+        "note": "Inhibits DNA-dependent RNA polymerase. Orange fluids, strong enzyme induction. (S46; S47)"
+       },
+       {
+        "label": "Pyrazinamide",
+        "at": "acid",
+        "off": [
+         "acid"
+        ],
+        "less": [
+         "live"
+        ],
+        "note": "Active in acidic intracellular environments; shortens treatment. Hyperuricemia and liver risk. (S48; S49)"
+       }
+      ],
+      "read": "Pick a drug to see its target."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "The four first-line drugs",
+     "columns": [
+      "Drug",
+      "Target",
+      "Signature toxicity",
+      "Do this"
+     ],
+     "rows": [
+      [
+       "Isoniazid",
+       "Mycolic acid synthesis",
+       "Hepatitis, neuropathy",
+       "Pyridoxine if at risk"
+      ],
+      [
+       "Rifampin",
+       "RNA polymerase",
+       "Orange fluids, enzyme induction",
+       "Review every other drug; contraception"
+      ],
+      [
+       "Pyrazinamide",
+       "Acidic intracellular organisms",
+       "Hyperuricemia, liver injury",
+       "Ask about gout symptoms"
+      ],
+      [
+       "Ethambutol",
+       "Arabinosyl transferase",
+       "Optic neuritis, red-green change",
+       "Baseline and follow-up vision; renal dosing"
+      ]
+     ],
+     "src": "S44; S45; S46; S47; S48; S49; S50; S51"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "mnemonic",
+     "text": "**R**ifampin: **R**NA polymerase, **R**ed-orange fluids, **R**evs up enzymes. **E**thambutol: **E**yes. **P**yrazinamide: **P**ainful joints. **I**soniazid: **I**njures nerves and liver.",
+     "src": "S45; S46; S47; S49; S51"
+    },
+    {
+     "kind": "why",
+     "text": "Why does a patient on rifampin need another form of contraception? Strong enzyme induction lowers hormone exposure, so the pill can fail.",
+     "src": "S47"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Isoniazid + neuropathy risk = pyridoxine.",
+     "src": "S45"
+    },
+    {
+     "text": "Rifampin lowers hormonal contraceptive levels; orange fluids are harmless.",
+     "src": "S47"
+    },
+    {
+     "text": "Ethambutol: visual acuity and red-green color vision, baseline and follow-up.",
+     "src": "S51"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A patient on four-drug TB therapy says red traffic lights look washed out. Which drug is responsible?",
+     "correct": "Ethambutol",
+     "why_correct": "Ethambutol causes optic neuritis with red-green color change (S51).",
+     "distractors": [
+      {
+       "text": "Isoniazid",
+       "why": "Hepatitis and neuropathy (S45)."
+      },
+      {
+       "text": "Rifampin",
+       "why": "Orange fluids and induction (S47)."
+      },
+      {
+       "text": "Pyrazinamide",
+       "why": "Hyperuricemia (S49)."
+      },
+      {
+       "text": "Rifapentine",
+       "why": "A rifamycin (S47)."
+      }
+     ],
+     "src": "S51"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman on an oral contraceptive starts rifampin. What is the key counseling point?",
+     "correct": "The pill may fail; use another method",
+     "why_correct": "Rifamycins induce enzymes and lower hormonal contraceptive exposure (S47).",
+     "distractors": [
+      {
+       "text": "The pill will raise the rifampin level",
+       "why": "Induction lowers other drugs (S47)."
+      },
+      {
+       "text": "Orange urine means the liver is failing",
+       "why": "Discoloration is harmless (S47)."
+      },
+      {
+       "text": "Pyridoxine keeps the pill effective",
+       "why": "Pyridoxine prevents isoniazid neuropathy (S45)."
+      },
+      {
+       "text": "Take an antacid to protect the pill",
+       "why": "Antacids matter for ethambutol (S51)."
+      }
+     ],
+     "src": "S47"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with diabetes and heavy alcohol use begins isoniazid. What should be added?",
+     "correct": "Pyridoxine",
+     "why_correct": "Give pyridoxine when neuropathy risk is increased (S45).",
+     "distractors": [
+      {
+       "text": "Allopurinol",
+       "why": "Not taught; hyperuricemia is a pyrazinamide effect (S49)."
+      },
+      {
+       "text": "Prednisone",
+       "why": "Not part of this plan (S14)."
+      },
+      {
+       "text": "Bupropion",
+       "why": "A cessation drug (S61)."
+      },
+      {
+       "text": "Ipratropium",
+       "why": "A bronchodilator (S16)."
+      }
+     ],
+     "src": "S45"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which drug blocks DNA-dependent RNA polymerase?",
+     "correct": "Rifampin",
+     "why_correct": "Rifamycins inhibit DNA-dependent RNA polymerase (S46).",
+     "distractors": [
+      {
+       "text": "Isoniazid",
+       "why": "Mycolic acid synthesis (S44)."
+      },
+      {
+       "text": "Ethambutol",
+       "why": "Arabinosyl transferase (S50)."
+      },
+      {
+       "text": "Pyrazinamide",
+       "why": "Acidic intracellular activity (S48)."
+      },
+      {
+       "text": "Aztreonam",
+       "why": "Inhaled in cystic fibrosis (S67)."
+      }
+     ],
+     "src": "S46"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why does pyrazinamide help against organisms the other drugs miss?",
+     "correct": "It is active in acidic spaces inside cells",
+     "why_correct": "It has activity in acidic intracellular environments (S48).",
+     "distractors": [
+      {
+       "text": "It blocks mycolic acid synthesis in the wall",
+       "why": "Isoniazid (S44)."
+      },
+      {
+       "text": "It halts arabinosyl transferase in the wall",
+       "why": "Ethambutol (S50)."
+      },
+      {
+       "text": "It induces the enzymes that activate isoniazid",
+       "why": "Induction is a rifamycin effect (S47)."
+      },
+      {
+       "text": "It keeps the other drugs from being cleared",
+       "why": "Not taught (S48)."
+      }
+     ],
+     "src": "S48"
+    },
+    {
+     "kind": "vignette",
+     "stem": "During intensive-phase TB treatment a patient develops a hot, painful great toe. Which drug most likely contributed?",
+     "correct": "Pyrazinamide",
+     "why_correct": "Pyrazinamide causes hyperuricemia; monitor gout symptoms (S49).",
+     "distractors": [
+      {
+       "text": "Ethambutol",
+       "why": "Optic neuritis (S51)."
+      },
+      {
+       "text": "Isoniazid",
+       "why": "Hepatitis and neuropathy (S45)."
+      },
+      {
+       "text": "Rifampin",
+       "why": "Orange fluids, flu-like syndrome (S47)."
+      },
+      {
+       "text": "Pyridoxine",
+       "why": "A vitamin that prevents neuropathy (S45)."
+      }
+     ],
+     "src": "S49"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with HIV on a protease inhibitor needs TB treatment. Which rifamycin is usually chosen, and why?",
+     "correct": "Rifabutin, a weaker enzyme inducer",
+     "why_correct": "Rifabutin is a less potent inducer and is often used in place of rifampin with protease inhibitors (p. 892).",
+     "distractors": [
+      {
+       "text": "Rifampin, which has no CYP effect",
+       "why": "Rifampin is a strong inducer (S47)."
+      },
+      {
+       "text": "Rifapentine, which blocks CYP3A4",
+       "why": "It is a potent inducer (p. 890)."
+      },
+      {
+       "text": "Rifampin, given with an antacid",
+       "why": "Antacids matter for ethambutol (S51)."
+      },
+      {
+       "text": "Rifabutin, a strong CYP inhibitor",
+       "why": "It is an inducer, only weaker (p. 892)."
+      }
+     ],
+     "src": "p. 892",
+     "tb": true
+    }
+   ],
+   "flows": [
+    {
+     "title": "What to check for each drug",
+     "steps": [
+      "Isoniazid → liver symptoms, pyridoxine",
+      "Rifampin → every other medication, contraception",
+      "Pyrazinamide → liver risk, gout symptoms",
+      "Ethambutol → acuity, color vision, kidney function"
+     ],
+     "src": "S45; S47; S49; S51"
+    }
+   ],
+   "deeper": {
+    "chapter": 47,
+    "first": 886,
+    "last": 891,
+    "why": "First-line TB drugs: resistance, kinetics and dosing"
+   }
+  },
+  {
+   "name": "Tuberculosis Regimens & Monitoring",
+   "template": "concept",
+   "objectives": [
+    "P1.2",
+    "G3",
+    "G7"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Latent tuberculosis infection:** no evidence of active disease. Goal: prevent progression.",
+      "src": "S53"
+     },
+     {
+      "text": "**Active tuberculosis disease:** symptoms, imaging, microbiology, or clinical evidence. Goal: cure and prevent transmission/resistance.",
+      "src": "S53"
+     }
+    ],
+    "how": [
+     {
+      "text": "Active disease requires multidrug therapy, because resistance emerges readily when effective combination therapy is not maintained.",
+      "src": "S43; S53"
+     },
+     {
+      "text": "**Intensive phase:** multiple active medications rapidly reduce organism burden and protect against resistance. The traditional regimen includes isoniazid, rifampin, pyrazinamide, and ethambutol.",
+      "src": "S52"
+     },
+     {
+      "text": "**Continuation phase:** the regimen narrows after susceptibility and response are known. Isoniazid and a rifamycin remain central in the traditional course.",
+      "src": "S52"
+     },
+     {
+      "text": "A four-month rifapentine–moxifloxacin regimen is an option for eligible patients.",
+      "src": "S52"
+     },
+     {
+      "text": "Traditional course: 2 months of four drugs, then 4 months of isoniazid and rifampin. The shorter option is rifapentine, moxifloxacin, isoniazid and pyrazinamide for 4 months.",
+      "src": "p. 886; p. 888",
+      "tb": true
+     }
+    ],
+    "clinical": [
+     {
+      "text": "Latent infection: prefer 3–4 month rifamycin-based regimens.",
+      "src": "S53"
+     },
+     {
+      "text": "Expect treatment to be continued for months, guided by susceptibility results and the clinical response.",
+      "src": "S43"
+     },
+     {
+      "text": "Monitoring: baseline and symptom-triggered liver assessment, plus medication interaction review, especially for rifamycins.",
+      "src": "S54"
+     },
+     {
+      "text": "Monitoring: visual acuity and color vision for ethambutol, pyridoxine when isoniazid neuropathy risk is increased, and kidney-function adjustment where required.",
+      "src": "S54"
+     },
+     {
+      "text": "Support: adherence support, drug susceptibility testing, public-health coordination, and respiratory isolation when indicated.",
+      "src": "S54"
+     },
+     {
+      "text": "**Four parts to every active pulmonary tuberculosis plan: multidrug therapy, susceptibility testing, adherence support, toxicity monitoring.**",
+      "src": "S69"
+     },
+     {
+      "text": "Latent TB choices: rifampin daily for 4 months, rifapentine plus isoniazid weekly for 3 months, or isoniazid alone, usually 9 months.",
+      "src": "p. 888; p. 889; p. 890",
+      "tb": true
+     },
+     {
+      "text": "**Second-line drugs** are for resistance, treatment failure or intolerance. Multidrug-resistant TB: bedaquiline, pretomanid and linezolid for 6 months.",
+      "src": "p. 891; p. 893",
+      "tb": true
+     },
+     {
+      "text": "**Nontuberculous mycobacteria:** M avium complex is treated with azithromycin or clarithromycin plus ethambutol, often with a rifamycin.",
+      "src": "p. 895",
+      "tb": true
+     },
+     {
+      "text": "**Leprosy** is treated with dapsone, rifampin and clofazimine. Dapsone causes hemolysis in G6PD deficiency; clofazimine discolors the skin.",
+      "src": "p. 895; p. 896",
+      "tb": true
+     }
+    ],
+    "examples": [],
+    "traps": [
+     {
+      "text": "Exclude active disease before monotherapy or abbreviated latent regimens. One drug for active TB breeds resistance.",
+      "src": "S53; S43"
+     },
+     {
+      "text": "Latent infection uses a different regimen, not the four-medication regimen for active disease.",
+      "src": "S42; S53"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L01_tbplan.png",
+     "title": "Latent or active? The first question decides everything",
+     "src": "S42; S52; S53",
+     "caption": "Schematic (illustrative): rule out active disease first. Latent infection gets a short rifamycin-based regimen; active disease gets four drugs, then a narrower continuation phase.",
+     "viz": {
+      "type": "pathway",
+      "chart": true,
+      "title": "latent and active TB plans",
+      "h": 300,
+      "point": "Different goal, different regimen. Never start a latent regimen until active disease is excluded.",
+      "nodes": [
+       {
+        "id": "ask",
+        "label": "Active disease\nexcluded?",
+        "x": 10,
+        "y": 120,
+        "w": 140,
+        "col": "deep"
+       },
+       {
+        "id": "lat",
+        "label": "Latent: prevent\nprogression",
+        "x": 190,
+        "y": 30,
+        "w": 150,
+        "col": "teal"
+       },
+       {
+        "id": "act",
+        "label": "Active: cure, stop\nspread",
+        "x": 190,
+        "y": 210,
+        "w": 150,
+        "col": "coral"
+       },
+       {
+        "id": "rif",
+        "label": "3–4 month\nrifamycin-based",
+        "x": 480,
+        "y": 30,
+        "w": 150,
+        "col": "teal"
+       },
+       {
+        "id": "four",
+        "label": "Intensive:\nfour drugs",
+        "x": 365,
+        "y": 210,
+        "w": 122,
+        "col": "coral"
+       },
+       {
+        "id": "two",
+        "label": "Continuation:\nINH + rifamycin",
+        "x": 508,
+        "y": 210,
+        "w": 126,
+        "col": "amber"
+       }
+      ],
+      "edges": [
+       [
+        "ask",
+        "lat"
+       ],
+       [
+        "ask",
+        "act"
+       ],
+       [
+        "lat",
+        "rif"
+       ],
+       [
+        "act",
+        "four"
+       ],
+       [
+        "four",
+        "two"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Rifampin",
+        "at": null,
+        "on": [
+         "rif",
+         "four",
+         "two"
+        ],
+        "note": "The rifamycin appears in both plans: alone or in short regimens for latent infection, and in both phases for active disease. (S46; S52; S53)"
+       },
+       {
+        "label": "Isoniazid",
+        "at": null,
+        "on": [
+         "four",
+         "two"
+        ],
+        "note": "Central in both phases of the traditional course; also part of selected latent regimens. (S44; S52)"
+       },
+       {
+        "label": "Pyrazinamide, ethambutol",
+        "at": null,
+        "on": [
+         "four"
+        ],
+        "note": "Intensive phase. Ethambutol continues only until susceptibility permits narrowing. (S48; S50)"
+       }
+      ],
+      "read": "Pick a drug to see which phases it belongs to."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Latent vs. active TB",
+     "columns": [
+      "",
+      "Latent infection",
+      "Active disease"
+     ],
+     "rows": [
+      [
+       "Evidence",
+       "None of active disease",
+       "Symptoms, imaging, microbiology, or clinical"
+      ],
+      [
+       "Goal",
+       "Prevent progression",
+       "Cure; prevent transmission and resistance"
+      ],
+      [
+       "Regimen",
+       "3–4 months, rifamycin-based",
+       "Multidrug: intensive, then continuation"
+      ]
+     ],
+     "src": "S52; S53; S54"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why four drugs at the start? The organism burden is high and susceptibility is unknown. Several active drugs cut the burden fast and protect each other from resistance.",
+     "src": "S52; S43"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Rule out active TB before any latent regimen.",
+     "src": "S53"
+    },
+    {
+     "text": "Active TB: isoniazid, rifampin, pyrazinamide, ethambutol, then narrow to isoniazid plus a rifamycin.",
+     "src": "S52"
+    },
+    {
+     "text": "Latent TB: 3–4 months, rifamycin-based.",
+     "src": "S53"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "An asymptomatic nurse has a positive TB blood test. What must happen before a latent TB regimen starts?",
+     "correct": "Active disease must be excluded",
+     "why_correct": "Exclude active disease before monotherapy or abbreviated latent regimens (S53).",
+     "distractors": [
+      {
+       "text": "Four drugs must be started at once",
+       "why": "That treats active disease (S52)."
+      },
+      {
+       "text": "Color vision must return to normal",
+       "why": "Vision checks are for ethambutol (S51)."
+      },
+      {
+       "text": "Isolation must last for two months",
+       "why": "Isolation is for active disease when indicated (S54)."
+      },
+      {
+       "text": "Uric acid must fall below normal",
+       "why": "Not a requirement (S49)."
+      }
+     ],
+     "src": "S53"
+    },
+    {
+     "kind": "vignette",
+     "stem": "Cultures show a fully susceptible isolate, and the patient is improving after the intensive phase. What happens next?",
+     "correct": "Narrow to isoniazid plus a rifamycin",
+     "why_correct": "The regimen narrows once susceptibility and response are known (S52).",
+     "distractors": [
+      {
+       "text": "Continue all four drugs to the end",
+       "why": "The regimen narrows (S52)."
+      },
+      {
+       "text": "Stop all treatment and observe",
+       "why": "Treatment continues for months (S43)."
+      },
+      {
+       "text": "Continue ethambutol as single therapy",
+       "why": "Monotherapy breeds resistance (S43; S53)."
+      },
+      {
+       "text": "Change to pyrazinamide for life",
+       "why": "Used in the intensive phase (S48)."
+      }
+     ],
+     "src": "S52"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why is active TB never treated with one drug?",
+     "correct": "Resistance emerges readily without combinations",
+     "why_correct": "Resistance emerges when effective combination therapy is not maintained (S43).",
+     "distractors": [
+      {
+       "text": "Single drugs cannot be absorbed by mouth alone",
+       "why": "First-line drugs are oral (S44; S48)."
+      },
+      {
+       "text": "One drug cannot be given for more than a week",
+       "why": "Latent regimens last months (S53)."
+      },
+      {
+       "text": "Two drugs are needed to block enzyme induction",
+       "why": "Combination does not prevent induction (S47)."
+      },
+      {
+       "text": "Each drug works only in the presence of alcohol",
+       "why": "Alcohol adds liver risk (S45; S49)."
+      }
+     ],
+     "src": "S43"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which goal belongs to latent rather than active TB treatment?",
+     "correct": "Prevent progression to disease",
+     "why_correct": "Latent goal: prevent progression (S53).",
+     "distractors": [
+      {
+       "text": "Reduce a high organism burden",
+       "why": "Intensive phase of active TB (S52)."
+      },
+      {
+       "text": "Cure the established disease",
+       "why": "Active TB (S53)."
+      },
+      {
+       "text": "Prevent ongoing transmission",
+       "why": "Active TB (S53)."
+      },
+      {
+       "text": "Protect against new resistance",
+       "why": "Active multidrug therapy (S52)."
+      }
+     ],
+     "src": "S53"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Active TB",
+     "steps": [
+      "Intensive phase: isoniazid, rifampin, pyrazinamide, ethambutol",
+      "Susceptibility and response known",
+      "Continuation phase: isoniazid and a rifamycin"
+     ],
+     "src": "S52"
+    }
+   ],
+   "conflicts": [
+    {
+     "topic": "Isoniazid alone for latent TB",
+     "slides": {
+      "text": "Prefer 3–4 month rifamycin-based regimens.",
+      "src": "S53"
+     },
+     "textbook": {
+      "text": "Isoniazid alone, usually 9 months, is also indicated.",
+      "src": "p. 888"
+     }
+    }
+   ],
+   "deeper": {
+    "chapter": 47,
+    "first": 888,
+    "last": 896,
+    "why": "TB regimens, second-line drugs, nontuberculous mycobacteria and leprosy"
+   }
+  },
+  {
+   "name": "Tobacco Cessation",
+   "template": "drug_class",
+   "objectives": [
+    "P1.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "**Tobacco cessation is a core pulmonary treatment, not an optional add-on.** Treat nicotine dependence as a chronic condition.",
+      "src": "S56"
+     },
+     {
+      "text": "Assess: current products, daily pattern, prior attempts, withdrawal symptoms.",
+      "src": "S56"
+     },
+     {
+      "text": "Select: patient preference, contraindications, combination strategy, coverage.",
+      "src": "S56"
+     },
+     {
+      "text": "Support: set a plan, behavioral counseling, follow-up, relapse management.",
+      "src": "S56"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Nicotine** replacement therapy (NRT): nicotine patch (transdermal), gum and lozenge (buccal), oral inhaler (inhalation), nasal spray (intranasal).",
+      "src": "S57"
+     },
+     {
+      "text": "**Varenicline:** partial nicotinic receptor agonist. Oral.",
+      "src": "S59"
+     },
+     {
+      "text": "**Bupropion sustained release:** norepinephrine and dopamine reuptake inhibitor. Oral.",
+      "src": "S61"
+     }
+    ],
+    "moa": [
+     {
+      "text": "NRT replaces nicotine with controlled exposure and reduces withdrawal.",
+      "src": "S57"
+     },
+     {
+      "text": "Varenicline partially activates alpha-4 beta-2 nicotinic acetylcholine receptors and reduces nicotine reinforcement.",
+      "src": "S59"
+     },
+     {
+      "text": "Bupropion inhibits norepinephrine and dopamine reuptake and reduces nicotine withdrawal.",
+      "src": "S61"
+     }
+    ],
+    "indications": [
+     {
+      "text": "All three are for tobacco cessation.",
+      "src": "S57; S59; S61"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "NRT: nausea, hiccups, local irritation, palpitations, and sleep disturbance with the patch.",
+      "src": "S58"
+     },
+     {
+      "text": "Varenicline: nausea, insomnia, abnormal dreams, rare hypersensitivity.",
+      "src": "S60"
+     },
+     {
+      "text": "Bupropion: insomnia, dry mouth, anxiety, seizure risk, and suicidality in younger patients.",
+      "src": "S62"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Bupropion is contraindicated with seizures, anorexia/bulimia, and abrupt alcohol/sedative withdrawal.",
+      "src": "S62"
+     }
+    ],
+    "interactions": [
+     {
+      "text": "NRT: continued nicotine or tobacco exposure adds toxicity.",
+      "src": "S58"
+     },
+     {
+      "text": "Varenicline: alcohol effects may change.",
+      "src": "S60"
+     },
+     {
+      "text": "Bupropion: monoamine oxidase inhibitors, other bupropion products, and medications that lower seizure threshold.",
+      "src": "S62"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Varenicline needs dose adjustment for kidney function.",
+      "src": "S60"
+     },
+     {
+      "text": "Bupropion: dose earlier in the day.",
+      "src": "S62"
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Varenicline: monitor tolerability and behavioral symptoms.",
+      "src": "S60"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Combination NRT: the long-acting patch covers baseline withdrawal; a short-acting formulation handles breakthrough cravings.",
+      "src": "S58"
+     },
+     {
+      "text": "Continue the patch after a smoking lapse.",
+      "src": "S58"
+     },
+     {
+      "text": "Start varenicline before the planned quit date or use a flexible quit approach.",
+      "src": "S60"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L01_nicotine.png",
+     "title": "Three ways to loosen nicotine’s grip",
+     "src": "S57; S59; S61",
+     "caption": "Schematic (illustrative): nicotine activates α4β2 receptors and reinforces smoking; when it falls, withdrawal follows. Each drug acts at a different point.",
+     "viz": {
+      "type": "pathway",
+      "title": "nicotine dependence",
+      "h": 300,
+      "point": "Withdrawal pulls people back and reinforcement keeps them there. Match the drug to both.",
+      "nodes": [
+       {
+        "id": "cig",
+        "label": "Cigarette\nnicotine",
+        "glyph": "signal",
+        "x": 10,
+        "y": 40,
+        "w": 140,
+        "col": "amber"
+       },
+       {
+        "id": "rec",
+        "label": "α4β2 nicotinic\nreceptor",
+        "glyph": "membrane",
+        "x": 220,
+        "y": 40,
+        "w": 170,
+        "col": "blue"
+       },
+       {
+        "id": "rew",
+        "label": "Reinforcement",
+        "glyph": "effect",
+        "x": 460,
+        "y": 40,
+        "w": 170,
+        "col": "coral"
+       },
+       {
+        "id": "quit",
+        "label": "Quitting: nicotine\nfalls",
+        "glyph": "signal",
+        "x": 10,
+        "y": 200,
+        "w": 160,
+        "col": "deep"
+       },
+       {
+        "id": "wd",
+        "label": "Withdrawal,\ncravings",
+        "glyph": "effect",
+        "x": 460,
+        "y": 200,
+        "w": 170,
+        "col": "coral"
+       }
+      ],
+      "edges": [
+       [
+        "cig",
+        "rec"
+       ],
+       [
+        "rec",
+        "rew"
+       ],
+       [
+        "quit",
+        "wd"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Nicotine patch + gum",
+        "at": "quit",
+        "less": [
+         "wd"
+        ],
+        "note": "Controlled replacement: the patch covers baseline withdrawal, the short-acting form covers breakthrough cravings. (S57; S58)"
+       },
+       {
+        "label": "Varenicline",
+        "at": "rec",
+        "less": [
+         "rew"
+        ],
+        "note": "Partial agonist at the α4β2 receptor: reduces nicotine reinforcement. Nausea and abnormal dreams. (S59; S60)"
+       },
+       {
+        "label": "Bupropion SR",
+        "at": "quit>wd",
+        "less": [
+         "wd"
+        ],
+        "note": "Blocks norepinephrine and dopamine reuptake and reduces withdrawal. Never with a seizure or eating disorder. (S61; S62)"
+       }
+      ],
+      "read": "Pick a treatment to see what it changes."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Choosing a cessation drug",
+     "columns": [
+      "Drug",
+      "Good to know",
+      "Avoid or adjust"
+     ],
+     "rows": [
+      [
+       "NRT",
+       "Combine patch + short-acting; keep the patch on after a lapse",
+       "Ongoing tobacco adds nicotine toxicity"
+      ],
+      [
+       "Varenicline",
+       "Start before the quit date; nausea, abnormal dreams",
+       "Adjust for kidney function"
+      ],
+      [
+       "Bupropion SR",
+       "Dose earlier in the day; insomnia, dry mouth",
+       "Seizures, anorexia/bulimia, alcohol or sedative withdrawal, MAO inhibitors"
+      ]
+     ],
+     "src": "S58; S60; S62"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why can varenicline cut the pleasure of a cigarette? A partial agonist sits on the receptor and gives a small signal, so nicotine has less left to reinforce.",
+     "src": "S59"
+    },
+    {
+     "kind": "mnemonic",
+     "text": "Bupropion **S**R: no **S**eizures, no **S**tarvation disorders, no **S**udden sedative or alcohol stop.",
+     "src": "S62"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Patch for the baseline, gum or lozenge for cravings.",
+     "src": "S58"
+    },
+    {
+     "text": "Bupropion: contraindicated with seizures, anorexia/bulimia, abrupt alcohol or sedative withdrawal.",
+     "src": "S62"
+    },
+    {
+     "text": "Varenicline: partial α4β2 agonist, nausea and abnormal dreams, renal dosing.",
+     "src": "S59; S60"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A 28-year-old smoker with bulimia nervosa wants a pill to quit. Which drug is contraindicated?",
+     "correct": "Bupropion",
+     "why_correct": "Contraindicated in seizures, anorexia/bulimia and abrupt alcohol/sedative withdrawal (S62).",
+     "distractors": [
+      {
+       "text": "Varenicline",
+       "why": "Not listed as contraindicated here (S60)."
+      },
+      {
+       "text": "Nicotine gum",
+       "why": "No such contraindication taught (S58)."
+      },
+      {
+       "text": "Nicotine patch",
+       "why": "No such contraindication taught (S58)."
+      },
+      {
+       "text": "Nicotine lozenge",
+       "why": "No such contraindication taught (S58)."
+      }
+     ],
+     "src": "S62"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient on a nicotine patch smokes one cigarette at a party. What is the best advice?",
+     "correct": "Keep using the patch and continue the plan",
+     "why_correct": "Continue the patch after a smoking lapse (S58).",
+     "distractors": [
+      {
+       "text": "Remove the patch until the next quit attempt",
+       "why": "A lapse is not a reason to stop (S58)."
+      },
+      {
+       "text": "Wear two patches the next day to compensate",
+       "why": "Adds nicotine toxicity (S58)."
+      },
+      {
+       "text": "Switch to bupropion the same evening instead",
+       "why": "Not needed; also dose it earlier in the day (S62)."
+      },
+      {
+       "text": "Stop all treatment, since the attempt failed",
+       "why": "Dependence is chronic; manage relapse (S56)."
+      }
+     ],
+     "src": "S58"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does varenicline reduce smoking?",
+     "correct": "Partial agonism at α4β2 nicotinic receptors",
+     "why_correct": "It partially activates α4β2 receptors and reduces reinforcement (S59).",
+     "distractors": [
+      {
+       "text": "Full replacement of nicotine through the skin",
+       "why": "Nicotine patch (S57)."
+      },
+      {
+       "text": "Reuptake block of norepinephrine and dopamine",
+       "why": "Bupropion (S61)."
+      },
+      {
+       "text": "Muscarinic receptor block in airway muscle",
+       "why": "Ipratropium (S16)."
+      },
+      {
+       "text": "Adenosine receptor block in the brain stem",
+       "why": "Not taught; theophylline blocks adenosine (S26)."
+      }
+     ],
+     "src": "S59"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient on the patch has steady relief but sudden cravings after meals. What should be added?",
+     "correct": "A short-acting nicotine form such as gum",
+     "why_correct": "Patch plus a short-acting form covers baseline and breakthrough cravings (S58).",
+     "distractors": [
+      {
+       "text": "A second long-acting patch worn overnight",
+       "why": "Sleep disturbance and toxicity (S58)."
+      },
+      {
+       "text": "Extended-release theophylline every evening",
+       "why": "Not a cessation drug (S26)."
+      },
+      {
+       "text": "A benzonatate capsule chewed as it is needed",
+       "why": "Never chewed; an antitussive (S66)."
+      },
+      {
+       "text": "A cigarette after meals until cravings fade",
+       "why": "Adds nicotine exposure (S58)."
+      }
+     ],
+     "src": "S58"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which adverse effect points to varenicline rather than bupropion?",
+     "correct": "Abnormal dreams",
+     "why_correct": "Nausea, insomnia and abnormal dreams are varenicline effects (S60).",
+     "distractors": [
+      {
+       "text": "Seizure risk",
+       "why": "Bupropion (S62)."
+      },
+      {
+       "text": "Dry mouth",
+       "why": "Bupropion (S62)."
+      },
+      {
+       "text": "Hiccups",
+       "why": "Nicotine replacement (S58)."
+      },
+      {
+       "text": "Anxiety",
+       "why": "Bupropion (S62)."
+      }
+     ],
+     "src": "S60"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Cessation visit",
+     "steps": [
+      "Assess products, pattern, prior attempts, withdrawal",
+      "Select by preference and contraindications",
+      "Support: plan, counseling, follow-up",
+      "Lapse → keep the patch on, manage relapse"
+     ],
+     "src": "S56; S58"
+    }
+   ]
+  },
+  {
+   "name": "Cough, Cystic Fibrosis, Surfactant & Pleurodesis",
+   "template": "concept",
+   "objectives": [
+    "P1.2",
+    "G2",
+    "G6",
+    "G8"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Dextromethorphan** acts centrally; **benzonatate** anesthetizes respiratory stretch receptors. Both are oral, nonopioid antitussives.",
+      "src": "S65"
+     },
+     {
+      "text": "**Surfactant** (beractant, calfactant, poractant alfa): intratracheal replacement for neonatal respiratory distress syndrome.",
+      "src": "S68"
+     },
+     {
+      "text": "**Chemical pleurodesis** (talc): creates pleural inflammation and adhesion to prevent recurrent pneumothorax or pleural effusion.",
+      "src": "S68"
+     }
+    ],
+    "how": [
+     {
+      "text": "Treat the cause before suppressing the symptom: review duration, severity, and red flags.",
+      "src": "S64"
+     },
+     {
+      "text": "Identify asthma, chronic obstructive pulmonary disease, infection, gastroesophageal reflux, upper-airway disease, or a medication cause.",
+      "src": "S64"
+     },
+     {
+      "text": "**Cystic fibrosis by purpose:** airway hydration and mucus = hypertonic saline, dornase alfa, airway clearance.",
+      "src": "S67"
+     },
+     {
+      "text": "Cystic fibrosis protein modulation: potentiator and corrector combinations chosen by genotype.",
+      "src": "S67"
+     },
+     {
+      "text": "Cystic fibrosis chronic airway infection: inhaled tobramycin or aztreonam; culture and resistance guide therapy.",
+      "src": "S67"
+     }
+    ],
+    "clinical": [
+     {
+      "text": "Antitussives are for selected bothersome nonproductive cough.",
+      "src": "S65"
+     },
+     {
+      "text": "Adverse effects: drowsiness and dizziness; dextromethorphan misuse and serotonin toxicity; benzonatate overdose can be fatal.",
+      "src": "S66"
+     },
+     {
+      "text": "Dextromethorphan: monoamine oxidase inhibitors are contraindicated within 14 days. Caution with serotonergic medications and central depressants.",
+      "src": "S66"
+     },
+     {
+      "text": "Swallow benzonatate capsules whole and store them securely away from children.",
+      "src": "S66"
+     },
+     {
+      "text": "Before any antitussive, review sedation, respiratory depression, interactions, and misuse risk.",
+      "src": "S64"
+     },
+     {
+      "text": "**Use cough and specialized pulmonary therapies only with a defined mechanism and a clinical goal in mind.**",
+      "src": "S69"
+     }
+    ],
+    "examples": [],
+    "traps": [
+     {
+      "text": "If the cough protects the airway or clears secretions, avoid routine suppression.",
+      "src": "S64"
+     },
+     {
+      "text": "Evaluate persistent or red-flag cough instead of renewing the antitussive.",
+      "src": "S66"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L01_cough.png",
+     "title": "Two places to quiet a cough",
+     "src": "S64; S65; S66",
+     "caption": "Schematic (illustrative): benzonatate numbs the stretch receptors that start the reflex; dextromethorphan acts centrally. Neither treats the cause.",
+     "viz": {
+      "type": "pathway",
+      "title": "cough reflex",
+      "h": 220,
+      "point": "Both drugs quiet the reflex. Neither treats the cause, so look for it first.",
+      "nodes": [
+       {
+        "id": "cause",
+        "label": "Cause: asthma,\nreflux, infection",
+        "glyph": "signal",
+        "x": 10,
+        "y": 80,
+        "w": 150,
+        "col": "amber"
+       },
+       {
+        "id": "str",
+        "label": "Stretch\nreceptors",
+        "glyph": "membrane",
+        "x": 190,
+        "y": 80,
+        "w": 130,
+        "col": "blue"
+       },
+       {
+        "id": "cns",
+        "label": "Central\ncough signal",
+        "glyph": "cell",
+        "x": 350,
+        "y": 80,
+        "w": 130,
+        "col": "deep"
+       },
+       {
+        "id": "cough",
+        "label": "Cough",
+        "glyph": "effect",
+        "x": 510,
+        "y": 80,
+        "w": 120,
+        "col": "coral"
+       }
+      ],
+      "edges": [
+       [
+        "cause",
+        "str"
+       ],
+       [
+        "str",
+        "cns"
+       ],
+       [
+        "cns",
+        "cough"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Benzonatate",
+        "at": "str",
+        "off": [
+         "str"
+        ],
+        "less": [
+         "cough"
+        ],
+        "note": "Anesthetizes respiratory stretch receptors. Swallow whole: overdose can be fatal. (S65; S66)"
+       },
+       {
+        "label": "Dextromethorphan",
+        "at": "cns",
+        "less": [
+         "cough"
+        ],
+        "note": "Acts centrally. Never within 14 days of a monoamine oxidase inhibitor; serotonin toxicity and misuse. (S65; S66)"
+       }
+      ],
+      "read": "Pick a drug to see where it acts."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Cystic fibrosis, sorted by purpose",
+     "columns": [
+      "Purpose",
+      "Therapy",
+      "Guided by"
+     ],
+     "rows": [
+      [
+       "Airway hydration / mucus",
+       "Hypertonic saline, dornase alfa, airway clearance",
+       "Treatment goal: hydrate and clear"
+      ],
+      [
+       "Protein modulation",
+       "Potentiator and corrector combinations",
+       "Genotype"
+      ],
+      [
+       "Chronic airway infection",
+       "Inhaled tobramycin or aztreonam",
+       "Culture and resistance"
+      ]
+     ],
+     "src": "S67"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why must benzonatate be swallowed whole? It is a local anesthetic for the airway’s stretch receptors, and an overdose can be fatal. Keep it away from children.",
+     "src": "S65; S66"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Dextromethorphan: no monoamine oxidase inhibitor within 14 days.",
+     "src": "S66"
+    },
+    {
+     "text": "Benzonatate: swallow whole, lock it away from children.",
+     "src": "S66"
+    },
+    {
+     "text": "Neonatal respiratory distress syndrome = intratracheal surfactant.",
+     "src": "S68"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A patient taking phenelzine, a monoamine oxidase inhibitor, asks for an over-the-counter cough syrup. Which ingredient must be avoided?",
+     "correct": "Dextromethorphan",
+     "why_correct": "MAO inhibitors are contraindicated within 14 days of dextromethorphan (S66).",
+     "distractors": [
+      {
+       "text": "Hypertonic saline",
+       "why": "Hydrates the cystic fibrosis airway (S67)."
+      },
+      {
+       "text": "Dornase alfa",
+       "why": "A cystic fibrosis mucus therapy (S67)."
+      },
+      {
+       "text": "Benzonatate",
+       "why": "It numbs stretch receptors; the MAO inhibitor warning is for dextromethorphan (S65; S66)."
+      },
+      {
+       "text": "Beclomethasone",
+       "why": "An inhaled corticosteroid (S12)."
+      }
+     ],
+     "src": "S66"
+    },
+    {
+     "kind": "vignette",
+     "stem": "You prescribe benzonatate to a parent of a toddler. Which instruction matters most?",
+     "correct": "Swallow whole and store away from children",
+     "why_correct": "Overdose can be fatal; swallow whole and store securely (S66).",
+     "distractors": [
+      {
+       "text": "Chew the capsule for a much faster effect",
+       "why": "Capsules must be swallowed whole (S66)."
+      },
+      {
+       "text": "Share a half capsule if the toddler coughs",
+       "why": "Overdose can be fatal (S66)."
+      },
+      {
+       "text": "Rinse and spit after each capsule is taken",
+       "why": "ICS counseling (S13)."
+      },
+      {
+       "text": "Expect orange urine during the first week",
+       "why": "Rifamycins (S47)."
+      }
+     ],
+     "src": "S66"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does benzonatate suppress cough?",
+     "correct": "It numbs respiratory stretch receptors",
+     "why_correct": "Benzonatate anesthetizes respiratory stretch receptors (S65).",
+     "distractors": [
+      {
+       "text": "It acts on the central cough pathway",
+       "why": "Dextromethorphan acts centrally (S65)."
+      },
+      {
+       "text": "It thins mucus so that it can clear",
+       "why": "Dornase alfa and saline (S67)."
+      },
+      {
+       "text": "It relaxes muscle by raising cAMP",
+       "why": "Beta-2 agonists (S8)."
+      },
+      {
+       "text": "It blocks the leukotriene receptor",
+       "why": "Montelukast (S20)."
+      }
+     ],
+     "src": "S65"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A preterm newborn has respiratory distress syndrome. Which therapy replaces what is missing?",
+     "correct": "Intratracheal poractant alfa",
+     "why_correct": "Surfactant is given by the intratracheal route for neonatal RDS (S68).",
+     "distractors": [
+      {
+       "text": "Intrapleural sterile talc",
+       "why": "Pleurodesis (S68)."
+      },
+      {
+       "text": "Inhaled dornase alfa",
+       "why": "Cystic fibrosis (S67)."
+      },
+      {
+       "text": "Nebulized tobramycin",
+       "why": "CF airway infection (S67)."
+      },
+      {
+       "text": "Subcutaneous omalizumab",
+       "why": "Allergic asthma (S33)."
+      }
+     ],
+     "src": "S68"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "In cystic fibrosis, what guides the choice of potentiator and corrector combinations?",
+     "correct": "Genotype",
+     "why_correct": "Protein modulators are chosen by genotype (S67).",
+     "distractors": [
+      {
+       "text": "Sputum culture",
+       "why": "Guides inhaled antibiotics (S67)."
+      },
+      {
+       "text": "IgE level",
+       "why": "Omalizumab eligibility (S34)."
+      },
+      {
+       "text": "Eosinophils",
+       "why": "IL-5 biologics (S35)."
+      },
+      {
+       "text": "Quit date",
+       "why": "Varenicline timing (S60)."
+      }
+     ],
+     "src": "S67"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Before you suppress a cough",
+     "steps": [
+      "Duration, severity, red flags",
+      "Find the cause",
+      "Is the cough protecting the airway or clearing secretions?",
+      "Only then: dextromethorphan or benzonatate, with a safety check"
+     ],
+     "src": "S64; S65"
+    }
+   ]
+  },
+  {
+   "name": "Assigned Reading: Diuretics at a Glance",
+   "template": "concept",
+   "objectives": [
+    "G1",
+    "G2",
+    "G6"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Loop diuretics** (furosemide, bumetanide, torsemide) block sodium-potassium-chloride transport in the thick ascending limb. They are the most efficacious diuretics.",
+      "src": "p. 269; p. 270",
+      "tb": true
+     },
+     {
+      "text": "**Thiazides** (hydrochlorothiazide, chlorthalidone) block sodium-chloride transport in the distal convoluted tubule.",
+      "src": "p. 271; p. 272",
+      "tb": true
+     },
+     {
+      "text": "**Potassium-sparing diuretics** work in the collecting tubule: spironolactone and eplerenone block aldosterone; amiloride and triamterene block sodium channels.",
+      "src": "p. 273; p. 274",
+      "tb": true
+     }
+    ],
+    "how": [
+     {
+      "text": "Extra sodium reaching the collecting tubule is exchanged for potassium. That is why loop agents, thiazides and acetazolamide waste potassium.",
+      "src": "p. 268",
+      "tb": true
+     }
+    ],
+    "clinical": [
+     {
+      "text": "Edema of heart failure is generally managed with a loop diuretic. Acute pulmonary edema is a key indication.",
+      "src": "p. 270; p. 278",
+      "tb": true
+     },
+     {
+      "text": "Loops lose calcium, thiazides keep it: saline plus a loop for hypercalcemia, a thiazide to prevent calcium stones.",
+      "src": "p. 270; p. 272",
+      "tb": true
+     }
+    ],
+    "examples": [],
+    "traps": [
+     {
+      "text": "Potassium-sparing diuretic plus an ACE inhibitor, an ARB or renal insufficiency: hyperkalemia can be fatal.",
+      "src": "p. 275",
+      "tb": true
+     },
+     {
+      "text": "NSAIDs can blunt loop and thiazide diuretics by cutting renal prostaglandins.",
+      "src": "p. 270; p. 272",
+      "tb": true
+     },
+     {
+      "text": "Adding a thiazide to a loop can cause a dramatic diuresis: hypovolemia and kidney injury, so monitor closely.",
+      "src": "p. 285",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L01_nephron.png",
+     "title": "Where each diuretic works along the tubule",
+     "src": "p. 267; p. 270; p. 272; p. 274",
+     "caption": "Schematic (illustrative): the further upstream a diuretic blocks sodium, the more sodium reaches the collecting tubule, where it is traded for potassium. Only the last group spares potassium.",
+     "viz": {
+      "type": "pathway",
+      "title": "diuretic sites of action",
+      "h": 270,
+      "point": "Extra sodium arriving at the collecting tubule costs potassium. Potassium-sparing drugs work at that last stop.",
+      "nodes": [
+       {
+        "id": "pct",
+        "label": "Proximal\ntubule",
+        "glyph": "cell",
+        "x": 10,
+        "y": 40,
+        "w": 132,
+        "col": "teal"
+       },
+       {
+        "id": "tal",
+        "label": "Thick ascending\nlimb",
+        "glyph": "cell",
+        "x": 170,
+        "y": 40,
+        "w": 146,
+        "col": "blue"
+       },
+       {
+        "id": "dct",
+        "label": "Distal\nconvoluted",
+        "glyph": "cell",
+        "x": 344,
+        "y": 40,
+        "w": 132,
+        "col": "amber"
+       },
+       {
+        "id": "cct",
+        "label": "Collecting\ntubule",
+        "glyph": "cell",
+        "x": 502,
+        "y": 40,
+        "w": 130,
+        "col": "coral"
+       },
+       {
+        "id": "k",
+        "label": "K⁺ lost\nin urine",
+        "glyph": "effect",
+        "x": 502,
+        "y": 180,
+        "w": 130,
+        "col": "coral"
+       }
+      ],
+      "edges": [
+       [
+        "pct",
+        "tal"
+       ],
+       [
+        "tal",
+        "dct"
+       ],
+       [
+        "dct",
+        "cct"
+       ],
+       [
+        "cct",
+        "k"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Acetazolamide",
+        "at": "pct",
+        "more": [
+         "k"
+        ],
+        "note": "Blocks bicarbonate reabsorption: metabolic acidosis and potassium wasting. (p. 267; p. 268)"
+       },
+       {
+        "label": "Furosemide",
+        "at": "tal",
+        "more": [
+         "k"
+        ],
+        "note": "Blocks the Na⁺/K⁺/2Cl⁻ transporter: the most efficacious diuretics. Potassium and magnesium loss, ototoxicity. (p. 269; p. 270; p. 271)"
+       },
+       {
+        "label": "Hydrochlorothiazide",
+        "at": "dct",
+        "more": [
+         "k"
+        ],
+        "note": "Blocks the Na⁺/Cl⁻ transporter: hypokalemia and hyponatremia, but calcium is kept. (p. 272)"
+       },
+       {
+        "label": "Spironolactone",
+        "at": "cct",
+        "less": [
+         "k"
+        ],
+        "note": "Blocks aldosterone in the collecting tubule: spares potassium, so watch for hyperkalemia. (p. 273; p. 275)"
+       }
+      ],
+      "read": "Pick a diuretic to see its site and what happens to potassium."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Diuretic classes from the reading",
+     "columns": [
+      "Class (example)",
+      "Site",
+      "Best known for",
+      "Watch for"
+     ],
+     "rows": [
+      [
+       "Carbonic anhydrase inhibitors (acetazolamide)",
+       "Proximal tubule",
+       "Glaucoma, acute mountain sickness",
+       "Metabolic acidosis, renal stones; avoid in cirrhosis"
+      ],
+      [
+       "SGLT2 inhibitors (dapagliflozin)",
+       "Proximal tubule",
+       "Diabetes, heart failure, kidney protection",
+       "Genital fungal infection"
+      ],
+      [
+       "Loop diuretics (furosemide)",
+       "Thick ascending limb",
+       "Pulmonary edema, heart failure, hypercalcemia",
+       "Low potassium and magnesium, ototoxicity, gout"
+      ],
+      [
+       "Thiazides (hydrochlorothiazide)",
+       "Distal convoluted tubule",
+       "Hypertension, calcium stones, nephrogenic diabetes insipidus",
+       "Low potassium and sodium, high glucose, lipids and uric acid"
+      ],
+      [
+       "Potassium-sparing (spironolactone)",
+       "Collecting tubule",
+       "Aldosteronism, heart failure",
+       "Hyperkalemia; gynecomastia (not eplerenone)"
+      ],
+      [
+       "Osmotic diuretics (mannitol, IV)",
+       "Proximal tubule, descending limb",
+       "Raised intracranial pressure",
+       "Pulmonary edema in heart failure"
+      ],
+      [
+       "Antidiuretic hormone antagonists (tolvaptan)",
+       "Collecting tubule",
+       "Hyponatremia, SIADH",
+       "Sodium rising too high; liver tests"
+      ]
+     ],
+     "src": "p. 267; p. 268; p. 269; p. 271; p. 272; p. 273; p. 275; p. 276; p. 277; p. 282"
+    },
+    {
+     "title": "Diuretics by clinical setting",
+     "columns": [
+      "Setting",
+      "What the reading says"
+     ],
+     "rows": [
+      [
+       "Edematous states: heart failure",
+       "Loop first; too much diuresis lowers cardiac output"
+      ],
+      [
+       "Hepatic cirrhosis",
+       "Overzealous use of any diuretic is dangerous"
+      ],
+      [
+       "Hypercalcemia",
+       "Loop diuretic with saline"
+      ],
+      [
+       "Nephrolithiasis",
+       "Thiazide for calcium stones from hypercalciuria"
+      ],
+      [
+       "Diabetes insipidus (nephrogenic)",
+       "Thiazide"
+      ],
+      [
+       "Nonedematous: hypertension",
+       "Thiazide"
+      ]
+     ],
+     "src": "p. 270; p. 271; p. 272; p. 278"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "mnemonic",
+     "text": "**Loops lose** calcium; thiazides **tie it up** in the blood.",
+     "src": "p. 270; p. 272"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Loop = thick ascending limb, strongest. Thiazide = distal tubule, keeps calcium. Spironolactone = collecting tubule, keeps potassium.",
+     "src": "p. 269; p. 272; p. 273",
+     "tb": true
+    },
+    {
+     "text": "Loops, thiazides and acetazolamide waste potassium; the potassium-sparing group can push it dangerously high.",
+     "src": "p. 268; p. 275",
+     "tb": true
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A patient with heart failure on lisinopril starts spironolactone. Which lab change is most dangerous?",
+     "correct": "High potassium",
+     "why_correct": "A potassium-sparing diuretic plus an ACE inhibitor can cause severe hyperkalemia (p. 275).",
+     "distractors": [
+      {
+       "text": "Low potassium",
+       "why": "Loop and thiazide effect (p. 271; p. 272)."
+      },
+      {
+       "text": "High calcium",
+       "why": "Thiazides retain calcium (p. 272)."
+      },
+      {
+       "text": "Low magnesium",
+       "why": "Loop diuretic effect (p. 271)."
+      },
+      {
+       "text": "Low uric acid",
+       "why": "Loops and thiazides raise uric acid (p. 271; p. 272)."
+      }
+     ],
+     "src": "p. 275",
+     "tb": true
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why does a thiazide help prevent calcium kidney stones while furosemide does not?",
+     "correct": "Thiazides increase tubular calcium reabsorption",
+     "why_correct": "Thiazides enhance calcium reabsorption; loop diuretics increase calcium excretion (p. 270; p. 272).",
+     "distractors": [
+      {
+       "text": "Thiazides make the urine strongly alkaline",
+       "why": "Acetazolamide alkalinizes urine (p. 267)."
+      },
+      {
+       "text": "Thiazides bind calcium within the gut lumen",
+       "why": "They act in the distal tubule (p. 272)."
+      },
+      {
+       "text": "Furosemide blocks aldosterone at its receptor",
+       "why": "That is spironolactone (p. 273)."
+      },
+      {
+       "text": "Furosemide lowers calcium entry into urine",
+       "why": "It increases calcium excretion (p. 270)."
+      }
+     ],
+     "src": "p. 270; p. 272",
+     "tb": true
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which diuretic works in the thick ascending limb and is the most efficacious class?",
+     "correct": "Furosemide",
+     "why_correct": "Loop diuretics act in the thick ascending limb and are the most efficacious (p. 269).",
+     "distractors": [
+      {
+       "text": "Acetazolamide",
+       "why": "Proximal tubule (p. 267)."
+      },
+      {
+       "text": "Spironolactone",
+       "why": "Collecting tubule (p. 273)."
+      },
+      {
+       "text": "Tolvaptan",
+       "why": "Blocks ADH in the collecting tubule (p. 276)."
+      },
+      {
+       "text": "Chlorthalidone",
+       "why": "Distal convoluted tubule (p. 271)."
+      }
+     ],
+     "src": "p. 269",
+     "tb": true
+    }
+   ],
+   "flows": [],
+   "deeper": {
+    "chapter": 15,
+    "first": 261,
+    "last": 285,
+    "why": "Diuretics: tubule physiology, every class and clinical use"
+   }
+  }
+ ],
+ "notebooklm": {
+  "patient": "Rosa, 58, a warehouse worker who smokes a pack a day. She has had asthma since childhood, now has COPD, keeps refilling albuterol, has a positive TB blood test, and has a dry cough she wants a syrup for.",
+  "suggested_questions": [
+   "Why does Rosa’s asthma mean she can never take a LABA alone?",
+   "Walk me through each biologic: target, phenotype, and the one adverse effect to remember.",
+   "What must be ruled out before Rosa gets a latent TB regimen, and why?",
+   "Compare the four first-line TB drugs by target and signature toxicity.",
+   "Which cessation drug would you avoid if Rosa had a seizure disorder?",
+   "What happens to a theophylline level when a smoker quits?",
+   "Coach me on the breathing pattern for each inhaler device."
+  ]
+ },
+ "audit_skip": [
+  {
+   "ref": "S2",
+   "starts_with": "General Instructional",
+   "reason": "a heading above the objectives, not a fact"
+  }
+ ],
+ "guide": {
+  "summary": [
+   {
+    "text": "Asthma is **inflammation first**: an inhaled corticosteroid is in every maintenance plan. COPD is **bronchodilation first**: a LAMA or LABA, then both.",
+    "src": "S6; S7; S69"
+   },
+   {
+    "text": "**SABA** rescues, **LABA/LAMA** maintain, **ICS** controls. A LABA alone in asthma raises the risk of asthma-related death, and frequent SABA use means poor control.",
+    "src": "S9; S11; S12; S19"
+   },
+   {
+    "text": "Oral add-ons each carry one warning: **montelukast** neuropsychiatric effects, **zileuton** liver injury, **roflumilast** weight loss and mood, **theophylline** a narrow range that smoking shifts.",
+    "src": "S21; S23; S25; S27"
+   },
+   {
+    "text": "Biologics need a match: **omalizumab** IgE, **mepolizumab/reslizumab/benralizumab** IL-5 pathway, **dupilumab** IL-4 receptor alpha, **tezepelumab** TSLP.",
+    "src": "S33; S35; S37; S39"
+   },
+   {
+    "text": "Active TB takes **four drugs, then two**; latent TB takes a 3–4 month rifamycin-based regimen, only after active disease is excluded. Watch the liver, nerves, eyes, joints and interactions.",
+    "src": "S52; S53; S54"
+   },
+   {
+    "text": "Tobacco cessation is core treatment: **patch plus a short-acting form**, **varenicline**, or **bupropion** (never with seizures or an eating disorder). Suppress a cough only after looking for its cause.",
+    "src": "S56; S58; S62; S64"
+   }
+  ],
+  "teaser": "Today: which inhaler comes first in asthma and in COPD, how to match a biologic to its target, the four TB drugs and their signature toxicities, and quitting tobacco. One cited guide and exam-style practice.",
+  "cram": [
+   {
+    "prompt": "Asthma foundation",
+    "answer": "Inhaled corticosteroid",
+    "src": "S7; S69"
+   },
+   {
+    "prompt": "COPD foundation",
+    "answer": "Long-acting bronchodilator (LAMA, LABA)",
+    "src": "S7; S69"
+   },
+   {
+    "prompt": "Five goals",
+    "answer": "Open, calm, clear, eradicate, prevent",
+    "src": "S3"
+   },
+   {
+    "prompt": "SABA",
+    "answer": "Albuterol: rescue; frequent need = poor control",
+    "src": "S8; S9"
+   },
+   {
+    "prompt": "Beta-2 agonist effects",
+    "answer": "Tremor, tachycardia, palpitations, hypokalemia",
+    "src": "S9; S11"
+   },
+   {
+    "prompt": "LABA alone in asthma",
+    "answer": "Raises asthma-related death risk",
+    "src": "S11"
+   },
+   {
+    "prompt": "Rapid-onset LABA",
+    "answer": "Formoterol",
+    "src": "S11"
+   },
+   {
+    "prompt": "Ipratropium",
+    "answer": "SAMA: COPD relief, add-on in acute severe asthma",
+    "src": "S16"
+   },
+   {
+    "prompt": "LAMA",
+    "answer": "Tiotropium: prevents, does not treat, an exacerbation",
+    "src": "S18; S19"
+   },
+   {
+    "prompt": "ICS local effects",
+    "answer": "Thrush, dysphonia: rinse, gargle, spit",
+    "src": "S13"
+   },
+   {
+    "prompt": "ICS in COPD",
+    "answer": "Pneumonia risk",
+    "src": "S13"
+   },
+   {
+    "prompt": "Systemic steroid",
+    "answer": "Glucose, mood, sleep, infection, BP, bone",
+    "src": "S15"
+   },
+   {
+    "prompt": "Montelukast",
+    "answer": "Stop for new neuropsychiatric symptoms",
+    "src": "S21"
+   },
+   {
+    "prompt": "Zileuton",
+    "answer": "Liver enzymes; no if ALT ≥3× normal",
+    "src": "S23"
+   },
+   {
+    "prompt": "Roflumilast",
+    "answer": "Severe COPD with chronic bronchitis; weight, mood",
+    "src": "S24; S25"
+   },
+   {
+    "prompt": "Theophylline",
+    "answer": "Narrow range; smoking speeds clearance",
+    "src": "S27"
+   },
+   {
+    "prompt": "Dry-powder inhaler",
+    "answer": "Forceful, deep breath",
+    "src": "S30"
+   },
+   {
+    "prompt": "Metered-dose inhaler",
+    "answer": "Slow breath with actuation; spacer",
+    "src": "S30"
+   },
+   {
+    "prompt": "Omalizumab",
+    "answer": "IgE; anaphylaxis, healthcare setting",
+    "src": "S33; S34"
+   },
+   {
+    "prompt": "IL-5 ligand vs. receptor",
+    "answer": "Mepolizumab, reslizumab vs. benralizumab",
+    "src": "S36"
+   },
+   {
+    "prompt": "Dupilumab",
+    "answer": "IL-4 receptor alpha; conjunctivitis, eosinophilia",
+    "src": "S37; S38"
+   },
+   {
+    "prompt": "Tezepelumab",
+    "answer": "TSLP, upstream; broader range",
+    "src": "S39"
+   },
+   {
+    "prompt": "Isoniazid",
+    "answer": "Mycolic acid; hepatitis, neuropathy → pyridoxine",
+    "src": "S44; S45"
+   },
+   {
+    "prompt": "Rifampin",
+    "answer": "RNA polymerase; orange, strong inducer",
+    "src": "S46; S47"
+   },
+   {
+    "prompt": "Pyrazinamide",
+    "answer": "Acidic sites; hyperuricemia, liver",
+    "src": "S48; S49"
+   },
+   {
+    "prompt": "Ethambutol",
+    "answer": "Arabinosyl transferase; optic neuritis, renal dosing",
+    "src": "S50; S51"
+   },
+   {
+    "prompt": "Latent TB",
+    "answer": "Exclude active; 3–4 months rifamycin-based",
+    "src": "S53"
+   },
+   {
+    "prompt": "Combination NRT",
+    "answer": "Patch + gum or lozenge; keep patch after a lapse",
+    "src": "S58"
+   },
+   {
+    "prompt": "Varenicline",
+    "answer": "Partial α4β2 agonist; nausea, abnormal dreams",
+    "src": "S59; S60"
+   },
+   {
+    "prompt": "Bupropion no-go",
+    "answer": "Seizures, anorexia/bulimia, alcohol or sedative withdrawal",
+    "src": "S62"
+   },
+   {
+    "prompt": "Dextromethorphan",
+    "answer": "No MAO inhibitor within 14 days",
+    "src": "S66"
+   },
+   {
+    "prompt": "Benzonatate",
+    "answer": "Swallow whole; overdose can be fatal",
+    "src": "S66"
+   },
+   {
+    "prompt": "Surfactant",
+    "answer": "Beractant, calfactant, poractant alfa: neonatal RDS",
+    "src": "S68"
+   },
+   {
+    "prompt": "Talc",
+    "answer": "Pleurodesis",
+    "src": "S68"
+   },
+   {
+    "prompt": "When to step up asthma",
+    "answer": "Rescue >2×/week, nights >2×/month, FEV1 <80%",
+    "src": "p. 376",
+    "tb": true
+   },
+   {
+    "prompt": "Acute severe asthma",
+    "answer": "Oxygen, albuterol, systemic steroid (+ ipratropium)",
+    "src": "p. 378; p. 383",
+    "tb": true
+   },
+   {
+    "prompt": "Four-month TB regimen",
+    "answer": "Rifapentine, moxifloxacin, isoniazid, pyrazinamide",
+    "src": "p. 886",
+    "tb": true
+   },
+   {
+    "prompt": "Rifabutin",
+    "answer": "Weaker inducer: use with HIV protease inhibitors",
+    "src": "p. 892",
+    "tb": true
+   },
+   {
+    "prompt": "Loop vs. thiazide and calcium",
+    "answer": "Loops lose it, thiazides keep it",
+    "src": "p. 270; p. 272",
+    "tb": true
+   },
+   {
+    "prompt": "Potassium-sparing + ACE inhibitor",
+    "answer": "Hyperkalemia",
+    "src": "p. 275",
+    "tb": true
+   }
+  ],
+  "discrepancies": [
+   {
+    "text": "**Albuterol alone in mild asthma:** the slides keep every asthma plan ICS-containing; the textbook allows as-needed albuterol for occasional symptoms and notes that guidelines differ. Answer with an ICS-containing plan.",
+    "src": "S7; p. 376"
+   },
+   {
+    "text": "**Latent TB:** the slides prefer 3–4 month rifamycin-based regimens; the textbook also lists 9 months of isoniazid. Answer with the shorter rifamycin-based choice.",
+    "src": "S53; p. 888"
+   },
+   {
+    "text": "**Isoniazid and phenytoin:** the chapter text says isoniazid raises phenytoin levels, but the chapter’s summary table says it lowers them. The text matches the slides: isoniazid inhibits metabolism, so levels rise.",
+    "src": "S45; p. 888; p. 896"
+   },
+   {
+    "text": "**Omalizumab dosing:** one page says every 2–4 weeks, another says twice weekly. Every 2–4 weeks matches the summary table.",
+    "src": "p. 374; p. 377; p. 380"
+   }
+  ]
+ }
+}

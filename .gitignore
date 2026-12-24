@@ -15,3 +15,14 @@ semesters/*/inputs/textbook/
 semesters/*/work/*/textbook.json
 semesters/*/work/*/textbook.md
 semesters/*/work/*/slide_images/
+
+# Pharmacology 2 on: the professor's own slides stay private (originals in dpas-textbook/<semester>/inputs). Text and pictures
+# taken straight from them are rebuilt on demand with ./run.sh L01 and never committed to this public repo.
+semesters/*/inputs/
+semesters/*/work/*/slides.json
+semesters/*/work/*/slides.md
+semesters/*/work/*/AUTHOR_BRIEF.md
+semesters/*/work/*/audit.json
+semesters/*/work/*/figures/S*_*.*
+semesters/*/outputs/*/*_audit.md
+semesters/*/work/*/figures/*.svg

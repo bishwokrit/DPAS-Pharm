@@ -1,0 +1,5477 @@
+{
+ "lecture": {
+  "id": "L03",
+  "title": "Sedative-Hypnotic & Alcohol Pharmacology",
+  "date": "January 21, 2027"
+ },
+ "textbook_status": "included",
+ "objectives": [
+  {
+   "id": "P3.1",
+   "src": "Syllabus; S2",
+   "text": "Differentiate anxiolysis, sedation, hypnosis, and respiratory toxicity using GABA-related pharmacology and patient risk."
+  },
+  {
+   "id": "P3.2",
+   "src": "Syllabus; S2",
+   "text": "Compare alcohol intoxication, withdrawal, and use-disorder medication strategies with emphasis on safe monitoring."
+  },
+  {
+   "id": "G1",
+   "src": "S2",
+   "text": "Classify representative medications by pharmacologic and therapeutic class and identify key exemplars."
+  },
+  {
+   "id": "G2",
+   "src": "S2",
+   "text": "Explain the molecular or receptor target, mechanism of action, and resulting physiologic/therapeutic effect."
+  },
+  {
+   "id": "G3",
+   "src": "S2",
+   "text": "Identify the principal clinical indications and situations in which a class is preferred or avoided."
+  },
+  {
+   "id": "G4",
+   "src": "S2",
+   "text": "Compare clinically important pharmacokinetic characteristics, routes, dosing considerations, and onset/duration."
+  },
+  {
+   "id": "G5",
+   "src": "S2",
+   "text": "Differentiate contraindications and precautions, including important patient-specific risk factors."
+  },
+  {
+   "id": "G6",
+   "src": "S2",
+   "text": "Recognize common and serious adverse effects, clinically significant interactions, and high-risk combinations."
+  },
+  {
+   "id": "G7",
+   "src": "S2",
+   "text": "Select appropriate baseline and follow-up monitoring, response measures, and reasons for reassessment."
+  },
+  {
+   "id": "G8",
+   "src": "S2",
+   "text": "Explain practical patient counseling: administration, adherence, precautions, warning signs, and follow-up."
+  }
+ ],
+ "about": [
+  {
+   "text": "Pharmacology II · Period 3, **Sedative-hypnotic and alcohol pharmacology**: what calms the brain, what stops breathing, and how to treat alcohol safely.",
+   "src": "S1"
+  },
+  {
+   "text": "Eight sections: **Sedative-Hypnotic Foundations** · **Benzodiazepines** · **Other Anxiolytic and Hypnotic Medications** · **Insomnia Treatment Logic** · **Ethanol Pharmacology** · **Alcohol Withdrawal** · **Alcohol Use Disorder Treatment** · **Integration and Safety**.",
+   "src": "S1; S4; S8; S16; S27; S31; S36; S41; S49"
+  },
+  {
+   "text": "Assigned reading: Katzung 16e, Ch. 22 (sedative-hypnotic drugs) and Ch. 23 (the alcohols).",
+   "src": "Syllabus"
+  }
+ ],
+ "classes": [
+  {
+   "name": "Sedation & the GABA-A Receptor",
+   "template": "concept",
+   "objectives": [
+    "P3.1",
+    "G2"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Clinical Effect Is Dose and Context Dependent.** Anxiolysis: reduced anxiety without a required sleep effect.",
+      "src": "S3"
+     },
+     {
+      "text": "Sedation: calming and reduced responsiveness. Hypnosis: facilitation of sleep onset or maintenance.",
+      "src": "S3"
+     },
+     {
+      "text": "Toxicity: airway obstruction, respiratory depression, coma.",
+      "src": "S3"
+     },
+     {
+      "text": "Think of one scale of central nervous system depression: sedation, hypnosis, anesthesia and coma are different degrees of it.",
+      "src": "S52"
+     }
+    ],
+    "how": [
+     {
+      "text": "Gamma-aminobutyric acid (GABA) opens the GABA type A receptor. Chloride enters and the neuron quiets down.",
+      "src": "S5"
+     },
+     {
+      "text": "Benzodiazepines open the channel more **often** (frequency). Barbiturates hold it open **longer** (duration). Both usually need GABA to be present.",
+      "src": "S5; S52"
+     },
+     {
+      "text": "**The important exception:** at high exposure, a barbiturate can open the channel without any GABA. That is why it has a narrower safety margin.",
+      "src": "S5; S25; S52"
+     },
+     {
+      "text": "Benzodiazepine alone: the dose curve flattens past hypnosis. Barbiturate or ethanol: it climbs on to anesthesia, coma and death.",
+      "src": "S6"
+     }
+    ],
+    "clinical": [
+     {
+      "text": "**Medication, dose, co-exposures, age, liver function, and sleep-disordered breathing change risk.**",
+      "src": "S3"
+     },
+     {
+      "text": "**Sedation Is Not Analgesia.** Sedative-hypnotic effects: anxiolysis, sedation, hypnosis; amnesia may occur. There is no reliable analgesia.",
+      "src": "S7"
+     },
+     {
+      "text": "Pain control requires an analgesic strategy. Adding an opioid to a sedative (combining them) only intensifies the airway and respiratory risk.",
+      "src": "S7"
+     },
+     {
+      "text": "**Basic pharmacology of sedative-hypnotics:** at hypnotic doses healthy people breathe normally, but patients with lung disease can develop respiratory depression at usual doses.",
+      "src": "p. 407",
+      "tb": true
+     }
+    ],
+    "examples": [],
+    "traps": [
+     {
+      "text": "A flatter curve is not overdose-proof. Add an opioid or alcohol to a benzodiazepine and breathing can stop.",
+      "src": "S6"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L03_gaba.png",
+     "title": "Same receptor, two ways to open it",
+     "src": "S5; S13; S25",
+     "caption": "Schematic (illustrative): GABA opens a chloride channel and quiets the neuron. Benzodiazepines open it more often, barbiturates keep it open longer, and flumazenil blocks only the benzodiazepine site.",
+     "viz": {
+      "type": "pathway",
+      "title": "the GABA-A receptor",
+      "h": 330,
+      "point": "Flumazenil works only at the benzodiazepine site. It cannot touch a barbiturate.",
+      "nodes": [
+       {
+        "id": "gaba",
+        "label": "GABA",
+        "x": 10,
+        "y": 130,
+        "w": 110,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "rec",
+        "label": "GABA-A\nreceptor",
+        "x": 160,
+        "y": 130,
+        "w": 130,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "freq",
+        "label": "Opens more\noften",
+        "x": 340,
+        "y": 30,
+        "w": 130,
+        "col": "teal",
+        "glyph": "signal"
+       },
+       {
+        "id": "dur",
+        "label": "Stays open\nlonger",
+        "x": 340,
+        "y": 230,
+        "w": 130,
+        "col": "coral",
+        "glyph": "signal"
+       },
+       {
+        "id": "cl",
+        "label": "Chloride in,\nneuron quiet",
+        "x": 500,
+        "y": 130,
+        "w": 130,
+        "col": "deep",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "gaba",
+        "rec"
+       ],
+       [
+        "rec",
+        "freq"
+       ],
+       [
+        "rec",
+        "dur"
+       ],
+       [
+        "freq",
+        "cl"
+       ],
+       [
+        "dur",
+        "cl"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Lorazepam",
+        "at": "rec>freq",
+        "more": [
+         "freq",
+         "cl"
+        ],
+        "note": "A benzodiazepine: more frequent openings, and GABA must be present. (S5; S9)"
+       },
+       {
+        "label": "Phenobarbital",
+        "at": "rec>dur",
+        "more": [
+         "dur",
+         "cl"
+        ],
+        "note": "A barbiturate: longer openings. High exposure can open the channel without GABA. (S5; S25)"
+       },
+       {
+        "label": "Flumazenil",
+        "at": "freq",
+        "off": [
+         "freq"
+        ],
+        "note": "Blocks the benzodiazepine binding site. It does not reverse barbiturates, opioids, or ethanol. (S13; S14)"
+       }
+      ],
+      "read": "Pick a drug: more often, or longer?"
+     }
+    },
+    {
+     "image": "P2L03_ladder.png",
+     "title": "How far down does each drug go?",
+     "src": "S3; S6; S52",
+     "caption": "Schematic (illustrative): the steps of central nervous system depression. A benzodiazepine alone tends to level off near hypnosis; barbiturates, ethanol and combinations go further.",
+     "viz": {
+      "type": "pathway",
+      "chart": true,
+      "title": "steps of CNS depression",
+      "h": 330,
+      "point": "It is the combination that kills.",
+      "nodes": [
+       {
+        "id": "anx",
+        "label": "Anxiolysis",
+        "x": 10,
+        "y": 20,
+        "w": 170,
+        "col": "teal"
+       },
+       {
+        "id": "sed",
+        "label": "Sedation",
+        "x": 235,
+        "y": 20,
+        "w": 170,
+        "col": "teal"
+       },
+       {
+        "id": "hyp",
+        "label": "Hypnosis",
+        "x": 460,
+        "y": 20,
+        "w": 170,
+        "col": "blue"
+       },
+       {
+        "id": "ane",
+        "label": "General anesthesia",
+        "x": 460,
+        "y": 220,
+        "w": 170,
+        "col": "amber"
+       },
+       {
+        "id": "com",
+        "label": "Coma, breathing\nstops",
+        "x": 160,
+        "y": 220,
+        "w": 200,
+        "col": "coral"
+       }
+      ],
+      "edges": [
+       [
+        "anx",
+        "sed"
+       ],
+       [
+        "sed",
+        "hyp"
+       ],
+       [
+        "hyp",
+        "ane"
+       ],
+       [
+        "ane",
+        "com"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Diazepam alone",
+        "at": "anx",
+        "on": [
+         "anx",
+         "sed",
+         "hyp"
+        ],
+        "note": "The curve flattens beyond hypnosis, but severe respiratory depression is still possible. (S6)"
+       },
+       {
+        "label": "Pentobarbital",
+        "at": "ane",
+        "on": [
+         "anx",
+         "sed",
+         "hyp",
+         "ane",
+         "com"
+        ],
+        "note": "Barbiturates and ethanol climb steadily to coma and death. (S6)"
+       },
+       {
+        "label": "Diazepam + opioid",
+        "at": "com",
+        "on": [
+         "sed",
+         "hyp",
+         "com"
+        ],
+        "note": "Combining raises the risk of airway obstruction and respiratory depression. (S6; S7)"
+       }
+      ],
+      "read": "Pick a drug and see how far it goes."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Benzodiazepine vs. barbiturate",
+     "columns": [
+      "",
+      "Benzodiazepine",
+      "Barbiturate"
+     ],
+     "rows": [
+      [
+       "Channel",
+       "Opens more often",
+       "Stays open longer"
+      ],
+      [
+       "Needs GABA?",
+       "Yes",
+       "Not at high exposure"
+      ],
+      [
+       "Alone in overdose",
+       "Curve flattens",
+       "Coma, respiratory arrest"
+      ],
+      [
+       "Reversal",
+       "Flumazenil, selected cases",
+       "None: supportive care"
+      ],
+      [
+       "Liver enzymes",
+       "—",
+       "Potent induction"
+      ]
+     ],
+     "src": "S5; S6; S13; S14; S25; S26"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "mnemonic",
+     "text": "**Fre**nzodiazepines raise **fre**quency; barbi**durates** raise **dura**tion.",
+     "src": "S5; S52"
+    },
+    {
+     "kind": "why",
+     "text": "Why give an analgesic to a sedated patient? A sedated patient can still hurt. The drug quiets the response, not the pain.",
+     "src": "S7"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Benzodiazepine = frequency. Barbiturate = duration, narrower safety margin.",
+     "src": "S52"
+    },
+    {
+     "text": "Sedative + opioid = respiratory risk.",
+     "src": "S6; S7"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mechanism",
+     "stem": "How do benzodiazepines and barbiturates differ at the GABA-A receptor?",
+     "correct": "One raises frequency; the other raises duration",
+     "why_correct": "Benzodiazepines: opening frequency; barbiturates: duration (S5; S52).",
+     "distractors": [
+      {
+       "text": "One blocks chloride; the other blocks sodium",
+       "why": "Both increase chloride entry (S5)."
+      },
+      {
+       "text": "One needs glutamate; the other needs GABA",
+       "why": "Neither uses glutamate (S5)."
+      },
+      {
+       "text": "One closes the channel; the other opens it",
+       "why": "Both favor opening (S5)."
+      },
+      {
+       "text": "One acts in the liver; the other in the brain",
+       "why": "Both act at the brain receptor (S5)."
+      }
+     ],
+     "src": "S5; S52",
+     "number": 1,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "One raises frequency; the other raises duration",
+       "why": "Benzodiazepines: opening frequency; barbiturates: duration (S5; S52).",
+       "correct": true
+      },
+      "B": {
+       "text": "One needs glutamate; the other needs GABA",
+       "why": "Neither uses glutamate (S5).",
+       "correct": false
+      },
+      "C": {
+       "text": "One blocks chloride; the other blocks sodium",
+       "why": "Both increase chloride entry (S5).",
+       "correct": false
+      },
+      "D": {
+       "text": "One acts in the liver; the other in the brain",
+       "why": "Both act at the brain receptor (S5).",
+       "correct": false
+      },
+      "E": {
+       "text": "One closes the channel; the other opens it",
+       "why": "Both favor opening (S5).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient sedated with midazolam for a fracture reduction grimaces and pulls away. What is missing from the plan?",
+     "correct": "An analgesic",
+     "why_correct": "Sedatives give no reliable analgesia (S7).",
+     "distractors": [
+      {
+       "text": "A second sedative",
+       "why": "Stacks respiratory risk (S50)."
+      },
+      {
+       "text": "A dose of flumazenil",
+       "why": "Reverses sedation, not pain (S13)."
+      },
+      {
+       "text": "A barbiturate",
+       "why": "Not an analgesic (S7)."
+      },
+      {
+       "text": "An antihistamine",
+       "why": "Not an analgesic (S30)."
+      }
+     ],
+     "src": "S7",
+     "number": 2,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "A dose of flumazenil",
+       "why": "Reverses sedation, not pain (S13).",
+       "correct": false
+      },
+      "B": {
+       "text": "A second sedative",
+       "why": "Stacks respiratory risk (S50).",
+       "correct": false
+      },
+      "C": {
+       "text": "A barbiturate",
+       "why": "Not an analgesic (S7).",
+       "correct": false
+      },
+      "D": {
+       "text": "An antihistamine",
+       "why": "Not an analgesic (S30).",
+       "correct": false
+      },
+      "E": {
+       "text": "An analgesic",
+       "why": "Sedatives give no reliable analgesia (S7).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why can a barbiturate overdose stop breathing even when little GABA is released?",
+     "correct": "It can open the channel directly",
+     "why_correct": "High exposure can directly activate the channel (S5; S25).",
+     "distractors": [
+      {
+       "text": "It destroys the chloride channel",
+       "why": "It opens it (S5)."
+      },
+      {
+       "text": "It blocks opioid receptors",
+       "why": "That is naltrexone (S42)."
+      },
+      {
+       "text": "It blocks orexin receptors",
+       "why": "That is suvorexant (S23)."
+      },
+      {
+       "text": "It raises acetaldehyde",
+       "why": "That is disulfiram (S46)."
+      }
+     ],
+     "src": "S5; S25",
+     "number": 3,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "It raises acetaldehyde",
+       "why": "That is disulfiram (S46).",
+       "correct": false
+      },
+      "B": {
+       "text": "It blocks orexin receptors",
+       "why": "That is suvorexant (S23).",
+       "correct": false
+      },
+      "C": {
+       "text": "It can open the channel directly",
+       "why": "High exposure can directly activate the channel (S5; S25).",
+       "correct": true
+      },
+      "D": {
+       "text": "It blocks opioid receptors",
+       "why": "That is naltrexone (S42).",
+       "correct": false
+      },
+      "E": {
+       "text": "It destroys the chloride channel",
+       "why": "It opens it (S5).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "Four patients take the same evening dose of diazepam. Who is at the greatest risk of respiratory depression?",
+     "correct": "A man with sleep apnea on oxycodone",
+     "why_correct": "Opioids and sleep-disordered breathing raise the risk (S3; S7).",
+     "distractors": [
+      {
+       "text": "A woman who drinks two coffees a day",
+       "why": "Not a depressant."
+      },
+      {
+       "text": "A runner who takes daily loratadine",
+       "why": "Low risk here (S3)."
+      },
+      {
+       "text": "A student who takes buspirone at noon",
+       "why": "Minimal sedation (S20)."
+      },
+      {
+       "text": "A teacher who has mild hand tremor",
+       "why": "Not a taught risk (S3)."
+      }
+     ],
+     "src": "S3; S7",
+     "number": 4,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "A student who takes buspirone at noon",
+       "why": "Minimal sedation (S20).",
+       "correct": false
+      },
+      "B": {
+       "text": "A woman who drinks two coffees a day",
+       "why": "Not a depressant.",
+       "correct": false
+      },
+      "C": {
+       "text": "A teacher who has mild hand tremor",
+       "why": "Not a taught risk (S3).",
+       "correct": false
+      },
+      "D": {
+       "text": "A man with sleep apnea on oxycodone",
+       "why": "Opioids and sleep-disordered breathing raise the risk (S3; S7).",
+       "correct": true
+      },
+      "E": {
+       "text": "A runner who takes daily loratadine",
+       "why": "Low risk here (S3).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "GABA-A inhibition",
+     "steps": [
+      "GABA binds the receptor",
+      "Drug raises frequency or duration of opening",
+      "Chloride enters",
+      "Neuron quiets: anxiolysis → sedation → hypnosis"
+     ],
+     "src": "S3; S5"
+    }
+   ]
+  },
+  {
+   "name": "Benzodiazepines",
+   "template": "drug_class",
+   "objectives": [
+    "P3.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "One mechanism, many jobs. Pick the benzodiazepine by how fast it starts, how long it lasts, and what the liver can handle.",
+      "src": "S9; S11; S12; S39"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Lorazepam**, alprazolam, diazepam, clonazepam (oral): Benzodiazepines for Anxiety.",
+      "src": "S9"
+     },
+     {
+      "text": "**Midazolam** (intravenous, intramuscular), **temazepam** and **triazolam** (oral): Benzodiazepines for Sleep or Procedures.",
+      "src": "S11"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Positive allosteric modulation of gamma-aminobutyric acid type A receptors increases channel-opening frequency.",
+      "src": "S9"
+     },
+     {
+      "text": "Same mechanism for the sleep and procedure drugs: positive allosteric modulation of gamma-aminobutyric acid type A receptors.",
+      "src": "S11"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Short-term anxiety treatment and selected panic-disorder applications.",
+      "src": "S9"
+     },
+     {
+      "text": "Selected insomnia, procedural sedation, premedication, and amnesia applications.",
+      "src": "S11"
+     },
+     {
+      "text": "**Treatment of anxiety states:** benzodiazepines act fast, but an SSRI or SNRI is now often first choice for generalized anxiety.",
+      "src": "p. 409",
+      "tb": true
+     },
+     {
+      "text": "**Other therapeutic uses:** seizures, anesthesia, muscle spasm, and alcohol withdrawal.",
+      "src": "p. 408; p. 410",
+      "tb": true
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Sedation, psychomotor impairment, anterograde amnesia, falls.",
+      "src": "S10"
+     },
+     {
+      "text": "Abuse, misuse, addiction, dependence, and withdrawal.",
+      "src": "S10"
+     },
+     {
+      "text": "Sleep or procedure use: next-day impairment, amnesia, falls, airway obstruction, respiratory depression and arrest.",
+      "src": "S12"
+     }
+    ],
+    "contra": [],
+    "interactions": [
+     {
+      "text": "Respiratory and cognitive toxicity add up with opioids, ethanol, antihistamines and other central depressants.",
+      "src": "S10"
+     },
+     {
+      "text": "Around procedures: opioids, ethanol, propofol, and other central depressants.",
+      "src": "S12"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Lorazepam and oxazepam have no active metabolites. Diazepam and chlordiazepoxide do, so they accumulate.",
+      "src": "p. 403; p. 404",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Use the lowest effective exposure. Physical dependence can develop within days to weeks.",
+      "src": "S10"
+     },
+     {
+      "text": "Obstructive sleep apnea, older adults, impaired clearance: reduce exposure in all three.",
+      "src": "S12"
+     },
+     {
+      "text": "Older patients: about half the usual adult dose is safer and usually as effective.",
+      "src": "p. 410",
+      "tb": true
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Match half-life to purpose.",
+      "src": "S12"
+     }
+    ]
+   },
+   "figures": [],
+   "comparisons": [
+    {
+     "title": "Match the benzodiazepine to the job",
+     "columns": [
+      "Job",
+      "Drugs",
+      "Why"
+     ],
+     "rows": [
+      [
+       "Anxiety, panic (short term)",
+       "Alprazolam, lorazepam, diazepam, clonazepam",
+       "Oral, calming"
+      ],
+      [
+       "Procedure, premedication",
+       "Midazolam (IV, IM)",
+       "Rapid sedation and amnesia"
+      ],
+      [
+       "Sleep, selected",
+       "Temazepam, triazolam",
+       "Oral hypnotics"
+      ],
+      [
+       "Alcohol withdrawal",
+       "Diazepam, chlordiazepoxide",
+       "Long-acting, smooth"
+      ],
+      [
+       "Withdrawal with liver disease",
+       "Lorazepam, oxazepam",
+       "Rely less on oxidative metabolism"
+      ]
+     ],
+     "src": "S9; S11; S38; S39"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "mnemonic",
+     "text": "Liver in trouble? Choose the **LOT**: **l**orazepam, **o**xazepam, **t**emazepam.",
+     "src": "S39; p. 404"
+    },
+    {
+     "kind": "why",
+     "text": "Why does a patient chat through a colonoscopy and remember nothing? Benzodiazepines cause anterograde amnesia: new memories are not stored. It is useful then, and a hazard at home.",
+     "src": "S10; S11"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Dependence can develop within days to weeks, even at prescribed doses.",
+     "src": "S10; S15"
+    },
+    {
+     "text": "Procedure = midazolam, with airway monitoring.",
+     "src": "S11; S12"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A patient needs brief sedation and amnesia for an endoscopy. Which drug fits best?",
+     "correct": "Midazolam",
+     "why_correct": "Procedural sedation and amnesia (S11).",
+     "distractors": [
+      {
+       "text": "Buspirone",
+       "why": "Takes weeks and barely sedates (S20)."
+      },
+      {
+       "text": "Ramelteon",
+       "why": "For sleep-onset insomnia (S21)."
+      },
+      {
+       "text": "Clonazepam",
+       "why": "Oral anxiety drug (S9)."
+      },
+      {
+       "text": "Flumazenil",
+       "why": "It reverses the effect (S13)."
+      }
+     ],
+     "src": "S11",
+     "number": 5,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Flumazenil",
+       "why": "It reverses the effect (S13).",
+       "correct": false
+      },
+      "B": {
+       "text": "Midazolam",
+       "why": "Procedural sedation and amnesia (S11).",
+       "correct": true
+      },
+      "C": {
+       "text": "Clonazepam",
+       "why": "Oral anxiety drug (S9).",
+       "correct": false
+      },
+      "D": {
+       "text": "Ramelteon",
+       "why": "For sleep-onset insomnia (S21).",
+       "correct": false
+      },
+      "E": {
+       "text": "Buspirone",
+       "why": "Takes weeks and barely sedates (S20).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 76-year-old on nightly temazepam falls on the way to the bathroom. She also takes an opioid for back pain. What is the most important change?",
+     "correct": "Reduce the sedative load",
+     "why_correct": "Falls and opioid interactions; reduce exposure in older adults (S12).",
+     "distractors": [
+      {
+       "text": "Add diphenhydramine at night",
+       "why": "More sedation and confusion (S30)."
+      },
+      {
+       "text": "Switch to a barbiturate",
+       "why": "Narrower safety margin (S26)."
+      },
+      {
+       "text": "Double the opioid dose",
+       "why": "More respiratory risk (S12)."
+      },
+      {
+       "text": "Add a second hypnotic",
+       "why": "Stacks the effects (S50)."
+      }
+     ],
+     "src": "S12",
+     "number": 6,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Double the opioid dose",
+       "why": "More respiratory risk (S12).",
+       "correct": false
+      },
+      "B": {
+       "text": "Add a second hypnotic",
+       "why": "Stacks the effects (S50).",
+       "correct": false
+      },
+      "C": {
+       "text": "Reduce the sedative load",
+       "why": "Falls and opioid interactions; reduce exposure in older adults (S12).",
+       "correct": true
+      },
+      "D": {
+       "text": "Add diphenhydramine at night",
+       "why": "More sedation and confusion (S30).",
+       "correct": false
+      },
+      "E": {
+       "text": "Switch to a barbiturate",
+       "why": "Narrower safety margin (S26).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why is triazolam used for falling asleep but not for all-day anxiety?",
+     "correct": "Its effect is short-lived",
+     "why_correct": "Match half-life to purpose (S12; p. 403).",
+     "distractors": [
+      {
+       "text": "It does not enter the brain",
+       "why": "It is a hypnotic (S11)."
+      },
+      {
+       "text": "It blocks orexin receptors",
+       "why": "That is suvorexant (S23)."
+      },
+      {
+       "text": "It takes several weeks to work",
+       "why": "That is buspirone (S20)."
+      },
+      {
+       "text": "It is given only by injection",
+       "why": "It is oral (S11)."
+      }
+     ],
+     "src": "S12; p. 403",
+     "number": 7,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "It blocks orexin receptors",
+       "why": "That is suvorexant (S23).",
+       "correct": false
+      },
+      "B": {
+       "text": "Its effect is short-lived",
+       "why": "Match half-life to purpose (S12; p. 403).",
+       "correct": true
+      },
+      "C": {
+       "text": "It takes several weeks to work",
+       "why": "That is buspirone (S20).",
+       "correct": false
+      },
+      "D": {
+       "text": "It does not enter the brain",
+       "why": "It is a hypnotic (S11).",
+       "correct": false
+      },
+      "E": {
+       "text": "It is given only by injection",
+       "why": "It is oral (S11).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "After starting alprazolam three weeks ago, a woman feels shaky and anxious between doses. What does this suggest?",
+     "correct": "Physical dependence is developing",
+     "why_correct": "It can develop within days to weeks (S10; S15).",
+     "distractors": [
+      {
+       "text": "The drug never reached her brain",
+       "why": "It would not have helped."
+      },
+      {
+       "text": "She has a substance use disorder",
+       "why": "Dependence alone does not prove it (S15)."
+      },
+      {
+       "text": "The liver has stopped clearing it",
+       "why": "That would cause excess sedation (S12)."
+      },
+      {
+       "text": "Alprazolam is blocking serotonin",
+       "why": "It acts on GABA-A (S9)."
+      }
+     ],
+     "src": "S10; S15",
+     "number": 8,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Physical dependence is developing",
+       "why": "It can develop within days to weeks (S10; S15).",
+       "correct": true
+      },
+      "B": {
+       "text": "Alprazolam is blocking serotonin",
+       "why": "It acts on GABA-A (S9).",
+       "correct": false
+      },
+      "C": {
+       "text": "She has a substance use disorder",
+       "why": "Dependence alone does not prove it (S15).",
+       "correct": false
+      },
+      "D": {
+       "text": "The drug never reached her brain",
+       "why": "It would not have helped.",
+       "correct": false
+      },
+      "E": {
+       "text": "The liver has stopped clearing it",
+       "why": "That would cause excess sedation (S12).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "What does “positive allosteric modulator” mean for lorazepam?",
+     "correct": "It strengthens GABA’s effect at another site",
+     "why_correct": "It binds a separate site and increases opening frequency (S5; S9).",
+     "distractors": [
+      {
+       "text": "It replaces GABA in the same binding pocket",
+       "why": "It uses a different site (S5)."
+      },
+      {
+       "text": "It blocks GABA from reaching its receptor",
+       "why": "It enhances GABA (S9)."
+      },
+      {
+       "text": "It increases the amount of GABA that is made",
+       "why": "It acts at the receptor (S9)."
+      },
+      {
+       "text": "It opens the channel without any GABA",
+       "why": "High-dose barbiturates do that (S5)."
+      }
+     ],
+     "src": "S5; S9",
+     "number": 9,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "It opens the channel without any GABA",
+       "why": "High-dose barbiturates do that (S5).",
+       "correct": false
+      },
+      "B": {
+       "text": "It increases the amount of GABA that is made",
+       "why": "It acts at the receptor (S9).",
+       "correct": false
+      },
+      "C": {
+       "text": "It blocks GABA from reaching its receptor",
+       "why": "It enhances GABA (S9).",
+       "correct": false
+      },
+      "D": {
+       "text": "It replaces GABA in the same binding pocket",
+       "why": "It uses a different site (S5).",
+       "correct": false
+      },
+      "E": {
+       "text": "It strengthens GABA’s effect at another site",
+       "why": "It binds a separate site and increases opening frequency (S5; S9).",
+       "correct": true
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Choosing a benzodiazepine",
+     "steps": [
+      "Name the job",
+      "Match the half-life to it",
+      "Check opioids, alcohol, sleep apnea, liver, age",
+      "Lowest effective exposure, with a stop plan"
+     ],
+     "src": "S10; S12; S51"
+    }
+   ],
+   "deeper": {
+    "chapter": 22,
+    "first": 399,
+    "last": 411,
+    "why": "Benzodiazepine kinetics, uses and toxicity"
+   }
+  },
+  {
+   "name": "Flumazenil & Physical Dependence",
+   "template": "drug_class",
+   "objectives": [
+    "P3.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Two ways to cause withdrawal: stop a benzodiazepine suddenly, or give its antagonist.",
+      "src": "S14; S15"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Flumazenil** (intravenous): the Benzodiazepine-Site Antagonist.",
+      "src": "S13"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Competitively blocks the benzodiazepine binding site on gamma-aminobutyric acid type A receptors.",
+      "src": "S13"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Reversal of selected benzodiazepine effects.",
+      "src": "S13"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Seizures, withdrawal, resedation, arrhythmia in mixed overdose.",
+      "src": "S14"
+     },
+     {
+      "text": "With a benzodiazepine plus tricyclic antidepressant overdose, flumazenil can bring on seizures and arrhythmias.",
+      "src": "p. 408",
+      "tb": true
+     }
+    ],
+    "contra": [
+     {
+      "text": "Use selectively: it can precipitate seizures in chronic benzodiazepine use, seizure disorders, or mixed proconvulsant overdose.",
+      "src": "S14"
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Does not reverse barbiturates, opioids, or ethanol.",
+      "src": "S14"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Flumazenil’s half-life is 0.7–1.3 hours, shorter than every benzodiazepine, so sedation commonly returns.",
+      "src": "p. 408",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "**Benzodiazepine Physical Dependence** can occur during prescribed treatment.",
+      "src": "S15"
+     },
+     {
+      "text": "After sustained use, stopping suddenly is unsafe: plan an individualized taper.",
+      "src": "S15"
+     },
+     {
+      "text": "After abrupt discontinuation: anxiety, insomnia and tremor, then possibly perceptual disturbance, seizures or delirium.",
+      "src": "S15"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Four things raise the risk: higher exposure, longer use, a shorter half-life, previous withdrawal.",
+      "src": "S15"
+     },
+     {
+      "text": "A patient can have physical dependence without a substance use disorder: it does not establish one by itself.",
+      "src": "S15"
+     }
+    ]
+   },
+   "figures": [],
+   "comparisons": [
+    {
+     "title": "What flumazenil can and cannot reverse",
+     "columns": [
+      "Reverses",
+      "Does not reverse"
+     ],
+     "rows": [
+      [
+       "Benzodiazepines",
+       "Barbiturates"
+      ],
+      [
+       "Zolpidem, zaleplon, eszopiclone",
+       "Opioids"
+      ],
+      [
+       "—",
+       "Ethanol"
+      ]
+     ],
+     "src": "S14; p. 408"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why is flumazenil risky in a long-term user? The brain has adapted to the benzodiazepine. Take it off the receptor in seconds and the result is instant withdrawal: a seizure.",
+     "src": "S14; S15"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Chronic benzodiazepine user + flumazenil = seizure risk.",
+     "src": "S14"
+    },
+    {
+     "text": "Taper; never stop suddenly after sustained use.",
+     "src": "S15"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A man who has taken clonazepam daily for six years is found drowsy after extra tablets. His breathing is adequate. Why not give flumazenil?",
+     "correct": "It could trigger a seizure",
+     "why_correct": "Chronic use: flumazenil can precipitate seizures (S14).",
+     "distractors": [
+      {
+       "text": "It could deepen his sedation",
+       "why": "It reverses sedation (S13)."
+      },
+      {
+       "text": "It could block his opioids",
+       "why": "It acts at the benzodiazepine site (S13)."
+      },
+      {
+       "text": "It works only by mouth",
+       "why": "It is intravenous (S13)."
+      },
+      {
+       "text": "It damages the liver",
+       "why": "Not taught (S14)."
+      }
+     ],
+     "src": "S14",
+     "number": 10,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "It works only by mouth",
+       "why": "It is intravenous (S13).",
+       "correct": false
+      },
+      "B": {
+       "text": "It could deepen his sedation",
+       "why": "It reverses sedation (S13).",
+       "correct": false
+      },
+      "C": {
+       "text": "It damages the liver",
+       "why": "Not taught (S14).",
+       "correct": false
+      },
+      "D": {
+       "text": "It could trigger a seizure",
+       "why": "Chronic use: flumazenil can precipitate seizures (S14).",
+       "correct": true
+      },
+      "E": {
+       "text": "It could block his opioids",
+       "why": "It acts at the benzodiazepine site (S13).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "After flumazenil, a patient wakes, then becomes drowsy again an hour later. What happened?",
+     "correct": "The antagonist wore off first",
+     "why_correct": "Resedation is expected (S14; p. 408).",
+     "distractors": [
+      {
+       "text": "He had an opioid overdose instead",
+       "why": "He woke with flumazenil (S14)."
+      },
+      {
+       "text": "Flumazenil turned into a sedative",
+       "why": "It is an antagonist (S13)."
+      },
+      {
+       "text": "He developed instant tolerance",
+       "why": "Not the reason (S14)."
+      },
+      {
+       "text": "His GABA stores were used up",
+       "why": "Not taught (S13)."
+      }
+     ],
+     "src": "S14; p. 408",
+     "number": 11,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "The antagonist wore off first",
+       "why": "Resedation is expected (S14; p. 408).",
+       "correct": true
+      },
+      "B": {
+       "text": "He had an opioid overdose instead",
+       "why": "He woke with flumazenil (S14).",
+       "correct": false
+      },
+      "C": {
+       "text": "He developed instant tolerance",
+       "why": "Not the reason (S14).",
+       "correct": false
+      },
+      "D": {
+       "text": "His GABA stores were used up",
+       "why": "Not taught (S13).",
+       "correct": false
+      },
+      "E": {
+       "text": "Flumazenil turned into a sedative",
+       "why": "It is an antagonist (S13).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman on prescribed lorazepam for four months wants to stop today. What is the safest advice?",
+     "correct": "Taper on an individual plan",
+     "why_correct": "Stopping suddenly is unsafe after sustained use (S15).",
+     "distractors": [
+      {
+       "text": "Stop today and rest for a week",
+       "why": "Risk of seizures (S15)."
+      },
+      {
+       "text": "Stop today and take flumazenil",
+       "why": "It precipitates withdrawal (S14)."
+      },
+      {
+       "text": "Stop today and start buspirone",
+       "why": "It has no role in acute withdrawal (S20)."
+      },
+      {
+       "text": "Take it only on the worst days",
+       "why": "Not a safe taper (S15)."
+      }
+     ],
+     "src": "S15",
+     "number": 12,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Stop today and rest for a week",
+       "why": "Risk of seizures (S15).",
+       "correct": false
+      },
+      "B": {
+       "text": "Stop today and take flumazenil",
+       "why": "It precipitates withdrawal (S14).",
+       "correct": false
+      },
+      "C": {
+       "text": "Taper on an individual plan",
+       "why": "Stopping suddenly is unsafe after sustained use (S15).",
+       "correct": true
+      },
+      "D": {
+       "text": "Stop today and start buspirone",
+       "why": "It has no role in acute withdrawal (S20).",
+       "correct": false
+      },
+      "E": {
+       "text": "Take it only on the worst days",
+       "why": "Not a safe taper (S15).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which factor lowers the risk of severe benzodiazepine withdrawal?",
+     "correct": "A longer half-life",
+     "why_correct": "Shorter half-life raises the risk (S15).",
+     "distractors": [
+      {
+       "text": "A higher daily dose",
+       "why": "Raises the risk (S15)."
+      },
+      {
+       "text": "A longer time in use",
+       "why": "Raises the risk (S15)."
+      },
+      {
+       "text": "A previous withdrawal",
+       "why": "Raises the risk (S15)."
+      },
+      {
+       "text": "A sudden final dose",
+       "why": "Abrupt stops cause it (S15)."
+      }
+     ],
+     "src": "S15",
+     "number": 13,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "A higher daily dose",
+       "why": "Raises the risk (S15).",
+       "correct": false
+      },
+      "B": {
+       "text": "A sudden final dose",
+       "why": "Abrupt stops cause it (S15).",
+       "correct": false
+      },
+      "C": {
+       "text": "A longer time in use",
+       "why": "Raises the risk (S15).",
+       "correct": false
+      },
+      "D": {
+       "text": "A previous withdrawal",
+       "why": "Raises the risk (S15).",
+       "correct": false
+      },
+      "E": {
+       "text": "A longer half-life",
+       "why": "Shorter half-life raises the risk (S15).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why does sedation often return after one dose of flumazenil?",
+     "correct": "Its half-life is shorter than the sedative’s",
+     "why_correct": "Flumazenil lasts about an hour; benzodiazepines last longer (p. 408).",
+     "distractors": [
+      {
+       "text": "It becomes a benzodiazepine in the liver",
+       "why": "It is cleared by the liver (p. 408)."
+      },
+      {
+       "text": "It activates the barbiturate binding site",
+       "why": "It acts at the benzodiazepine site (S13)."
+      },
+      {
+       "text": "It uses up the brain’s store of GABA",
+       "why": "Not taught (S13)."
+      },
+      {
+       "text": "It binds the receptor and never lets go",
+       "why": "It is competitive and short-lived (S13)."
+      }
+     ],
+     "src": "p. 408",
+     "tb": true,
+     "number": 14,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "It becomes a benzodiazepine in the liver",
+       "why": "It is cleared by the liver (p. 408).",
+       "correct": false
+      },
+      "B": {
+       "text": "It binds the receptor and never lets go",
+       "why": "It is competitive and short-lived (S13).",
+       "correct": false
+      },
+      "C": {
+       "text": "It activates the barbiturate binding site",
+       "why": "It acts at the benzodiazepine site (S13).",
+       "correct": false
+      },
+      "D": {
+       "text": "Its half-life is shorter than the sedative’s",
+       "why": "Flumazenil lasts about an hour; benzodiazepines last longer (p. 408).",
+       "correct": true
+      },
+      "E": {
+       "text": "It uses up the brain’s store of GABA",
+       "why": "Not taught (S13).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Drowsy after a benzodiazepine",
+     "steps": [
+      "Support airway and breathing",
+      "Chronic user, seizure disorder or mixed overdose? Avoid flumazenil",
+      "Selected case: give it intravenously",
+      "Watch for resedation"
+     ],
+     "src": "S13; S14"
+    }
+   ]
+  },
+  {
+   "name": "Nonbenzodiazepine Hypnotics & Barbiturates",
+   "template": "drug_class",
+   "objectives": [
+    "P3.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Both groups act on the GABA-A receptor. One is a short-term sleep aid; the other is an older, more dangerous class with few remaining jobs.",
+      "src": "S17; S25"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Zolpidem**, zaleplon, eszopiclone (oral): Nonbenzodiazepine Hypnotics.",
+      "src": "S17"
+     },
+     {
+      "text": "**Phenobarbital**, pentobarbital, thiopental (oral, intravenous): Barbiturates.",
+      "src": "S25"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Nonbenzodiazepine hypnotics: preferential positive allosteric modulation of selected gamma-aminobutyric acid type A receptors.",
+      "src": "S17"
+     },
+     {
+      "text": "Barbiturates prolong gamma-aminobutyric acid type A chloride-channel opening; high exposure can directly activate the channel.",
+      "src": "S25"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Zolpidem group: short-term treatment of selected sleep-onset or sleep-maintenance insomnia.",
+      "src": "S17"
+     },
+     {
+      "text": "Barbiturates: selected seizure and anesthesia applications; limited routine insomnia or anxiety role.",
+      "src": "S25"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Zolpidem group: next-day impairment, dizziness, amnesia, **complex sleep behaviors**.",
+      "src": "S18"
+     },
+     {
+      "text": "Barbiturates: respiratory depression, hypotension, coma, tolerance, physical dependence.",
+      "src": "S26"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Discontinue and avoid rechallenge after complex sleep behaviors.",
+      "src": "S18"
+     },
+     {
+      "text": "Barbiturates are absolutely contraindicated in acute intermittent porphyria.",
+      "src": "p. 411",
+      "tb": true
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Zolpidem group: ethanol and other central depressants add toxicity; metabolism inhibitors alter exposure.",
+      "src": "S18"
+     },
+     {
+      "text": "Barbiturates: potent enzyme induction. Opioids, ethanol, and other depressants add lethal toxicity.",
+      "src": "S26"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Zaleplon is the shortest-acting (1–2 hours), zolpidem 1.5–3.5 hours, eszopiclone about 6 hours.",
+      "src": "p. 404",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Use only when adequate sleep time remains.",
+      "src": "S18"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Barbiturates have a narrower safety margin than benzodiazepines. Overdose treatment is supportive; no flumazenil reversal.",
+      "src": "S26"
+     },
+     {
+      "text": "Subunit selectivity varies by medication.",
+      "src": "S18"
+     }
+    ]
+   },
+   "figures": [],
+   "comparisons": [
+    {
+     "title": "Zolpidem group vs. barbiturates",
+     "columns": [
+      "",
+      "Zolpidem, zaleplon, eszopiclone",
+      "Phenobarbital, pentobarbital, thiopental"
+     ],
+     "rows": [
+      [
+       "Use",
+       "Short-term insomnia",
+       "Selected seizures, anesthesia"
+      ],
+      [
+       "Signature problem",
+       "Complex sleep behaviors",
+       "Respiratory depression, coma"
+      ],
+      [
+       "Drug interactions",
+       "Depressants, metabolism inhibitors",
+       "Depressants; potent enzyme induction"
+      ],
+      [
+       "Overdose",
+       "Flumazenil can block the effect",
+       "Supportive only"
+      ]
+     ],
+     "src": "S17; S18; S25; S26; p. 408"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why can a patient cook or drive with no memory of it? Part of the brain wakes while memory stays off. After one episode, stop the drug for good.",
+     "src": "S18"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Sleep-driving on zolpidem: stop it and never rechallenge.",
+     "src": "S18"
+    },
+    {
+     "text": "Barbiturate overdose: support breathing. No antidote.",
+     "src": "S26"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A man on zolpidem finds he drove to a store overnight and remembers nothing. What should you do?",
+     "correct": "Stop it and never restart it",
+     "why_correct": "Discontinue and avoid rechallenge (S18).",
+     "distractors": [
+      {
+       "text": "Halve the dose and try again",
+       "why": "No rechallenge (S18)."
+      },
+      {
+       "text": "Take it earlier in the evening",
+       "why": "The behavior can recur (S18)."
+      },
+      {
+       "text": "Switch to eszopiclone tonight",
+       "why": "Same class risk (S17; S18)."
+      },
+      {
+       "text": "Add melatonin to the zolpidem",
+       "why": "Does not remove the risk (S18)."
+      }
+     ],
+     "src": "S18",
+     "number": 15,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Take it earlier in the evening",
+       "why": "The behavior can recur (S18).",
+       "correct": false
+      },
+      "B": {
+       "text": "Stop it and never restart it",
+       "why": "Discontinue and avoid rechallenge (S18).",
+       "correct": true
+      },
+      "C": {
+       "text": "Switch to eszopiclone tonight",
+       "why": "Same class risk (S17; S18).",
+       "correct": false
+      },
+      "D": {
+       "text": "Halve the dose and try again",
+       "why": "No rechallenge (S18).",
+       "correct": false
+      },
+      "E": {
+       "text": "Add melatonin to the zolpidem",
+       "why": "Does not remove the risk (S18).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient is brought in comatose after a phenobarbital overdose. What is the main treatment?",
+     "correct": "Airway and breathing support",
+     "why_correct": "Treatment is supportive; no flumazenil reversal (S26).",
+     "distractors": [
+      {
+       "text": "Repeated flumazenil doses",
+       "why": "Does not reverse barbiturates (S14)."
+      },
+      {
+       "text": "A dose of naltrexone",
+       "why": "Blocks opioid receptors (S42)."
+      },
+      {
+       "text": "A dose of physostigmine",
+       "why": "Not a barbiturate antidote (S26)."
+      },
+      {
+       "text": "Oral buspirone, then rest",
+       "why": "No role (S20)."
+      }
+     ],
+     "src": "S26",
+     "number": 16,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Oral buspirone, then rest",
+       "why": "No role (S20).",
+       "correct": false
+      },
+      "B": {
+       "text": "A dose of naltrexone",
+       "why": "Blocks opioid receptors (S42).",
+       "correct": false
+      },
+      "C": {
+       "text": "A dose of physostigmine",
+       "why": "Not a barbiturate antidote (S26).",
+       "correct": false
+      },
+      "D": {
+       "text": "Repeated flumazenil doses",
+       "why": "Does not reverse barbiturates (S14).",
+       "correct": false
+      },
+      "E": {
+       "text": "Airway and breathing support",
+       "why": "Treatment is supportive; no flumazenil reversal (S26).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "A patient starts phenobarbital and her other drugs lose effect over weeks. Why?",
+     "correct": "It induces liver enzymes",
+     "why_correct": "Potent enzyme induction (S26).",
+     "distractors": [
+      {
+       "text": "It blocks their absorption",
+       "why": "Not the mechanism (S26)."
+      },
+      {
+       "text": "It binds them in the blood",
+       "why": "Not taught (S26)."
+      },
+      {
+       "text": "It inhibits liver enzymes",
+       "why": "That would raise levels (S26)."
+      },
+      {
+       "text": "It speeds kidney filtration",
+       "why": "Not taught (S26)."
+      }
+     ],
+     "src": "S26",
+     "number": 17,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "It blocks their absorption",
+       "why": "Not the mechanism (S26).",
+       "correct": false
+      },
+      "B": {
+       "text": "It inhibits liver enzymes",
+       "why": "That would raise levels (S26).",
+       "correct": false
+      },
+      "C": {
+       "text": "It binds them in the blood",
+       "why": "Not taught (S26).",
+       "correct": false
+      },
+      "D": {
+       "text": "It induces liver enzymes",
+       "why": "Potent enzyme induction (S26).",
+       "correct": true
+      },
+      "E": {
+       "text": "It speeds kidney filtration",
+       "why": "Not taught (S26).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A nurse on night shift wants to take zolpidem at 4 a.m. and start driving at 7 a.m. What is the problem?",
+     "correct": "Not enough sleep time remains",
+     "why_correct": "Use only when adequate sleep time remains (S18).",
+     "distractors": [
+      {
+       "text": "Zolpidem takes weeks to start",
+       "why": "That is buspirone (S20)."
+      },
+      {
+       "text": "Zolpidem works only at night",
+       "why": "It is about time asleep (S18)."
+      },
+      {
+       "text": "Zolpidem must be taken with food",
+       "why": "Not taught (S18)."
+      },
+      {
+       "text": "Zolpidem causes early waking",
+       "why": "It causes next-day impairment (S18)."
+      }
+     ],
+     "src": "S18",
+     "number": 18,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Not enough sleep time remains",
+       "why": "Use only when adequate sleep time remains (S18).",
+       "correct": true
+      },
+      "B": {
+       "text": "Zolpidem causes early waking",
+       "why": "It causes next-day impairment (S18).",
+       "correct": false
+      },
+      "C": {
+       "text": "Zolpidem must be taken with food",
+       "why": "Not taught (S18).",
+       "correct": false
+      },
+      "D": {
+       "text": "Zolpidem works only at night",
+       "why": "It is about time asleep (S18).",
+       "correct": false
+      },
+      "E": {
+       "text": "Zolpidem takes weeks to start",
+       "why": "That is buspirone (S20).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Of the nonbenzodiazepine hypnotics, why does zaleplon leave the least residue by morning?",
+     "correct": "Its half-life is only 1–2 hours",
+     "why_correct": "Zaleplon is the shortest-acting of the group (p. 404).",
+     "distractors": [
+      {
+       "text": "It does not enter the brain at all",
+       "why": "It is a hypnotic (S17)."
+      },
+      {
+       "text": "It is reversed by breakfast foods",
+       "why": "Not taught (S17)."
+      },
+      {
+       "text": "It blocks orexin during the day",
+       "why": "It acts on GABA-A (S17)."
+      },
+      {
+       "text": "It induces its own metabolism",
+       "why": "That is a barbiturate trait (S26)."
+      }
+     ],
+     "src": "p. 404",
+     "tb": true,
+     "number": 19,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "It does not enter the brain at all",
+       "why": "It is a hypnotic (S17).",
+       "correct": false
+      },
+      "B": {
+       "text": "Its half-life is only 1–2 hours",
+       "why": "Zaleplon is the shortest-acting of the group (p. 404).",
+       "correct": true
+      },
+      "C": {
+       "text": "It blocks orexin during the day",
+       "why": "It acts on GABA-A (S17).",
+       "correct": false
+      },
+      "D": {
+       "text": "It is reversed by breakfast foods",
+       "why": "Not taught (S17).",
+       "correct": false
+      },
+      "E": {
+       "text": "It induces its own metabolism",
+       "why": "That is a barbiturate trait (S26).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Zolpidem visit",
+     "steps": [
+      "Enough sleep time tonight?",
+      "No alcohol or other depressants",
+      "Ask about sleep-driving or sleep-eating",
+      "Any episode: stop for good"
+     ],
+     "src": "S18"
+    }
+   ]
+  },
+  {
+   "name": "Buspirone, Melatonin Agonists & Orexin Antagonists",
+   "template": "drug_class",
+   "objectives": [
+    "P3.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Buspirone, melatonin receptor agonists, and orexin antagonists use different targets. None of them acts directly on the GABA-A receptor.",
+      "src": "S52; S19; S21; S23"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Buspirone** (oral): Serotonin Type 1A Receptor Partial Agonist.",
+      "src": "S19"
+     },
+     {
+      "text": "**Ramelteon** and **tasimelteon** (oral): Melatonin Receptor Agonists.",
+      "src": "S21"
+     },
+     {
+      "text": "**Suvorexant**, lemborexant, daridorexant (oral): Dual Orexin Receptor Antagonists.",
+      "src": "S23"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Buspirone: partial agonism at serotonin type 1A receptors with additional dopaminergic metabolite effects.",
+      "src": "S19"
+     },
+     {
+      "text": "Ramelteon, tasimelteon: activate melatonin type 1 and type 2 receptors in circadian-control pathways.",
+      "src": "S21"
+     },
+     {
+      "text": "Suvorexant group: block orexin-mediated wake signaling.",
+      "src": "S23"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Buspirone: generalized anxiety treatment.",
+      "src": "S19"
+     },
+     {
+      "text": "Sleep-onset insomnia for ramelteon; non-24-hour sleep-wake disorder for tasimelteon.",
+      "src": "S21"
+     },
+     {
+      "text": "Suvorexant group: sleep-onset and sleep-maintenance insomnia.",
+      "src": "S23"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Buspirone: dizziness, nausea, headache, restlessness.",
+      "src": "S20"
+     },
+     {
+      "text": "Melatonin agonists: dizziness, somnolence, fatigue, abnormal dreams or endocrine effects.",
+      "src": "S22"
+     },
+     {
+      "text": "Orexin antagonists: somnolence, next-day impairment, sleep paralysis, abnormal dreams, complex sleep behaviors.",
+      "src": "S24"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Buspirone: monoamine oxidase inhibitors contraindicated.",
+      "src": "S20"
+     },
+     {
+      "text": "Fluvoxamine contraindicated with ramelteon.",
+      "src": "S22"
+     },
+     {
+      "text": "Orexin antagonists: contraindicated in narcolepsy.",
+      "src": "S24"
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Buspirone: strong metabolism inhibitors increase exposure; rifampin reduces exposure.",
+      "src": "S20"
+     },
+     {
+      "text": "Melatonin agonists: rifampin reduces exposure.",
+      "src": "S22"
+     },
+     {
+      "text": "Orexin antagonists: strong metabolism inhibitors or inducers, and other central depressants.",
+      "src": "S24"
+     },
+     {
+      "text": "Fluvoxamine raises ramelteon levels more than 50-fold. Grapefruit juice, erythromycin and ketoconazole raise buspirone.",
+      "src": "p. 402; p. 403",
+      "tb": true
+     }
+    ],
+    "pk": [
+     {
+      "text": "Buspirone onset takes several weeks.",
+      "src": "S20"
+     },
+     {
+      "text": "Buspirone needs 3–4 weeks to work, so it cannot treat acute anxiety.",
+      "src": "p. 403",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Orexin antagonists: use only when adequate sleep time remains and assess next-day driving risk.",
+      "src": "S24"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Buspirone: minimal sedation, no anticonvulsant effect, and no role in acute benzodiazepine withdrawal.",
+      "src": "S20"
+     },
+     {
+      "text": "Melatonin agonists have little withdrawal or abuse liability, because they do not act directly on gamma-aminobutyric acid receptors.",
+      "src": "S22"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L03_sleep.png",
+     "title": "Four different switches for sleep",
+     "src": "S5; S17; S21; S23; S30",
+     "caption": "Schematic (illustrative): sleep drugs either add to the brain’s calming and clock signals or remove a wake signal.",
+     "viz": {
+      "type": "pathway",
+      "title": "sleep and wake signals",
+      "h": 340,
+      "point": "Orexin and histamine keep you awake. Melatonin and GABA help you sleep.",
+      "nodes": [
+       {
+        "id": "orx",
+        "label": "Orexin\nwake signal",
+        "x": 10,
+        "y": 20,
+        "w": 150,
+        "col": "coral",
+        "glyph": "signal"
+       },
+       {
+        "id": "his",
+        "label": "Histamine\nwake signal",
+        "x": 10,
+        "y": 100,
+        "w": 150,
+        "col": "coral",
+        "glyph": "signal"
+       },
+       {
+        "id": "mel",
+        "label": "Melatonin\nclock signal",
+        "x": 10,
+        "y": 180,
+        "w": 150,
+        "col": "blue",
+        "glyph": "signal"
+       },
+       {
+        "id": "gab",
+        "label": "GABA\ncalming signal",
+        "x": 10,
+        "y": 260,
+        "w": 150,
+        "col": "teal",
+        "glyph": "signal"
+       },
+       {
+        "id": "wake",
+        "label": "Wakefulness",
+        "x": 420,
+        "y": 60,
+        "w": 180,
+        "col": "coral",
+        "glyph": "effect"
+       },
+       {
+        "id": "sleep",
+        "label": "Sleep",
+        "x": 420,
+        "y": 220,
+        "w": 180,
+        "col": "teal",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "orx",
+        "wake"
+       ],
+       [
+        "his",
+        "wake"
+       ],
+       [
+        "mel",
+        "sleep"
+       ],
+       [
+        "gab",
+        "sleep"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Suvorexant",
+        "at": "orx",
+        "off": [
+         "orx"
+        ],
+        "less": [
+         "wake"
+        ],
+        "note": "Blocks orexin wake signaling: helps sleep onset and maintenance. Contraindicated in narcolepsy. (S23; S24)"
+       },
+       {
+        "label": "Ramelteon",
+        "at": "mel",
+        "more": [
+         "mel",
+         "sleep"
+        ],
+        "note": "Activates melatonin receptors: sleep onset, little abuse liability. (S21; S22)"
+       },
+       {
+        "label": "Zolpidem",
+        "at": "gab",
+        "more": [
+         "gab",
+         "sleep"
+        ],
+        "note": "Modulates selected GABA-A receptors: short-term use, complex sleep behaviors. (S17; S18)"
+       },
+       {
+        "label": "Diphenhydramine",
+        "at": "his",
+        "off": [
+         "his"
+        ],
+        "less": [
+         "wake"
+        ],
+        "note": "Blocks histamine, and muscarinic receptors too: confusion and falls in older adults. (S30)"
+       }
+      ],
+      "read": "Pick a drug: does it add a sleep signal or remove a wake signal?"
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Three non-GABA options",
+     "columns": [
+      "",
+      "Buspirone",
+      "Ramelteon",
+      "Suvorexant"
+     ],
+     "rows": [
+      [
+       "Target",
+       "Serotonin 1A, partial agonist",
+       "Melatonin receptors, agonist",
+       "Orexin receptors, antagonist"
+      ],
+      [
+       "For",
+       "Generalized anxiety",
+       "Sleep onset",
+       "Sleep onset and maintenance"
+      ],
+      [
+       "Onset",
+       "Several weeks",
+       "Same night",
+       "Same night"
+      ],
+      [
+       "Never with",
+       "MAO inhibitor",
+       "Fluvoxamine",
+       "Narcolepsy"
+      ]
+     ],
+     "src": "S19; S20; S21; S22; S23; S24"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "mnemonic",
+     "text": "**Bus**pirone is a slow **bus**: it arrives in weeks, and it does not stop a seizure.",
+     "src": "S20"
+    },
+    {
+     "kind": "why",
+     "text": "Why no suvorexant in narcolepsy? Narcolepsy already comes from too little orexin. Blocking the rest makes it worse.",
+     "src": "S24; p. 409"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Buspirone: anxiety, weeks to work, not for withdrawal.",
+     "src": "S20"
+    },
+    {
+     "text": "Ramelteon + fluvoxamine: contraindicated.",
+     "src": "S22"
+    },
+    {
+     "text": "Orexin antagonist: not in narcolepsy.",
+     "src": "S24"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A woman with generalized anxiety and a past alcohol use disorder wants a non-sedating daily drug. Which fits best?",
+     "correct": "Buspirone",
+     "why_correct": "Generalized anxiety with minimal sedation (S19; S20).",
+     "distractors": [
+      {
+       "text": "Alprazolam",
+       "why": "Misuse and dependence (S10)."
+      },
+      {
+       "text": "Phenobarbital",
+       "why": "Limited role; dangerous (S25; S26)."
+      },
+      {
+       "text": "Zolpidem",
+       "why": "For insomnia (S17)."
+      },
+      {
+       "text": "Triazolam",
+       "why": "A hypnotic benzodiazepine (S11)."
+      }
+     ],
+     "src": "S19; S20",
+     "number": 20,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Alprazolam",
+       "why": "Misuse and dependence (S10).",
+       "correct": false
+      },
+      "B": {
+       "text": "Triazolam",
+       "why": "A hypnotic benzodiazepine (S11).",
+       "correct": false
+      },
+      "C": {
+       "text": "Buspirone",
+       "why": "Generalized anxiety with minimal sedation (S19; S20).",
+       "correct": true
+      },
+      "D": {
+       "text": "Phenobarbital",
+       "why": "Limited role; dangerous (S25; S26).",
+       "correct": false
+      },
+      "E": {
+       "text": "Zolpidem",
+       "why": "For insomnia (S17).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man is switched overnight from long-term diazepam to buspirone. Two days later he has a seizure. Why?",
+     "correct": "Buspirone does not cover benzodiazepine withdrawal",
+     "why_correct": "It has no anticonvulsant effect and no role in withdrawal (S20).",
+     "distractors": [
+      {
+       "text": "Buspirone triggers seizures in most new patients",
+       "why": "Not taught (S20)."
+      },
+      {
+       "text": "Buspirone blocks the benzodiazepine receptor site",
+       "why": "That is flumazenil (S13)."
+      },
+      {
+       "text": "Buspirone raised his diazepam level too quickly",
+       "why": "He stopped diazepam."
+      },
+      {
+       "text": "Buspirone was given at too low a starting dose",
+       "why": "No dose covers withdrawal (S20)."
+      }
+     ],
+     "src": "S20; S15",
+     "number": 21,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Buspirone blocks the benzodiazepine receptor site",
+       "why": "That is flumazenil (S13).",
+       "correct": false
+      },
+      "B": {
+       "text": "Buspirone does not cover benzodiazepine withdrawal",
+       "why": "It has no anticonvulsant effect and no role in withdrawal (S20).",
+       "correct": true
+      },
+      "C": {
+       "text": "Buspirone triggers seizures in most new patients",
+       "why": "Not taught (S20).",
+       "correct": false
+      },
+      "D": {
+       "text": "Buspirone was given at too low a starting dose",
+       "why": "No dose covers withdrawal (S20).",
+       "correct": false
+      },
+      "E": {
+       "text": "Buspirone raised his diazepam level too quickly",
+       "why": "He stopped diazepam.",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient taking fluvoxamine for obsessive-compulsive disorder asks for help falling asleep. Which drug is contraindicated?",
+     "correct": "Ramelteon",
+     "why_correct": "Fluvoxamine is contraindicated with ramelteon (S22).",
+     "distractors": [
+      {
+       "text": "Temazepam",
+       "why": "Not contraindicated with fluvoxamine in the lecture (S12)."
+      },
+      {
+       "text": "Lorazepam",
+       "why": "Not contraindicated here (S10)."
+      },
+      {
+       "text": "Buspirone",
+       "why": "Not contraindicated with fluvoxamine in the lecture (S20)."
+      },
+      {
+       "text": "Oxazepam",
+       "why": "Not contraindicated here (S39)."
+      }
+     ],
+     "src": "S22",
+     "number": 22,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Temazepam",
+       "why": "Not contraindicated with fluvoxamine in the lecture (S12).",
+       "correct": false
+      },
+      "B": {
+       "text": "Buspirone",
+       "why": "Not contraindicated with fluvoxamine in the lecture (S20).",
+       "correct": false
+      },
+      "C": {
+       "text": "Oxazepam",
+       "why": "Not contraindicated here (S39).",
+       "correct": false
+      },
+      "D": {
+       "text": "Ramelteon",
+       "why": "Fluvoxamine is contraindicated with ramelteon (S22).",
+       "correct": true
+      },
+      "E": {
+       "text": "Lorazepam",
+       "why": "Not contraindicated here (S10).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does suvorexant promote sleep?",
+     "correct": "It blocks a wake signal",
+     "why_correct": "It blocks orexin-mediated wake signaling (S23).",
+     "distractors": [
+      {
+       "text": "It activates GABA-A receptors",
+       "why": "That is a benzodiazepine (S9)."
+      },
+      {
+       "text": "It activates melatonin receptors",
+       "why": "That is ramelteon (S21)."
+      },
+      {
+       "text": "It blocks serotonin receptors",
+       "why": "Not its target (S23)."
+      },
+      {
+       "text": "It blocks opioid receptors",
+       "why": "That is naltrexone (S42)."
+      }
+     ],
+     "src": "S23",
+     "number": 23,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "It activates melatonin receptors",
+       "why": "That is ramelteon (S21).",
+       "correct": false
+      },
+      "B": {
+       "text": "It blocks serotonin receptors",
+       "why": "Not its target (S23).",
+       "correct": false
+      },
+      "C": {
+       "text": "It blocks a wake signal",
+       "why": "It blocks orexin-mediated wake signaling (S23).",
+       "correct": true
+      },
+      "D": {
+       "text": "It blocks opioid receptors",
+       "why": "That is naltrexone (S42).",
+       "correct": false
+      },
+      "E": {
+       "text": "It activates GABA-A receptors",
+       "why": "That is a benzodiazepine (S9).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why does ramelteon have little abuse potential?",
+     "correct": "It does not act on GABA receptors",
+     "why_correct": "No direct GABA action; little withdrawal or abuse liability (S22).",
+     "distractors": [
+      {
+       "text": "It is cleared by the kidney",
+       "why": "Not the reason (S22)."
+      },
+      {
+       "text": "It must be injected daily",
+       "why": "It is oral (S21)."
+      },
+      {
+       "text": "It blocks dopamine release",
+       "why": "Not taught (S21)."
+      },
+      {
+       "text": "It takes weeks to work",
+       "why": "That is buspirone (S20)."
+      }
+     ],
+     "src": "S22",
+     "number": 24,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "It blocks dopamine release",
+       "why": "Not taught (S21).",
+       "correct": false
+      },
+      "B": {
+       "text": "It must be injected daily",
+       "why": "It is oral (S21).",
+       "correct": false
+      },
+      "C": {
+       "text": "It takes weeks to work",
+       "why": "That is buspirone (S20).",
+       "correct": false
+      },
+      "D": {
+       "text": "It is cleared by the kidney",
+       "why": "Not the reason (S22).",
+       "correct": false
+      },
+      "E": {
+       "text": "It does not act on GABA receptors",
+       "why": "No direct GABA action; little withdrawal or abuse liability (S22).",
+       "correct": true
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Pick by target",
+     "steps": [
+      "Daily anxiety → buspirone, wait weeks",
+      "Cannot fall asleep → ramelteon",
+      "Cannot stay asleep → orexin antagonist",
+      "Check the one “never”: MAO inhibitor, fluvoxamine, narcolepsy"
+     ],
+     "src": "S20; S21; S22; S23; S24"
+    }
+   ],
+   "deeper": {
+    "chapter": 22,
+    "first": 402,
+    "last": 410,
+    "why": "Buspirone, ramelteon and the orexin antagonists"
+   }
+  },
+  {
+   "name": "The Insomnia Plan",
+   "template": "concept",
+   "objectives": [
+    "P3.1",
+    "G3",
+    "G5",
+    "G8"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Before Prescribing a Hypnotic:** is the difficulty with sleep onset, sleep maintenance, early awakening or irregular timing? Clarify that first.",
+      "src": "S28"
+     }
+    ],
+    "how": [
+     {
+      "text": "**Match the Target to the Medication.** Sleep onset: a shorter-acting hypnotic, ramelteon, or a selected orexin antagonist.",
+      "src": "S29"
+     },
+     {
+      "text": "Sleep maintenance: a medication with adequate duration or a selected orexin antagonist. Avoid excessive next-day exposure.",
+      "src": "S29"
+     },
+     {
+      "text": "High-risk patient: prioritize nonpharmacologic therapy, avoid additive depressants, reduce anticholinergic and fall burden.",
+      "src": "S29"
+     }
+    ],
+    "clinical": [
+     {
+      "text": "**Cognitive behavioral therapy is first-line for chronic insomnia.**",
+      "src": "S28"
+     },
+     {
+      "text": "Ask about duration, daytime impairment and schedule, plus caffeine, alcohol, nicotine and nonprescription products.",
+      "src": "S28"
+     },
+     {
+      "text": "Look for a cause: obstructive sleep apnea, restless legs, depression, anxiety, pain, substance use, medication.",
+      "src": "S28"
+     },
+     {
+      "text": "A medication must earn its place: the benefit has to outweigh risks to falls, cognition, breathing (respiratory), dependence and driving.",
+      "src": "S28"
+     },
+     {
+      "text": "Insomnia that does not improve after 7–10 days of treatment may mean a primary psychiatric or medical illness: evaluate again.",
+      "src": "p. 410",
+      "tb": true
+     }
+    ],
+    "examples": [],
+    "traps": [
+     {
+      "text": "**Sedating Antihistamine Pitfalls:** diphenhydramine and doxylamine are first-generation histamine blockers. Sedation comes with antimuscarinic effects, and tolerance to the sedative effect develops.",
+      "src": "S30"
+     },
+     {
+      "text": "Their risks: next-day impairment, dry mouth and constipation, urinary retention, confusion and falls in older adults.",
+      "src": "S30"
+     }
+    ]
+   },
+   "figures": [],
+   "comparisons": [
+    {
+     "title": "Which sleep problem, which option?",
+     "columns": [
+      "Problem",
+      "Options",
+      "Watch for"
+     ],
+     "rows": [
+      [
+       "Chronic insomnia, any type",
+       "Cognitive behavioral therapy first",
+       "—"
+      ],
+      [
+       "Cannot fall asleep",
+       "Ramelteon, a shorter-acting hypnotic, or an orexin antagonist",
+       "Complex sleep behaviors (zolpidem)"
+      ],
+      [
+       "Cannot stay asleep",
+       "Orexin antagonist or a drug with adequate duration",
+       "Next-day impairment"
+      ],
+      [
+       "Older adult, falls, sleep apnea",
+       "Nonpharmacologic therapy",
+       "Avoid diphenhydramine and stacked sedatives"
+      ]
+     ],
+     "src": "S28; S29; S30"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does the “PM” pill stop working after a few nights? Tolerance to the sedation develops, but the dry mouth, retention and confusion stay.",
+     "src": "S30"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Chronic insomnia: cognitive behavioral therapy first.",
+     "src": "S28"
+    },
+    {
+     "text": "Older adult: no diphenhydramine for sleep.",
+     "src": "S30"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A 45-year-old has had trouble sleeping for a year. No drug or illness explains it. What is first-line?",
+     "correct": "Cognitive behavioral therapy",
+     "why_correct": "First-line for chronic insomnia (S28).",
+     "distractors": [
+      {
+       "text": "Nightly zolpidem for a year",
+       "why": "Short-term only (S17)."
+      },
+      {
+       "text": "Nightly diphenhydramine",
+       "why": "Tolerance and antimuscarinic effects (S30)."
+      },
+      {
+       "text": "Low-dose phenobarbital",
+       "why": "Limited role and dangerous (S25; S26)."
+      },
+      {
+       "text": "Two glasses of wine at night",
+       "why": "Alcohol is a cause to look for (S28)."
+      }
+     ],
+     "src": "S28",
+     "number": 25,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Cognitive behavioral therapy",
+       "why": "First-line for chronic insomnia (S28).",
+       "correct": true
+      },
+      "B": {
+       "text": "Two glasses of wine at night",
+       "why": "Alcohol is a cause to look for (S28).",
+       "correct": false
+      },
+      "C": {
+       "text": "Nightly zolpidem for a year",
+       "why": "Short-term only (S17).",
+       "correct": false
+      },
+      "D": {
+       "text": "Low-dose phenobarbital",
+       "why": "Limited role and dangerous (S25; S26).",
+       "correct": false
+      },
+      "E": {
+       "text": "Nightly diphenhydramine",
+       "why": "Tolerance and antimuscarinic effects (S30).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "An 80-year-old takes doxylamine nightly. He is constipated, confused and cannot empty his bladder. What is the best step?",
+     "correct": "Stop the doxylamine",
+     "why_correct": "Sedating antihistamines have antimuscarinic effects (S30).",
+     "distractors": [
+      {
+       "text": "Add oxybutynin for bladder",
+       "why": "Adds antimuscarinic burden (S29)."
+      },
+      {
+       "text": "Double it for better sleep",
+       "why": "Worse effects (S30)."
+      },
+      {
+       "text": "Switch it to triazolam",
+       "why": "Falls and amnesia (S12)."
+      },
+      {
+       "text": "Add ramelteon to it",
+       "why": "The harm continues (S30)."
+      }
+     ],
+     "src": "S30",
+     "number": 26,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Switch it to triazolam",
+       "why": "Falls and amnesia (S12).",
+       "correct": false
+      },
+      "B": {
+       "text": "Stop the doxylamine",
+       "why": "Sedating antihistamines have antimuscarinic effects (S30).",
+       "correct": true
+      },
+      "C": {
+       "text": "Double it for better sleep",
+       "why": "Worse effects (S30).",
+       "correct": false
+      },
+      "D": {
+       "text": "Add oxybutynin for bladder",
+       "why": "Adds antimuscarinic burden (S29).",
+       "correct": false
+      },
+      "E": {
+       "text": "Add ramelteon to it",
+       "why": "The harm continues (S30).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman falls asleep easily but wakes at 2 a.m. every night. She has no other illness. Which drug best fits, if one is needed?",
+     "correct": "Lemborexant",
+     "why_correct": "Selected orexin antagonists cover sleep maintenance (S23; S29).",
+     "distractors": [
+      {
+       "text": "Ramelteon",
+       "why": "For sleep onset (S21)."
+      },
+      {
+       "text": "Buspirone",
+       "why": "For anxiety (S19)."
+      },
+      {
+       "text": "Tasimelteon",
+       "why": "For non-24-hour disorder (S21)."
+      },
+      {
+       "text": "Zaleplon at bedtime",
+       "why": "Very short-acting: onset, not maintenance (S29; p. 404)."
+      }
+     ],
+     "src": "S23; S29",
+     "number": 27,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Tasimelteon",
+       "why": "For non-24-hour disorder (S21).",
+       "correct": false
+      },
+      "B": {
+       "text": "Buspirone",
+       "why": "For anxiety (S19).",
+       "correct": false
+      },
+      "C": {
+       "text": "Ramelteon",
+       "why": "For sleep onset (S21).",
+       "correct": false
+      },
+      "D": {
+       "text": "Lemborexant",
+       "why": "Selected orexin antagonists cover sleep maintenance (S23; S29).",
+       "correct": true
+      },
+      "E": {
+       "text": "Zaleplon at bedtime",
+       "why": "Very short-acting: onset, not maintenance (S29; p. 404).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why should you screen for sleep apnea before giving a hypnotic?",
+     "correct": "Sedatives can worsen airway obstruction",
+     "why_correct": "Airway obstruction and respiratory depression are risks (S12; S28).",
+     "distractors": [
+      {
+       "text": "Sleep apnea makes hypnotics inactive",
+       "why": "It makes them riskier (S12)."
+      },
+      {
+       "text": "Hypnotics cure sleep apnea in a week",
+       "why": "They can worsen it (S12)."
+      },
+      {
+       "text": "Sleep apnea speeds up drug clearance",
+       "why": "Not taught (S12)."
+      },
+      {
+       "text": "Hypnotics cause permanent apnea",
+       "why": "Not taught (S12)."
+      }
+     ],
+     "src": "S12; S28",
+     "number": 28,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Hypnotics cure sleep apnea in a week",
+       "why": "They can worsen it (S12).",
+       "correct": false
+      },
+      "B": {
+       "text": "Hypnotics cause permanent apnea",
+       "why": "Not taught (S12).",
+       "correct": false
+      },
+      "C": {
+       "text": "Sleep apnea speeds up drug clearance",
+       "why": "Not taught (S12).",
+       "correct": false
+      },
+      "D": {
+       "text": "Sleep apnea makes hypnotics inactive",
+       "why": "It makes them riskier (S12).",
+       "correct": false
+      },
+      "E": {
+       "text": "Sedatives can worsen airway obstruction",
+       "why": "Airway obstruction and respiratory depression are risks (S12; S28).",
+       "correct": true
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Insomnia visit",
+     "steps": [
+      "Which problem: onset, maintenance, early waking, timing?",
+      "Look for causes",
+      "Cognitive behavioral therapy",
+      "Drug only if benefit outweighs risk"
+     ],
+     "src": "S28; S29"
+    }
+   ]
+  },
+  {
+   "name": "Ethanol & Severe Intoxication",
+   "template": "concept",
+   "objectives": [
+    "P3.2",
+    "G2",
+    "G6"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Absorption, Distribution, and Elimination:** rapid gastrointestinal absorption. Food delays gastric emptying and peak concentration.",
+      "src": "S33"
+     },
+     {
+      "text": "Distributes into total body water with rapid brain exposure. Body composition changes peak concentration.",
+      "src": "S33"
+     },
+     {
+      "text": "Elimination: more than 90% oxidized in liver, approximately zero-order at usual concentrations. Only a small fraction excreted unchanged.",
+      "src": "S33"
+     }
+    ],
+    "how": [
+     {
+      "text": "**Ethanol Oxidation and Metabolic Consequences.** Alcohol dehydrogenase: ethanol → acetaldehyde. It generates reduced nicotinamide adenine dinucleotide (NADH).",
+      "src": "S34"
+     },
+     {
+      "text": "That contributes to hypoglycemia and lactic acidosis.",
+      "src": "S34"
+     },
+     {
+      "text": "Aldehyde dehydrogenase: acetaldehyde → acetate. Disulfiram inhibits this step. Acetaldehyde accumulation causes aversive symptoms.",
+      "src": "S34"
+     }
+    ],
+    "clinical": [
+     {
+      "text": "**What Makes Severe Intoxication Fatal:** loss of airway protective reflexes and aspiration.",
+      "src": "S35"
+     },
+     {
+      "text": "Respiratory depression, especially with sedatives or opioids.",
+      "src": "S35"
+     },
+     {
+      "text": "Trauma, hypothermia, and impaired judgment.",
+      "src": "S35"
+     },
+     {
+      "text": "Hypoglycemia: suspect it particularly after fasting or with limited glycogen stores.",
+      "src": "S35"
+     },
+     {
+      "text": "**No specific reversal medication:** support airway, ventilation, circulation, glucose, and temperature.",
+      "src": "S35; S52"
+     },
+     {
+      "text": "**Methanol** causes visual disturbance (“like a snowstorm”) and anion gap acidosis. **Ethylene glycol** causes acidosis, urine oxalate crystals and kidney injury.",
+      "src": "p. 424; p. 425",
+      "tb": true
+     },
+     {
+      "text": "Both are treated with **fomepizole**, which blocks alcohol dehydrogenase. Hemodialysis removes the toxins in severe cases.",
+      "src": "p. 424; p. 425",
+      "tb": true
+     }
+    ],
+    "examples": [],
+    "traps": [
+     {
+      "text": "“Sleeping it off” is not safe: do not assume it when consciousness is depressed.",
+      "src": "S35"
+     },
+     {
+      "text": "Zero-order means a fixed amount per hour. Coffee, a shower or a bigger dose does not speed it up.",
+      "src": "S33"
+     },
+     {
+      "text": "**Alcohol-drug interactions:** three or more drinks a day raises the risk of liver injury from acetaminophen.",
+      "src": "p. 421",
+      "tb": true
+     },
+     {
+      "text": "Alcohol in pregnancy can cause fetal alcohol syndrome: growth restriction, small head, flattened midface.",
+      "src": "p. 420",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L03_etoh.png",
+     "title": "Ethanol’s two-step breakdown",
+     "src": "S34; S46; p. 424",
+     "caption": "Schematic (illustrative): two enzymes clear ethanol. Block the second and toxic acetaldehyde builds up. Fomepizole blocks the first, which matters in methanol and ethylene glycol poisoning.",
+     "viz": {
+      "type": "pathway",
+      "title": "ethanol metabolism",
+      "h": 320,
+      "point": "Disulfiram blocks step two. Fomepizole blocks step one.",
+      "nodes": [
+       {
+        "id": "eth",
+        "label": "Ethanol",
+        "x": 10,
+        "y": 40,
+        "w": 110,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "adh",
+        "label": "Alcohol\ndehydrogenase",
+        "x": 160,
+        "y": 40,
+        "w": 140,
+        "col": "amber",
+        "glyph": "enzyme"
+       },
+       {
+        "id": "ald",
+        "label": "Acetaldehyde",
+        "x": 340,
+        "y": 40,
+        "w": 130,
+        "col": "coral",
+        "glyph": "molecule"
+       },
+       {
+        "id": "aldh",
+        "label": "Aldehyde\ndehydrogenase",
+        "x": 340,
+        "y": 210,
+        "w": 140,
+        "col": "amber",
+        "glyph": "enzyme"
+       },
+       {
+        "id": "ace",
+        "label": "Acetate",
+        "x": 160,
+        "y": 210,
+        "w": 120,
+        "col": "sage",
+        "glyph": "molecule"
+       },
+       {
+        "id": "sick",
+        "label": "Flushing,\nnausea",
+        "x": 510,
+        "y": 40,
+        "w": 120,
+        "col": "coral",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "eth",
+        "adh"
+       ],
+       [
+        "adh",
+        "ald"
+       ],
+       [
+        "ald",
+        "aldh"
+       ],
+       [
+        "aldh",
+        "ace"
+       ],
+       [
+        "ald",
+        "sick"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Disulfiram",
+        "at": "aldh",
+        "off": [
+         "aldh"
+        ],
+        "more": [
+         "ald",
+         "sick"
+        ],
+        "less": [
+         "ace"
+        ],
+        "note": "Blocks aldehyde dehydrogenase, so acetaldehyde accumulates after any alcohol. (S34; S46; S47)"
+       },
+       {
+        "label": "Fomepizole",
+        "at": "adh",
+        "off": [
+         "adh"
+        ],
+        "less": [
+         "ald"
+        ],
+        "note": "Blocks alcohol dehydrogenase. Used for methanol and ethylene glycol, not for ordinary intoxication. (p. 424)"
+       }
+      ],
+      "read": "Pick a drug and see which step stops."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Intoxication vs. withdrawal",
+     "columns": [
+      "",
+      "Severe intoxication",
+      "Withdrawal"
+     ],
+     "rows": [
+      [
+       "Brain",
+       "Too much depression",
+       "Too much excitation"
+      ],
+      [
+       "Breathing",
+       "Slow, airway at risk",
+       "Usually kept, unless oversedated"
+      ],
+      [
+       "Key danger",
+       "Aspiration, respiratory arrest, low glucose",
+       "Seizures, delirium"
+      ],
+      [
+       "Treatment",
+       "Airway-focused supportive care",
+       "Benzodiazepines plus supportive care"
+      ]
+     ],
+     "src": "S32; S35; S37; S38; S52"
+    },
+    {
+     "title": "The other alcohols",
+     "columns": [
+      "Swallowed",
+      "Found in",
+      "Clue",
+      "Treatment"
+     ],
+     "rows": [
+      [
+       "Methanol",
+       "Windshield-washing fluid, canned heat",
+       "Visual loss, anion gap acidosis",
+       "Fomepizole; dialysis if severe"
+      ],
+      [
+       "Ethylene glycol",
+       "Antifreeze",
+       "Oxalate crystals, kidney injury, anion gap acidosis",
+       "Fomepizole; dialysis if severe"
+      ],
+      [
+       "Isopropyl alcohol",
+       "Rubbing alcohol",
+       "Coma, stomach irritation, eyes and kidneys usually spared",
+       "Supportive"
+      ]
+     ],
+     "src": "p. 424; p. 425"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does one more drink matter so much at the end of the night? Elimination is zero-order: the liver clears the same amount each hour no matter how much is there. Extra drinks just stack.",
+     "src": "S33"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Ethanol is cleared at a fixed rate (zero-order).",
+     "src": "S33"
+    },
+    {
+     "text": "Severe intoxication: airway, breathing, glucose, warmth. No antidote.",
+     "src": "S35; S52"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "Friends say a drunk 20-year-old is “just sleeping it off.” He does not wake to a loud voice. What is the main danger?",
+     "correct": "Aspiration and respiratory arrest",
+     "why_correct": "Loss of airway reflexes and respiratory depression (S35).",
+     "distractors": [
+      {
+       "text": "A seizure from withdrawal",
+       "why": "He is intoxicated, not withdrawing (S37)."
+      },
+      {
+       "text": "Liver failure by the morning",
+       "why": "Not the acute killer (S35)."
+      },
+      {
+       "text": "A flushing reaction overnight",
+       "why": "That needs disulfiram (S47)."
+      },
+      {
+       "text": "Rebound insomnia at dawn",
+       "why": "Not the danger (S35)."
+      }
+     ],
+     "src": "S35",
+     "number": 29,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Aspiration and respiratory arrest",
+       "why": "Loss of airway reflexes and respiratory depression (S35).",
+       "correct": true
+      },
+      "B": {
+       "text": "Liver failure by the morning",
+       "why": "Not the acute killer (S35).",
+       "correct": false
+      },
+      "C": {
+       "text": "A seizure from withdrawal",
+       "why": "He is intoxicated, not withdrawing (S37).",
+       "correct": false
+      },
+      "D": {
+       "text": "A flushing reaction overnight",
+       "why": "That needs disulfiram (S47).",
+       "correct": false
+      },
+      "E": {
+       "text": "Rebound insomnia at dawn",
+       "why": "Not the danger (S35).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why does the blood alcohol level fall at a steady rate no matter how high it is?",
+     "correct": "Its elimination enzymes are saturated",
+     "why_correct": "Approximately zero-order at usual concentrations (S33).",
+     "distractors": [
+      {
+       "text": "The kidneys filter a fixed volume",
+       "why": "Only a small fraction is excreted (S33)."
+      },
+      {
+       "text": "The brain takes up the excess dose",
+       "why": "Not elimination (S33)."
+      },
+      {
+       "text": "Body water keeps growing with dose",
+       "why": "Not taught (S33)."
+      },
+      {
+       "text": "The stomach absorbs it very slowly",
+       "why": "Absorption is rapid (S33)."
+      }
+     ],
+     "src": "S33",
+     "number": 30,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "The stomach absorbs it very slowly",
+       "why": "Absorption is rapid (S33).",
+       "correct": false
+      },
+      "B": {
+       "text": "Body water keeps growing with dose",
+       "why": "Not taught (S33).",
+       "correct": false
+      },
+      "C": {
+       "text": "Its elimination enzymes are saturated",
+       "why": "Approximately zero-order at usual concentrations (S33).",
+       "correct": true
+      },
+      "D": {
+       "text": "The kidneys filter a fixed volume",
+       "why": "Only a small fraction is excreted (S33).",
+       "correct": false
+      },
+      "E": {
+       "text": "The brain takes up the excess dose",
+       "why": "Not elimination (S33).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A thin man who drank all night without eating is confused and sweaty. Which test must not wait?",
+     "correct": "Blood glucose",
+     "why_correct": "Hypoglycemia with fasting and limited glycogen (S35).",
+     "distractors": [
+      {
+       "text": "Serum lipid panel",
+       "why": "Not urgent."
+      },
+      {
+       "text": "Bone density scan",
+       "why": "Not urgent."
+      },
+      {
+       "text": "Thyroid hormone level",
+       "why": "Not the first concern (S35)."
+      },
+      {
+       "text": "Chest computed tomography",
+       "why": "Glucose comes first (S35)."
+      }
+     ],
+     "src": "S35",
+     "number": 31,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Blood glucose",
+       "why": "Hypoglycemia with fasting and limited glycogen (S35).",
+       "correct": true
+      },
+      "B": {
+       "text": "Thyroid hormone level",
+       "why": "Not the first concern (S35).",
+       "correct": false
+      },
+      "C": {
+       "text": "Chest computed tomography",
+       "why": "Glucose comes first (S35).",
+       "correct": false
+      },
+      "D": {
+       "text": "Bone density scan",
+       "why": "Not urgent.",
+       "correct": false
+      },
+      "E": {
+       "text": "Serum lipid panel",
+       "why": "Not urgent.",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which enzyme does disulfiram inhibit?",
+     "correct": "Aldehyde dehydrogenase",
+     "why_correct": "It inhibits acetaldehyde → acetate (S34; S46).",
+     "distractors": [
+      {
+       "text": "Alcohol dehydrogenase",
+       "why": "That is fomepizole (p. 424)."
+      },
+      {
+       "text": "Acetylcholinesterase",
+       "why": "Not involved (S34)."
+      },
+      {
+       "text": "Monoamine oxidase",
+       "why": "Not involved (S34)."
+      },
+      {
+       "text": "Glutamate decarboxylase",
+       "why": "Not taught (S34)."
+      }
+     ],
+     "src": "S34; S46",
+     "number": 32,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Glutamate decarboxylase",
+       "why": "Not taught (S34).",
+       "correct": false
+      },
+      "B": {
+       "text": "Aldehyde dehydrogenase",
+       "why": "It inhibits acetaldehyde → acetate (S34; S46).",
+       "correct": true
+      },
+      "C": {
+       "text": "Acetylcholinesterase",
+       "why": "Not involved (S34).",
+       "correct": false
+      },
+      "D": {
+       "text": "Alcohol dehydrogenase",
+       "why": "That is fomepizole (p. 424).",
+       "correct": false
+      },
+      "E": {
+       "text": "Monoamine oxidase",
+       "why": "Not involved (S34).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "Two people drink the same amount. The one who ate a large meal first has a lower peak. Why?",
+     "correct": "Food slows stomach emptying",
+     "why_correct": "Food delays gastric emptying and peak concentration (S33).",
+     "distractors": [
+      {
+       "text": "Food speeds liver oxidation",
+       "why": "Elimination is about constant (S33)."
+      },
+      {
+       "text": "Food blocks brain receptors",
+       "why": "Not taught (S33)."
+      },
+      {
+       "text": "Food raises kidney excretion",
+       "why": "Only a small fraction (S33)."
+      },
+      {
+       "text": "Food binds all of the ethanol",
+       "why": "Absorption is delayed, not blocked (S33)."
+      }
+     ],
+     "src": "S33",
+     "number": 33,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Food raises kidney excretion",
+       "why": "Only a small fraction (S33).",
+       "correct": false
+      },
+      "B": {
+       "text": "Food blocks brain receptors",
+       "why": "Not taught (S33).",
+       "correct": false
+      },
+      "C": {
+       "text": "Food binds all of the ethanol",
+       "why": "Absorption is delayed, not blocked (S33).",
+       "correct": false
+      },
+      "D": {
+       "text": "Food slows stomach emptying",
+       "why": "Food delays gastric emptying and peak concentration (S33).",
+       "correct": true
+      },
+      "E": {
+       "text": "Food speeds liver oxidation",
+       "why": "Elimination is about constant (S33).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man drank windshield-washing fluid. He says his vision looks like a snowstorm, and he has an anion gap acidosis. Which drug should be started?",
+     "correct": "Fomepizole",
+     "why_correct": "It blocks alcohol dehydrogenase in methanol poisoning (p. 424).",
+     "distractors": [
+      {
+       "text": "Flumazenil",
+       "why": "Benzodiazepine-site antagonist (S13)."
+      },
+      {
+       "text": "Disulfiram",
+       "why": "Blocks the wrong enzyme (S46)."
+      },
+      {
+       "text": "Naltrexone",
+       "why": "Blocks opioid receptors (S42)."
+      },
+      {
+       "text": "Lorazepam",
+       "why": "Does not stop toxin formation (S38)."
+      }
+     ],
+     "src": "p. 424",
+     "tb": true,
+     "number": 34,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Naltrexone",
+       "why": "Blocks opioid receptors (S42).",
+       "correct": false
+      },
+      "B": {
+       "text": "Flumazenil",
+       "why": "Benzodiazepine-site antagonist (S13).",
+       "correct": false
+      },
+      "C": {
+       "text": "Disulfiram",
+       "why": "Blocks the wrong enzyme (S46).",
+       "correct": false
+      },
+      "D": {
+       "text": "Lorazepam",
+       "why": "Does not stop toxin formation (S38).",
+       "correct": false
+      },
+      "E": {
+       "text": "Fomepizole",
+       "why": "It blocks alcohol dehydrogenase in methanol poisoning (p. 424).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why does fomepizole protect a patient who swallowed ethylene glycol?",
+     "correct": "It stops formation of toxic metabolites",
+     "why_correct": "It inhibits alcohol dehydrogenase, so toxic acids are not made (p. 424; p. 425).",
+     "distractors": [
+      {
+       "text": "It binds the poison inside the stomach",
+       "why": "It is an enzyme inhibitor (p. 424)."
+      },
+      {
+       "text": "It speeds acetaldehyde breakdown",
+       "why": "It blocks the first enzyme (p. 424)."
+      },
+      {
+       "text": "It restores GABA-A inhibition",
+       "why": "That is a benzodiazepine (S38)."
+      },
+      {
+       "text": "It dissolves the oxalate crystals",
+       "why": "It prevents them forming (p. 425)."
+      }
+     ],
+     "src": "p. 424; p. 425",
+     "tb": true,
+     "number": 35,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "It dissolves the oxalate crystals",
+       "why": "It prevents them forming (p. 425).",
+       "correct": false
+      },
+      "B": {
+       "text": "It speeds acetaldehyde breakdown",
+       "why": "It blocks the first enzyme (p. 424).",
+       "correct": false
+      },
+      "C": {
+       "text": "It stops formation of toxic metabolites",
+       "why": "It inhibits alcohol dehydrogenase, so toxic acids are not made (p. 424; p. 425).",
+       "correct": true
+      },
+      "D": {
+       "text": "It binds the poison inside the stomach",
+       "why": "It is an enzyme inhibitor (p. 424).",
+       "correct": false
+      },
+      "E": {
+       "text": "It restores GABA-A inhibition",
+       "why": "That is a benzodiazepine (S38).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Severe intoxication",
+     "steps": [
+      "Airway and ventilation",
+      "Circulation",
+      "Glucose",
+      "Temperature, trauma check, and keep watching"
+     ],
+     "src": "S35"
+    }
+   ],
+   "deeper": {
+    "chapter": 23,
+    "first": 415,
+    "last": 425,
+    "why": "Ethanol’s effects on every organ, and the other alcohols"
+   }
+  },
+  {
+   "name": "Alcohol Withdrawal",
+   "template": "drug_class",
+   "objectives": [
+    "P3.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "**Alcohol Withdrawal Spectrum:** take away a daily depressant and the brain is over-excited. It can progress to seizures and delirium, and is treated with benzodiazepines plus supportive care.",
+      "src": "S37; S52"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Diazepam**, **chlordiazepoxide**, **lorazepam**, **oxazepam**: oral, intravenous, or intramuscular depending on medication.",
+      "src": "S38"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Benzodiazepines restore gamma-aminobutyric acid type A receptor-mediated inhibition and prevent progression.",
+      "src": "S38"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Alcohol withdrawal, seizure prevention, and withdrawal delirium treatment.",
+      "src": "S38"
+     },
+     {
+      "text": "Early: tremor, anxiety, sweating, nausea, insomnia, autonomic activation.",
+      "src": "S37"
+     },
+     {
+      "text": "Complicated: hallucinations, generalized seizures, electrolyte and volume problems.",
+      "src": "S37"
+     },
+     {
+      "text": "**Delirium:** disorientation, hallucinations, marked autonomic instability. Medical emergency.",
+      "src": "S37"
+     },
+     {
+      "text": "Timing: first symptoms 6–8 hours after the last drink, seizures over the first 1–5 days, delirium tremens typically at 48–72 hours.",
+      "src": "p. 422",
+      "tb": true
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Sedation, respiratory depression, delirium from overexposure, falls.",
+      "src": "S39"
+     }
+    ],
+    "contra": [],
+    "interactions": [
+     {
+      "text": "Opioids and other depressants add respiratory risk.",
+      "src": "S39"
+     }
+    ],
+    "pk": [
+     {
+      "text": "**Lorazepam and oxazepam** rely less on oxidative liver metabolism.",
+      "src": "S39"
+     },
+     {
+      "text": "If liver function and monitoring permit, longer-acting agents smooth the withdrawal.",
+      "src": "S39"
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "**Withdrawal Treatment Is More Than a Sedative.** First assess the airway and circulation, then look for trauma, infection and co-ingestion.",
+      "src": "S40"
+     },
+     {
+      "text": "Then correct what is abnormal: fluid, glucose, magnesium, potassium and others.",
+      "src": "S40"
+     },
+     {
+      "text": "Deficiency risk present? Give thiamine. But do not delay urgent glucose when there is hypoglycemia.",
+      "src": "S40"
+     },
+     {
+      "text": "Structured symptom assessment (a score) works only when the patient can participate reliably.",
+      "src": "S40"
+     },
+     {
+      "text": "Seizures, delirium, severe autonomic instability or respiratory compromise: escalate the monitoring.",
+      "src": "S40"
+     },
+     {
+      "text": "Thiamine deficiency can cause Wernicke-Korsakoff syndrome: eye-movement weakness, unsteady walk, confusion, then possibly coma.",
+      "src": "p. 419; p. 422",
+      "tb": true
+     }
+    ],
+    "pearls": []
+   },
+   "figures": [
+    {
+     "image": "P2L03_wd.png",
+     "title": "Stop the climb early",
+     "src": "S37; S38; p. 422",
+     "caption": "Schematic (illustrative): withdrawal can climb from tremor to seizures to delirium. Benzodiazepines restore inhibition and prevent progression.",
+     "viz": {
+      "type": "pathway",
+      "chart": true,
+      "title": "alcohol withdrawal",
+      "h": 300,
+      "point": "Treat the tremor and you may prevent the seizure.",
+      "nodes": [
+       {
+        "id": "early",
+        "label": "Early: tremor, sweating,\nanxiety, nausea",
+        "x": 10,
+        "y": 20,
+        "w": 190,
+        "col": "amber"
+       },
+       {
+        "id": "comp",
+        "label": "Complicated:\nhallucinations, seizures",
+        "x": 225,
+        "y": 20,
+        "w": 190,
+        "col": "coral"
+       },
+       {
+        "id": "del",
+        "label": "Delirium: emergency,\nautonomic instability",
+        "x": 440,
+        "y": 20,
+        "w": 190,
+        "col": "coral"
+       },
+       {
+        "id": "ok",
+        "label": "Calm, awake,\nbreathing well",
+        "x": 225,
+        "y": 200,
+        "w": 190,
+        "col": "teal"
+       }
+      ],
+      "edges": [
+       [
+        "early",
+        "comp"
+       ],
+       [
+        "comp",
+        "del"
+       ],
+       [
+        "early",
+        "ok"
+       ],
+       [
+        "comp",
+        "ok"
+       ],
+       [
+        "del",
+        "ok"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Diazepam",
+        "at": "early",
+        "on": [
+         "ok"
+        ],
+        "less": [
+         "comp",
+         "del"
+        ],
+        "note": "Long-acting: smooths withdrawal when liver function and monitoring permit. (S38; S39)"
+       },
+       {
+        "label": "Lorazepam",
+        "at": "comp",
+        "on": [
+         "ok"
+        ],
+        "less": [
+         "del"
+        ],
+        "note": "Relies less on oxidative liver metabolism: a choice in liver disease. (S38; S39)"
+       }
+      ],
+      "read": "Pick a benzodiazepine and see what it prevents."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Which benzodiazepine for withdrawal?",
+     "columns": [
+      "Patient",
+      "Choose",
+      "Why"
+     ],
+     "rows": [
+      [
+       "Good liver function, can be monitored",
+       "Diazepam or chlordiazepoxide",
+       "Long-acting, smoother course"
+      ],
+      [
+       "Cirrhosis or impaired clearance",
+       "Lorazepam or oxazepam",
+       "Less oxidative liver metabolism"
+      ],
+      [
+       "Cannot take tablets, seizure",
+       "An injectable benzodiazepine such as lorazepam",
+       "Works without swallowing"
+      ]
+     ],
+     "src": "S38; S39"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does stopping alcohol cause seizures? The brain spent months turning up its excitatory drive to balance the alcohol. The alcohol goes, the extra drive stays.",
+     "src": "S37; S38; S44"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Alcohol withdrawal = benzodiazepine + thiamine, fluids, electrolytes, glucose.",
+     "src": "S38; S40"
+    },
+    {
+     "text": "Liver disease: lorazepam or oxazepam.",
+     "src": "S39"
+    },
+    {
+     "text": "Disoriented + unstable vital signs = delirium, an emergency.",
+     "src": "S37"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A man with cirrhosis has tremor, sweating and a pulse of 118 a day after his last drink. Which drug is the best choice?",
+     "correct": "Lorazepam",
+     "why_correct": "It relies less on oxidative liver metabolism (S39).",
+     "distractors": [
+      {
+       "text": "Diazepam",
+       "why": "Longer-acting; needs good liver function (S39)."
+      },
+      {
+       "text": "Chlordiazepoxide",
+       "why": "Longer-acting; needs good liver function (S39)."
+      },
+      {
+       "text": "Disulfiram",
+       "why": "Not a treatment for withdrawal (S47)."
+      },
+      {
+       "text": "Naltrexone",
+       "why": "For use disorder, not withdrawal (S42)."
+      }
+     ],
+     "src": "S39",
+     "number": 36,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Diazepam",
+       "why": "Longer-acting; needs good liver function (S39).",
+       "correct": false
+      },
+      "B": {
+       "text": "Disulfiram",
+       "why": "Not a treatment for withdrawal (S47).",
+       "correct": false
+      },
+      "C": {
+       "text": "Chlordiazepoxide",
+       "why": "Longer-acting; needs good liver function (S39).",
+       "correct": false
+      },
+      "D": {
+       "text": "Lorazepam",
+       "why": "It relies less on oxidative liver metabolism (S39).",
+       "correct": true
+      },
+      "E": {
+       "text": "Naltrexone",
+       "why": "For use disorder, not withdrawal (S42).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "Three days after admission for a broken hip, a woman is disoriented, sees insects, and has a pulse of 140 and a fever. What is the likely cause?",
+     "correct": "Alcohol withdrawal delirium",
+     "why_correct": "Disorientation, hallucinations and autonomic instability (S37).",
+     "distractors": [
+      {
+       "text": "Buspirone withdrawal",
+       "why": "Not taught as severe (S20)."
+      },
+      {
+       "text": "Normal postoperative pain",
+       "why": "It does not explain the picture (S37)."
+      },
+      {
+       "text": "Ethanol intoxication",
+       "why": "Three days have passed (S35)."
+      },
+      {
+       "text": "Disulfiram reaction",
+       "why": "She has not drunk (S47)."
+      }
+     ],
+     "src": "S37",
+     "number": 37,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Alcohol withdrawal delirium",
+       "why": "Disorientation, hallucinations and autonomic instability (S37).",
+       "correct": true
+      },
+      "B": {
+       "text": "Buspirone withdrawal",
+       "why": "Not taught as severe (S20).",
+       "correct": false
+      },
+      "C": {
+       "text": "Normal postoperative pain",
+       "why": "It does not explain the picture (S37).",
+       "correct": false
+      },
+      "D": {
+       "text": "Disulfiram reaction",
+       "why": "She has not drunk (S47).",
+       "correct": false
+      },
+      "E": {
+       "text": "Ethanol intoxication",
+       "why": "Three days have passed (S35).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient in withdrawal has a glucose of 38 mg/dL. The thiamine is not ready yet. What should you do?",
+     "correct": "Give glucose now",
+     "why_correct": "Do not delay urgent glucose for hypoglycemia (S40).",
+     "distractors": [
+      {
+       "text": "Wait for the thiamine first",
+       "why": "Glucose is urgent (S40)."
+      },
+      {
+       "text": "Give disulfiram instead",
+       "why": "Not a withdrawal treatment (S47)."
+      },
+      {
+       "text": "Give only a benzodiazepine",
+       "why": "It does not fix glucose (S40)."
+      },
+      {
+       "text": "Recheck in four hours",
+       "why": "Too slow (S40)."
+      }
+     ],
+     "src": "S40",
+     "number": 38,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Give disulfiram instead",
+       "why": "Not a withdrawal treatment (S47).",
+       "correct": false
+      },
+      "B": {
+       "text": "Give only a benzodiazepine",
+       "why": "It does not fix glucose (S40).",
+       "correct": false
+      },
+      "C": {
+       "text": "Wait for the thiamine first",
+       "why": "Glucose is urgent (S40).",
+       "correct": false
+      },
+      "D": {
+       "text": "Recheck in four hours",
+       "why": "Too slow (S40).",
+       "correct": false
+      },
+      "E": {
+       "text": "Give glucose now",
+       "why": "Do not delay urgent glucose for hypoglycemia (S40).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How do benzodiazepines treat alcohol withdrawal?",
+     "correct": "They replace the lost GABA-A inhibition",
+     "why_correct": "They restore GABA-A receptor-mediated inhibition (S38).",
+     "distractors": [
+      {
+       "text": "They speed the clearance of ethanol",
+       "why": "No effect on elimination (S33)."
+      },
+      {
+       "text": "They block opioid reward and craving",
+       "why": "That is naltrexone (S42)."
+      },
+      {
+       "text": "They inhibit aldehyde dehydrogenase",
+       "why": "That is disulfiram (S46)."
+      },
+      {
+       "text": "They block orexin wake signaling",
+       "why": "That is suvorexant (S23)."
+      }
+     ],
+     "src": "S38",
+     "number": 39,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "They block orexin wake signaling",
+       "why": "That is suvorexant (S23).",
+       "correct": false
+      },
+      "B": {
+       "text": "They inhibit aldehyde dehydrogenase",
+       "why": "That is disulfiram (S46).",
+       "correct": false
+      },
+      "C": {
+       "text": "They replace the lost GABA-A inhibition",
+       "why": "They restore GABA-A receptor-mediated inhibition (S38).",
+       "correct": true
+      },
+      "D": {
+       "text": "They block opioid reward and craving",
+       "why": "That is naltrexone (S42).",
+       "correct": false
+      },
+      "E": {
+       "text": "They speed the clearance of ethanol",
+       "why": "No effect on elimination (S33).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A confused patient in withdrawal delirium cannot answer questions. Why should a symptom questionnaire not guide dosing?",
+     "correct": "It needs reliable participation",
+     "why_correct": "Use structured assessment only if the patient can participate reliably (S40).",
+     "distractors": [
+      {
+       "text": "It is used only after a seizure",
+       "why": "Not the rule (S40)."
+      },
+      {
+       "text": "It measures blood alcohol only",
+       "why": "It scores symptoms (S40)."
+      },
+      {
+       "text": "It applies to opioid use only",
+       "why": "It is used in alcohol withdrawal (S40)."
+      },
+      {
+       "text": "It cannot be used in hospitals",
+       "why": "It can, if reliable (S40)."
+      }
+     ],
+     "src": "S40",
+     "number": 40,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "It applies to opioid use only",
+       "why": "It is used in alcohol withdrawal (S40).",
+       "correct": false
+      },
+      "B": {
+       "text": "It needs reliable participation",
+       "why": "Use structured assessment only if the patient can participate reliably (S40).",
+       "correct": true
+      },
+      "C": {
+       "text": "It cannot be used in hospitals",
+       "why": "It can, if reliable (S40).",
+       "correct": false
+      },
+      "D": {
+       "text": "It is used only after a seizure",
+       "why": "Not the rule (S40).",
+       "correct": false
+      },
+      "E": {
+       "text": "It measures blood alcohol only",
+       "why": "It scores symptoms (S40).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why is lorazepam safer than diazepam in cirrhosis?",
+     "correct": "It has no active metabolites to build up",
+     "why_correct": "It is conjugated directly to an inactive product (S39; p. 403).",
+     "distractors": [
+      {
+       "text": "It is cleared unchanged by the lungs",
+       "why": "It is conjugated in the liver (p. 403)."
+      },
+      {
+       "text": "It does not act on GABA-A receptors",
+       "why": "It does (S38)."
+      },
+      {
+       "text": "It cannot cause respiratory depression",
+       "why": "It can (S39)."
+      },
+      {
+       "text": "It raises the clearance of ethanol",
+       "why": "It does not (S33)."
+      }
+     ],
+     "src": "S39; p. 403",
+     "tb": true,
+     "number": 41,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "It cannot cause respiratory depression",
+       "why": "It can (S39).",
+       "correct": false
+      },
+      "B": {
+       "text": "It raises the clearance of ethanol",
+       "why": "It does not (S33).",
+       "correct": false
+      },
+      "C": {
+       "text": "It is cleared unchanged by the lungs",
+       "why": "It is conjugated in the liver (p. 403).",
+       "correct": false
+      },
+      "D": {
+       "text": "It does not act on GABA-A receptors",
+       "why": "It does (S38).",
+       "correct": false
+      },
+      "E": {
+       "text": "It has no active metabolites to build up",
+       "why": "It is conjugated directly to an inactive product (S39; p. 403).",
+       "correct": true
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Alcohol withdrawal",
+     "steps": [
+      "Assess airway, injuries, infection, other drugs",
+      "Benzodiazepine: long-acting, or lorazepam/oxazepam in liver disease",
+      "Thiamine, glucose, magnesium, potassium, fluids",
+      "Seizure or delirium: escalate monitoring"
+     ],
+     "src": "S38; S39; S40"
+    }
+   ],
+   "deeper": {
+    "chapter": 23,
+    "first": 422,
+    "last": 423,
+    "why": "The withdrawal timeline and detoxification"
+   }
+  },
+  {
+   "name": "Alcohol Use Disorder Medications",
+   "template": "drug_class",
+   "objectives": [
+    "P3.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Naltrexone, acamprosate, and disulfiram fit different alcohol use disorder goals and patient risks. Ask about opioids, liver and kidneys first.",
+      "src": "S52; S48"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Naltrexone** (oral, intramuscular extended release): Opioid Receptor Antagonist.",
+      "src": "S42"
+     },
+     {
+      "text": "**Acamprosate** (oral): Glutamate and Gamma-Aminobutyric Acid System Modulator.",
+      "src": "S44"
+     },
+     {
+      "text": "**Disulfiram** (oral): Aldehyde Dehydrogenase Inhibitor.",
+      "src": "S46"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Naltrexone blocks opioid receptors and reduces alcohol reward and craving.",
+      "src": "S42"
+     },
+     {
+      "text": "Acamprosate helps stabilize excitatory-inhibitory signaling after cessation; exact mechanism is not fully established.",
+      "src": "S44"
+     },
+     {
+      "text": "Disulfiram inhibits aldehyde dehydrogenase and causes acetaldehyde accumulation after alcohol exposure.",
+      "src": "S46"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Naltrexone: alcohol use disorder; also opioid use disorder in an opioid-free patient.",
+      "src": "S42"
+     },
+     {
+      "text": "Acamprosate: support maintenance of abstinence in alcohol use disorder.",
+      "src": "S44"
+     },
+     {
+      "text": "Disulfiram: deterrent therapy for selected highly motivated patients.",
+      "src": "S46"
+     },
+     {
+      "text": "**Alcohol Use Disorder Medication Fit, naltrexone:** goal includes reduced heavy drinking or craving, no current opioids, liver status acceptable.",
+      "src": "S48"
+     },
+     {
+      "text": "Acamprosate fit: goal is abstinence maintenance, liver disease may favor use, kidney function must permit.",
+      "src": "S48"
+     },
+     {
+      "text": "Disulfiram fit: goal is complete avoidance, high adherence and supervision, no major liver or interaction concern.",
+      "src": "S48"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Naltrexone: nausea, headache, liver injury at high exposure, precipitated opioid withdrawal.",
+      "src": "S43"
+     },
+     {
+      "text": "Acamprosate: diarrhea, anxiety, weakness.",
+      "src": "S45"
+     },
+     {
+      "text": "Disulfiram: flushing, headache, nausea, hypotension after alcohol; hepatotoxicity; neuropathy.",
+      "src": "S47"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Naltrexone: must avoid current physiologic opioid dependence. Opioid-free for at least 7–10 days after short-acting opioids.",
+      "src": "S43"
+     },
+     {
+      "text": "Acamprosate: contraindicated at creatinine clearance ≤30 milliliters/minute.",
+      "src": "S45"
+     },
+     {
+      "text": "Disulfiram: metronidazole contraindicated. **Never administer without patient knowledge.**",
+      "src": "S47"
+     },
+     {
+      "text": "Avoid naltrexone together with disulfiram: both can injure the liver.",
+      "src": "p. 423",
+      "tb": true
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Naltrexone: opioid analgesics are blocked.",
+      "src": "S43"
+     },
+     {
+      "text": "Acamprosate: few metabolism-based interactions.",
+      "src": "S45"
+     },
+     {
+      "text": "Disulfiram: alcohol-containing products; warfarin, phenytoin, isoniazid, and other interactions.",
+      "src": "S47"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Acamprosate: reduce dose at creatinine clearance above 30–50 milliliters/minute.",
+      "src": "S45"
+     },
+     {
+      "text": "Disulfiram: alcohol reactions possible for 14 days after discontinuation.",
+      "src": "S47"
+     },
+     {
+      "text": "Naltrexone: 50 mg by mouth once a day, or an intramuscular dose every 4 weeks.",
+      "src": "p. 423",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Naltrexone: review liver disease and need for opioid analgesia.",
+      "src": "S43"
+     },
+     {
+      "text": "Disulfiram is not a treatment for withdrawal. It requires an informed, adherent patient and strict avoidance of alcohol, including hidden alcohol.",
+      "src": "S47"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Acamprosate works best after abstinence has begun.",
+      "src": "S45"
+     },
+     {
+      "text": "**Treatment of alcoholism** starts with psychosocial therapy; these drugs are add-ons.",
+      "src": "p. 423",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L03_aud.png",
+     "title": "Three questions pick the drug",
+     "src": "S42; S43; S44; S45; S46; S47; S48",
+     "caption": "Schematic (illustrative): the goal and one organ or exposure decide which alcohol use disorder drug fits.",
+     "viz": {
+      "type": "pathway",
+      "chart": true,
+      "title": "choosing an alcohol use disorder drug",
+      "h": 330,
+      "point": "Opioids rule out naltrexone. Bad kidneys rule out acamprosate. Any alcohol rules out disulfiram.",
+      "nodes": [
+       {
+        "id": "g1",
+        "label": "Cut heavy drinking\nor craving",
+        "x": 10,
+        "y": 20,
+        "w": 190,
+        "col": "teal"
+       },
+       {
+        "id": "g2",
+        "label": "Stay abstinent",
+        "x": 10,
+        "y": 120,
+        "w": 190,
+        "col": "blue"
+       },
+       {
+        "id": "g3",
+        "label": "Avoid all alcohol,\nsupervised",
+        "x": 10,
+        "y": 220,
+        "w": 190,
+        "col": "coral"
+       },
+       {
+        "id": "c1",
+        "label": "Opioid-free?\nLiver acceptable?",
+        "x": 225,
+        "y": 20,
+        "w": 190,
+        "col": "amber"
+       },
+       {
+        "id": "c2",
+        "label": "Kidney function\nacceptable?",
+        "x": 225,
+        "y": 120,
+        "w": 190,
+        "col": "amber"
+       },
+       {
+        "id": "c3",
+        "label": "Informed? No liver or\ninteraction concern?",
+        "x": 225,
+        "y": 220,
+        "w": 190,
+        "col": "amber"
+       },
+       {
+        "id": "d1",
+        "label": "Naltrexone",
+        "x": 450,
+        "y": 20,
+        "w": 180,
+        "col": "teal"
+       },
+       {
+        "id": "d2",
+        "label": "Acamprosate",
+        "x": 450,
+        "y": 120,
+        "w": 180,
+        "col": "blue"
+       },
+       {
+        "id": "d3",
+        "label": "Disulfiram",
+        "x": 450,
+        "y": 220,
+        "w": 180,
+        "col": "coral"
+       }
+      ],
+      "edges": [
+       [
+        "g1",
+        "c1"
+       ],
+       [
+        "g2",
+        "c2"
+       ],
+       [
+        "g3",
+        "c3"
+       ],
+       [
+        "c1",
+        "d1"
+       ],
+       [
+        "c2",
+        "d2"
+       ],
+       [
+        "c3",
+        "d3"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Naltrexone",
+        "at": "d1",
+        "on": [
+         "g1",
+         "c1",
+         "d1"
+        ],
+        "note": "Blocks opioid receptors, so opioid pain relief is blocked too. (S42; S43; S48)"
+       },
+       {
+        "label": "Acamprosate",
+        "at": "d2",
+        "on": [
+         "g2",
+         "c2",
+         "d2"
+        ],
+        "note": "Contraindicated at creatinine clearance ≤30. Liver disease may favor it. (S45; S48)"
+       },
+       {
+        "label": "Disulfiram",
+        "at": "d3",
+        "on": [
+         "g3",
+         "c3",
+         "d3"
+        ],
+        "note": "Reactions possible for 14 days after stopping. No hidden alcohol, no metronidazole. (S47; S48)"
+       }
+      ],
+      "read": "Pick a drug and check the question it depends on."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Naltrexone, acamprosate, disulfiram",
+     "columns": [
+      "",
+      "Naltrexone",
+      "Acamprosate",
+      "Disulfiram"
+     ],
+     "rows": [
+      [
+       "Goal",
+       "Less heavy drinking, less craving",
+       "Maintain abstinence",
+       "Deter any drinking"
+      ],
+      [
+       "Do not use with",
+       "Opioids",
+       "Creatinine clearance ≤30",
+       "Alcohol, metronidazole"
+      ],
+      [
+       "Organ to check",
+       "Liver",
+       "Kidney",
+       "Liver, nerves"
+      ],
+      [
+       "Signature effect",
+       "Precipitated opioid withdrawal",
+       "Diarrhea",
+       "Flushing, hypotension after alcohol"
+      ]
+     ],
+     "src": "S42; S43; S44; S45; S46; S47; S48"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "mnemonic",
+     "text": "N for **n**arcotics (none allowed). A for **a**bstinence (and kidneys). D for **d**eterrent (any drink hurts).",
+     "src": "S43; S44; S46"
+    },
+    {
+     "kind": "why",
+     "text": "Why can mouthwash or a sauce make a patient on disulfiram ill? Any alcohol makes acetaldehyde, and the enzyme that clears it is blocked. The risk lasts 14 days after stopping.",
+     "src": "S46; S47"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "On opioids? No naltrexone.",
+     "src": "S43"
+    },
+    {
+     "text": "Creatinine clearance ≤30? No acamprosate.",
+     "src": "S45"
+    },
+    {
+     "text": "Disulfiram: hidden alcohol, metronidazole, 14 days.",
+     "src": "S47"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A man with alcohol use disorder takes oxycodone daily for back pain. Which drug would make him suddenly ill?",
+     "correct": "Naltrexone",
+     "why_correct": "It precipitates opioid withdrawal (S43).",
+     "distractors": [
+      {
+       "text": "Acamprosate",
+       "why": "Few interactions (S45)."
+      },
+      {
+       "text": "Thiamine",
+       "why": "A vitamin (S40)."
+      },
+      {
+       "text": "Buspirone",
+       "why": "Does not block opioids (S19)."
+      },
+      {
+       "text": "Ramelteon",
+       "why": "Does not block opioids (S21)."
+      }
+     ],
+     "src": "S43",
+     "number": 42,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Thiamine",
+       "why": "A vitamin (S40).",
+       "correct": false
+      },
+      "B": {
+       "text": "Ramelteon",
+       "why": "Does not block opioids (S21).",
+       "correct": false
+      },
+      "C": {
+       "text": "Acamprosate",
+       "why": "Few interactions (S45).",
+       "correct": false
+      },
+      "D": {
+       "text": "Naltrexone",
+       "why": "It precipitates opioid withdrawal (S43).",
+       "correct": true
+      },
+      "E": {
+       "text": "Buspirone",
+       "why": "Does not block opioids (S19).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman with cirrhosis and normal kidneys has stopped drinking and wants to stay abstinent. Which drug fits best?",
+     "correct": "Acamprosate",
+     "why_correct": "Abstinence goal; liver disease may favor use (S48).",
+     "distractors": [
+      {
+       "text": "Disulfiram",
+       "why": "Hepatotoxicity (S47)."
+      },
+      {
+       "text": "Naltrexone",
+       "why": "Liver status is a concern (S43)."
+      },
+      {
+       "text": "Lorazepam",
+       "why": "For withdrawal (S38)."
+      },
+      {
+       "text": "Phenobarbital",
+       "why": "Not for use disorder (S25)."
+      }
+     ],
+     "src": "S48",
+     "number": 43,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Naltrexone",
+       "why": "Liver status is a concern (S43).",
+       "correct": false
+      },
+      "B": {
+       "text": "Phenobarbital",
+       "why": "Not for use disorder (S25).",
+       "correct": false
+      },
+      "C": {
+       "text": "Acamprosate",
+       "why": "Abstinence goal; liver disease may favor use (S48).",
+       "correct": true
+      },
+      "D": {
+       "text": "Lorazepam",
+       "why": "For withdrawal (S38).",
+       "correct": false
+      },
+      "E": {
+       "text": "Disulfiram",
+       "why": "Hepatotoxicity (S47).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "Before starting acamprosate, a patient’s creatinine clearance is 24 mL/min. What should you do?",
+     "correct": "Choose a different drug",
+     "why_correct": "Contraindicated at ≤30 (S45).",
+     "distractors": [
+      {
+       "text": "Give half of the usual dose",
+       "why": "Dose reduction is for above 30–50 (S45)."
+      },
+      {
+       "text": "Give the full dose with food",
+       "why": "It is contraindicated (S45)."
+      },
+      {
+       "text": "Give it every other day",
+       "why": "It is contraindicated (S45)."
+      },
+      {
+       "text": "Add disulfiram to protect him",
+       "why": "Does not help (S47)."
+      }
+     ],
+     "src": "S45",
+     "number": 44,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Choose a different drug",
+       "why": "Contraindicated at ≤30 (S45).",
+       "correct": true
+      },
+      "B": {
+       "text": "Give half of the usual dose",
+       "why": "Dose reduction is for above 30–50 (S45).",
+       "correct": false
+      },
+      "C": {
+       "text": "Add disulfiram to protect him",
+       "why": "Does not help (S47).",
+       "correct": false
+      },
+      "D": {
+       "text": "Give it every other day",
+       "why": "It is contraindicated (S45).",
+       "correct": false
+      },
+      "E": {
+       "text": "Give the full dose with food",
+       "why": "It is contraindicated (S45).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "Nine days after his last disulfiram tablet, a man has a beer and becomes flushed, sick and faint. What explains it?",
+     "correct": "The drug’s effect lasts up to 14 days",
+     "why_correct": "Reactions are possible for 14 days after discontinuation (S47).",
+     "distractors": [
+      {
+       "text": "He developed a new allergy to beer",
+       "why": "The timing fits disulfiram (S47)."
+      },
+      {
+       "text": "He is in early alcohol withdrawal",
+       "why": "He just drank (S37)."
+      },
+      {
+       "text": "The enzyme is now working too fast",
+       "why": "It is inhibited (S46)."
+      },
+      {
+       "text": "The beer contained metronidazole",
+       "why": "Not plausible (S47)."
+      }
+     ],
+     "src": "S47",
+     "number": 45,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "He is in early alcohol withdrawal",
+       "why": "He just drank (S37).",
+       "correct": false
+      },
+      "B": {
+       "text": "The drug’s effect lasts up to 14 days",
+       "why": "Reactions are possible for 14 days after discontinuation (S47).",
+       "correct": true
+      },
+      "C": {
+       "text": "The beer contained metronidazole",
+       "why": "Not plausible (S47).",
+       "correct": false
+      },
+      "D": {
+       "text": "He developed a new allergy to beer",
+       "why": "The timing fits disulfiram (S47).",
+       "correct": false
+      },
+      "E": {
+       "text": "The enzyme is now working too fast",
+       "why": "It is inhibited (S46).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does naltrexone reduce drinking?",
+     "correct": "It blunts the reward from alcohol",
+     "why_correct": "It blocks opioid receptors, lowering reward and craving (S42).",
+     "distractors": [
+      {
+       "text": "It makes alcohol cause vomiting",
+       "why": "That is disulfiram (S46)."
+      },
+      {
+       "text": "It speeds alcohol breakdown",
+       "why": "Not its action (S42)."
+      },
+      {
+       "text": "It replaces alcohol at GABA-A",
+       "why": "That is a benzodiazepine (S38)."
+      },
+      {
+       "text": "It blocks alcohol absorption",
+       "why": "Not its action (S42)."
+      }
+     ],
+     "src": "S42",
+     "number": 46,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "It speeds alcohol breakdown",
+       "why": "Not its action (S42).",
+       "correct": false
+      },
+      "B": {
+       "text": "It blocks alcohol absorption",
+       "why": "Not its action (S42).",
+       "correct": false
+      },
+      "C": {
+       "text": "It blunts the reward from alcohol",
+       "why": "It blocks opioid receptors, lowering reward and craving (S42).",
+       "correct": true
+      },
+      "D": {
+       "text": "It replaces alcohol at GABA-A",
+       "why": "That is a benzodiazepine (S38).",
+       "correct": false
+      },
+      "E": {
+       "text": "It makes alcohol cause vomiting",
+       "why": "That is disulfiram (S46).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A worried spouse asks you to prescribe disulfiram to mix secretly into her husband’s food. What is the answer?",
+     "correct": "Never: he must know and agree",
+     "why_correct": "Never administer without patient knowledge (S47).",
+     "distractors": [
+      {
+       "text": "Yes, if the dose is kept low",
+       "why": "A reaction can be dangerous (S47)."
+      },
+      {
+       "text": "Yes, if he drinks every day",
+       "why": "Reactions would be severe (S47)."
+      },
+      {
+       "text": "Only if his liver tests are normal",
+       "why": "Consent is still required (S47)."
+      },
+      {
+       "text": "Only after withdrawal is over",
+       "why": "Consent is still required (S47)."
+      }
+     ],
+     "src": "S47",
+     "number": 47,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Yes, if the dose is kept low",
+       "why": "A reaction can be dangerous (S47).",
+       "correct": false
+      },
+      "B": {
+       "text": "Never: he must know and agree",
+       "why": "Never administer without patient knowledge (S47).",
+       "correct": true
+      },
+      "C": {
+       "text": "Only after withdrawal is over",
+       "why": "Consent is still required (S47).",
+       "correct": false
+      },
+      "D": {
+       "text": "Yes, if he drinks every day",
+       "why": "Reactions would be severe (S47).",
+       "correct": false
+      },
+      "E": {
+       "text": "Only if his liver tests are normal",
+       "why": "Consent is still required (S47).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Which drug?",
+     "steps": [
+      "On opioids? Not naltrexone",
+      "Creatinine clearance ≤30? Not acamprosate",
+      "Cannot avoid all alcohol, or takes metronidazole? Not disulfiram",
+      "Match what is left to the goal"
+     ],
+     "src": "S43; S45; S47; S48"
+    }
+   ],
+   "deeper": {
+    "chapter": 23,
+    "first": 423,
+    "last": 425,
+    "why": "Naltrexone, acamprosate and disulfiram"
+   }
+  },
+  {
+   "name": "Combination Risk & the Prescribing Checklist",
+   "template": "concept",
+   "objectives": [
+    "P3.1",
+    "P3.2",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Respiratory and Airway Risk** comes mostly from combinations, not from one drug at a normal dose.",
+      "src": "S50; S7"
+     }
+    ],
+    "how": [
+     {
+      "text": "Sedative + opioid: profound sedation, airway obstruction, respiratory depression, overdose death.",
+      "src": "S50"
+     },
+     {
+      "text": "Sedative + ethanol: unpredictable impairment, falls and trauma, aspiration, respiratory depression.",
+      "src": "S50"
+     },
+     {
+      "text": "Multiple sedatives: stacked half-lives, next-day impairment, delirium, driving risk.",
+      "src": "S50"
+     }
+    ],
+    "clinical": [
+     {
+      "text": "**Sedative-Hypnotic Medication Checklist.** Name the treatment target first: anxiety, sleep onset or maintenance, seizure, withdrawal, procedure.",
+      "src": "S51"
+     },
+     {
+      "text": "Check the patient: respiratory disease, obstructive sleep apnea, falls, cognition, pregnancy, liver and kidney function.",
+      "src": "S51"
+     },
+     {
+      "text": "Ask what else depresses the brain: alcohol, opioids, antihistamines, cannabis, others.",
+      "src": "S51"
+     },
+     {
+      "text": "Go short and low: the shortest duration and lowest exposure that are effective.",
+      "src": "S51"
+     },
+     {
+      "text": "Plan discontinuation before starting long-term therapy.",
+      "src": "S51"
+     },
+     {
+      "text": "At each visit reassess: benefit, daytime function, complex behaviors, dependence, misuse.",
+      "src": "S51"
+     },
+     {
+      "text": "**Drug interactions:** the additive ones matter most: alcohol, opioids, antihistamines, anticonvulsants, tricyclic antidepressants.",
+      "src": "p. 411",
+      "tb": true
+     }
+    ],
+    "examples": [],
+    "traps": []
+   },
+   "figures": [],
+   "comparisons": [],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why write the stop date with the first prescription? Dependence can start within days to weeks. A plan made on day one is easier than a taper made in month six.",
+     "src": "S10; S51"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Before any sedative: ask about opioids, alcohol and sleep apnea.",
+     "src": "S50; S51"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A patient on extended-release morphine asks for lorazepam for flight anxiety. What is the greatest concern?",
+     "correct": "Fatal respiratory depression",
+     "why_correct": "Sedative plus opioid: respiratory depression and overdose death (S50).",
+     "distractors": [
+      {
+       "text": "Severe high blood pressure",
+       "why": "Not the taught risk (S50)."
+      },
+      {
+       "text": "Loss of pain control overnight",
+       "why": "Lorazepam does not block opioids (S50)."
+      },
+      {
+       "text": "A serotonin reaction in flight",
+       "why": "Not this pair (S50)."
+      },
+      {
+       "text": "Permanent memory loss",
+       "why": "Not taught (S50)."
+      }
+     ],
+     "src": "S50",
+     "number": 48,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Severe high blood pressure",
+       "why": "Not the taught risk (S50).",
+       "correct": false
+      },
+      "B": {
+       "text": "Loss of pain control overnight",
+       "why": "Lorazepam does not block opioids (S50).",
+       "correct": false
+      },
+      "C": {
+       "text": "A serotonin reaction in flight",
+       "why": "Not this pair (S50).",
+       "correct": false
+      },
+      "D": {
+       "text": "Permanent memory loss",
+       "why": "Not taught (S50).",
+       "correct": false
+      },
+      "E": {
+       "text": "Fatal respiratory depression",
+       "why": "Sedative plus opioid: respiratory depression and overdose death (S50).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "An older man takes diazepam at noon, zolpidem at night and diphenhydramine when he wakes. He is confused each morning. What explains it?",
+     "correct": "Stacked half-lives of several sedatives",
+     "why_correct": "Multiple sedatives: next-day impairment and delirium (S50).",
+     "distractors": [
+      {
+       "text": "Withdrawal from a single short drug",
+       "why": "He takes them daily (S50)."
+      },
+      {
+       "text": "Failure of his melatonin receptors",
+       "why": "Not affected (S21)."
+      },
+      {
+       "text": "A slow onset of action of zolpidem",
+       "why": "It is rapid (S17)."
+      },
+      {
+       "text": "Low levels of all three sedatives",
+       "why": "The load is high (S50)."
+      }
+     ],
+     "src": "S50",
+     "number": 49,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Low levels of all three sedatives",
+       "why": "The load is high (S50).",
+       "correct": false
+      },
+      "B": {
+       "text": "A slow onset of action of zolpidem",
+       "why": "It is rapid (S17).",
+       "correct": false
+      },
+      "C": {
+       "text": "Failure of his melatonin receptors",
+       "why": "Not affected (S21).",
+       "correct": false
+      },
+      "D": {
+       "text": "Stacked half-lives of several sedatives",
+       "why": "Multiple sedatives: next-day impairment and delirium (S50).",
+       "correct": true
+      },
+      "E": {
+       "text": "Withdrawal from a single short drug",
+       "why": "He takes them daily (S50).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "What should be planned before starting long-term sedative therapy?",
+     "correct": "How and when it will be stopped",
+     "why_correct": "Plan discontinuation before starting (S51).",
+     "distractors": [
+      {
+       "text": "Which second sedative to add",
+       "why": "Avoid stacking (S50)."
+      },
+      {
+       "text": "When to double the dose",
+       "why": "Lowest effective exposure (S51)."
+      },
+      {
+       "text": "How to give flumazenil at home",
+       "why": "Selective IV reversal (S13; S14)."
+      },
+      {
+       "text": "Which opioid pairs best with it",
+       "why": "Dangerous pair (S50)."
+      }
+     ],
+     "src": "S51",
+     "number": 50,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "How and when it will be stopped",
+       "why": "Plan discontinuation before starting (S51).",
+       "correct": true
+      },
+      "B": {
+       "text": "Which opioid pairs best with it",
+       "why": "Dangerous pair (S50).",
+       "correct": false
+      },
+      "C": {
+       "text": "Which second sedative to add",
+       "why": "Avoid stacking (S50).",
+       "correct": false
+      },
+      "D": {
+       "text": "How to give flumazenil at home",
+       "why": "Selective IV reversal (S13; S14).",
+       "correct": false
+      },
+      "E": {
+       "text": "When to double the dose",
+       "why": "Lowest effective exposure (S51).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Before you sign",
+     "steps": [
+      "Target",
+      "Airway, falls, liver, kidney, pregnancy",
+      "Other depressants",
+      "Shortest time, lowest dose, stop date"
+     ],
+     "src": "S51"
+    }
+   ]
+  }
+ ],
+ "notebooklm": {
+  "patient": "Denise, 61, has cirrhosis, sleep apnea and daily alcohol use. She takes lorazepam for anxiety, an over-the-counter sleep aid, and oxycodone after a fall. She has just been admitted and had her last drink this morning.",
+  "suggested_questions": [
+   "Which of Denise’s medicines is most dangerous together, and why?",
+   "Which benzodiazepine should be used for Denise’s withdrawal, and what else does she need?",
+   "Compare benzodiazepines and barbiturates at the GABA-A receptor.",
+   "When is flumazenil helpful, and when could it cause a seizure?",
+   "Match each insomnia drug to its target and its one absolute “no.”",
+   "Which alcohol use disorder drug fits Denise, and which are ruled out?",
+   "What makes severe alcohol intoxication fatal, and what is the treatment?"
+  ]
+ },
+ "audit_skip": [
+  {
+   "ref": "S2",
+   "starts_with": "General Instructional",
+   "reason": "a heading above the objectives, not a fact"
+  }
+ ],
+ "guide": {
+  "summary": [
+   {
+    "text": "**Benzodiazepines** open the GABA-A channel more often; **barbiturates** hold it open longer and have a narrower safety margin. Neither treats pain.",
+    "src": "S5; S7; S52"
+   },
+   {
+    "text": "The danger is the **combination**: sedative plus opioid, alcohol or another sedative means airway obstruction and respiratory depression.",
+    "src": "S6; S50"
+   },
+   {
+    "text": "**Flumazenil** reverses only benzodiazepine-site drugs and can cause a seizure in a chronic user. **Taper** benzodiazepines; never stop suddenly after sustained use.",
+    "src": "S14; S15"
+   },
+   {
+    "text": "Chronic insomnia: **cognitive behavioral therapy first**. Then match the drug: ramelteon for onset, orexin antagonists for onset and maintenance, zolpidem short-term only. No diphenhydramine in older adults.",
+    "src": "S21; S23; S28; S29; S30"
+   },
+   {
+    "text": "**Severe intoxication** needs airway, breathing, glucose and warmth: there is no reversal drug. **Withdrawal** needs benzodiazepines plus thiamine, fluids and electrolytes; lorazepam or oxazepam in liver disease.",
+    "src": "S35; S38; S39; S40"
+   },
+   {
+    "text": "Alcohol use disorder: **naltrexone** (no opioids), **acamprosate** (check the kidneys), **disulfiram** (no alcohol at all, no metronidazole, informed patient).",
+    "src": "S43; S45; S47; S48"
+   }
+  ],
+  "teaser": "Today: what calms, what stops breathing, and why combinations kill. Benzodiazepines vs. barbiturates, picking a sleep drug by its target, treating alcohol withdrawal safely, and matching three alcohol use disorder drugs to the right patient.",
+  "cram": [
+   {
+    "prompt": "Benzodiazepines at GABA-A",
+    "answer": "More frequent opening",
+    "src": "S5; S52"
+   },
+   {
+    "prompt": "Barbiturates at GABA-A",
+    "answer": "Longer opening; high dose opens without GABA",
+    "src": "S5; S25"
+   },
+   {
+    "prompt": "Sedation and pain",
+    "answer": "Sedatives are not analgesics",
+    "src": "S7"
+   },
+   {
+    "prompt": "Midazolam",
+    "answer": "Procedures: sedation and amnesia",
+    "src": "S11"
+   },
+   {
+    "prompt": "Benzodiazepine dependence",
+    "answer": "Within days to weeks; taper",
+    "src": "S10; S15"
+   },
+   {
+    "prompt": "Flumazenil reverses",
+    "answer": "Benzodiazepine-site drugs only",
+    "src": "S14"
+   },
+   {
+    "prompt": "Flumazenil danger",
+    "answer": "Seizure in chronic use or mixed overdose",
+    "src": "S14"
+   },
+   {
+    "prompt": "Zolpidem",
+    "answer": "Complex sleep behaviors: stop, never rechallenge",
+    "src": "S18"
+   },
+   {
+    "prompt": "Barbiturate overdose",
+    "answer": "Supportive; no antidote",
+    "src": "S26"
+   },
+   {
+    "prompt": "Barbiturates and other drugs",
+    "answer": "Potent enzyme induction",
+    "src": "S26"
+   },
+   {
+    "prompt": "Buspirone",
+    "answer": "5-HT1A partial agonist; weeks; no MAO inhibitor",
+    "src": "S19; S20"
+   },
+   {
+    "prompt": "Buspirone cannot",
+    "answer": "Treat benzodiazepine withdrawal or seizures",
+    "src": "S20"
+   },
+   {
+    "prompt": "Ramelteon",
+    "answer": "Sleep onset; no fluvoxamine",
+    "src": "S21; S22"
+   },
+   {
+    "prompt": "Tasimelteon",
+    "answer": "Non-24-hour sleep-wake disorder",
+    "src": "S21"
+   },
+   {
+    "prompt": "Suvorexant group",
+    "answer": "Orexin block; not in narcolepsy",
+    "src": "S23; S24"
+   },
+   {
+    "prompt": "Chronic insomnia first-line",
+    "answer": "Cognitive behavioral therapy",
+    "src": "S28"
+   },
+   {
+    "prompt": "Diphenhydramine, doxylamine",
+    "answer": "Tolerance, dry, retention, confusion",
+    "src": "S30"
+   },
+   {
+    "prompt": "Ethanol elimination",
+    "answer": "About zero-order, >90% liver",
+    "src": "S33"
+   },
+   {
+    "prompt": "Ethanol → acetaldehyde",
+    "answer": "Alcohol dehydrogenase",
+    "src": "S34"
+   },
+   {
+    "prompt": "Acetaldehyde → acetate",
+    "answer": "Aldehyde dehydrogenase; disulfiram blocks",
+    "src": "S34"
+   },
+   {
+    "prompt": "Severe intoxication",
+    "answer": "Airway, breathing, glucose, warmth; no antidote",
+    "src": "S35"
+   },
+   {
+    "prompt": "Withdrawal, early",
+    "answer": "Tremor, sweating, anxiety, nausea",
+    "src": "S37"
+   },
+   {
+    "prompt": "Withdrawal delirium",
+    "answer": "Disoriented, unstable: emergency",
+    "src": "S37"
+   },
+   {
+    "prompt": "Withdrawal treatment",
+    "answer": "Benzodiazepine + supportive care",
+    "src": "S38; S40"
+   },
+   {
+    "prompt": "Withdrawal with liver disease",
+    "answer": "Lorazepam or oxazepam",
+    "src": "S39"
+   },
+   {
+    "prompt": "Thiamine and glucose",
+    "answer": "Give thiamine; never delay urgent glucose",
+    "src": "S40"
+   },
+   {
+    "prompt": "Naltrexone",
+    "answer": "Opioid-free 7–10 days; liver",
+    "src": "S43"
+   },
+   {
+    "prompt": "Acamprosate",
+    "answer": "Kidneys: not at CrCl ≤30",
+    "src": "S45"
+   },
+   {
+    "prompt": "Disulfiram",
+    "answer": "No alcohol for 14 days after; no metronidazole",
+    "src": "S47"
+   },
+   {
+    "prompt": "Sedative + opioid",
+    "answer": "Respiratory depression, death",
+    "src": "S50"
+   },
+   {
+    "prompt": "Methanol poisoning",
+    "answer": "Visual loss + acidosis → fomepizole",
+    "src": "p. 424",
+    "tb": true
+   },
+   {
+    "prompt": "Ethylene glycol poisoning",
+    "answer": "Oxalate crystals, kidneys → fomepizole",
+    "src": "p. 425",
+    "tb": true
+   },
+   {
+    "prompt": "Withdrawal clock",
+    "answer": "6–8 h symptoms; 48–72 h delirium",
+    "src": "p. 422",
+    "tb": true
+   },
+   {
+    "prompt": "Flumazenil half-life",
+    "answer": "About 1 hour: resedation",
+    "src": "p. 408",
+    "tb": true
+   },
+   {
+    "prompt": "Barbiturates and porphyria",
+    "answer": "Absolutely contraindicated",
+    "src": "p. 411",
+    "tb": true
+   },
+   {
+    "prompt": "Generalized anxiety first choice",
+    "answer": "SSRI or SNRI",
+    "src": "p. 409",
+    "tb": true
+   }
+  ],
+  "discrepancies": [
+   {
+    "text": "**Acamprosate and the kidney:** the slides give exact cutoffs (contraindicated at creatinine clearance ≤30; reduce above 30–50). The textbook says only to avoid it in severe renal impairment. Learn the numbers.",
+    "src": "S45; p. 423"
+   },
+   {
+    "text": "**Disulfiram after stopping:** the slides say reactions are possible for 14 days; the textbook says several days. Counsel 14 days.",
+    "src": "S47; p. 423"
+   },
+   {
+    "text": "**Thiamine:** the slides say give it when deficiency risk is present; the textbook says to start it in all cases of alcohol withdrawal.",
+    "src": "S40; p. 422"
+   }
+  ]
+ }
+}

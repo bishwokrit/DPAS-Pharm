@@ -1,5 +1,5 @@
 // Quiz prep (Prepare page): the next in-class quiz, and a rehearsal in the same format as the real one
-// (10 questions, 4 options, 10 minutes, results at the end), drawn from that unit's self-tests and practice exams: mostly the
+// (10 questions, 4 options, 10 minutes, results at the end), drawn from that period's self-tests and practice exams: mostly the
 // lectures' quick checks and study-guide points, then what you've missed or haven't seen. Rehearsal scores stay in this browser.
 (function () {
   const host = document.getElementById("qp-app"), dataEl = document.getElementById("qp-data");
@@ -14,7 +14,7 @@
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const today = iso(new Date());
   const when = (s) => new Date(s + "T00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
-  const N = 10, MIN = 10;  // the syllabus format: 10 questions, 10 minutes
+  const N = D.n || 10, MIN = D.minutes || 10;  // the syllabus format (Pharm 1: 10 questions, 10 minutes); a minute a question when no time is given
 
   const T = window.dpasDue;
   const quiz = D.quizzes.find((q) => T.upcoming(q.date, q.time)) || D.quizzes[D.quizzes.length - 1];
@@ -45,7 +45,7 @@
     const check = all.filter((q) => /^c\d/.test(q.raw || "")), sg = all.filter((q) => !check.includes(q) && /\bSG\b/.test(q.src || ""));
     const other = all.filter((q) => !check.includes(q) && !sg.includes(q));
     const qs = [...order(check).slice(0, 6), ...order(sg).slice(0, 3), ...order(other), ...order(check).slice(6), ...order(sg).slice(3)];
-    return shuffle([...new Map(qs.map((q) => [q.stem, q])).values()].slice(0, N)).map(four);
+    return shuffle([...new Map(qs.map((q) => [q.stem, q])).values()].slice(0, N)).map(D.n ? (q) => q : four);
   }
   // the in-class format has 4 options: keep the answer and three of the wrong ones, re-lettered A–D
   function four(q) {
@@ -66,13 +66,13 @@
         <div class="qp-when"><strong>${l.n}</strong><span>${l.unit}</span></div>
         <div class="qp-info"><div class="tile-k">Next in-class quiz · ${esc(status)}</div><h3>${esc(quiz.label)}</h3>
           <p class="muted">${esc(when(quiz.date))}${quiz.time ? " · " + esc(quiz.time) : ""}</p>
-          <div class="qp-chips"><span>${N} questions</span><span>${MIN} minutes</span><span>Lockdown Browser</span></div></div>
+          <div class="qp-chips"><span>${N} questions</span><span>${MIN} minutes</span>${D.n ? "" : "<span>Lockdown Browser</span>"}</div></div>
       </div>
       <div class="qp-go card">
-        <div class="tile-k">Rehearsal</div><h3>Same format, from Unit ${quiz.unit}</h3>
-        <p class="muted">${N} questions, 4 options each, ${MIN} minutes, results at the end. Built like the in-class quizzes: mostly the lectures' own quick checks and study-guide points, then what you've missed or haven't seen.</p>
+        <div class="tile-k">Rehearsal</div><h3>Same format, from Period ${quiz.unit}</h3>
+        <p class="muted">${D.n ? `${N} multiple-choice questions, ${MIN} minutes, results at the end: what you've missed first, then what you haven't seen.` : `${N} questions, 4 options each, ${MIN} minutes, results at the end. Built like the in-class quizzes: mostly the lectures' own quick checks and study-guide points, then what you've missed or haven't seen.`}</p>
         <div class="qp-row"><button class="btn" data-go ${lecs.length || exams.length ? "" : "disabled"}>Start a rehearsal →</button>
-          ${log.length ? `<span class="small muted">Last: <b>${log[0].correct}/${log[0].total}</b> · best ${best}/${N} · ${log.length} done</span>` : `<span class="small muted">${lecs.length || exams.length ? "Takes ten minutes." : "Questions appear once this unit's lectures are up."}</span>`}</div>
+          ${log.length ? `<span class="small muted">Last: <b>${log[0].correct}/${log[0].total}</b> · best ${best}/${N} · ${log.length} done</span>` : `<span class="small muted">${lecs.length || exams.length ? `Takes ${MIN === 10 ? "ten" : MIN} minutes.` : "Questions appear once this period's lectures are up."}</span>`}</div>
         ${log.length > 1 ? `<div class="qp-spark" aria-label="Your recent rehearsal scores">${log.slice(0, 8).reverse().map((r) => `<i style="--h:${Math.max(0.08, r.correct / r.total)}" title="${r.correct}/${r.total} · ${esc(r.date)}"></i>`).join("")}</div>` : ""}
       </div></div>`;
     host.querySelector("[data-go]").onclick = async () => {
