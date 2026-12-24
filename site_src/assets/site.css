@@ -15,7 +15,7 @@ img { max-width: 100%; display: block; }
 
 /* top bar: calm global nav + optional local nav (Apple-style) */
 
-.nav { backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--hair); }
+.nav { backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid var(--hair); }
 .nav-in { max-width: 1040px; margin: 0 auto; padding: 0 22px; height: 52px; display: flex; align-items: center; gap: 22px; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 650; color: var(--text); letter-spacing: -.01em; white-space: nowrap; }
 .brand:hover { text-decoration: none; }
@@ -26,7 +26,7 @@ img { max-width: 100%; display: block; }
 .nav-main a[aria-current] { color: var(--text); font-weight: 600; }
 .nav-main a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--accent); }
 .nav-tools { display: flex; align-items: center; gap: 8px; }
-.subnav { background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--hair); }
+.subnav { background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--hair); }
 .subnav-in { max-width: 1040px; margin: 0 auto; padding: 0 22px; height: 44px; display: flex; align-items: center; gap: 22px; }
 .subnav-title { font-weight: 650; font-size: 15px; white-space: nowrap; }
 .nav-links { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: flex-end; mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); padding: 0 16px; }
@@ -1425,7 +1425,7 @@ html[data-pmotion="off"] ::view-transition-old(root), html[data-pmotion="off"] :
 .now-fig { padding: 20px 22px 16px; border-radius: 22px; }
 @media (max-width: 1080px) { .now-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "hy side" "fig fig"; grid-template-rows: auto auto; } }
 @media (max-width: 640px) { .now-grid { grid-template-columns: 1fr; grid-template-areas: "hy" "fig" "side"; } }
-.now-panel .topic-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.now-panel .topic-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; }
 .now-panel .topic-chip { min-width: 0; }
 @media (max-width: 640px) { .now-panel .topic-chips { grid-template-columns: 1fr; } }
 /* Sketch mode on: an unlocked padlock beside settings; tap it to lock */
@@ -1689,7 +1689,7 @@ html[data-pmotion="off"] ::view-transition-old(root), html[data-pmotion="off"] :
   .grid.two { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
 }
 /* wide screens: full-width callouts (About, discrepancies) flow their bullets into columns instead of very long lines */
-@media screen and (min-width: 1400px) { .callout ul { columns: 2 520px; column-gap: 44px; } .callout ul li { break-inside: avoid; } }
+@media screen and (min-width: 1400px) { .callout ul { columns: 2 520px; column-gap: 44px; } .callout ul li { break-inside: avoid; margin-top: 0; padding-top: 3px; padding-bottom: 3px; margin-bottom: 0; } }
 /* wide screens: objectives become a two-column grid of cards (same cards as the phone layout), and captions stay readable */
 @media screen and (min-width: 1400px) {
   #objectives .table-wrap { overflow: visible; }
@@ -2995,3 +2995,20 @@ main:focus{outline:none}
 /* cramming shows up only in the week of a big exam (html.cram-time is set in the page head) */
 html:not(.cram-time) .when-cram, html.cram-time .when-calm { display: none !important; }
 #ew-units { margin-top: 16px; } #ew-units a[hidden] { display: none; }
+
+/* computers first: no card stranded alone on a second row, and paragraphs never end on a single short word */
+@media screen and (min-width: 960px) {
+  .bento:has(> .tile:nth-child(3):last-child), .bento.bento-2:has(> .tile:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+  .bento:has(> .tile:nth-child(4):last-child), .bento.bento-2:has(> .tile:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+}
+@media screen and (min-width: 1280px) {
+  .bento:has(> .tile:nth-child(4):last-child), .bento.bento-2:has(> .tile:nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); }
+}
+.section p, .section li, .hero p, .tile p { text-wrap: pretty; }
+/* the calm week plan reads left to right on a computer, one card per day */
+@media screen and (min-width: 960px) {
+  #week .cr-plan { max-width: none; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  #week .cr-pl a { grid-template-columns: 1fr; gap: 8px; align-content: start; height: 100%; padding: 18px; }
+  #week .cr-pl a:hover { transform: translateY(-2px); }
+  #week .cr-pm { display: none; }
+}

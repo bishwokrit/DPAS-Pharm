@@ -61,6 +61,8 @@ Never weaken a gate to make it pass. Fix the content. `audit_skip` / `READING_SK
 - Every figure has a caption and an interactive version (`"viz": {"type": …}`; types listed in the brief).
 - Diagrams teach the mechanism: normal pathway first, then where the drug acts and what changes after it, ending on the
   clinical result. Every effect shown comes from the figure's own slide; never infer one (rules in the authoring guide).
+- **Computers first** (owner's decision): design and review at 1440 and 1920 px wide; use the width (columns, no stranded cards).
+  Phones are second priority: they must work and stay readable, but don't spend design time there first.
 - Design: Apple-like, minimal, sleek, professional, smooth motion, never cartoonish. Diagrams rich but readable.
   Interactive figures use the site palette, reset after 30 s idle, and have Try-it steps.
 

@@ -105,6 +105,8 @@ All of it stops under reduced motion or the Animations switch.
   slides. `check` runs its independent tests side by side.
 - Calm by default: weekly quizzes get a one-page "Period recap" with a spread-out week plan; cram mode (home and Prepare
   panel, 2-hour plan) appears only in the week of the midterm or final. Test it by faking the date (Mar 1, Apr 18).
+- Computers first: 3 or 4 cards share one row, the week plan reads left to right, two-column lists line up, top bars are more
+  solid. 3D structures for 119 more drugs (`pipeline/tools/make_mol3d.py` only adds missing ones).
 - Part-number discs are darker so two-digit numbers pass contrast.
 
 ## Rules of the road

@@ -314,6 +314,8 @@ def part_html(c, cl, n, lec_dir, pending):
         if key in callout_keys:
             continue
         facts = cl["sections"].get(key, [])
+        if key == "examples" and not facts:  # an overview part need not name example drugs; no row beats an empty one
+            continue
         body = f"<ul>{''.join(fact(f) for f in facts)}</ul>" if facts else f'<p class="empty">{empty}</p>'
         ntb = sum(1 for f in facts if f.get("tb"))
         n_all += len(facts); n_tb += ntb; n_hy += sum(1 for f in facts if "**" in f["text"] and not f.get("tb"))

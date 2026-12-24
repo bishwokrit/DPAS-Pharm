@@ -62,8 +62,12 @@ def coords(smi):
 
 
 if __name__ == "__main__":
-    out = {}
+    # structures already made stay exactly as they are; only new drugs are added (delete an entry in mol3d.json to redo it)
+    p = Path(__file__).resolve().parents[2] / "work" / "mol3d.json"
+    out = json.loads(p.read_text()) if p.exists() else {}
     for name, (smi, formula) in S.items():
+        if name in out:
+            continue
         got = rdMolDescriptors.CalcMolFormula(Chem.MolFromSmiles(smi)).replace("+2", "").replace("-2", "")
         assert got == formula, f"{name}: {got} != {formula}"
         out[name] = {"f": formula, **coords(smi)}
@@ -73,6 +77,5 @@ if __name__ == "__main__":
             continue
         smi = main_part(smi)
         out[name] = {"f": rdMolDescriptors.CalcMolFormula(Chem.MolFromSmiles(smi)), **coords(smi)}
-    p = Path(__file__).resolve().parents[2] / "work" / "mol3d.json"
     p.write_text(json.dumps(out, separators=(",", ":")))
     print(f"{len(out)} structures -> {p} ({p.stat().st_size // 1024} KB)")
