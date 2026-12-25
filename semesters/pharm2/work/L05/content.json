@@ -1,0 +1,5302 @@
+{
+ "lecture": {
+  "id": "L05",
+  "title": "Seizure and Migraine Pharmacology",
+  "date": "February 4, 2027"
+ },
+ "textbook_status": "included",
+ "objectives": [
+  {
+   "id": "P5.1",
+   "src": "Syllabus; S2",
+   "text": "Select antiseizure drug classes based on seizure type, patient context, interaction risk, and reproductive considerations."
+  },
+  {
+   "id": "P5.2",
+   "src": "Syllabus; S2",
+   "text": "Differentiate emergency seizure management from maintenance and compare acute versus preventive migraine treatments."
+  },
+  {
+   "id": "G1",
+   "src": "S2",
+   "text": "Classify representative medications by pharmacologic and therapeutic class and identify key exemplars."
+  },
+  {
+   "id": "G2",
+   "src": "S2",
+   "text": "Explain the molecular or receptor target, mechanism of action, and resulting physiologic/therapeutic effect."
+  },
+  {
+   "id": "G3",
+   "src": "S2",
+   "text": "Identify the principal clinical indications and situations in which a class is preferred or avoided."
+  },
+  {
+   "id": "G4",
+   "src": "S2",
+   "text": "Compare clinically important pharmacokinetic characteristics, routes, dosing considerations, and onset/duration."
+  },
+  {
+   "id": "G5",
+   "src": "S2",
+   "text": "Differentiate contraindications and precautions, including important patient-specific risk factors."
+  },
+  {
+   "id": "G6",
+   "src": "S2",
+   "text": "Recognize common and serious adverse effects, clinically significant interactions, and high-risk combinations."
+  },
+  {
+   "id": "G7",
+   "src": "S2",
+   "text": "Select appropriate baseline and follow-up monitoring, response measures, and reasons for reassessment."
+  },
+  {
+   "id": "G8",
+   "src": "S2",
+   "text": "Explain practical patient counseling: administration, adherence, precautions, warning signs, and follow-up."
+  }
+ ],
+ "about": [
+  {
+   "text": "Pharmacology II · Period 5, **Seizure and migraine pharmacology**: neuronal excitability, seizure classification, antiseizure medications, status epilepticus, and migraine treatment.",
+   "src": "S1"
+  },
+  {
+   "text": "Seven sections: **Neuronal Excitability** · **Seizure Classification** · **Major Antiseizure Medication Classes** · **High-Risk Antiseizure Medications** · **Status Epilepticus** · **Migraine Pharmacology** · **Integration and Monitoring**.",
+   "src": "S4; S7; S11; S32; S37; S42; S62"
+  },
+  {
+   "text": "Assigned reading: Katzung 16e, Ch. 21 (introduction to central nervous system drugs) and Ch. 24 (antiseizure medications).",
+   "src": "Syllabus"
+  }
+ ],
+ "classes": [
+  {
+   "name": "Excitation, Inhibition & Seizure Types",
+   "template": "concept",
+   "objectives": [
+    "P5.1",
+    "G2",
+    "G3"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Seizure:** a transient alteration caused by abnormal synchronized electrical activity in the brain. It can be provoked or unprovoked.",
+      "src": "S8"
+     },
+     {
+      "text": "**Epilepsy:** a chronic disorder with an enduring predisposition to recurrent unprovoked seizures.",
+      "src": "S8"
+     },
+     {
+      "text": "**Focal** onset begins in one hemisphere. Consciousness may be preserved or impaired, and signs may be observable or nonobservable.",
+      "src": "S9"
+     },
+     {
+      "text": "**Generalized** onset engages bilateral networks: absence, tonic-clonic, and other generalized seizures.",
+      "src": "S9"
+     },
+     {
+      "text": "**Unknown** onset was not observed or is not yet established. The classification may change with more data.",
+      "src": "S9"
+     },
+     {
+      "text": "**Classification of seizures, by sight:** absence lasts under 10 seconds with no confusion after. Tonic-clonic lasts under 3 minutes, then a postictal period.",
+      "src": "p. 429",
+      "tb": true
+     }
+    ],
+    "how": [
+     {
+      "text": "Excitatory: glutamate signaling, sodium and calcium entry, membrane depolarization, then synchronized network firing.",
+      "src": "S5"
+     },
+     {
+      "text": "Inhibitory: gamma-aminobutyric acid (GABA) signaling, chloride entry or potassium exit, then reduced neuronal firing.",
+      "src": "S5"
+     },
+     {
+      "text": "Antiseizure medications reduce excitation or strengthen inhibition through several distinct targets.",
+      "src": "S64"
+     },
+     {
+      "text": "**Reduce excitation** at sodium channels, calcium channels, glutamate receptors, or synaptic release.",
+      "src": "S3; S6"
+     },
+     {
+      "text": "**Strengthen inhibition:** increase GABA receptor activity, reduce its reuptake (tiagabine), or reduce its breakdown (vigabatrin).",
+      "src": "S3; S6"
+     },
+     {
+      "text": "**Blood-brain barrier:** only small or lipid-soluble molecules, or those with a transporter, get into the brain.",
+      "src": "p. 386",
+      "tb": true
+     }
+    ],
+    "clinical": [
+     {
+      "text": "Broad-spectrum drugs are useful across multiple focal and generalized seizure types: **levetiracetam, lamotrigine, valproate, topiramate**.",
+      "src": "S10"
+     },
+     {
+      "text": "Narrower-spectrum drugs are useful for selected seizure types.",
+      "src": "S10"
+     },
+     {
+      "text": "Seizure type and epilepsy syndrome determine the choice. Then match the patient: age and pregnancy potential, comorbidity, interactions, adherence.",
+      "src": "S3; S64"
+     },
+     {
+      "text": "**Treatment of epilepsy:** one drug is preferred. The right drug controls seizures in about two-thirds of patients. Failing two good trials means pharmacoresistant.",
+      "src": "p. 429",
+      "tb": true
+     },
+     {
+      "text": "**Myoclonic seizures:** valproate is first choice. **Absence plus tonic-clonic:** valproate again.",
+      "src": "p. 448; p. 449",
+      "tb": true
+     }
+    ],
+    "examples": [],
+    "traps": [
+     {
+      "text": "Some sodium-channel medications can worsen absence or myoclonic seizures. Name the seizure type before you pick the drug.",
+      "src": "S10"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L05_targets.png",
+     "title": "Where each seizure drug works",
+     "src": "S5; S6",
+     "caption": "Schematic (illustrative): the left neuron excites with glutamate, the right one calms with GABA. Every antiseizure drug quiets the first or strengthens the second.",
+     "viz": {
+      "type": "pathway",
+      "title": "antiseizure targets",
+      "h": 400,
+      "point": "Six targets, two ideas: less excitation, or more inhibition.",
+      "nodes": [
+       {
+        "id": "na",
+        "label": "Sodium\nchannel",
+        "x": 10,
+        "y": 10,
+        "w": 130,
+        "col": "coral",
+        "glyph": "membrane"
+       },
+       {
+        "id": "ca",
+        "label": "Calcium channel\n(alpha-2-delta)",
+        "x": 160,
+        "y": 10,
+        "w": 150,
+        "col": "amber",
+        "glyph": "membrane"
+       },
+       {
+        "id": "glu",
+        "label": "Glutamate",
+        "x": 90,
+        "y": 130,
+        "w": 130,
+        "col": "coral",
+        "glyph": "molecule"
+       },
+       {
+        "id": "ampa",
+        "label": "AMPA\nreceptor",
+        "x": 90,
+        "y": 250,
+        "w": 130,
+        "col": "coral",
+        "glyph": "membrane"
+       },
+       {
+        "id": "sv",
+        "label": "SV2A on the\nvesicle",
+        "x": 330,
+        "y": 10,
+        "w": 130,
+        "col": "blue",
+        "glyph": "cell"
+       },
+       {
+        "id": "gat",
+        "label": "GABA reuptake\nand breakdown",
+        "x": 480,
+        "y": 10,
+        "w": 150,
+        "col": "amber",
+        "glyph": "enzyme"
+       },
+       {
+        "id": "gaba",
+        "label": "GABA",
+        "x": 420,
+        "y": 130,
+        "w": 130,
+        "col": "teal",
+        "glyph": "molecule"
+       },
+       {
+        "id": "gabaa",
+        "label": "GABA-A\nreceptor",
+        "x": 420,
+        "y": 250,
+        "w": 130,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "fire",
+        "label": "Neuron\nfiring",
+        "x": 260,
+        "y": 340,
+        "w": 130,
+        "col": "deep",
+        "glyph": "nerve"
+       }
+      ],
+      "edges": [
+       [
+        "na",
+        "glu"
+       ],
+       [
+        "ca",
+        "glu"
+       ],
+       [
+        "sv",
+        "glu"
+       ],
+       [
+        "glu",
+        "ampa"
+       ],
+       [
+        "ampa",
+        "fire"
+       ],
+       [
+        "gat",
+        "gaba"
+       ],
+       [
+        "gaba",
+        "gabaa"
+       ],
+       [
+        "gabaa",
+        "fire"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Phenytoin",
+        "at": "na",
+        "less": [
+         "na",
+         "glu",
+         "ampa",
+         "fire"
+        ],
+        "note": "Enhances fast inactivation, like carbamazepine and lamotrigine. Lacosamide enhances slow inactivation. (S6; S12; S14)"
+       },
+       {
+        "label": "Gabapentin",
+        "at": "ca",
+        "less": [
+         "ca",
+         "glu",
+         "ampa",
+         "fire"
+        ],
+        "note": "Binds the alpha-2-delta subunit, so less excitatory transmitter is released. It is not a GABA agonist. (S6; S18; S19)"
+       },
+       {
+        "label": "Levetiracetam",
+        "at": "sv",
+        "less": [
+         "sv",
+         "glu",
+         "ampa",
+         "fire"
+        ],
+        "note": "Binds synaptic vesicle protein 2A and modulates transmitter release. (S6; S16; p. 442)"
+       },
+       {
+        "label": "Perampanel",
+        "at": "ampa",
+        "less": [
+         "ampa",
+         "fire"
+        ],
+        "note": "Noncompetitive antagonist of the AMPA glutamate receptor. (S6; S30)"
+       },
+       {
+        "label": "Lorazepam",
+        "at": "gabaa",
+        "act": "up",
+        "more": [
+         "gabaa"
+        ],
+        "less": [
+         "fire"
+        ],
+        "note": "Enhances the GABA-A receptor: more chloride enters. Phenobarbital works here too. (S6; S22)"
+       },
+       {
+        "label": "Tiagabine or vigabatrin",
+        "at": "gat",
+        "less": [
+         "gat",
+         "fire"
+        ],
+        "more": [
+         "gaba",
+         "gabaa"
+        ],
+        "note": "Tiagabine inhibits reuptake; vigabatrin inhibits breakdown. (S6)"
+       }
+      ],
+      "read": "Pick a drug: does it quiet excitation or strengthen inhibition?"
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Seizure type → drug that fits",
+     "columns": [
+      "Seizure",
+      "Fits",
+      "Careful"
+     ],
+     "rows": [
+      [
+       "Focal",
+       "Carbamazepine, oxcarbazepine, lacosamide, lamotrigine, levetiracetam",
+       "—"
+      ],
+      [
+       "Generalized tonic-clonic",
+       "Valproate, lamotrigine, levetiracetam, topiramate, perampanel",
+       "—"
+      ],
+      [
+       "Absence only",
+       "Ethosuximide",
+       "Carbamazepine, phenytoin, gabapentin, tiagabine can worsen it"
+      ],
+      [
+       "Absence plus tonic-clonic",
+       "Valproate",
+       "Ethosuximide alone does not cover tonic-clonic"
+      ],
+      [
+       "Myoclonic",
+       "Valproate, levetiracetam",
+       "Carbamazepine, phenytoin, gabapentin"
+      ]
+     ],
+     "src": "S10; S12; S14; S16; S20; S24; S26; S28; S30; p. 432; p. 437; p. 439; p. 440; p. 446; p. 448; p. 449"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does the seizure type matter more than how bad it looked? A drug that stops a focal seizure can make absence seizures worse.",
+     "src": "S10; p. 432"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Broad spectrum: levetiracetam, lamotrigine, valproate, topiramate.",
+     "src": "S10"
+    },
+    {
+     "text": "Sodium-channel drugs can worsen absence and myoclonic seizures.",
+     "src": "S10"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mechanism",
+     "stem": "What tips a neuron network into a seizure?",
+     "correct": "Too much excitation or too little inhibition",
+     "why_correct": "Balance of glutamate and GABA signaling (S3; S5; p. 430).",
+     "distractors": [
+      {
+       "text": "Too much chloride entering each neuron",
+       "why": "Chloride calms (S5)."
+      },
+      {
+       "text": "Too much GABA between the neurons",
+       "why": "GABA calms (S5)."
+      },
+      {
+       "text": "Too little glutamate in the vesicles",
+       "why": "Less glutamate calms (S5)."
+      },
+      {
+       "text": "Too much potassium leaving the neuron",
+       "why": "Potassium exit calms (S5)."
+      }
+     ],
+     "src": "S3; S5; p. 430"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 7-year-old has brief staring spells several times a day and no other seizures. Which drug could make them worse?",
+     "correct": "Carbamazepine",
+     "why_correct": "Some sodium-channel drugs worsen absence seizures (S10; p. 432).",
+     "distractors": [
+      {
+       "text": "Ethosuximide",
+       "why": "The focused drug for absence (S20)."
+      },
+      {
+       "text": "Valproate",
+       "why": "Covers absence too (S24; p. 446)."
+      },
+      {
+       "text": "Levetiracetam",
+       "why": "Broad spectrum (S10)."
+      },
+      {
+       "text": "Lamotrigine",
+       "why": "Broad spectrum (S10)."
+      }
+     ],
+     "src": "S10; p. 432"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman had her first seizure in her sleep. Nobody saw it begin. How should the onset be recorded today?",
+     "correct": "Unknown",
+     "why_correct": "Onset not observed; it may be reclassified with more data (S9).",
+     "distractors": [
+      {
+       "text": "Focal",
+       "why": "No evidence it began in one hemisphere (S9)."
+      },
+      {
+       "text": "Generalized",
+       "why": "No evidence of bilateral onset (S9)."
+      },
+      {
+       "text": "Absence",
+       "why": "That is a generalized type (S9)."
+      },
+      {
+       "text": "Myoclonic",
+       "why": "No jerks were described (S9)."
+      }
+     ],
+     "src": "S9"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which event follows most directly when GABA opens its type A receptor?",
+     "correct": "Chloride enters the neuron",
+     "why_correct": "Chloride entry reduces firing (S5; S6).",
+     "distractors": [
+      {
+       "text": "Sodium enters the neuron",
+       "why": "That excites it (S5)."
+      },
+      {
+       "text": "Calcium enters the neuron",
+       "why": "That excites it (S5)."
+      },
+      {
+       "text": "Glutamate is released",
+       "why": "That is the excitatory side (S5)."
+      },
+      {
+       "text": "Potassium enters the neuron",
+       "why": "Potassium exits in inhibition (S5)."
+      }
+     ],
+     "src": "S5; S6"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does vigabatrin strengthen inhibition?",
+     "correct": "It slows the breakdown of GABA",
+     "why_correct": "It inhibits GABA transaminase (S6).",
+     "distractors": [
+      {
+       "text": "It blocks the reuptake of GABA",
+       "why": "That is tiagabine (S6)."
+      },
+      {
+       "text": "It opens the GABA-A receptor",
+       "why": "Benzodiazepines enhance it (S6)."
+      },
+      {
+       "text": "It blocks the AMPA receptor",
+       "why": "That is perampanel (S6)."
+      },
+      {
+       "text": "It binds to vesicle protein 2A",
+       "why": "That is levetiracetam (S6)."
+      }
+     ],
+     "src": "S6"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 22-year-old has one unprovoked seizure after years of good health. His parents ask if he has epilepsy. What does the word mean?",
+     "correct": "A lasting tendency to unprovoked seizures",
+     "why_correct": "Epilepsy is an enduring predisposition (S8).",
+     "distractors": [
+      {
+       "text": "Any seizure caused by a high fever",
+       "why": "That one is provoked (S8)."
+      },
+      {
+       "text": "A seizure that lasts over five minutes",
+       "why": "That describes status epilepticus (p. 455)."
+      },
+      {
+       "text": "A seizure that begins on both sides",
+       "why": "That is generalized onset (S9)."
+      },
+      {
+       "text": "A single seizure with loss of awareness",
+       "why": "One seizure is not the definition (S8)."
+      }
+     ],
+     "src": "S8"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Before you pick a seizure drug",
+     "steps": [
+      "Focal, generalized or unknown onset?",
+      "Any absence or myoclonic seizures?",
+      "Unsure → choose broad spectrum",
+      "Then age, pregnancy, other drugs"
+     ],
+     "src": "S3; S9; S10"
+    }
+   ],
+   "deeper": {
+    "chapter": 24,
+    "first": 429,
+    "last": 432,
+    "why": "Seizure types and where each drug acts"
+   }
+  },
+  {
+   "name": "Sodium-Channel Drugs",
+   "template": "drug_class",
+   "objectives": [
+    "P5.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Sodium-channel drugs stop a neuron from firing over and over. They suit focal seizures. Their trouble is interactions, skin, sodium, and (with phenytoin) kinetics.",
+      "src": "S12; S13; S33; S34"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Phenytoin**, fosphenytoin, carbamazepine, oxcarbazepine: Voltage-Gated Sodium-Channel Inactivators. Oral; intravenous for selected medications.",
+      "src": "S12"
+     },
+     {
+      "text": "**Lacosamide** (oral, intravenous): Slow Sodium-Channel Inactivation Enhancer.",
+      "src": "S14"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Phenytoin group: enhance fast sodium-channel inactivation and reduce sustained high-frequency firing.",
+      "src": "S12"
+     },
+     {
+      "text": "Lacosamide: enhances slow inactivation of voltage-gated sodium channels.",
+      "src": "S14"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Phenytoin group: focal-onset and selected generalized tonic-clonic seizures.",
+      "src": "S12"
+     },
+     {
+      "text": "Lacosamide: focal seizures; adjunctive therapy for primary generalized tonic-clonic seizures.",
+      "src": "S14"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "The class triad: dizziness, diplopia, ataxia.",
+      "src": "S13; S15"
+     },
+     {
+      "text": "Phenytoin group: skin reactions, and cardiac effects with rapid intravenous phenytoin.",
+      "src": "S13"
+     },
+     {
+      "text": "Phenytoin toxicity: nystagmus, ataxia, confusion. Long term: gingival overgrowth, bone and skin effects.",
+      "src": "S33"
+     },
+     {
+      "text": "Carbamazepine: blood, liver, sodium, skin, and genetic risks. Agranulocytosis and aplastic anemia are rare.",
+      "src": "S13; S34"
+     },
+     {
+      "text": "Oxcarbazepine: hyponatremia can be prominent.",
+      "src": "S13; S34"
+     },
+     {
+      "text": "Lacosamide: cardiac conduction slowing.",
+      "src": "S15"
+     },
+     {
+      "text": "**Carbamazepine and the skin:** Stevens-Johnson risk is much higher with the HLA-B*1502 allele. Test patients of Asian ancestry before starting.",
+      "src": "p. 436",
+      "tb": true
+     }
+    ],
+    "contra": [
+     {
+      "text": "After a carbamazepine rash, be careful with oxcarbazepine: cross-reactive skin risk may occur.",
+      "src": "S34"
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Enzyme induction and inhibition vary across the group. Hormonal contraceptives can fail.",
+      "src": "S13; S35"
+     },
+     {
+      "text": "Phenytoin: many protein-binding interactions.",
+      "src": "S13; S33"
+     },
+     {
+      "text": "Carbamazepine: autoinduction (it speeds its own breakdown) and many interactions. Oxcarbazepine has fewer enzyme interactions.",
+      "src": "S34"
+     },
+     {
+      "text": "Lacosamide: other conduction-slowing medications. Low interaction burden compared with older sodium-channel medications.",
+      "src": "S15"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Phenytoin has nonlinear elimination: small dose changes can produce large concentration changes. Protein binding matters.",
+      "src": "S13; S33"
+     },
+     {
+      "text": "**Phenytoin therapeutic level:** 10–20 mcg/mL. Near the top, raise the dose by no more than 25–30 mg a day.",
+      "src": "p. 438",
+      "tb": true
+     },
+     {
+      "text": "Phenytoin is about 90% bound to albumin. In liver disease or nephrotic syndrome, a normal total level can still be toxic.",
+      "src": "p. 437",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Intravenous phenytoin or fosphenytoin: monitor blood pressure and cardiac rhythm. Fosphenytoin improves local tolerability.",
+      "src": "S33"
+     },
+     {
+      "text": "Carbamazepine: review blood counts, liver, sodium, skin, and genetic risk.",
+      "src": "S13"
+     },
+     {
+      "text": "Lacosamide: review cardiac conduction risk and kidney/liver function.",
+      "src": "S15"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Same target, different safety: medication-specific safety differs. Never assume one drug’s labs cover another.",
+      "src": "S13"
+     },
+     {
+      "text": "**Eslicarbazepine** acetate becomes the same active drug as oxcarbazepine. Lower the dose in kidney disease.",
+      "src": "p. 436",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L05_sodium.png",
+     "title": "A sodium channel that cannot reset",
+     "src": "S12; S14; p. 433",
+     "caption": "Schematic (illustrative): the channel rests, opens, then inactivates. Holding it inactivated stops rapid repeated firing but leaves ordinary signals mostly alone.",
+     "viz": {
+      "type": "pathway",
+      "title": "sodium-channel cycle",
+      "h": 340,
+      "point": "The faster a neuron fires, the more channels sit inactivated, and the better the drug works.",
+      "nodes": [
+       {
+        "id": "rest",
+        "label": "Resting\nchannel",
+        "x": 10,
+        "y": 60,
+        "w": 130,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "open",
+        "label": "Open:\nsodium enters",
+        "x": 200,
+        "y": 60,
+        "w": 140,
+        "col": "coral",
+        "glyph": "membrane"
+       },
+       {
+        "id": "inact",
+        "label": "Inactivated\nchannel",
+        "x": 400,
+        "y": 60,
+        "w": 140,
+        "col": "blue",
+        "glyph": "membrane"
+       },
+       {
+        "id": "fire",
+        "label": "High-frequency\nfiring",
+        "x": 200,
+        "y": 240,
+        "w": 150,
+        "col": "coral",
+        "glyph": "nerve"
+       },
+       {
+        "id": "sz",
+        "label": "Seizure\nspread",
+        "x": 420,
+        "y": 240,
+        "w": 130,
+        "col": "coral",
+        "glyph": "brain"
+       }
+      ],
+      "edges": [
+       [
+        "rest",
+        "open"
+       ],
+       [
+        "open",
+        "inact"
+       ],
+       [
+        "inact",
+        "fire"
+       ],
+       [
+        "fire",
+        "sz"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Phenytoin or carbamazepine",
+        "at": "inact",
+        "act": "up",
+        "more": [
+         "inact"
+        ],
+        "less": [
+         "fire",
+         "sz"
+        ],
+        "note": "Enhances fast inactivation, so sustained high-frequency firing falls. (S12)"
+       },
+       {
+        "label": "Lacosamide",
+        "at": "inact",
+        "act": "up",
+        "more": [
+         "inact"
+        ],
+        "less": [
+         "fire",
+         "sz"
+        ],
+        "note": "Enhances slow inactivation. Watch cardiac conduction. (S14; S15)"
+       }
+      ],
+      "read": "Follow the channel around, then add a drug."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Five sodium-channel drugs, told apart",
+     "columns": [
+      "Drug",
+      "Stands out for",
+      "Check"
+     ],
+     "rows": [
+      [
+       "Phenytoin",
+       "Nonlinear kinetics, gum overgrowth",
+       "Level, protein binding, albumin"
+      ],
+      [
+       "Fosphenytoin",
+       "Gentler on the vein",
+       "Blood pressure, cardiac rhythm"
+      ],
+      [
+       "Carbamazepine",
+       "Speeds its own breakdown; genetic skin risk",
+       "Blood counts, liver, sodium, gene test"
+      ],
+      [
+       "Oxcarbazepine",
+       "Low sodium; fewer enzyme interactions",
+       "Sodium"
+      ],
+      [
+       "Lacosamide",
+       "Few interactions",
+       "Cardiac conduction, kidney, liver"
+      ]
+     ],
+     "src": "S13; S15; S33; S34; p. 436; p. 437"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does a small phenytoin increase make a patient stagger? The liver enzymes are already full. The extra dose has nowhere to go, so the level jumps.",
+     "src": "S33; p. 437"
+    },
+    {
+     "kind": "mnemonic",
+     "text": "Phenytoin toxicity, eyes to brain: **N**ystagmus, **A**taxia, **C**onfusion.",
+     "src": "S33"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Phenytoin: small dose change, big level change.",
+     "src": "S33"
+    },
+    {
+     "text": "Oxcarbazepine: hyponatremia.",
+     "src": "S34"
+    },
+    {
+     "text": "Lacosamide: ask about heart block before you start.",
+     "src": "S15"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mechanism",
+     "stem": "What does lacosamide do to the sodium channel?",
+     "correct": "It enhances slow inactivation",
+     "why_correct": "Phenytoin and carbamazepine enhance fast inactivation (S12; S14).",
+     "distractors": [
+      {
+       "text": "It enhances fast inactivation",
+       "why": "That is phenytoin (S12)."
+      },
+      {
+       "text": "It holds the channel wide open",
+       "why": "That would excite (S5)."
+      },
+      {
+       "text": "It removes it from the membrane",
+       "why": "Not taught (S14)."
+      },
+      {
+       "text": "It blocks the calcium channel",
+       "why": "Think gabapentin or ethosuximide (S18; S20)."
+      }
+     ],
+     "src": "S12; S14"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man’s phenytoin is raised from 300 to 400 mg a day. Ten days later he has nystagmus and a staggering gait. Why?",
+     "correct": "His enzymes were already saturated",
+     "why_correct": "Nonlinear elimination: small change, large level change (S33; p. 438).",
+     "distractors": [
+      {
+       "text": "The drug began to induce itself",
+       "why": "That is carbamazepine (S34)."
+      },
+      {
+       "text": "His kidneys stopped clearing it",
+       "why": "It is cleared by the liver (p. 437)."
+      },
+      {
+       "text": "The tablets contained lacosamide",
+       "why": "No evidence of that (S14)."
+      },
+      {
+       "text": "His sodium has dropped too low",
+       "why": "Typical of oxcarbazepine (S34)."
+      }
+     ],
+     "src": "S33; p. 437; p. 438"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 58-year-old on oxcarbazepine is tired, nauseated and confused. Which test is most likely to explain it?",
+     "correct": "Serum sodium",
+     "why_correct": "Hyponatremia can be prominent (S13; S34).",
+     "distractors": [
+      {
+       "text": "Serum lithium",
+       "why": "She does not take it (S34)."
+      },
+      {
+       "text": "Serum bicarbonate",
+       "why": "That is topiramate (S29)."
+      },
+      {
+       "text": "Serum ammonia",
+       "why": "That is valproate (S25)."
+      },
+      {
+       "text": "Serum creatinine",
+       "why": "Not the classic problem (S34)."
+      }
+     ],
+     "src": "S13; S34"
+    },
+    {
+     "kind": "vignette",
+     "stem": "Carbamazepine controlled a woman’s seizures for three weeks, then they returned. She has missed no doses. What happened?",
+     "correct": "The drug sped up its own metabolism",
+     "why_correct": "Autoinduction lowers the level after a few weeks (S34; p. 435).",
+     "distractors": [
+      {
+       "text": "Her stomach stopped absorbing it",
+       "why": "Not the mechanism (p. 435)."
+      },
+      {
+       "text": "The drug saturated her enzymes",
+       "why": "That is phenytoin (S33)."
+      },
+      {
+       "text": "Her sodium channels changed type",
+       "why": "Not taught (S12)."
+      },
+      {
+       "text": "Her kidneys now excrete it faster",
+       "why": "It is cleared by the liver (p. 435)."
+      }
+     ],
+     "src": "S34; p. 435"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 71-year-old with second-degree heart block needs a drug for focal seizures. Which option carries the most direct cardiac concern?",
+     "correct": "Lacosamide",
+     "why_correct": "It slows cardiac conduction (S15).",
+     "distractors": [
+      {
+       "text": "Levetiracetam",
+       "why": "Mood and kidney issues (S17)."
+      },
+      {
+       "text": "Gabapentin",
+       "why": "Sedation and edema (S19)."
+      },
+      {
+       "text": "Oxcarbazepine",
+       "why": "Low sodium (S34)."
+      },
+      {
+       "text": "Brivaracetam",
+       "why": "Behavioral effects (S17)."
+      }
+     ],
+     "src": "S15"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why do sodium-channel drugs calm a seizing neuron more than a normal one?",
+     "correct": "They favor channels that are inactivated",
+     "why_correct": "Rapid firing leaves more channels inactivated, so block builds up (S12; p. 433).",
+     "distractors": [
+      {
+       "text": "They enter only neurons that are seizing",
+       "why": "They reach all neurons (p. 433)."
+      },
+      {
+       "text": "They are activated by loose glutamate",
+       "why": "Not the mechanism (S12)."
+      },
+      {
+       "text": "They open more potassium channels",
+       "why": "That is ezogabine (p. 440)."
+      },
+      {
+       "text": "They block chloride from leaving",
+       "why": "Not the mechanism (S12)."
+      }
+     ],
+     "src": "S12; p. 433"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient needs an intravenous sodium-channel drug through a small hand vein. Why choose fosphenytoin over phenytoin?",
+     "correct": "It is kinder to the tissue at the site",
+     "why_correct": "It improves local tolerability (S33).",
+     "distractors": [
+      {
+       "text": "It needs no cardiac monitoring",
+       "why": "Rhythm and pressure still need watching (S33)."
+      },
+      {
+       "text": "It has no drug interactions at all",
+       "why": "It becomes phenytoin (S41; p. 437)."
+      },
+      {
+       "text": "It works on a different ion channel",
+       "why": "Same channel (S12)."
+      },
+      {
+       "text": "It is safe in severe heart block",
+       "why": "Not taught; monitor rhythm (S33)."
+      }
+     ],
+     "src": "S33; S41"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 30-year-old of Thai ancestry is about to start carbamazepine. What should be done first?",
+     "correct": "Test for the HLA-B*1502 allele",
+     "why_correct": "The allele greatly raises Stevens-Johnson risk (p. 436).",
+     "distractors": [
+      {
+       "text": "Test for the CYP2D6 genotype",
+       "why": "Not the skin risk (p. 436)."
+      },
+      {
+       "text": "Order an electroencephalogram",
+       "why": "Does not predict the rash."
+      },
+      {
+       "text": "Measure serum bicarbonate",
+       "why": "That is topiramate (S29)."
+      },
+      {
+       "text": "Start prednisone for prevention",
+       "why": "Not taught (p. 436)."
+      }
+     ],
+     "src": "S13; S34; p. 436",
+     "tb": true
+    },
+    {
+     "kind": "mechanism",
+     "stem": "A man with nephrotic syndrome is ataxic on phenytoin, but his total level is normal. Why?",
+     "correct": "Low albumin leaves more drug free",
+     "why_correct": "About 90% is albumin-bound; only free drug acts (S33; p. 437).",
+     "distractors": [
+      {
+       "text": "Low albumin blocks its absorption",
+       "why": "Not the mechanism (p. 437)."
+      },
+      {
+       "text": "His kidneys activate the drug",
+       "why": "It is inactivated in the liver (p. 437)."
+      },
+      {
+       "text": "The lab measured the wrong drug",
+       "why": "No reason to think so."
+      },
+      {
+       "text": "Protein loss speeds its breakdown",
+       "why": "It would not cause toxicity (p. 437)."
+      }
+     ],
+     "src": "S33; p. 437",
+     "tb": true
+    }
+   ],
+   "flows": [
+    {
+     "title": "Patient on phenytoin is unsteady",
+     "steps": [
+      "Look for nystagmus, ataxia, confusion",
+      "Check the level and the albumin",
+      "Ask what was added or raised",
+      "Change the dose in small steps"
+     ],
+     "src": "S33; p. 437; p. 438"
+    }
+   ],
+   "deeper": {
+    "chapter": 24,
+    "first": 433,
+    "last": 438,
+    "why": "Carbamazepine and phenytoin, level by level"
+   }
+  },
+  {
+   "name": "Levetiracetam, Gabapentinoids & Ethosuximide",
+   "template": "drug_class",
+   "objectives": [
+    "P5.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Three simple mechanisms, few interactions. Levetiracetam is the broad everyday choice, gabapentinoids are add-ons, and ethosuximide does one job: absence seizures.",
+      "src": "S16; S17; S18; S20; S21"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Levetiracetam**, brivaracetam (oral, intravenous): Synaptic Vesicle Protein 2A Ligands.",
+      "src": "S16"
+     },
+     {
+      "text": "**Gabapentin**, pregabalin (oral): Alpha-2-Delta Calcium-Channel Ligands.",
+      "src": "S18"
+     },
+     {
+      "text": "**Ethosuximide** (oral): T-Type Calcium-Current Inhibitor.",
+      "src": "S20"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Levetiracetam and brivaracetam bind synaptic vesicle protein 2A and modulate neurotransmitter release.",
+      "src": "S16"
+     },
+     {
+      "text": "Gabapentinoids bind alpha-2-delta subunits of voltage-gated calcium channels and reduce excitatory transmitter release.",
+      "src": "S18"
+     },
+     {
+      "text": "Ethosuximide reduces thalamic T-type calcium currents.",
+      "src": "S20"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Levetiracetam: focal and selected generalized seizures; status epilepticus (off-label).",
+      "src": "S16"
+     },
+     {
+      "text": "Brivaracetam: focal seizures.",
+      "src": "S16"
+     },
+     {
+      "text": "Gabapentinoids: adjunctive focal-seizure treatment; neuropathic pain and selected other uses.",
+      "src": "S18"
+     },
+     {
+      "text": "Ethosuximide: absence seizures.",
+      "src": "S20"
+     },
+     {
+      "text": "**Gabapentin and pregabalin:** may aggravate absence and myoclonic seizures. Pregabalin is also approved for fibromyalgia.",
+      "src": "p. 439",
+      "tb": true
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Levetiracetam and brivaracetam: somnolence, dizziness, irritability, aggression or mood change.",
+      "src": "S17"
+     },
+     {
+      "text": "Gabapentinoids: dizziness, somnolence, edema, weight gain, and misuse potential.",
+      "src": "S19"
+     },
+     {
+      "text": "Ethosuximide: gastrointestinal effects, fatigue, headache. Skin or blood reactions are uncommon but serious.",
+      "src": "S21"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Ethosuximide is a focused option for absence seizures, not broad-spectrum treatment. Do not use it alone when other seizure types are present.",
+      "src": "S21; p. 448"
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Levetiracetam and brivaracetam: few major pharmacokinetic interactions. Ethosuximide: few major interactions.",
+      "src": "S17; S21"
+     },
+     {
+      "text": "Gabapentinoids: opioids and other depressants increase respiratory and sedation risk.",
+      "src": "S19"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Levetiracetam requires kidney-function adjustment. Adjust gabapentinoids for kidney function too.",
+      "src": "S17; S19"
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Levetiracetam and brivaracetam: monitor behavioral and psychiatric effects. Ask the family, not only the patient.",
+      "src": "S17"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "The name misleads: gabapentin is not a GABA drug. Do not describe these medications as gamma-aminobutyric acid receptor agonists.",
+      "src": "S19"
+     },
+     {
+      "text": "**Brivaracetam** may help a patient whose mood suffered on levetiracetam. Do not combine them: same target.",
+      "src": "p. 443",
+      "tb": true
+     },
+     {
+      "text": "**Ethosuximide** can be used alone only when absence is the only seizure type.",
+      "src": "p. 448",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L05_three.png",
+     "title": "Three quiet mechanisms",
+     "src": "S16; S17; S18; S19; S20; S21",
+     "caption": "Schematic (illustrative): levetiracetam works on the vesicle, gabapentin on the calcium channel’s alpha-2-delta subunit, ethosuximide on the thalamic T-type current that drives absence seizures.",
+     "viz": {
+      "type": "pathway",
+      "title": "vesicle, alpha-2-delta, T-type",
+      "h": 340,
+      "point": "Three targets, three jobs. Only ethosuximide is limited to absence seizures.",
+      "nodes": [
+       {
+        "id": "sv",
+        "label": "Vesicle\nprotein 2A",
+        "x": 10,
+        "y": 10,
+        "w": 140,
+        "col": "blue",
+        "glyph": "cell"
+       },
+       {
+        "id": "ad",
+        "label": "Alpha-2-delta\nsubunit",
+        "x": 200,
+        "y": 10,
+        "w": 140,
+        "col": "amber",
+        "glyph": "membrane"
+       },
+       {
+        "id": "tt",
+        "label": "Thalamic T-type\ncalcium current",
+        "x": 420,
+        "y": 10,
+        "w": 160,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "rel",
+        "label": "Transmitter\nrelease",
+        "x": 110,
+        "y": 150,
+        "w": 140,
+        "col": "coral",
+        "glyph": "molecule"
+       },
+       {
+        "id": "foc",
+        "label": "Focal\nseizures",
+        "x": 110,
+        "y": 270,
+        "w": 140,
+        "col": "coral",
+        "glyph": "brain"
+       },
+       {
+        "id": "abs",
+        "label": "Absence\nseizures",
+        "x": 430,
+        "y": 270,
+        "w": 140,
+        "col": "coral",
+        "glyph": "brain"
+       }
+      ],
+      "edges": [
+       [
+        "sv",
+        "rel"
+       ],
+       [
+        "ad",
+        "rel"
+       ],
+       [
+        "rel",
+        "foc"
+       ],
+       [
+        "tt",
+        "abs"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Levetiracetam",
+        "at": "sv",
+        "less": [
+         "sv",
+         "rel",
+         "foc"
+        ],
+        "note": "Also selected generalized seizures. Watch mood and behavior; adjust for the kidney. (S16; S17)"
+       },
+       {
+        "label": "Gabapentin",
+        "at": "ad",
+        "less": [
+         "ad",
+         "rel",
+         "foc"
+        ],
+        "note": "Add-on for focal seizures, and nerve pain. Sedation, edema, misuse; dangerous with an opioid. (S18; S19)"
+       },
+       {
+        "label": "Ethosuximide",
+        "at": "tt",
+        "less": [
+         "tt",
+         "abs"
+        ],
+        "note": "A focused option for absence seizures, not broad spectrum. (S20; S21)"
+       }
+      ],
+      "read": "Pick a drug and see which seizure it quiets."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Three mechanisms side by side",
+     "columns": [
+      "Drug",
+      "Binds",
+      "Best for",
+      "Watch"
+     ],
+     "rows": [
+      [
+       "Levetiracetam",
+       "Vesicle protein 2A",
+       "Focal and generalized seizures",
+       "Mood, kidney dose"
+      ],
+      [
+       "Gabapentin, pregabalin",
+       "Alpha-2-delta on calcium channels",
+       "Add-on focal seizures, nerve pain",
+       "Sedation, edema, misuse, kidney dose"
+      ],
+      [
+       "Ethosuximide",
+       "Thalamic T-type calcium current",
+       "Absence seizures",
+       "Stomach upset, rare rash or blood reactions"
+      ]
+     ],
+     "src": "S16; S17; S18; S19; S20; S21"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does ethosuximide work only for absence seizures? Absence seizures run on a rhythm made in the thalamus by T-type calcium current. It turns off that one current.",
+     "src": "S20; p. 449"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Levetiracetam: few interactions, but watch the mood.",
+     "src": "S17"
+    },
+    {
+     "text": "Gabapentin plus an opioid: breathing risk.",
+     "src": "S19"
+    },
+    {
+     "text": "Ethosuximide: absence only.",
+     "src": "S20; S21"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mechanism",
+     "stem": "Where does levetiracetam act?",
+     "correct": "On a protein in the synaptic vesicle",
+     "why_correct": "Synaptic vesicle protein 2A (S16).",
+     "distractors": [
+      {
+       "text": "On the sodium channel in the axon",
+       "why": "That is phenytoin (S12)."
+      },
+      {
+       "text": "On the enzyme that destroys GABA",
+       "why": "That is vigabatrin (S6)."
+      },
+      {
+       "text": "On the AMPA receptor for glutamate",
+       "why": "That is perampanel (S30)."
+      },
+      {
+       "text": "On the T-type current in the thalamus",
+       "why": "That is ethosuximide (S20)."
+      }
+     ],
+     "src": "S16"
+    },
+    {
+     "kind": "vignette",
+     "stem": "Two weeks after starting levetiracetam, a previously calm man is snapping at his family and punched a wall. What is the best explanation?",
+     "correct": "A known effect of the drug",
+     "why_correct": "Irritability, aggression and mood change (S17).",
+     "distractors": [
+      {
+       "text": "A drop in his serum sodium",
+       "why": "That is oxcarbazepine (S34)."
+      },
+      {
+       "text": "A sign the dose is too low",
+       "why": "It is an adverse effect (S17)."
+      },
+      {
+       "text": "A rise in his ammonia level",
+       "why": "That is valproate (S25)."
+      },
+      {
+       "text": "A normal response to epilepsy",
+       "why": "Do not dismiss it (S17)."
+      }
+     ],
+     "src": "S17"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 66-year-old takes oxycodone for back pain. Gabapentin is added for nerve pain. What is the main danger?",
+     "correct": "Slowed breathing and heavy sedation",
+     "why_correct": "Opioids and other depressants raise that risk (S19).",
+     "distractors": [
+      {
+       "text": "Severe rash and mouth sores",
+       "why": "Think lamotrigine (S27)."
+      },
+      {
+       "text": "Loss of the opioid’s effect",
+       "why": "The effects add (S19)."
+      },
+      {
+       "text": "A sudden rise in blood sugar",
+       "why": "Not taught (S19)."
+      },
+      {
+       "text": "A dangerous drop in sodium",
+       "why": "That is oxcarbazepine (S34)."
+      }
+     ],
+     "src": "S19"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 6-year-old has absence seizures and no other type. Which drug targets the rhythm behind them?",
+     "correct": "Ethosuximide",
+     "why_correct": "It reduces thalamic T-type calcium current (S20).",
+     "distractors": [
+      {
+       "text": "Phenytoin",
+       "why": "Can worsen absence (p. 437)."
+      },
+      {
+       "text": "Gabapentin",
+       "why": "Can worsen absence (p. 439)."
+      },
+      {
+       "text": "Carbamazepine",
+       "why": "Can worsen absence (p. 432)."
+      },
+      {
+       "text": "Lacosamide",
+       "why": "For focal seizures (S14)."
+      }
+     ],
+     "src": "S20"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "What does gabapentin actually bind?",
+     "correct": "The alpha-2-delta calcium-channel subunit",
+     "why_correct": "Not a GABA receptor agonist (S18; S19).",
+     "distractors": [
+      {
+       "text": "The GABA type A chloride channel",
+       "why": "The common mistake (S19)."
+      },
+      {
+       "text": "The GABA reuptake transporter",
+       "why": "That is tiagabine (S6)."
+      },
+      {
+       "text": "The synaptic vesicle protein 2A",
+       "why": "That is levetiracetam (S16)."
+      },
+      {
+       "text": "The fast sodium-channel gate",
+       "why": "That is phenytoin (S12)."
+      }
+     ],
+     "src": "S18; S19"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man with a creatinine clearance of 25 mL/min needs a broad-spectrum drug with few interactions. If you choose levetiracetam, what must you do?",
+     "correct": "Lower the dose for his kidneys",
+     "why_correct": "It requires kidney-function adjustment (S17).",
+     "distractors": [
+      {
+       "text": "Check a gene test before starting",
+       "why": "That is carbamazepine (S13)."
+      },
+      {
+       "text": "Titrate over six weeks for rash",
+       "why": "That is lamotrigine (S27)."
+      },
+      {
+       "text": "Follow his ammonia every week",
+       "why": "That is valproate (S25)."
+      },
+      {
+       "text": "Add a drug for absence seizures",
+       "why": "Not indicated (S16)."
+      }
+     ],
+     "src": "S17"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Levetiracetam follow-up",
+     "steps": [
+      "Seizures controlled?",
+      "Ask the family about irritability",
+      "Check kidney function and dose",
+      "Mood trouble → rethink the drug"
+     ],
+     "src": "S17; S36"
+    }
+   ]
+  },
+  {
+   "name": "Valproate, Lamotrigine & Topiramate",
+   "template": "drug_class",
+   "objectives": [
+    "P5.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Three broad-spectrum drugs that also treat something else: valproate (mood, migraine), lamotrigine (mood), topiramate (migraine). Each has one danger you must know cold.",
+      "src": "S24; S25; S26; S27; S28; S29"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Valproate**, divalproex sodium (oral, intravenous): Multiple-Mechanism Broad-Spectrum Medication.",
+      "src": "S24"
+     },
+     {
+      "text": "**Lamotrigine** (oral): Broad-Spectrum Antiseizure Medication.",
+      "src": "S26"
+     },
+     {
+      "text": "**Topiramate** (oral): Broad-Spectrum Antiseizure Medication.",
+      "src": "S28"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Valproate: multiple actions, including sodium-channel effects and increased gamma-aminobutyric acid availability.",
+      "src": "S24"
+     },
+     {
+      "text": "Lamotrigine: inhibits voltage-gated sodium channels and reduces glutamate release.",
+      "src": "S26"
+     },
+     {
+      "text": "Topiramate has multiple actions: sodium-channel inhibition, gamma-aminobutyric acid enhancement, glutamate antagonism, and carbonic anhydrase inhibition.",
+      "src": "S28"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Valproate: multiple generalized and focal seizure types; bipolar disorder; migraine prevention.",
+      "src": "S24"
+     },
+     {
+      "text": "Lamotrigine: focal and generalized seizures; bipolar maintenance.",
+      "src": "S26"
+     },
+     {
+      "text": "Topiramate: focal and generalized seizures; migraine prevention.",
+      "src": "S28"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Valproate, common: weight gain and tremor.",
+      "src": "S25"
+     },
+     {
+      "text": "Valproate, serious: liver injury, pancreatitis, thrombocytopenia, hyperammonemia, major fetal risk.",
+      "src": "S25"
+     },
+     {
+      "text": "Lamotrigine: dizziness, diplopia, ataxia, and serious rash.",
+      "src": "S27"
+     },
+     {
+      "text": "Topiramate, common: cognitive slowing, paresthesias, weight loss.",
+      "src": "S29"
+     },
+     {
+      "text": "Topiramate, serious: kidney stones, metabolic acidosis, and an eye emergency (acute myopia with angle-closure glaucoma).",
+      "src": "S29; p. 447"
+     },
+     {
+      "text": "Valproate liver toxicity: greatest risk under age 2 and with several drugs; most deaths came within 4 months. Contraindicated in urea-cycle defects.",
+      "src": "p. 447",
+      "tb": true
+     }
+    ],
+    "contra": [
+     {
+      "text": "Valproate for migraine prevention is contraindicated during pregnancy, or without effective contraception in patients with pregnancy potential.",
+      "src": "S25; S43"
+     },
+     {
+      "text": "Avoid valproate when suitable alternatives exist in patients with pregnancy potential.",
+      "src": "S25"
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Valproate: enzyme inhibition and protein-binding interactions. Lamotrigine exposure increases markedly.",
+      "src": "S25; S27"
+     },
+     {
+      "text": "Lamotrigine: enzyme inducers lower exposure, and estrogen-containing contraceptives decrease exposure.",
+      "src": "S27"
+     },
+     {
+      "text": "Topiramate: other carbonic anhydrase inhibitors add up. Hormonal contraception concerns at higher exposure.",
+      "src": "S29"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Lamotrigine: slow titration reduces rash risk. Restarting after an interruption may require retitration.",
+      "src": "S27"
+     },
+     {
+      "text": "Lamotrigine starts at 25 mg a day. With valproate on board, start at 12.5–25 mg every other day.",
+      "src": "p. 442",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Valproate: monitor liver, platelets, and reproductive counseling.",
+      "src": "S25"
+     },
+     {
+      "text": "Topiramate: monitor bicarbonate, kidney-stone risk, cognition, weight, vision symptoms, and reproductive safety.",
+      "src": "S29"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Weight can decide it: valproate adds weight, topiramate takes it off.",
+      "src": "S25; S29"
+     },
+     {
+      "text": "**Zonisamide** resembles topiramate: once a day, with weight loss, kidney stones and rash.",
+      "src": "p. 448",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L05_lamo.png",
+     "title": "What moves the lamotrigine level",
+     "src": "S25; S27; p. 442",
+     "caption": "Schematic (illustrative): the liver clears lamotrigine. Valproate slows that clearance, so the level climbs and so does the rash risk. Inducers and estrogen speed it up.",
+     "viz": {
+      "type": "pathway",
+      "title": "lamotrigine interactions",
+      "h": 330,
+      "point": "Same tablet, very different level. Always ask what else changed.",
+      "nodes": [
+       {
+        "id": "dose",
+        "label": "Lamotrigine\ndose",
+        "x": 10,
+        "y": 120,
+        "w": 130,
+        "col": "teal",
+        "glyph": "molecule"
+       },
+       {
+        "id": "liv",
+        "label": "Clearance in\nthe liver",
+        "x": 200,
+        "y": 120,
+        "w": 140,
+        "col": "amber",
+        "glyph": "liver"
+       },
+       {
+        "id": "lev",
+        "label": "Drug\nlevel",
+        "x": 400,
+        "y": 120,
+        "w": 120,
+        "col": "blue",
+        "glyph": "drop"
+       },
+       {
+        "id": "rash",
+        "label": "Serious rash\nrisk",
+        "x": 480,
+        "y": 10,
+        "w": 140,
+        "col": "coral",
+        "glyph": "effect"
+       },
+       {
+        "id": "sz",
+        "label": "Breakthrough\nseizure",
+        "x": 480,
+        "y": 240,
+        "w": 140,
+        "col": "coral",
+        "glyph": "brain"
+       }
+      ],
+      "edges": [
+       [
+        "dose",
+        "liv"
+       ],
+       [
+        "liv",
+        "lev"
+       ],
+       [
+        "lev",
+        "rash"
+       ],
+       [
+        "lev",
+        "sz"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Add valproate",
+        "at": "liv",
+        "less": [
+         "liv"
+        ],
+        "more": [
+         "lev"
+        ],
+        "on": [
+         "rash"
+        ],
+        "note": "Valproate markedly increases exposure. Use a much lower starting dose. (S25; S27; p. 442)"
+       },
+       {
+        "label": "Add an enzyme inducer",
+        "at": "liv",
+        "act": "up",
+        "more": [
+         "liv"
+        ],
+        "less": [
+         "lev"
+        ],
+        "on": [
+         "sz"
+        ],
+        "note": "Enzyme inducers such as carbamazepine or phenytoin lower exposure. (S27; p. 442)"
+       },
+       {
+        "label": "Add an estrogen pill",
+        "at": "liv",
+        "act": "up",
+        "more": [
+         "liv"
+        ],
+        "less": [
+         "lev"
+        ],
+        "on": [
+         "sz"
+        ],
+        "note": "Estrogen-containing contraceptives decrease exposure. (S27)"
+       },
+       {
+        "label": "Titrate slowly",
+        "at": "dose",
+        "less": [
+         "dose",
+         "lev",
+         "rash"
+        ],
+        "note": "Slow titration reduces the rash risk. After an interruption, start the titration again. (S27)"
+       }
+      ],
+      "read": "Add one change at a time and watch the level."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Valproate, lamotrigine or topiramate?",
+     "columns": [
+      "",
+      "Valproate",
+      "Lamotrigine",
+      "Topiramate"
+     ],
+     "rows": [
+      [
+       "Also treats",
+       "Bipolar disorder, migraine",
+       "Bipolar maintenance",
+       "Migraine"
+      ],
+      [
+       "Weight",
+       "Gain",
+       "—",
+       "Loss"
+      ],
+      [
+       "The danger",
+       "Liver, pancreas, platelets, fetus",
+       "Serious rash",
+       "Stones, acidosis, eye emergency"
+      ],
+      [
+       "Thinking",
+       "Tremor, ammonia confusion",
+       "Fewer cognitive effects",
+       "Slowed, word-finding trouble"
+      ],
+      [
+       "Pregnancy possible",
+       "Avoid",
+       "Preferred of the three",
+       "Avoid if possible: oral clefts"
+      ]
+     ],
+     "src": "S24; S25; S26; S27; S28; S29; p. 441; p. 447; p. 456"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why retitrate lamotrigine after a missed week? The rash risk belongs to a fast start. Going straight back to full dose is a fast start.",
+     "src": "S27; p. 442"
+    },
+    {
+     "kind": "mnemonic",
+     "text": "Topiramate takes away: **w**eight, **w**ords, **b**icarbonate. It leaves behind: **s**tones.",
+     "src": "S29; p. 447"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Valproate + pregnancy potential: avoid.",
+     "src": "S25"
+    },
+    {
+     "text": "Valproate + lamotrigine: lamotrigine level climbs, rash risk climbs.",
+     "src": "S25; S27"
+    },
+    {
+     "text": "Topiramate: bicarbonate, stones, eye pain.",
+     "src": "S29"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mechanism",
+     "stem": "Why does lamotrigine work against more seizure types than its sodium-channel block alone suggests?",
+     "correct": "It also reduces glutamate release",
+     "why_correct": "Two actions are taught (S26).",
+     "distractors": [
+      {
+       "text": "It also blocks carbonic anhydrase",
+       "why": "That is topiramate (S28)."
+      },
+      {
+       "text": "It also raises GABA availability",
+       "why": "That is valproate (S24)."
+      },
+      {
+       "text": "It also blocks AMPA receptors",
+       "why": "That is perampanel (S30)."
+      },
+      {
+       "text": "It also binds vesicle protein 2A",
+       "why": "That is levetiracetam (S16)."
+      }
+     ],
+     "src": "S26"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 24-year-old with migraine wants a preventive drug. She uses no contraception. Which choice is contraindicated?",
+     "correct": "Valproate",
+     "why_correct": "Contraindicated for migraine prevention without effective contraception (S25; S43).",
+     "distractors": [
+      {
+       "text": "Propranolol",
+       "why": "An option if airway and pulse allow (S59)."
+      },
+      {
+       "text": "Amitriptyline",
+       "why": "An option (S59)."
+      },
+      {
+       "text": "Venlafaxine",
+       "why": "An option (S59)."
+      },
+      {
+       "text": "Atogepant",
+       "why": "An option; not this contraindication (S57)."
+      }
+     ],
+     "src": "S25; S43"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman is stable on lamotrigine. Valproate is added at full dose. Two weeks later she has a spreading rash with mouth sores. Why?",
+     "correct": "Valproate raised her lamotrigine level",
+     "why_correct": "It markedly increases exposure, and rash risk follows (S25; S27).",
+     "distractors": [
+      {
+       "text": "Lamotrigine raised her valproate level",
+       "why": "The effect runs the other way (S25)."
+      },
+      {
+       "text": "Valproate induced her liver enzymes",
+       "why": "It inhibits them (S25)."
+      },
+      {
+       "text": "Her lamotrigine was absorbed too slowly",
+       "why": "Not the mechanism (S27)."
+      },
+      {
+       "text": "The two drugs formed kidney stones",
+       "why": "That is topiramate (S29)."
+      }
+     ],
+     "src": "S25; S27"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man on topiramate has sudden eye pain, blurred vision and a headache. What should he do?",
+     "correct": "Get emergency care for his eyes now",
+     "why_correct": "Topiramate can cause an eye emergency (S29).",
+     "distractors": [
+      {
+       "text": "Wait until the next visit to report it",
+       "why": "Vision is at risk (S29)."
+      },
+      {
+       "text": "Take his next topiramate dose early",
+       "why": "The drug may be the cause (S29)."
+      },
+      {
+       "text": "Treat it at home as a usual migraine",
+       "why": "Sudden eye pain is a warning (S29)."
+      },
+      {
+       "text": "Drink more water to pass the stone",
+       "why": "Stones do not cause eye pain (S29)."
+      }
+     ],
+     "src": "S29"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient on valproate is confused and sleepy. Liver enzymes are normal. Which test should come next?",
+     "correct": "Serum ammonia",
+     "why_correct": "Valproate can cause hyperammonemia (S25; S36).",
+     "distractors": [
+      {
+       "text": "Serum bicarbonate",
+       "why": "That is topiramate (S29)."
+      },
+      {
+       "text": "Serum sodium",
+       "why": "That is oxcarbazepine (S34)."
+      },
+      {
+       "text": "Serum uric acid",
+       "why": "Not taught (S25)."
+      },
+      {
+       "text": "Serum lithium",
+       "why": "Not taking it (S25)."
+      }
+     ],
+     "src": "S25; S36"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman whose seizures were controlled on lamotrigine starts an estrogen-containing pill. A month later she has a seizure. What is the reason?",
+     "correct": "The pill lowered her lamotrigine level",
+     "why_correct": "Estrogen-containing contraceptives decrease exposure (S27).",
+     "distractors": [
+      {
+       "text": "The pill raised her lamotrigine level",
+       "why": "It lowers it (S27)."
+      },
+      {
+       "text": "Lamotrigine made the pill stop working",
+       "why": "That would not cause a seizure (S27)."
+      },
+      {
+       "text": "The pill blocked her sodium channels",
+       "why": "Not the mechanism (S26)."
+      },
+      {
+       "text": "Estrogen displaced it from protein",
+       "why": "Not the mechanism (S27)."
+      }
+     ],
+     "src": "S27"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which action of topiramate explains metabolic acidosis and kidney stones?",
+     "correct": "Carbonic anhydrase inhibition",
+     "why_correct": "It lowers bicarbonate (S28; S29).",
+     "distractors": [
+      {
+       "text": "Sodium-channel inhibition",
+       "why": "Quiets firing (S28)."
+      },
+      {
+       "text": "Glutamate antagonism",
+       "why": "Quiets excitation (S28)."
+      },
+      {
+       "text": "GABA enhancement",
+       "why": "Strengthens inhibition (S28)."
+      },
+      {
+       "text": "Vesicle protein binding",
+       "why": "That is levetiracetam (S16)."
+      }
+     ],
+     "src": "S28; S29"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Starting lamotrigine",
+     "steps": [
+      "On valproate? Much lower start",
+      "On an inducer or estrogen? Expect lower levels",
+      "Go up slowly",
+      "Any rash → call the same day",
+      "Missed days → start the titration again"
+     ],
+     "src": "S27; p. 442"
+    }
+   ],
+   "deeper": {
+    "chapter": 24,
+    "first": 441,
+    "last": 448,
+    "why": "Lamotrigine, valproate and topiramate in detail"
+   }
+  },
+  {
+   "name": "GABA Enhancers & Perampanel",
+   "template": "drug_class",
+   "objectives": [
+    "P5.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Benzodiazepines are for rescue. Phenobarbital is effective but narrow. Perampanel blocks glutamate directly, and its price is mood and falls.",
+      "src": "S22; S23; S30; S31"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Phenobarbital** and the benzodiazepines: Gamma-Aminobutyric Acid Type A Receptor Enhancers.",
+      "src": "S22"
+     },
+     {
+      "text": "Routes: oral, intravenous, intramuscular, intranasal, or rectal, depending on medication.",
+      "src": "S22"
+     },
+     {
+      "text": "**Perampanel** (oral): Glutamate Receptor Antagonist.",
+      "src": "S30"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Benzodiazepines and phenobarbital enhance gamma-aminobutyric acid type A receptor-mediated inhibition.",
+      "src": "S22"
+     },
+     {
+      "text": "Perampanel: noncompetitive antagonism of the AMPA receptor (alpha-amino-3-hydroxy-5-methyl-4-isoxazolepropionic acid), a glutamate receptor.",
+      "src": "S30"
+     }
+    ],
+    "indications": [
+     {
+      "text": "GABA enhancers: acute seizure termination, seizure clusters, status epilepticus, and selected chronic syndromes.",
+      "src": "S22"
+     },
+     {
+      "text": "Perampanel: focal and generalized tonic-clonic seizures.",
+      "src": "S30"
+     },
+     {
+      "text": "**Phenobarbital** remains a first-line treatment for seizures in newborns.",
+      "src": "p. 444",
+      "tb": true
+     },
+     {
+      "text": "**Primidone** becomes phenobarbital in the body. Its main use now is essential tremor.",
+      "src": "p. 444",
+      "tb": true
+     }
+    ],
+    "adverse": [
+     {
+      "text": "GABA enhancers: sedation, respiratory depression, cognitive impairment, tolerance and dependence.",
+      "src": "S23"
+     },
+     {
+      "text": "Perampanel: dizziness, gait impairment, falls, aggression and serious behavioral effects.",
+      "src": "S31"
+     }
+    ],
+    "contra": [],
+    "interactions": [
+     {
+      "text": "GABA enhancers: opioids, ethanol, and other central depressants.",
+      "src": "S23"
+     },
+     {
+      "text": "Perampanel: enzyme inducers reduce exposure; central depressants add sedation.",
+      "src": "S31"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Perampanel has a long half-life, which prolongs adverse effects.",
+      "src": "S31"
+     },
+     {
+      "text": "Perampanel’s half-life is 70–110 hours: once a day, and change the dose no faster than every 2 weeks.",
+      "src": "p. 443",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Perampanel: monitor mood, aggression, falls, and driving safety.",
+      "src": "S31"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Benzodiazepines are rapid rescue therapy. Phenobarbital has a narrower safety margin and causes enzyme induction.",
+      "src": "S23"
+     },
+     {
+      "text": "**Clobazam** is approved for Lennox-Gastaut syndrome. Cannabidiol raises its active metabolite: lower the dose if the patient is too sleepy.",
+      "src": "p. 449; p. 450",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L05_gaba.png",
+     "title": "One strengthens the brake, one lifts the pedal",
+     "src": "S22; S23; S30; S31",
+     "caption": "Schematic (illustrative): benzodiazepines and phenobarbital enhance GABA-A receptor inhibition. Perampanel blocks the AMPA receptor that glutamate uses to excite.",
+     "viz": {
+      "type": "pathway",
+      "title": "GABA-A and AMPA receptors",
+      "h": 340,
+      "point": "More brake or less pedal: both quiet the neuron.",
+      "nodes": [
+       {
+        "id": "glu",
+        "label": "Glutamate",
+        "x": 10,
+        "y": 10,
+        "w": 130,
+        "col": "coral",
+        "glyph": "molecule"
+       },
+       {
+        "id": "gab",
+        "label": "GABA",
+        "x": 420,
+        "y": 10,
+        "w": 130,
+        "col": "teal",
+        "glyph": "molecule"
+       },
+       {
+        "id": "ampa",
+        "label": "AMPA\nreceptor",
+        "x": 10,
+        "y": 130,
+        "w": 130,
+        "col": "coral",
+        "glyph": "membrane"
+       },
+       {
+        "id": "ga",
+        "label": "GABA-A\nreceptor",
+        "x": 420,
+        "y": 130,
+        "w": 130,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "fire",
+        "label": "Neuron\nfiring",
+        "x": 220,
+        "y": 250,
+        "w": 130,
+        "col": "deep",
+        "glyph": "nerve"
+       }
+      ],
+      "edges": [
+       [
+        "glu",
+        "ampa"
+       ],
+       [
+        "gab",
+        "ga"
+       ],
+       [
+        "ampa",
+        "fire"
+       ],
+       [
+        "ga",
+        "fire"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Benzodiazepine",
+        "at": "ga",
+        "act": "up",
+        "more": [
+         "ga"
+        ],
+        "less": [
+         "fire"
+        ],
+        "note": "Rapid rescue. Sedation and respiratory depression, worse with opioids or ethanol. (S22; S23)"
+       },
+       {
+        "label": "Phenobarbital",
+        "at": "ga",
+        "act": "up",
+        "more": [
+         "ga"
+        ],
+        "less": [
+         "fire"
+        ],
+        "note": "Narrower safety margin and enzyme induction. (S22; S23)"
+       },
+       {
+        "label": "Perampanel",
+        "at": "ampa",
+        "less": [
+         "ampa",
+         "fire"
+        ],
+        "note": "Noncompetitive AMPA antagonist. Falls, aggression; the long half-life prolongs them. (S30; S31)"
+       }
+      ],
+      "read": "Pick a drug: brake or pedal?"
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Rescue or daily drug?",
+     "columns": [
+      "Drug",
+      "Role",
+      "The price"
+     ],
+     "rows": [
+      [
+       "Benzodiazepine",
+       "Rescue: acute seizure, cluster, status epilepticus",
+       "Sedation, breathing, tolerance"
+      ],
+      [
+       "Phenobarbital",
+       "Selected chronic use",
+       "Narrow margin, enzyme induction, dependence"
+      ],
+      [
+       "Perampanel",
+       "Daily, once a day",
+       "Aggression, falls, slow to clear"
+      ]
+     ],
+     "src": "S22; S23; S30; S31; p. 443; p. 454"
+    },
+    {
+     "title": "Textbook-only seizure drugs, one line each",
+     "columns": [
+      "Drug",
+      "Where it fits",
+      "The danger"
+     ],
+     "rows": [
+      [
+       "Tiagabine",
+       "Add-on for focal seizures (blocks GABA reuptake)",
+       "Can cause nonconvulsive status epilepticus"
+      ],
+      [
+       "Vigabatrin",
+       "Infantile spasms; refractory focal seizures",
+       "Permanent visual field loss"
+      ],
+      [
+       "Felbamate",
+       "Refractory seizures only",
+       "Aplastic anemia, liver failure"
+      ],
+      [
+       "Cenobamate",
+       "Focal seizures",
+       "DRESS rash if started fast"
+      ],
+      [
+       "Rufinamide",
+       "Lennox-Gastaut (atonic seizures)",
+       "Sleepiness, vomiting"
+      ],
+      [
+       "Cannabidiol",
+       "Dravet, Lennox-Gastaut, tuberous sclerosis",
+       "Liver tests, worse with valproate"
+      ],
+      [
+       "Stiripentol",
+       "Dravet, added to clobazam",
+       "Raises other drug levels"
+      ],
+      [
+       "Fenfluramine",
+       "Dravet, Lennox-Gastaut",
+       "Withdrawn once for valvular heart disease"
+      ],
+      [
+       "Ganaxolone",
+       "CDKL5 deficiency disorder",
+       "Sedation"
+      ],
+      [
+       "Acetazolamide",
+       "Seizures around menstruation",
+       "Tolerance within weeks"
+      ]
+     ],
+     "src": "p. 440; p. 441; p. 445; p. 450; p. 451; p. 452; p. 453; p. 454"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why not just give a daily benzodiazepine for epilepsy? The brain adapts. The seizures return within months, and now stopping the drug can cause one.",
+     "src": "S23; p. 454"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Benzodiazepine = rescue, not maintenance.",
+     "src": "S23; p. 454"
+    },
+    {
+     "text": "Perampanel: aggression and falls.",
+     "src": "S31"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mechanism",
+     "stem": "Why do perampanel’s side effects linger after the last dose?",
+     "correct": "It has a long half-life",
+     "why_correct": "The long half-life prolongs adverse effects (S31).",
+     "distractors": [
+      {
+       "text": "It is stored inside bone",
+       "why": "Not taught (S31)."
+      },
+      {
+       "text": "It binds its receptor for life",
+       "why": "It is a noncompetitive antagonist, not permanent (S30)."
+      },
+      {
+       "text": "It blocks its own enzymes",
+       "why": "Not taught (S31)."
+      },
+      {
+       "text": "It becomes phenobarbital",
+       "why": "That is primidone (p. 444)."
+      }
+     ],
+     "src": "S31; p. 443"
+    },
+    {
+     "kind": "vignette",
+     "stem": "Three weeks after starting a seizure drug, a man threatens a coworker and has fallen twice. Which drug fits both problems?",
+     "correct": "Perampanel",
+     "why_correct": "Aggression, gait impairment and falls (S31).",
+     "distractors": [
+      {
+       "text": "Ethosuximide",
+       "why": "Stomach upset (S21)."
+      },
+      {
+       "text": "Lamotrigine",
+       "why": "Rash (S27)."
+      },
+      {
+       "text": "Valproate",
+       "why": "Weight, liver, platelets (S25)."
+      },
+      {
+       "text": "Oxcarbazepine",
+       "why": "Low sodium (S34)."
+      }
+     ],
+     "src": "S31"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which receptor does perampanel block?",
+     "correct": "The AMPA glutamate receptor",
+     "why_correct": "Noncompetitive antagonist (S30).",
+     "distractors": [
+      {
+       "text": "The NMDA glutamate receptor",
+       "why": "That is felbamate (S6)."
+      },
+      {
+       "text": "The GABA type A receptor",
+       "why": "Benzodiazepines enhance it (S22)."
+      },
+      {
+       "text": "The serotonin 1F receptor",
+       "why": "Lasmiditan activates it (S47)."
+      },
+      {
+       "text": "The CGRP receptor",
+       "why": "That is erenumab or a gepant (S49; S55)."
+      }
+     ],
+     "src": "S30"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient who has taken phenobarbital for years runs out and stops for four days. What is the greatest danger?",
+     "correct": "Rebound seizures",
+     "why_correct": "Dependence: abrupt withdrawal can cause severe seizures (S23; S35; p. 444).",
+     "distractors": [
+      {
+       "text": "Kidney stones",
+       "why": "That is topiramate (S29)."
+      },
+      {
+       "text": "Low sodium",
+       "why": "That is oxcarbazepine (S34)."
+      },
+      {
+       "text": "Gum overgrowth",
+       "why": "That is phenytoin (S33)."
+      },
+      {
+       "text": "Heart block",
+       "why": "That is lacosamide (S15)."
+      }
+     ],
+     "src": "S23; S35; p. 444"
+    },
+    {
+     "kind": "vignette",
+     "stem": "Carbamazepine is added to a patient’s perampanel. Seizures return. What is the most likely reason?",
+     "correct": "Carbamazepine lowered the perampanel level",
+     "why_correct": "Enzyme inducers reduce exposure (S31; p. 443).",
+     "distractors": [
+      {
+       "text": "Perampanel lowered the carbamazepine level",
+       "why": "Not the taught interaction (S31)."
+      },
+      {
+       "text": "Both drugs block the same receptor",
+       "why": "Different targets (S12; S30)."
+      },
+      {
+       "text": "Perampanel left the body within hours",
+       "why": "It has a long half-life (S31)."
+      },
+      {
+       "text": "Carbamazepine raised brain glutamate",
+       "why": "Not the mechanism (S12)."
+      }
+     ],
+     "src": "S31; p. 443"
+    },
+    {
+     "kind": "vignette",
+     "stem": "An adult on vigabatrin bumps into door frames but sees clearly straight ahead. What has likely happened?",
+     "correct": "Permanent loss of side vision",
+     "why_correct": "Vigabatrin can cause irreversible visual field constriction (p. 452).",
+     "distractors": [
+      {
+       "text": "Temporary double vision",
+       "why": "Typical of sodium-channel drugs (S13)."
+      },
+      {
+       "text": "Acute glaucoma with eye pain",
+       "why": "That is topiramate (S29)."
+      },
+      {
+       "text": "Sleepiness that will soon pass",
+       "why": "Does not explain it (p. 452)."
+      },
+      {
+       "text": "Nystagmus from a high level",
+       "why": "That is phenytoin (S33)."
+      }
+     ],
+     "src": "p. 452",
+     "tb": true
+    }
+   ],
+   "flows": [
+    {
+     "title": "Rescue or maintenance?",
+     "steps": [
+      "Seizing now → benzodiazepine",
+      "Clusters at home → rescue dose to carry",
+      "Every day → choose another class"
+     ],
+     "src": "S22; S23; p. 454; p. 456"
+    }
+   ]
+  },
+  {
+   "name": "Pregnancy & the Safety Dashboard",
+   "template": "concept",
+   "objectives": [
+    "P5.1",
+    "G5",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Pregnancy Categories Are Not Used.** Use medication-specific human evidence rather than historical letter categories.",
+      "src": "S35"
+     },
+     {
+      "text": "**Antiseizure Medication Safety Dashboard:** five boxes, filled differently for each drug.",
+      "src": "S36"
+     }
+    ],
+    "how": [
+     {
+      "text": "Clinical: seizures, adherence, mood, cognition, balance, driving.",
+      "src": "S36"
+     },
+     {
+      "text": "Laboratory: blood counts, liver, sodium, bicarbonate, and ammonia when indicated.",
+      "src": "S36"
+     },
+     {
+      "text": "Exposure: drug concentration when useful, kidney/liver adjustment, protein binding.",
+      "src": "S36"
+     },
+     {
+      "text": "Interactions: enzyme induction/inhibition, contraception, central depressants.",
+      "src": "S36"
+     },
+     {
+      "text": "Reproductive: pregnancy plans, fetal risk, registry, breastfeeding.",
+      "src": "S36"
+     }
+    ],
+    "clinical": [
+     {
+      "text": "Balance seizure control against fetal and maternal risk.",
+      "src": "S35"
+     },
+     {
+      "text": "Review pregnancy potential, contraception interactions, folate planning, and pregnancy registries.",
+      "src": "S35"
+     },
+     {
+      "text": "Before choosing, confirm the seizure-onset classification and epilepsy syndrome.",
+      "src": "S63"
+     },
+     {
+      "text": "Review the person: age, pregnancy potential, cognition, mood, weight, sleep, pain, and comorbidities.",
+      "src": "S63"
+     },
+     {
+      "text": "Review the labs: liver and kidney function, blood counts, sodium, bicarbonate, and genetic risk when relevant.",
+      "src": "S63"
+     },
+     {
+      "text": "Review the drugs: enzyme induction, inhibition, protein binding, contraception, and central depressants.",
+      "src": "S63"
+     },
+     {
+      "text": "Choose a formulation the patient can take consistently.",
+      "src": "S63"
+     },
+     {
+      "text": "Then monitor seizure control, adverse effects, adherence, and quality of life.",
+      "src": "S63"
+     },
+     {
+      "text": "Medication-specific safety, interactions, organ function, mood, cognition, and reproductive risk matter as much as mechanism.",
+      "src": "S64"
+     },
+     {
+      "text": "**Teratogenicity:** lamotrigine and levetiracetam carry the lowest known risk. Avoid valproate, phenobarbital and topiramate if possible.",
+      "src": "p. 456",
+      "tb": true
+     },
+     {
+      "text": "**Breastfeeding** should generally not be discouraged on antiseizure drugs.",
+      "src": "p. 457",
+      "tb": true
+     },
+     {
+      "text": "**Suicidality:** people with epilepsy have a higher suicide risk than others. Ask about depression routinely.",
+      "src": "p. 457",
+      "tb": true
+     },
+     {
+      "text": "**Therapeutic drug monitoring** helps after a formulation change, a breakthrough seizure, a new interacting drug, in pregnancy, or to check adherence.",
+      "src": "p. 454",
+      "tb": true
+     }
+    ],
+    "examples": [],
+    "traps": [
+     {
+      "text": "Avoid abrupt medication discontinuation, even after a positive pregnancy test. A seizure harms both patients.",
+      "src": "S35"
+     },
+     {
+      "text": "Valproate has especially high fetal and neurodevelopmental risk.",
+      "src": "S35"
+     },
+     {
+      "text": "Enzyme-inducing medications can reduce hormonal contraceptive effectiveness: a failed pill plus a teratogen is the worst combination.",
+      "src": "S35"
+     },
+     {
+      "text": "**Withdrawal** is slow: 1 to 3 months or longer. Barbiturates and benzodiazepines rebound the most.",
+      "src": "p. 457",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L05_dash.png",
+     "title": "Name the drug, then the organ to check",
+     "src": "S13; S15; S17; S25; S29; S36",
+     "caption": "Schematic (illustrative): the same safety dashboard serves every seizure drug, but each drug fills different boxes.",
+     "viz": {
+      "type": "pathway",
+      "title": "seizure drug monitoring",
+      "chart": true,
+      "h": 400,
+      "point": "You do not check everything on everyone. The drug tells you where to look.",
+      "nodes": [
+       {
+        "id": "d1",
+        "label": "Carbamazepine",
+        "x": 10,
+        "y": 10,
+        "w": 180,
+        "col": "teal"
+       },
+       {
+        "id": "m1",
+        "label": "Blood, liver, sodium,\nskin, genetic risk",
+        "x": 300,
+        "y": 10,
+        "w": 270,
+        "col": "teal"
+       },
+       {
+        "id": "d2",
+        "label": "Lacosamide",
+        "x": 10,
+        "y": 88,
+        "w": 180,
+        "col": "blue"
+       },
+       {
+        "id": "m2",
+        "label": "Cardiac conduction,\nkidney, liver",
+        "x": 300,
+        "y": 88,
+        "w": 270,
+        "col": "blue"
+       },
+       {
+        "id": "d3",
+        "label": "Levetiracetam",
+        "x": 10,
+        "y": 166,
+        "w": 180,
+        "col": "amber"
+       },
+       {
+        "id": "m3",
+        "label": "Behavior, mood,\nkidney",
+        "x": 300,
+        "y": 166,
+        "w": 270,
+        "col": "amber"
+       },
+       {
+        "id": "d4",
+        "label": "Valproate",
+        "x": 10,
+        "y": 244,
+        "w": 180,
+        "col": "coral"
+       },
+       {
+        "id": "m4",
+        "label": "Liver, platelets, ammonia,\npregnancy",
+        "x": 300,
+        "y": 244,
+        "w": 270,
+        "col": "coral"
+       },
+       {
+        "id": "d5",
+        "label": "Topiramate",
+        "x": 10,
+        "y": 322,
+        "w": 180,
+        "col": "sage"
+       },
+       {
+        "id": "m5",
+        "label": "Bicarbonate, stones,\neyes, cognition",
+        "x": 300,
+        "y": 322,
+        "w": 270,
+        "col": "sage"
+       }
+      ],
+      "edges": [
+       [
+        "d1",
+        "m1"
+       ],
+       [
+        "d2",
+        "m2"
+       ],
+       [
+        "d3",
+        "m3"
+       ],
+       [
+        "d4",
+        "m4"
+       ],
+       [
+        "d5",
+        "m5"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Carbamazepine",
+        "at": "d1",
+        "on": [
+         "m1"
+        ],
+        "note": "Requires blood, liver, sodium, skin, and genetic-risk review. (S13)"
+       },
+       {
+        "label": "Lacosamide",
+        "at": "d2",
+        "on": [
+         "m2"
+        ],
+        "note": "Review cardiac conduction risk and kidney/liver function. (S15)"
+       },
+       {
+        "label": "Levetiracetam",
+        "at": "d3",
+        "on": [
+         "m3"
+        ],
+        "note": "Monitor behavioral and psychiatric effects; adjust for the kidney. (S17)"
+       },
+       {
+        "label": "Valproate",
+        "at": "d4",
+        "on": [
+         "m4"
+        ],
+        "note": "Liver injury, thrombocytopenia, hyperammonemia, major fetal risk. (S25)"
+       },
+       {
+        "label": "Topiramate",
+        "at": "d5",
+        "on": [
+         "m5"
+        ],
+        "note": "Bicarbonate, stones, cognition, weight, vision and reproductive safety. (S29)"
+       }
+      ],
+      "read": "Pick a drug and see what to check."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "One drug, the check you cannot forget",
+     "columns": [
+      "Drug",
+      "Check"
+     ],
+     "rows": [
+      [
+       "Phenytoin",
+       "Level and albumin"
+      ],
+      [
+       "Carbamazepine",
+       "Blood counts, liver, sodium, gene test"
+      ],
+      [
+       "Oxcarbazepine",
+       "Sodium"
+      ],
+      [
+       "Lacosamide",
+       "Cardiac conduction"
+      ],
+      [
+       "Levetiracetam",
+       "Mood, kidney dose"
+      ],
+      [
+       "Valproate",
+       "Liver, platelets, ammonia, pregnancy"
+      ],
+      [
+       "Lamotrigine",
+       "Skin; estrogen and valproate"
+      ],
+      [
+       "Topiramate",
+       "Bicarbonate, stones, eyes, thinking"
+      ],
+      [
+       "Perampanel",
+       "Mood, falls"
+      ]
+     ],
+     "src": "S13; S15; S17; S25; S27; S29; S31; S33; S34; S36; p. 437"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why not stop the drug the day the pregnancy test turns positive? The first weeks have already passed, and a sudden stop can bring on status epilepticus. Call, plan, then change.",
+     "src": "S35; p. 457"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Never stop a seizure drug abruptly.",
+     "src": "S35"
+    },
+    {
+     "text": "Inducers can defeat the pill: phenytoin, carbamazepine, phenobarbital.",
+     "src": "S35; p. 430; p. 432"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A woman on carbamazepine calls: her pregnancy test is positive and she plans to stop all pills tonight. What do you tell her?",
+     "correct": "Keep taking it; we will plan today",
+     "why_correct": "Avoid abrupt discontinuation; balance seizure control with fetal risk (S35).",
+     "distractors": [
+      {
+       "text": "Stop it tonight and call next month",
+       "why": "Abrupt stopping risks seizures (S35)."
+      },
+      {
+       "text": "Switch tonight to valproate instead",
+       "why": "Valproate has the highest fetal risk (S35)."
+      },
+      {
+       "text": "Take half of the tablets from now on",
+       "why": "Do not change it without a plan (S35)."
+      },
+      {
+       "text": "Look up its letter category at home",
+       "why": "Letter categories are not used (S35)."
+      }
+     ],
+     "src": "S35"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 27-year-old takes phenytoin and a combined oral contraceptive. She became pregnant without missing a pill. Why?",
+     "correct": "Phenytoin sped up hormone metabolism",
+     "why_correct": "Enzyme inducers reduce contraceptive effectiveness (S35).",
+     "distractors": [
+      {
+       "text": "Phenytoin blocked hormone absorption",
+       "why": "Not the mechanism (S35)."
+      },
+      {
+       "text": "The pill sped up phenytoin metabolism",
+       "why": "Would not cause pregnancy (S35)."
+      },
+      {
+       "text": "Phenytoin directly caused ovulation",
+       "why": "Not the mechanism (S35)."
+      },
+      {
+       "text": "The pill was bound to serum albumin",
+       "why": "Not the mechanism (S35)."
+      }
+     ],
+     "src": "S35; p. 430"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman with epilepsy plans a pregnancy next year. She is well controlled on valproate. What is the best step now?",
+     "correct": "Plan a move to a safer drug before conceiving",
+     "why_correct": "Avoid valproate when suitable alternatives exist (S25; S35).",
+     "distractors": [
+      {
+       "text": "Continue it and add folate after conception",
+       "why": "Folate planning comes before, and the risk stays (S35)."
+      },
+      {
+       "text": "Stop it as soon as she misses a period",
+       "why": "Abrupt stopping, and too late (S35)."
+      },
+      {
+       "text": "Add topiramate to protect the fetus",
+       "why": "It adds its own risk (S29; p. 456)."
+      },
+      {
+       "text": "Continue it because she is seizure free",
+       "why": "Fetal risk is especially high (S35)."
+      }
+     ],
+     "src": "S25; S35"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "When is a drug level most useful in a patient taking phenytoin?",
+     "correct": "When toxicity or poor adherence is suspected",
+     "why_correct": "Concentration when useful; it answers both questions (S36; p. 454).",
+     "distractors": [
+      {
+       "text": "When the patient has no complaints at all",
+       "why": "Treat the patient, not a routine number (S36)."
+      },
+      {
+       "text": "When the patient needs a sodium check",
+       "why": "A different test (S36)."
+      },
+      {
+       "text": "When the patient has a normal gene test",
+       "why": "Not related (S13)."
+      },
+      {
+       "text": "When the patient wants to drive a car",
+       "why": "Seizure control decides that (S36)."
+      }
+     ],
+     "src": "S36; p. 454"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman planning pregnancy asks which seizure drugs carry the lowest known fetal risk. Which pair is best?",
+     "correct": "Lamotrigine and levetiracetam",
+     "why_correct": "Lowest risk of major malformations and safer for cognition (p. 456).",
+     "distractors": [
+      {
+       "text": "Valproate and topiramate",
+       "why": "Both are avoided if possible (p. 456)."
+      },
+      {
+       "text": "Phenobarbital and valproate",
+       "why": "Both are avoided if possible (p. 456)."
+      },
+      {
+       "text": "Topiramate and phenobarbital",
+       "why": "Both are avoided if possible (p. 456)."
+      },
+      {
+       "text": "Valproate and levetiracetam",
+       "why": "Valproate has the highest risk (S35)."
+      }
+     ],
+     "src": "S35; p. 456",
+     "tb": true
+    }
+   ],
+   "flows": [
+    {
+     "title": "She says she may want a baby",
+     "steps": [
+      "Keep taking the drug",
+      "Review valproate, topiramate, phenobarbital",
+      "Check the contraceptive against inducers",
+      "Plan folate and the registry"
+     ],
+     "src": "S25; S35; p. 456"
+    }
+   ],
+   "deeper": {
+    "chapter": 24,
+    "first": 456,
+    "last": 457,
+    "why": "Pregnancy, breastfeeding, suicidality and stopping treatment"
+   }
+  },
+  {
+   "name": "Status Epilepticus",
+   "template": "drug_class",
+   "objectives": [
+    "P5.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Status epilepticus requires immediate stabilization, rapid benzodiazepine therapy, and longer-acting seizure control. Do not delay treatment for testing.",
+      "src": "S38; S64"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Lorazepam**, midazolam, diazepam: Rapid Seizure-Termination Medication.",
+      "src": "S39"
+     },
+     {
+      "text": "Routes: intravenous, intramuscular, intranasal, buccal, or rectal, depending on medication.",
+      "src": "S39"
+     },
+     {
+      "text": "**Levetiracetam**, **fosphenytoin**, **valproate**: Longer-Acting Intravenous Options.",
+      "src": "S38; S41"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Benzodiazepines enhance gamma-aminobutyric acid type A receptor-mediated inhibition.",
+      "src": "S39"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Benzodiazepines: status epilepticus and out-of-hospital seizure rescue.",
+      "src": "S39"
+     },
+     {
+      "text": "Step 1, stabilize and assess: airway, breathing, circulation, glucose, reversible causes.",
+      "src": "S38"
+     },
+     {
+      "text": "Step 2, rapid termination: give a benzodiazepine. Do not wait for additional testing.",
+      "src": "S38"
+     },
+     {
+      "text": "Step 3, longer-acting control: one intravenous antiseizure medication, to keep control and help prevent recurrence.",
+      "src": "S38"
+     },
+     {
+      "text": "Step 4, refractory status: anesthetic therapy with critical care and airway support, plus continuous electroencephalographic monitoring.",
+      "src": "S38"
+     },
+     {
+      "text": "Stabilization, cause evaluation, and treatment proceed in parallel, not one after another.",
+      "src": "S38"
+     },
+     {
+      "text": "Treat a tonic-clonic seizure as status epilepticus at 5 minutes, not 30.",
+      "src": "p. 455",
+      "tb": true
+     },
+     {
+      "text": "**Seizure clusters** at home: diazepam rectal gel, or midazolam or diazepam nasal spray.",
+      "src": "p. 456",
+      "tb": true
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Benzodiazepines: respiratory depression, hypotension, sedation.",
+      "src": "S40"
+     },
+     {
+      "text": "Fosphenytoin: tissue toxicity considerations. Valproate: platelet and metabolic risks. Levetiracetam: behavioral effects.",
+      "src": "S41"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Avoid valproate in major liver disease and selected reproductive contexts.",
+      "src": "S41"
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Benzodiazepines: opioids, ethanol, and other depressants.",
+      "src": "S40"
+     },
+     {
+      "text": "Levetiracetam has few interactions; fosphenytoin has many.",
+      "src": "S41"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Levetiracetam needs a kidney adjustment.",
+      "src": "S41"
+     },
+     {
+      "text": "Diazepam leaves the brain quickly for body fat. Lorazepam stays effective longer.",
+      "src": "p. 455",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Throughout: respiratory depression, blood pressure, cardiac rhythm when relevant, and medication-specific contraindications.",
+      "src": "S38"
+     },
+     {
+      "text": "Fosphenytoin: cardiac and blood-pressure monitoring.",
+      "src": "S41"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Give the benzodiazepine promptly while supporting airway and ventilation.",
+      "src": "S40"
+     },
+     {
+      "text": "Route depends on access and setting: no intravenous line means intramuscular or intranasal, not waiting.",
+      "src": "S40"
+     },
+     {
+      "text": "Repeat dosing increases respiratory risk.",
+      "src": "S40"
+     },
+     {
+      "text": "The three step-3 drugs work equally well, stopping the seizure in about half of patients.",
+      "src": "p. 455; p. 456",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L05_status.png",
+     "title": "Status epilepticus, step by step",
+     "src": "S38; S39; S41",
+     "caption": "Schematic (illustrative): stabilize, stop the seizure with a benzodiazepine, load a longer-acting drug, then anesthetize if it continues. Support and testing run alongside, never first.",
+     "viz": {
+      "type": "pathway",
+      "chart": true,
+      "title": "status epilepticus sequence",
+      "h": 340,
+      "point": "The benzodiazepine never waits for a test result.",
+      "nodes": [
+       {
+        "id": "s1",
+        "label": "Airway, breathing,\nglucose, cause",
+        "x": 10,
+        "y": 240,
+        "w": 150,
+        "col": "teal"
+       },
+       {
+        "id": "s2",
+        "label": "Benzodiazepine\nnow",
+        "x": 175,
+        "y": 170,
+        "w": 140,
+        "col": "coral"
+       },
+       {
+        "id": "s3",
+        "label": "Longer-acting\nintravenous drug",
+        "x": 330,
+        "y": 100,
+        "w": 150,
+        "col": "blue"
+       },
+       {
+        "id": "s4",
+        "label": "Anesthesia, airway,\ncontinuous EEG",
+        "x": 480,
+        "y": 20,
+        "w": 150,
+        "col": "deep"
+       }
+      ],
+      "edges": [
+       [
+        "s1",
+        "s2"
+       ],
+       [
+        "s2",
+        "s3"
+       ],
+       [
+        "s3",
+        "s4"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Lorazepam (intravenous)",
+        "at": "s2",
+        "act": "up",
+        "on": [
+         "s2"
+        ],
+        "note": "Step 2 when there is a line. Watch breathing and blood pressure. (S38; S39; S40)"
+       },
+       {
+        "label": "Midazolam (intramuscular)",
+        "at": "s2",
+        "act": "up",
+        "on": [
+         "s2"
+        ],
+        "note": "Step 2 when there is no line: the route depends on access and setting. (S39; S40; p. 454)"
+       },
+       {
+        "label": "Levetiracetam",
+        "at": "s3",
+        "act": "up",
+        "on": [
+         "s3"
+        ],
+        "note": "Step 3. Few interactions; adjust for the kidney. (S38; S41)"
+       },
+       {
+        "label": "Fosphenytoin",
+        "at": "s3",
+        "act": "up",
+        "on": [
+         "s3"
+        ],
+        "note": "Step 3. Monitor the heart and blood pressure. (S38; S41)"
+       },
+       {
+        "label": "Valproate",
+        "at": "s3",
+        "act": "up",
+        "on": [
+         "s3"
+        ],
+        "note": "Step 3. Avoid in major liver disease and selected reproductive contexts. (S38; S41)"
+       }
+      ],
+      "read": "Pick a drug and see which step it belongs to."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Step 3: which intravenous drug?",
+     "columns": [
+      "Drug",
+      "Choose when",
+      "Avoid or adjust when"
+     ],
+     "rows": [
+      [
+       "Levetiracetam",
+       "Many other drugs on board",
+       "Kidney disease (adjust); severe behavioral problems"
+      ],
+      [
+       "Fosphenytoin",
+       "Rhythm and pressure can be monitored",
+       "Pressure or rhythm is unstable: monitor closely"
+      ],
+      [
+       "Valproate",
+       "Liver healthy, not pregnant",
+       "Major liver disease, pregnancy potential, low platelets"
+      ]
+     ],
+     "src": "S33; S41"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why give a second drug when the seizure already stopped? The benzodiazepine wears off in the brain. The longer-acting drug is there when it does.",
+     "src": "S38; p. 455"
+    },
+    {
+     "kind": "mnemonic",
+     "text": "Status epilepticus: **S**tabilize, **B**enzodiazepine, **L**oad, **A**nesthesia.",
+     "src": "S38"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "First drug, always: a benzodiazepine.",
+     "src": "S38"
+    },
+    {
+     "text": "No line? Intramuscular midazolam.",
+     "src": "S39; p. 454"
+    },
+    {
+     "text": "Then load levetiracetam, fosphenytoin or valproate.",
+     "src": "S38; S41"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mechanism",
+     "stem": "Why does each repeat dose of a benzodiazepine need more attention to the airway?",
+     "correct": "Respiratory depression adds up",
+     "why_correct": "Repeat dosing increases respiratory risk (S40).",
+     "distractors": [
+      {
+       "text": "The seizure becomes contagious",
+       "why": "Not a real effect."
+      },
+      {
+       "text": "The drug begins to excite the brain",
+       "why": "It enhances inhibition (S39)."
+      },
+      {
+       "text": "The heart rhythm always lengthens",
+       "why": "Not the taught risk (S40)."
+      },
+      {
+       "text": "The liver stops making glucose",
+       "why": "Not taught (S38)."
+      }
+     ],
+     "src": "S40"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man has been convulsing for six minutes in the emergency department. Airway is supported and glucose is normal. What comes next?",
+     "correct": "Intravenous lorazepam",
+     "why_correct": "Rapid benzodiazepine therapy, no delay for testing (S38).",
+     "distractors": [
+      {
+       "text": "Computed tomography",
+       "why": "Do not delay treatment for testing (S38)."
+      },
+      {
+       "text": "Oral lamotrigine",
+       "why": "Slow titration; not an emergency drug (S27)."
+      },
+      {
+       "text": "Intravenous propofol",
+       "why": "For refractory status (S38; p. 456)."
+      },
+      {
+       "text": "Oral ethosuximide",
+       "why": "For absence seizures (S20)."
+      }
+     ],
+     "src": "S38"
+    },
+    {
+     "kind": "vignette",
+     "stem": "Paramedics find a woman still seizing and cannot place an intravenous line. What is the best drug and route?",
+     "correct": "Intramuscular midazolam",
+     "why_correct": "Route depends on access (S39; S40; p. 454).",
+     "distractors": [
+      {
+       "text": "Intramuscular phenytoin",
+       "why": "Absorption is unpredictable (p. 437)."
+      },
+      {
+       "text": "Oral lorazepam tablets",
+       "why": "Not safe while seizing (S40)."
+      },
+      {
+       "text": "Intramuscular valproate",
+       "why": "It is given orally or intravenously (S24)."
+      },
+      {
+       "text": "Oral levetiracetam",
+       "why": "Not rapid rescue (S41)."
+      }
+     ],
+     "src": "S39; S40; p. 454"
+    },
+    {
+     "kind": "vignette",
+     "stem": "Lorazepam stopped a prolonged seizure. The patient has cirrhosis and a platelet count of 60,000. Which second drug should be avoided?",
+     "correct": "Valproate",
+     "why_correct": "Avoid in major liver disease; platelet risk (S41).",
+     "distractors": [
+      {
+       "text": "Levetiracetam",
+       "why": "Not metabolized by the liver (S41; p. 442)."
+      },
+      {
+       "text": "Fosphenytoin",
+       "why": "Needs cardiac monitoring (S41)."
+      },
+      {
+       "text": "Lacosamide",
+       "why": "Needs rhythm monitoring (p. 456)."
+      },
+      {
+       "text": "Midazolam",
+       "why": "A first-step drug (S39)."
+      }
+     ],
+     "src": "S41"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why is a longer-acting drug given after the benzodiazepine works?",
+     "correct": "The benzodiazepine effect does not last",
+     "why_correct": "It keeps control and helps prevent recurrence (S38; p. 455).",
+     "distractors": [
+      {
+       "text": "The benzodiazepine must be neutralized",
+       "why": "It is not reversed (S38)."
+      },
+      {
+       "text": "The benzodiazepine worsens later seizures",
+       "why": "It ends them (S39)."
+      },
+      {
+       "text": "The second drug protects the airway",
+       "why": "It does not (S38)."
+      },
+      {
+       "text": "The second drug treats low glucose",
+       "why": "Glucose is checked in step one (S38)."
+      }
+     ],
+     "src": "S38; p. 455"
+    },
+    {
+     "kind": "vignette",
+     "stem": "Status epilepticus continues after lorazepam and a full load of levetiracetam. Where does care go next?",
+     "correct": "Anesthetic therapy with airway support",
+     "why_correct": "Refractory status: anesthesia, critical care, continuous EEG (S38).",
+     "distractors": [
+      {
+       "text": "Discharge with a rectal rescue drug",
+       "why": "The seizure has not stopped (S38)."
+      },
+      {
+       "text": "Oral carbamazepine on the ward",
+       "why": "Too slow (S38)."
+      },
+      {
+       "text": "Observation without further drugs",
+       "why": "Ongoing seizure injures the brain (p. 455)."
+      },
+      {
+       "text": "A repeat of the glucose test only",
+       "why": "Already done; treatment must move on (S38)."
+      }
+     ],
+     "src": "S38"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Diazepam and lorazepam reach the brain about equally fast. Why does lorazepam’s effect last longer?",
+     "correct": "It moves into body fat more slowly",
+     "why_correct": "Diazepam redistributes quickly out of the brain (p. 455).",
+     "distractors": [
+      {
+       "text": "It blocks a different receptor",
+       "why": "Same receptor (S39)."
+      },
+      {
+       "text": "It turns into phenobarbital",
+       "why": "That is primidone (p. 444)."
+      },
+      {
+       "text": "It is cleared by the kidneys",
+       "why": "Not the reason (p. 455)."
+      },
+      {
+       "text": "It is given in a larger volume",
+       "why": "Not the reason (p. 455)."
+      }
+     ],
+     "src": "S39; p. 455",
+     "tb": true
+    }
+   ],
+   "flows": [
+    {
+     "title": "Still seizing at 5 minutes",
+     "steps": [
+      "Airway, breathing, circulation, glucose",
+      "Benzodiazepine by the fastest route",
+      "Load a longer-acting drug",
+      "Continues → anesthesia and EEG"
+     ],
+     "src": "S38; S40; p. 455"
+    }
+   ],
+   "deeper": {
+    "chapter": 24,
+    "first": 455,
+    "last": 456,
+    "why": "Status epilepticus and seizure clusters"
+   }
+  },
+  {
+   "name": "Migraine: Acute or Preventive?",
+   "template": "concept",
+   "objectives": [
+    "P5.2",
+    "G1",
+    "G3",
+    "G8"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "Migraine acute treatment and prevention are different goals: one stops an attack, the other makes attacks fewer.",
+      "src": "S43; S64"
+     },
+     {
+      "text": "**Trigeminal system:** sensory activation and neuropeptide release, pain transmission and associated symptoms. It carries the serotonin receptor targets.",
+      "src": "S44"
+     },
+     {
+      "text": "**Calcitonin gene-related peptide (CGRP):** released during attacks. A powerful vasodilator and signaling peptide with two drug targets, the ligand and the receptor.",
+      "src": "S44"
+     },
+     {
+      "text": "**Medication-Overuse Headache:** frequent acute-medication use can increase headache frequency and perpetuate chronic symptoms.",
+      "src": "S60"
+     }
+    ],
+    "how": [
+     {
+      "text": "Acute options: nonsteroidal anti-inflammatory drugs or acetaminophen (selected attacks), triptans, lasmiditan, CGRP receptor antagonists, ergots.",
+      "src": "S43"
+     },
+     {
+      "text": "Preventive options: beta blockers, topiramate or valproate, amitriptyline or venlafaxine, CGRP-targeted drugs, onabotulinumtoxinA.",
+      "src": "S43"
+     },
+     {
+      "text": "Overuse thresholds: ≥10 days/month for triptans, ergots, opioids, combination analgesics; ≥15 days/month for simple analgesics.",
+      "src": "S60"
+     }
+    ],
+    "clinical": [
+     {
+      "text": "Beta blockade: propranolol and selected alternatives. Consider airway, pulse, and blood pressure.",
+      "src": "S59"
+     },
+     {
+      "text": "Topiramate or valproate: reproductive and cognitive risk differ.",
+      "src": "S59"
+     },
+     {
+      "text": "Amitriptyline or venlafaxine: match sleep, pain, blood pressure, and toxicity.",
+      "src": "S59"
+     },
+     {
+      "text": "OnabotulinumtoxinA: for selected chronic migraine; patient-specific use.",
+      "src": "S59"
+     },
+     {
+      "text": "Triptans, lasmiditan, and CGRP (calcitonin gene-related peptide) antagonists provide different acute-treatment trade-offs.",
+      "src": "S64"
+     },
+     {
+      "text": "Fit the acute drug. Triptan: good prior response, no major vascular contraindication, route matched to attack.",
+      "src": "S61"
+     },
+     {
+      "text": "Lasmiditan: avoids vasoconstriction, but the patient must accept central sedation and driving restrictions.",
+      "src": "S61"
+     },
+     {
+      "text": "CGRP antagonist: avoids vasoconstriction; review interactions and organ function.",
+      "src": "S61"
+     },
+     {
+      "text": "Before choosing: cardiovascular disease, pregnancy potential, attack frequency, aura, medication-overuse risk, kidney and liver function, patient preference.",
+      "src": "S43"
+     }
+    ],
+    "examples": [],
+    "traps": [
+     {
+      "text": "In frequent headache, assess all prescription and nonprescription acute treatments. The over-the-counter pills count.",
+      "src": "S60"
+     },
+     {
+      "text": "A prevention strategy may reduce reliance on acute medication. Withdrawal and bridge plans must be individualized.",
+      "src": "S60"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L05_migraine.png",
+     "title": "One attack, five places to act",
+     "src": "S43; S44; S45; S47; S49; S53; S55",
+     "caption": "Schematic (illustrative): the trigeminal nerve releases CGRP, which widens meningeal vessels and carries pain. Acute drugs act on the nerve or the receptor; preventive antibodies catch CGRP or cover its receptor.",
+     "viz": {
+      "type": "pathway",
+      "title": "migraine targets",
+      "h": 390,
+      "point": "Triptans tighten vessels. Lasmiditan and the CGRP drugs do not.",
+      "nodes": [
+       {
+        "id": "tri",
+        "label": "Trigeminal\nnerve",
+        "x": 10,
+        "y": 130,
+        "w": 130,
+        "col": "teal",
+        "glyph": "nerve"
+       },
+       {
+        "id": "cgrp",
+        "label": "CGRP\nreleased",
+        "x": 190,
+        "y": 130,
+        "w": 120,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "rec",
+        "label": "CGRP\nreceptor",
+        "x": 350,
+        "y": 130,
+        "w": 120,
+        "col": "amber",
+        "glyph": "membrane"
+       },
+       {
+        "id": "ves",
+        "label": "Vessels\nwiden",
+        "x": 510,
+        "y": 40,
+        "w": 120,
+        "col": "coral",
+        "glyph": "vessel"
+       },
+       {
+        "id": "pain",
+        "label": "Pain, nausea,\nlight sensitivity",
+        "x": 510,
+        "y": 230,
+        "w": 140,
+        "col": "coral",
+        "glyph": "brain"
+       }
+      ],
+      "edges": [
+       [
+        "tri",
+        "cgrp"
+       ],
+       [
+        "cgrp",
+        "rec"
+       ],
+       [
+        "rec",
+        "ves"
+       ],
+       [
+        "rec",
+        "pain"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Sumatriptan",
+        "at": "tri",
+        "less": [
+         "cgrp",
+         "rec",
+         "ves",
+         "pain"
+        ],
+        "note": "Activates serotonin 1B and 1D receptors: less neuropeptide signaling. Rare vasospasm, so never in coronary artery disease. (S45; S46)"
+       },
+       {
+        "label": "Lasmiditan",
+        "at": "tri",
+        "less": [
+         "cgrp",
+         "rec",
+         "pain"
+        ],
+        "note": "Activates serotonin 1F receptors without direct vasoconstriction. No driving for at least 8 hours. (S47; S48)"
+       },
+       {
+        "label": "Ubrogepant",
+        "at": "rec",
+        "less": [
+         "rec",
+         "ves",
+         "pain"
+        ],
+        "note": "Blocks the CGRP receptor for an acute attack. No vasoconstriction. (S49; S50)"
+       },
+       {
+        "label": "Fremanezumab",
+        "at": "cgrp",
+        "less": [
+         "cgrp",
+         "rec",
+         "ves",
+         "pain"
+        ],
+        "note": "An antibody that binds the CGRP ligand. Prevention only. (S53)"
+       },
+       {
+        "label": "Erenumab",
+        "at": "rec",
+        "less": [
+         "rec",
+         "ves",
+         "pain"
+        ],
+        "note": "An antibody that binds the CGRP receptor. Prevention only; constipation and hypertension. (S55; S56)"
+       }
+      ],
+      "read": "Pick a drug: is it for the attack or for prevention?"
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Which preventive drug fits the patient?",
+     "columns": [
+      "Patient also has",
+      "Think of",
+      "Avoid"
+     ],
+     "rows": [
+      [
+       "High blood pressure",
+       "Propranolol",
+       "Venlafaxine, erenumab (watch pressure)"
+      ],
+      [
+       "Asthma",
+       "Topiramate or a CGRP drug",
+       "Propranolol"
+      ],
+      [
+       "Poor sleep, chronic pain",
+       "Amitriptyline",
+       "—"
+      ],
+      [
+       "Overweight",
+       "Topiramate",
+       "Valproate, amitriptyline"
+      ],
+      [
+       "Pregnancy possible",
+       "Discuss each drug’s evidence",
+       "Valproate; topiramate if possible"
+      ],
+      [
+       "Kidney stones",
+       "Another option",
+       "Topiramate"
+      ],
+      [
+       "Chronic migraine, tablets failed",
+       "OnabotulinumtoxinA or a CGRP antibody",
+       "—"
+      ]
+     ],
+     "src": "S25; S29; S53; S56; S59; P2 L02 S41; P2 L04 S10; P2 L04 S12; p. 456"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why can a headache pill cause headaches? Used too often, acute medicine keeps the pain system switched on. The count is days per month, not tablets.",
+     "src": "S60"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Triptan 10 days a month = overuse. Ibuprofen 15 days a month = overuse.",
+     "src": "S60"
+    },
+    {
+     "text": "Acute stops an attack. Prevention makes fewer.",
+     "src": "S64"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mechanism",
+     "stem": "Which two places on the CGRP pathway can a drug target?",
+     "correct": "The peptide itself and its receptor",
+     "why_correct": "Ligand and receptor drug targets (S44).",
+     "distractors": [
+      {
+       "text": "The peptide itself and its enzyme",
+       "why": "Not taught (S44)."
+      },
+      {
+       "text": "The receptor and the sodium channel",
+       "why": "Only the receptor belongs here (S44)."
+      },
+      {
+       "text": "The vessel wall and the thalamus",
+       "why": "Not the drug targets (S44)."
+      },
+      {
+       "text": "The nerve sheath and the synapse",
+       "why": "Not the drug targets (S44)."
+      }
+     ],
+     "src": "S44"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman takes sumatriptan about 12 days every month, and her headaches are becoming more frequent. What is the most likely cause?",
+     "correct": "Medication-overuse headache",
+     "why_correct": "Triptans at 10 or more days a month (S60).",
+     "distractors": [
+      {
+       "text": "Serotonin syndrome",
+       "why": "No clonus, fever or agitation."
+      },
+      {
+       "text": "Triptan-induced vasospasm",
+       "why": "That gives chest or limb ischemia (S46)."
+      },
+      {
+       "text": "A drop in triptan absorption",
+       "why": "Not the pattern (S60)."
+      },
+      {
+       "text": "Normal course of migraine",
+       "why": "The overuse threshold is met (S60)."
+      }
+     ],
+     "src": "S60"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man takes plain ibuprofen for headache on 11 days a month. By the usual threshold, is this overuse?",
+     "correct": "No; simple analgesics count at 15 days",
+     "why_correct": "≥15 days/month for simple analgesics (S60).",
+     "distractors": [
+      {
+       "text": "Yes; any drug counts at 10 days",
+       "why": "That is for triptans, ergots, opioids, combinations (S60)."
+      },
+      {
+       "text": "Yes; any drug counts at 5 days",
+       "why": "No such threshold (S60)."
+      },
+      {
+       "text": "No; ibuprofen can never cause it",
+       "why": "It can at 15 days (S60)."
+      },
+      {
+       "text": "No; only opioids can cause it",
+       "why": "Many acute drugs can (S60)."
+      }
+     ],
+     "src": "S60"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 35-year-old with migraine, asthma and frequent attacks wants prevention. Which drug is the poorest choice?",
+     "correct": "Propranolol",
+     "why_correct": "Consider the airway: it can trigger bronchospasm (S59).",
+     "distractors": [
+      {
+       "text": "Topiramate",
+       "why": "No airway problem (S28; S59)."
+      },
+      {
+       "text": "Venlafaxine",
+       "why": "Watch blood pressure (S59)."
+      },
+      {
+       "text": "Fremanezumab",
+       "why": "An option (S53)."
+      },
+      {
+       "text": "Amitriptyline",
+       "why": "An option (S59)."
+      }
+     ],
+     "src": "S59"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "What does CGRP do during a migraine attack?",
+     "correct": "It widens vessels and carries the pain signal",
+     "why_correct": "A powerful vasodilator and signaling peptide (S44).",
+     "distractors": [
+      {
+       "text": "It narrows vessels and stops the pain signal",
+       "why": "The opposite (S44)."
+      },
+      {
+       "text": "It blocks the serotonin 1B receptor",
+       "why": "Not its action (S44)."
+      },
+      {
+       "text": "It slows the firing of the thalamus",
+       "why": "Not its action (S44)."
+      },
+      {
+       "text": "It raises GABA in the trigeminal nerve",
+       "why": "Not its action (S44)."
+      }
+     ],
+     "src": "S44"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Headaches are getting more frequent",
+     "steps": [
+      "Count acute-drug days per month",
+      "Include over-the-counter pills",
+      "10 or 15 days reached → overuse",
+      "Start prevention; plan the withdrawal"
+     ],
+     "src": "S60"
+    }
+   ]
+  },
+  {
+   "name": "Triptans, Lasmiditan & Ergots",
+   "template": "drug_class",
+   "objectives": [
+    "P5.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "All three act on serotonin receptors during an attack. What separates them is the blood vessel: triptans squeeze a little, ergots squeeze a lot, lasmiditan does not.",
+      "src": "S45; S46; S47; S51"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Sumatriptan**, rizatriptan, zolmitriptan, naratriptan: Serotonin Type 1B and Type 1D Receptor Agonists. Oral, intranasal, or subcutaneous, depending on medication.",
+      "src": "S45"
+     },
+     {
+      "text": "**Lasmiditan** (oral): Serotonin Type 1F Receptor Agonist.",
+      "src": "S47"
+     },
+     {
+      "text": "**Dihydroergotamine**, ergotamine: Ergot Alkaloids. Intranasal, intravenous, intramuscular; oral/rectal depending on product.",
+      "src": "S51"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Triptans activate serotonin receptors in trigeminovascular pathways and reduce neuropeptide signaling.",
+      "src": "S45"
+     },
+     {
+      "text": "Lasmiditan activates serotonin type 1F receptors without direct vasoconstriction.",
+      "src": "S47"
+     },
+     {
+      "text": "Ergots activate multiple serotonin and adrenergic receptors and produce prolonged vasoconstriction.",
+      "src": "S51"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Triptans and lasmiditan: acute migraine treatment.",
+      "src": "S45; S47"
+     },
+     {
+      "text": "Ergots: selected acute migraine treatment, with lower teaching emphasis.",
+      "src": "S51"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Triptans: tingling or warmth, dizziness, neck or chest pressure, rare vasospasm.",
+      "src": "S46"
+     },
+     {
+      "text": "Lasmiditan: dizziness, sedation, paresthesias, driving impairment.",
+      "src": "S48"
+     },
+     {
+      "text": "Ergots: nausea, vasospasm, ischemia; fibrotic complications with sustained exposure.",
+      "src": "S52"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Triptans: avoid in coronary artery disease, uncontrolled hypertension, and significant vascular disease.",
+      "src": "S46"
+     },
+     {
+      "text": "Ergots: avoid in pregnancy and vascular disease.",
+      "src": "S52"
+     },
+     {
+      "text": "Lasmiditan: no driving for at least 8 hours after dosing.",
+      "src": "S48"
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Triptans: other triptans or ergots are contraindicated within 24 hours. Other serotonergic medications need caution.",
+      "src": "S46"
+     },
+     {
+      "text": "Lasmiditan: other central depressants and serotonergic medications.",
+      "src": "S48"
+     },
+     {
+      "text": "Ergots: triptans, strong metabolism inhibitors, and other vasoconstrictors. Interaction-related ischemia can be severe.",
+      "src": "S52"
+     }
+    ],
+    "pk": [],
+    "monitoring": [],
+    "pearls": [
+     {
+      "text": "Match the triptan route to nausea and needed onset: a vomiting patient cannot use a tablet.",
+      "src": "S46"
+     },
+     {
+      "text": "Lasmiditan is the serotonin option for a patient with heart disease: no vasoconstriction.",
+      "src": "S47; S48"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L05_triptan.png",
+     "title": "Three attack drugs, three effects on the vessel",
+     "src": "S45; S46; S47; S48; S51; S52",
+     "caption": "Schematic (illustrative): triptans and ergots can tighten arteries; lasmiditan does not, but it sedates. That is what decides who may take them.",
+     "viz": {
+      "type": "pathway",
+      "title": "triptan, lasmiditan, ergot",
+      "chart": true,
+      "h": 330,
+      "point": "Ask about the heart before a triptan, and about driving before lasmiditan.",
+      "nodes": [
+       {
+        "id": "t1",
+        "label": "Serotonin\n1B and 1D",
+        "x": 10,
+        "y": 10,
+        "w": 170,
+        "col": "teal"
+       },
+       {
+        "id": "e1",
+        "label": "Less pain signal,\nrare vasospasm",
+        "x": 300,
+        "y": 10,
+        "w": 260,
+        "col": "teal"
+       },
+       {
+        "id": "t2",
+        "label": "Serotonin 1F",
+        "x": 10,
+        "y": 120,
+        "w": 170,
+        "col": "blue"
+       },
+       {
+        "id": "e2",
+        "label": "Less pain signal,\nsedation",
+        "x": 300,
+        "y": 120,
+        "w": 260,
+        "col": "blue"
+       },
+       {
+        "id": "t3",
+        "label": "Many serotonin and\nadrenergic receptors",
+        "x": 10,
+        "y": 230,
+        "w": 200,
+        "col": "coral"
+       },
+       {
+        "id": "e3",
+        "label": "Prolonged\nvasoconstriction",
+        "x": 300,
+        "y": 230,
+        "w": 260,
+        "col": "coral"
+       }
+      ],
+      "edges": [
+       [
+        "t1",
+        "e1"
+       ],
+       [
+        "t2",
+        "e2"
+       ],
+       [
+        "t3",
+        "e3"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Sumatriptan",
+        "at": "t1",
+        "on": [
+         "e1"
+        ],
+        "note": "Avoid in coronary artery disease and uncontrolled hypertension. (S45; S46)"
+       },
+       {
+        "label": "Lasmiditan",
+        "at": "t2",
+        "on": [
+         "e2"
+        ],
+        "note": "No vasoconstriction. No driving for at least 8 hours. (S47; S48)"
+       },
+       {
+        "label": "Dihydroergotamine",
+        "at": "t3",
+        "on": [
+         "e3"
+        ],
+        "note": "Avoid in pregnancy and vascular disease. (S51; S52)"
+       }
+      ],
+      "read": "Pick a drug and see what it does to the vessel."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Triptan, lasmiditan or ergot",
+     "columns": [
+      "",
+      "Triptan",
+      "Lasmiditan",
+      "Ergot"
+     ],
+     "rows": [
+      [
+       "Receptor",
+       "Serotonin 1B, 1D",
+       "Serotonin 1F",
+       "Many serotonin and adrenergic"
+      ],
+      [
+       "Vasoconstriction",
+       "Yes (rare vasospasm)",
+       "No",
+       "Yes, prolonged"
+      ],
+      [
+       "Heart disease",
+       "Avoid",
+       "Possible",
+       "Avoid"
+      ],
+      [
+       "Key rule",
+       "No second triptan or ergot within 24 hours",
+       "No driving for 8 hours",
+       "No strong metabolism inhibitors; not in pregnancy"
+      ]
+     ],
+     "src": "S45; S46; S47; S48; S51; S52"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why can a triptan be dangerous in coronary disease? It can cause vasospasm, though rarely. An artery that is already narrowed cannot afford to get tighter.",
+     "src": "S46"
+    },
+    {
+     "kind": "mnemonic",
+     "text": "Serotonin **1F**: **F**ree of vasoconstriction, but **F**orget about driving.",
+     "src": "S47; S48"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Triptan: never with coronary artery disease.",
+     "src": "S46"
+    },
+    {
+     "text": "Triptan and ergot: 24 hours apart.",
+     "src": "S46"
+    },
+    {
+     "text": "Lasmiditan: 8 hours without driving.",
+     "src": "S48"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mechanism",
+     "stem": "Why are ergots riskier for blood vessels than triptans?",
+     "correct": "They act on more receptors, for longer",
+     "why_correct": "Multiple serotonin and adrenergic receptors; prolonged vasoconstriction (S51).",
+     "distractors": [
+      {
+       "text": "They act on fewer receptors, for longer",
+       "why": "They act on more (S51)."
+      },
+      {
+       "text": "They block all of the adrenergic receptors",
+       "why": "They activate them (S51)."
+      },
+      {
+       "text": "They release CGRP from the nerve ending",
+       "why": "Not taught (S51)."
+      },
+      {
+       "text": "They raise the level of the triptans",
+       "why": "Not the mechanism (S52)."
+      }
+     ],
+     "src": "S51; S52"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 61-year-old with angina needs something for acute migraine. Which drug is contraindicated by his heart?",
+     "correct": "Rizatriptan",
+     "why_correct": "Triptans: avoid in coronary artery disease (S46).",
+     "distractors": [
+      {
+       "text": "Ubrogepant",
+       "why": "No vasoconstriction (S50)."
+      },
+      {
+       "text": "Lasmiditan",
+       "why": "No vasoconstriction (S48)."
+      },
+      {
+       "text": "Acetaminophen",
+       "why": "No vasoconstriction."
+      },
+      {
+       "text": "Zavegepant",
+       "why": "No vasoconstriction (S50)."
+      }
+     ],
+     "src": "S46"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A truck driver takes lasmiditan at 6 a.m. and feels fine by 9 a.m. When may he drive?",
+     "correct": "After 2 p.m., if alert",
+     "why_correct": "At least 8 hours after dosing (S48).",
+     "distractors": [
+      {
+       "text": "Right away, as he feels fine",
+       "why": "Patients may misjudge it (S48)."
+      },
+      {
+       "text": "After noon, if he has eaten",
+       "why": "Too early (S48)."
+      },
+      {
+       "text": "After 10 a.m., with coffee",
+       "why": "Too early (S48)."
+      },
+      {
+       "text": "Never again on this drug",
+       "why": "The rule is 8 hours (S48)."
+      }
+     ],
+     "src": "S48"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman used dihydroergotamine nasal spray at noon. At 8 p.m. the headache is back, and she reaches for sumatriptan. What do you advise?",
+     "correct": "Do not take it today",
+     "why_correct": "Triptans and ergots are contraindicated within 24 hours (S46; S52).",
+     "distractors": [
+      {
+       "text": "Take it at half the dose",
+       "why": "Still within 24 hours (S46)."
+      },
+      {
+       "text": "Take it as an injection",
+       "why": "Same drug, faster (S46)."
+      },
+      {
+       "text": "Take it with some food",
+       "why": "Does not change the risk (S46)."
+      },
+      {
+       "text": "Take it in two hours",
+       "why": "Still within 24 hours (S46)."
+      }
+     ],
+     "src": "S46; S52"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man vomits early in every migraine and needs relief fast. Which option fits best?",
+     "correct": "Injected sumatriptan",
+     "why_correct": "Match route to nausea and onset (S45; S46).",
+     "distractors": [
+      {
+       "text": "Naratriptan tablets",
+       "why": "He would vomit it (S46)."
+      },
+      {
+       "text": "Topiramate capsules",
+       "why": "Prevention (S28)."
+      },
+      {
+       "text": "Atogepant tablets",
+       "why": "Prevention (S57)."
+      },
+      {
+       "text": "Propranolol tablets",
+       "why": "Prevention (S59)."
+      }
+     ],
+     "src": "S45; S46"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why can lasmiditan be used where a triptan cannot?",
+     "correct": "It does not constrict blood vessels",
+     "why_correct": "Serotonin 1F agonist without direct vasoconstriction (S47).",
+     "distractors": [
+      {
+       "text": "It does not enter the brain",
+       "why": "It sedates (S48)."
+      },
+      {
+       "text": "It blocks the CGRP receptor",
+       "why": "That is ubrogepant (S49)."
+      },
+      {
+       "text": "It lowers the blood pressure",
+       "why": "Not taught (S47)."
+      },
+      {
+       "text": "It opens coronary arteries",
+       "why": "Not taught (S47)."
+      }
+     ],
+     "src": "S47; S48"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Is a triptan safe today?",
+     "steps": [
+      "Coronary or vascular disease? No",
+      "Uncontrolled blood pressure? No",
+      "Triptan or ergot in the last 24 hours? No",
+      "Vomiting → spray or injection"
+     ],
+     "src": "S46"
+    }
+   ]
+  },
+  {
+   "name": "CGRP Drugs",
+   "template": "drug_class",
+   "objectives": [
+    "P5.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Two kinds of CGRP drug: small “gepants” by mouth or nose that block the receptor, and antibodies by injection that prevent. None of them constricts vessels.",
+      "src": "S49; S50; S53; S55; S57; S58"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Ubrogepant**, rimegepant, zavegepant: Calcitonin Gene-Related Peptide Receptor Antagonists. Oral; intranasal for zavegepant.",
+      "src": "S49"
+     },
+     {
+      "text": "**Atogepant**, rimegepant (oral): Calcitonin Gene-Related Peptide Receptor Antagonists for Prevention.",
+      "src": "S57"
+     },
+     {
+      "text": "**Eptinezumab** (intravenous), fremanezumab, galcanezumab (subcutaneous): Calcitonin Gene-Related Peptide Ligand-Targeted Antibodies.",
+      "src": "S53"
+     },
+     {
+      "text": "**Erenumab** (subcutaneous): Calcitonin Gene-Related Peptide Receptor-Targeted Antibody.",
+      "src": "S55"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Gepants block calcitonin gene-related peptide receptors.",
+      "src": "S49; S57"
+     },
+     {
+      "text": "Ligand antibodies bind the calcitonin gene-related peptide ligand and reduce receptor activation.",
+      "src": "S53"
+     },
+     {
+      "text": "Erenumab binds the calcitonin gene-related peptide receptor itself.",
+      "src": "S55"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Acute migraine treatment: ubrogepant, rimegepant, zavegepant. Rimegepant also prevents migraine.",
+      "src": "S49"
+     },
+     {
+      "text": "Migraine prevention: atogepant, rimegepant, and all four antibodies.",
+      "src": "S53; S55; S57"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Acute gepants: nausea, somnolence or dry mouth depending on medication, hypersensitivity.",
+      "src": "S50"
+     },
+     {
+      "text": "Preventive gepants: nausea, constipation, fatigue.",
+      "src": "S58"
+     },
+     {
+      "text": "Ligand antibodies: injection or infusion reactions, hypersensitivity; constipation varies.",
+      "src": "S54"
+     },
+     {
+      "text": "Erenumab: constipation, injection reaction, hypertension warning.",
+      "src": "S56"
+     },
+     {
+      "text": "All of them: hypertension and Raynaud phenomenon.",
+      "src": "S50; S54; S56; S58"
+     }
+    ],
+    "contra": [],
+    "interactions": [
+     {
+      "text": "Oral gepants: strong metabolism inhibitors or inducers.",
+      "src": "S50; S58"
+     },
+     {
+      "text": "Antibodies: few pharmacokinetic interactions.",
+      "src": "S54; S56"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Antibodies last a long time. That simplifies adherence but prolongs adverse effects.",
+      "src": "S54"
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Gepants: review liver/kidney function and medication-specific interactions.",
+      "src": "S50; S58"
+     },
+     {
+      "text": "Atogepant and rimegepant: review medication-specific frequency and interactions.",
+      "src": "S58"
+     },
+     {
+      "text": "Erenumab: monitor bowel function and blood pressure.",
+      "src": "S56"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Gepants do not cause vasoconstriction, so heart disease does not rule them out the way it does a triptan.",
+      "src": "S46; S50; S58"
+     },
+     {
+      "text": "Differentiate receptor targeting (erenumab) from ligand-targeting antibodies.",
+      "src": "S56"
+     },
+     {
+      "text": "Pregnancy experience with the antibodies is limited.",
+      "src": "S54"
+     },
+     {
+      "text": "CGRP-targeted therapies expand prevention without replacing patient-specific selection.",
+      "src": "S64"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L05_cgrp.png",
+     "title": "Catch the peptide, or cover its receptor",
+     "src": "S49; S50; S53; S55; S56; S57",
+     "caption": "Schematic (illustrative): ligand antibodies bind CGRP before it arrives. Erenumab and the gepants cover the receptor. The pain signal falls without tightening the vessel.",
+     "viz": {
+      "type": "pathway",
+      "title": "CGRP ligand and receptor",
+      "h": 340,
+      "point": "Same pathway, two places to stop it. None of them constricts the vessel.",
+      "nodes": [
+       {
+        "id": "lig",
+        "label": "CGRP\npeptide",
+        "x": 60,
+        "y": 20,
+        "w": 130,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "rec",
+        "label": "CGRP\nreceptor",
+        "x": 270,
+        "y": 130,
+        "w": 130,
+        "col": "amber",
+        "glyph": "membrane"
+       },
+       {
+        "id": "sig",
+        "label": "Migraine\nsignal",
+        "x": 270,
+        "y": 260,
+        "w": 130,
+        "col": "coral",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "lig",
+        "rec"
+       ],
+       [
+        "rec",
+        "sig"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Fremanezumab",
+        "at": "lig",
+        "less": [
+         "lig",
+         "rec",
+         "sig"
+        ],
+        "note": "Binds the ligand, like galcanezumab and eptinezumab. Prevention. (S53)"
+       },
+       {
+        "label": "Erenumab",
+        "at": "rec",
+        "less": [
+         "rec",
+         "sig"
+        ],
+        "note": "The antibody that binds the receptor. Prevention; watch bowels and blood pressure. (S55; S56)"
+       },
+       {
+        "label": "Ubrogepant",
+        "at": "rec",
+        "less": [
+         "rec",
+         "sig"
+        ],
+        "note": "Oral, for an acute attack. (S49)"
+       },
+       {
+        "label": "Atogepant",
+        "at": "rec",
+        "less": [
+         "rec",
+         "sig"
+        ],
+        "note": "Oral, for prevention. (S57)"
+       },
+       {
+        "label": "Rimegepant",
+        "at": "rec",
+        "less": [
+         "rec",
+         "sig"
+        ],
+        "note": "Oral, for both. (S49; S57)"
+       }
+      ],
+      "read": "Pick a drug: peptide or receptor?"
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Sort the CGRP drugs",
+     "columns": [
+      "Drug",
+      "Target",
+      "Route",
+      "Acute",
+      "Prevention"
+     ],
+     "rows": [
+      [
+       "Ubrogepant",
+       "Receptor",
+       "Oral",
+       "Yes",
+       "No"
+      ],
+      [
+       "Zavegepant",
+       "Receptor",
+       "Intranasal",
+       "Yes",
+       "No"
+      ],
+      [
+       "Rimegepant",
+       "Receptor",
+       "Oral",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Atogepant",
+       "Receptor",
+       "Oral",
+       "No",
+       "Yes"
+      ],
+      [
+       "Erenumab",
+       "Receptor",
+       "Subcutaneous",
+       "No",
+       "Yes"
+      ],
+      [
+       "Fremanezumab, galcanezumab",
+       "Ligand",
+       "Subcutaneous",
+       "No",
+       "Yes"
+      ],
+      [
+       "Eptinezumab",
+       "Ligand",
+       "Intravenous",
+       "No",
+       "Yes"
+      ]
+     ],
+     "src": "S49; S53; S55; S57"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "mnemonic",
+     "text": "**R**imegepant does both: **R**escue and **R**eduction. **E**renumab sits on the r**E**ceptor.",
+     "src": "S49; S55; S57"
+    },
+    {
+     "kind": "why",
+     "text": "Why no antibody for tonight’s migraine? It is given to prevent attacks and lasts a long time. For tonight, choose an acute drug.",
+     "src": "S53; S54"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Rimegepant: acute and prevention.",
+     "src": "S49; S57"
+    },
+    {
+     "text": "Erenumab: the receptor antibody. Constipation and hypertension.",
+     "src": "S55; S56"
+    },
+    {
+     "text": "-gepant = receptor blocker. -mab = antibody, prevention only.",
+     "src": "S49; S53; S55"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mechanism",
+     "stem": "Why can a gepant be considered in a patient with angina?",
+     "correct": "It does not constrict vessels",
+     "why_correct": "CGRP receptor antagonists do not cause vasoconstriction (S50; S58).",
+     "distractors": [
+      {
+       "text": "It opens the coronary arteries",
+       "why": "Not taught (S50)."
+      },
+      {
+       "text": "It slows the heart like a beta blocker",
+       "why": "Not taught (S50)."
+      },
+      {
+       "text": "It never reaches the bloodstream",
+       "why": "It is taken orally or by nose (S49)."
+      },
+      {
+       "text": "It activates the 1B receptor weakly",
+       "why": "That is a triptan (S45)."
+      }
+     ],
+     "src": "S50; S58"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient wants one oral drug that can treat an attack and, taken regularly, prevent the next. Which fits?",
+     "correct": "Rimegepant",
+     "why_correct": "Acute treatment and prevention (S49; S57).",
+     "distractors": [
+      {
+       "text": "Ubrogepant",
+       "why": "Acute only (S49)."
+      },
+      {
+       "text": "Atogepant",
+       "why": "Prevention only (S57)."
+      },
+      {
+       "text": "Zavegepant",
+       "why": "Intranasal, acute (S49)."
+      },
+      {
+       "text": "Lasmiditan",
+       "why": "Acute only (S47)."
+      }
+     ],
+     "src": "S49; S57"
+    },
+    {
+     "kind": "vignette",
+     "stem": "Six weeks after her first monthly migraine injection, a woman has hard, infrequent stools and a pressure of 152/94. Which drug fits?",
+     "correct": "Erenumab",
+     "why_correct": "Constipation and a hypertension warning (S56).",
+     "distractors": [
+      {
+       "text": "Sumatriptan",
+       "why": "An acute drug (S45)."
+      },
+      {
+       "text": "Ubrogepant",
+       "why": "Oral, acute (S49)."
+      },
+      {
+       "text": "Topiramate",
+       "why": "Oral; stones and thinking (S29)."
+      },
+      {
+       "text": "Lasmiditan",
+       "why": "Oral, acute (S47)."
+      }
+     ],
+     "src": "S56"
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does galcanezumab differ from erenumab?",
+     "correct": "It binds the peptide, not the receptor",
+     "why_correct": "Ligand-targeted versus receptor-targeted (S53; S55).",
+     "distractors": [
+      {
+       "text": "It binds the receptor, not the peptide",
+       "why": "That is erenumab (S55)."
+      },
+      {
+       "text": "It is taken by mouth, not by injection",
+       "why": "It is subcutaneous (S53)."
+      },
+      {
+       "text": "It treats attacks rather than prevents",
+       "why": "Prevention (S53)."
+      },
+      {
+       "text": "It constricts vessels, erenumab does not",
+       "why": "Neither does (S53; S55)."
+      }
+     ],
+     "src": "S53; S55"
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man with a prior heart attack takes clarithromycin, a strong metabolism inhibitor. He asks for an oral gepant. What must you review?",
+     "correct": "The interaction, which can raise its level",
+     "why_correct": "Strong inhibitors affect oral gepants (S50).",
+     "distractors": [
+      {
+       "text": "The heart attack, as gepants constrict",
+       "why": "They do not (S50)."
+      },
+      {
+       "text": "The driving ban of at least eight hours",
+       "why": "That is lasmiditan (S48)."
+      },
+      {
+       "text": "The 24-hour gap needed after an ergot",
+       "why": "That is a triptan (S46)."
+      },
+      {
+       "text": "The need for a genetic skin test",
+       "why": "That is carbamazepine (S13)."
+      }
+     ],
+     "src": "S50"
+    }
+   ],
+   "flows": [
+    {
+     "title": "Sort a new CGRP drug by its name",
+     "steps": [
+      "Ends in -gepant → blocks the receptor",
+      "Ends in -mab → antibody, prevention",
+      "Erenumab → the only receptor antibody",
+      "Check pressure and bowels"
+     ],
+     "src": "S49; S53; S55; S56"
+    }
+   ]
+  }
+ ],
+ "notebooklm": {
+  "patient": "Dana, 26, has focal seizures controlled on carbamazepine and migraine twice a week. She takes a combined birth control pill, uses sumatriptan about 12 days a month, and is thinking about pregnancy next year.",
+  "suggested_questions": [
+   "What are the three separate medication problems in Dana’s case?",
+   "Sort every antiseizure drug into “less excitation” or “more inhibition.”",
+   "Which seizure drugs can make absence seizures worse, and what would you use instead?",
+   "Why does a small phenytoin increase cause toxicity?",
+   "Walk through status epilepticus from minute zero to anesthesia.",
+   "Which acute migraine drug fits a patient with coronary artery disease, and why?",
+   "Tell the CGRP drugs apart by target, route and use."
+  ]
+ },
+ "audit_skip": [
+  {
+   "ref": "S2",
+   "starts_with": "General Instructional",
+   "reason": "a heading above the objectives, not a fact"
+  }
+ ],
+ "guide": {
+  "summary": [
+   {
+    "text": "**Seizure drugs** do one of two things: quiet excitation (sodium, calcium, glutamate, vesicle release) or strengthen GABA. The **seizure type** decides which one fits.",
+    "src": "S3; S5; S6; S64"
+   },
+   {
+    "text": "**Broad spectrum:** levetiracetam, lamotrigine, valproate, topiramate. **Absence only:** ethosuximide. Sodium-channel drugs can worsen absence and myoclonic seizures.",
+    "src": "S10; S20; S21"
+   },
+   {
+    "text": "**Phenytoin** has nonlinear kinetics. **Carbamazepine** induces itself and needs blood, liver, sodium, skin and gene checks. **Oxcarbazepine** lowers sodium. **Lacosamide** slows the heart’s conduction.",
+    "src": "S13; S15; S33; S34"
+   },
+   {
+    "text": "**Valproate:** liver, pancreas, platelets, ammonia, fetus. **Lamotrigine:** rash, worse with valproate or a fast start. **Topiramate:** bicarbonate, stones, eyes, thinking.",
+    "src": "S25; S27; S29"
+   },
+   {
+    "text": "**Pregnancy:** no letter categories. Plan ahead, avoid valproate, and never stop a seizure drug abruptly. Enzyme inducers can defeat the pill.",
+    "src": "S35"
+   },
+   {
+    "text": "**Status epilepticus:** stabilize, benzodiazepine at once, then intravenous levetiracetam, fosphenytoin or valproate, then anesthesia. Testing never delays treatment.",
+    "src": "S38; S41"
+   },
+   {
+    "text": "**Acute migraine:** triptans (never in coronary artery disease, never within 24 hours of an ergot), lasmiditan (no driving for 8 hours), gepants (no vasoconstriction).",
+    "src": "S46; S48; S50; S52"
+   },
+   {
+    "text": "**Prevention:** propranolol, topiramate, amitriptyline, venlafaxine, CGRP drugs, onabotulinumtoxinA. **Overuse headache** starts at 10 days a month for triptans and 15 for simple analgesics.",
+    "src": "S43; S59; S60"
+   }
+  ],
+  "teaser": "Today: name the seizure, then the drug, then the one danger that comes with it. Run status epilepticus in order, and learn which migraine drugs squeeze a vessel, which make driving unsafe, and which only prevent.",
+  "cram": [
+   {
+    "prompt": "Broad-spectrum four",
+    "answer": "Levetiracetam, lamotrigine, valproate, topiramate",
+    "src": "S10"
+   },
+   {
+    "prompt": "Absence seizures only",
+    "answer": "Ethosuximide",
+    "src": "S20"
+   },
+   {
+    "prompt": "Worsen absence",
+    "answer": "Some sodium-channel drugs",
+    "src": "S10"
+   },
+   {
+    "prompt": "Phenytoin kinetics",
+    "answer": "Nonlinear: small dose, big change",
+    "src": "S33"
+   },
+   {
+    "prompt": "Phenytoin toxicity",
+    "answer": "Nystagmus, ataxia, confusion",
+    "src": "S33"
+   },
+   {
+    "prompt": "Phenytoin long term",
+    "answer": "Gingival overgrowth",
+    "src": "S33"
+   },
+   {
+    "prompt": "Speeds its own breakdown",
+    "answer": "Carbamazepine",
+    "src": "S34"
+   },
+   {
+    "prompt": "Low sodium",
+    "answer": "Oxcarbazepine",
+    "src": "S34"
+   },
+   {
+    "prompt": "Slows cardiac conduction",
+    "answer": "Lacosamide",
+    "src": "S15"
+   },
+   {
+    "prompt": "Irritable on a seizure drug",
+    "answer": "Levetiracetam",
+    "src": "S17"
+   },
+   {
+    "prompt": "Gabapentin binds",
+    "answer": "Alpha-2-delta, not GABA",
+    "src": "S18; S19"
+   },
+   {
+    "prompt": "Gabapentin + opioid",
+    "answer": "Respiratory depression",
+    "src": "S19"
+   },
+   {
+    "prompt": "Valproate fears",
+    "answer": "Liver, pancreas, platelets, ammonia, fetus",
+    "src": "S25"
+   },
+   {
+    "prompt": "Valproate + lamotrigine",
+    "answer": "Lamotrigine climbs: rash",
+    "src": "S25; S27"
+   },
+   {
+    "prompt": "Estrogen + lamotrigine",
+    "answer": "Lamotrigine falls: seizure",
+    "src": "S27"
+   },
+   {
+    "prompt": "Topiramate",
+    "answer": "Acidosis, stones, eye pain, slow thinking",
+    "src": "S29"
+   },
+   {
+    "prompt": "Perampanel blocks",
+    "answer": "AMPA receptor; aggression, falls",
+    "src": "S30; S31"
+   },
+   {
+    "prompt": "Positive pregnancy test",
+    "answer": "Do not stop abruptly",
+    "src": "S35"
+   },
+   {
+    "prompt": "Status epilepticus, first drug",
+    "answer": "Benzodiazepine",
+    "src": "S38"
+   },
+   {
+    "prompt": "Status, second drug",
+    "answer": "Levetiracetam, fosphenytoin or valproate",
+    "src": "S38"
+   },
+   {
+    "prompt": "Status, bad liver",
+    "answer": "Not valproate",
+    "src": "S41"
+   },
+   {
+    "prompt": "Triptan receptor",
+    "answer": "Serotonin 1B and 1D",
+    "src": "S45"
+   },
+   {
+    "prompt": "Triptan: never in",
+    "answer": "Coronary artery disease",
+    "src": "S46"
+   },
+   {
+    "prompt": "Triptan + ergot",
+    "answer": "24 hours apart",
+    "src": "S46"
+   },
+   {
+    "prompt": "Lasmiditan",
+    "answer": "1F; no driving for 8 hours",
+    "src": "S47; S48"
+   },
+   {
+    "prompt": "Ergots",
+    "answer": "Prolonged vasoconstriction; not in pregnancy",
+    "src": "S51; S52"
+   },
+   {
+    "prompt": "Acute and prevention",
+    "answer": "Rimegepant",
+    "src": "S49; S57"
+   },
+   {
+    "prompt": "Binds the CGRP receptor (antibody)",
+    "answer": "Erenumab",
+    "src": "S55"
+   },
+   {
+    "prompt": "Erenumab watch",
+    "answer": "Constipation, blood pressure",
+    "src": "S56"
+   },
+   {
+    "prompt": "Overuse: triptan",
+    "answer": "10 days a month",
+    "src": "S60"
+   },
+   {
+    "prompt": "Overuse: simple analgesic",
+    "answer": "15 days a month",
+    "src": "S60"
+   },
+   {
+    "prompt": "Migraine prevention in asthma",
+    "answer": "Not propranolol",
+    "src": "S59"
+   },
+   {
+    "prompt": "Phenytoin level",
+    "answer": "10–20 mcg/mL",
+    "src": "p. 438",
+    "tb": true
+   },
+   {
+    "prompt": "Carbamazepine gene test",
+    "answer": "HLA-B*1502, Asian ancestry",
+    "src": "p. 436",
+    "tb": true
+   },
+   {
+    "prompt": "Status epilepticus starts at",
+    "answer": "5 minutes",
+    "src": "p. 455",
+    "tb": true
+   },
+   {
+    "prompt": "Safest in pregnancy",
+    "answer": "Lamotrigine, levetiracetam",
+    "src": "p. 456",
+    "tb": true
+   },
+   {
+    "prompt": "Vigabatrin",
+    "answer": "Permanent visual field loss",
+    "src": "p. 452",
+    "tb": true
+   },
+   {
+    "prompt": "Felbamate",
+    "answer": "Aplastic anemia, liver failure",
+    "src": "p. 445",
+    "tb": true
+   }
+  ],
+  "discrepancies": [
+   {
+    "text": "**Lacosamide’s mechanism:** the slides say slow inactivation. The textbook says newer studies point to slow binding of the fast-inactivated state. Answer with the slides.",
+    "src": "S14; p. 436"
+   },
+   {
+    "text": "**Gabapentin’s mechanism:** the slides link alpha-2-delta binding to less transmitter release. The textbook adds that calcium current itself changes little. Both agree it is not a GABA drug.",
+    "src": "S18; p. 439"
+   },
+   {
+    "text": "**Valproate level:** the text says 50–100 mcg/mL and its own table says 40–100. The slides give no number.",
+    "src": "p. 446; p. 455"
+   }
+  ]
+ }
+}

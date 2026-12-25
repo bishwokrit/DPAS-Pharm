@@ -624,3 +624,96 @@ for _n in ("Guanfacine", "Clonidine"):
     card(4, _n, "Central alpha-2 adrenergic receptor agonist", S(58), _ADHD, {
          "ind": [("Attention-deficit/hyperactivity disorder (extended release), especially with tics, poor sleep, or hyperarousal.", S(58))], "moa": [("Strengthens prefrontal cortical regulation.", S(58))],
          "ae": [("Sedation, hypotension, bradycardia, dizziness, dry mouth.", S(59))], "pt": [("Taper; monitor blood pressure, pulse, sedation, and school-day function.", S(59))]})
+
+# ---------------------------------------------------------------- Period 5: seizure and migraine
+LEC = "L05"
+_EPI = ("Do not stop abruptly: seizures can return.", S(35))
+_DEPR = ("Opioids, ethanol, and other central depressants add sedation and respiratory depression.", S(23))
+_NAV = "Sodium-channel antiseizure medication"
+card(5, "Phenytoin", _NAV, S(12), ["Seizure", "Status epilepticus"], {
+     "moa": [("Enhances fast sodium-channel inactivation and reduces sustained high-frequency firing.", S(12))], "ind": [("Focal-onset and selected generalized tonic-clonic seizures (oral, intravenous).", S(12))],
+     "contra": [("Can worsen absence and myoclonic seizures.", S(10) + "; p. 437")],
+     "ae": [("Dizziness, diplopia, ataxia, skin reactions.", S(13)), ("Toxicity: nystagmus, ataxia, confusion. Long term: gingival overgrowth, bone and skin effects.", S(33)), ("Cardiac effects with rapid intravenous use.", S(13))],
+     "ix": [("Enzyme inducer: lowers hormonal contraceptives and many drugs.", S(13, 35) + "; p. 438"), ("Many protein-binding interactions; valproate raises the free level.", S(13) + "; p. 437")],
+     "pt": [("Nonlinear kinetics: a small dose change can cause a large level change.", S(33)), ("Therapeutic level 10–20 mcg/mL; read it with the albumin.", "p. 437; p. 438"), _EPI]})
+card(5, "Fosphenytoin", _NAV, S(12), ["Seizure", "Status epilepticus"], {
+     "moa": [("Prodrug of phenytoin: enhances fast sodium-channel inactivation.", S(12) + "; p. 437")], "ind": [("Longer-acting intravenous control in status epilepticus.", S(38, 41))],
+     "ae": [("Cardiac and blood-pressure effects; tissue toxicity considerations.", S(41))], "ix": [("The same interactions as phenytoin.", S(41) + "; p. 437")],
+     "pt": [("Better local tolerability than intravenous phenytoin.", S(33)), ("Monitor blood pressure and cardiac rhythm.", S(33, 41))]})
+card(5, "Carbamazepine", "Sodium-channel antiseizure medication; mood stabilizer", S(12), ["Seizure", "Bipolar disorder"], {
+     "moa": [("Enhances fast sodium-channel inactivation.", S(12))], "ind": [("Focal-onset and selected generalized tonic-clonic seizures (oral).", S(12)), ("Trigeminal neuralgia: usually first choice.", "p. 433")],
+     "contra": [("Can worsen absence and myoclonic seizures.", S(10) + "; p. 432")],
+     "ae": [("Dizziness, diplopia, ataxia, skin reactions.", S(13)), ("Agranulocytosis and aplastic anemia are rare.", S(34)), ("Stevens-Johnson syndrome: higher risk with HLA-B*1502.", "p. 436")],
+     "ix": [("Autoinduction and many enzyme interactions, including hormonal contraceptives.", S(34, 35))], "pt": [("Review blood counts, liver, sodium, skin, and genetic risk.", S(13)), _EPI]})
+card(5, "Oxcarbazepine", _NAV, S(12), ["Seizure"], {
+     "moa": [("Enhances fast sodium-channel inactivation.", S(12))], "ind": [("Focal-onset and selected generalized tonic-clonic seizures (oral).", S(12))], "ae": [("Hyponatremia can be prominent.", S(13, 34)), ("Dizziness, diplopia, ataxia, skin reactions.", S(13))],
+     "contra": [("Cross-reactive skin risk with carbamazepine.", S(34))], "ix": [("Fewer enzyme interactions than carbamazepine; can still weaken hormonal contraceptives.", S(34) + "; p. 436")], "pt": [("Check sodium.", S(36)), _EPI]})
+card(5, "Lacosamide", "Slow sodium-channel inactivation enhancer", S(14), ["Seizure"], {
+     "moa": [("Enhances slow inactivation of voltage-gated sodium channels.", S(14))], "ind": [("Focal seizures; adjunctive therapy for primary generalized tonic-clonic seizures (oral, intravenous).", S(14))],
+     "ae": [("Dizziness, diplopia, ataxia, cardiac conduction slowing.", S(15))], "ix": [("Other conduction-slowing medications.", S(15))], "pt": [("Low interaction burden.", S(15)), ("Review conduction risk and kidney/liver function.", S(15)), _EPI]})
+for _n, _ind, _pt in (("Levetiracetam", "Focal and selected generalized seizures; status epilepticus, off-label (oral, intravenous).", [("Requires kidney-function adjustment.", S(17)), ("Among the lowest known fetal risks.", "p. 456")]),
+                      ("Brivaracetam", "Focal seizures (oral, intravenous).", [("May suit a patient whose mood suffered on levetiracetam; no benefit in combining them.", "p. 443")])):
+    card(5, _n, "Synaptic vesicle protein 2A ligand", S(16), ["Seizure", *(["Status epilepticus"] if _n == "Levetiracetam" else [])], {
+         "moa": [("Binds synaptic vesicle protein 2A and modulates neurotransmitter release.", S(16))], "ind": [(_ind, S(16))], "ae": [("Somnolence, dizziness, irritability, aggression or mood change.", S(17))],
+         "ix": [("Few major pharmacokinetic interactions.", S(17))], "pt": [("Monitor behavioral and psychiatric effects.", S(17)), *_pt, _EPI]})
+for _n, _pt in (("Gabapentin", [("May aggravate absence and myoclonic seizures.", "p. 439")]), ("Pregabalin", [("Also approved for fibromyalgia.", "p. 439")])):
+    card(5, _n, "Alpha-2-delta calcium-channel ligand", S(18), ["Seizure", "Pain"], {
+         "moa": [("Binds alpha-2-delta subunits of voltage-gated calcium channels and reduces excitatory transmitter release. Not a GABA receptor agonist.", S(18, 19))], "ind": [("Adjunctive focal-seizure treatment; neuropathic pain and selected other uses (oral).", S(18))],
+         "ae": [("Dizziness, somnolence, edema, weight gain, misuse potential.", S(19))], "ix": [("Opioids and other depressants increase respiratory and sedation risk.", S(19))], "pt": [("Adjust for kidney function.", S(19)), *_pt]})
+card(5, "Ethosuximide", "T-type calcium-current inhibitor", S(20), ["Seizure"], {
+     "moa": [("Reduces thalamic T-type calcium currents.", S(20))], "ind": [("Absence seizures (oral).", S(20))], "ae": [("Gastrointestinal effects, fatigue, headache; skin or blood reactions are uncommon but serious.", S(21))],
+     "ix": [("Few major interactions; valproate raises its level.", S(21) + "; p. 449")], "pt": [("Not broad-spectrum: does not cover tonic-clonic seizures.", S(21) + "; p. 448"), _EPI]})
+card(5, "Valproate", "Broad-spectrum antiseizure medication; mood stabilizer", S(24), ["Seizure", "Status epilepticus", "Migraine", "Bipolar disorder"], {
+     "moa": [("Multiple actions, including sodium-channel effects and increased GABA availability.", S(24))], "ind": [("Multiple generalized and focal seizure types; bipolar disorder; migraine prevention (oral, intravenous).", S(24)), ("Longer-acting intravenous control in status epilepticus.", S(38, 41))],
+     "contra": [("Migraine prevention during pregnancy or without effective contraception.", S(25)), ("Avoid in major liver disease.", S(41)), ("Urea-cycle disorders.", "p. 447")],
+     "ae": [("Liver injury, pancreatitis, thrombocytopenia, hyperammonemia, major fetal risk.", S(25)), ("Weight gain, tremor.", S(25))], "ix": [("Enzyme inhibition and protein binding: raises lamotrigine markedly.", S(25, 27))],
+     "pt": [("Monitor liver, platelets, and reproductive counseling.", S(25)), _EPI]}, ["Valproic acid", "Divalproex"])
+card(5, "Lamotrigine", "Broad-spectrum antiseizure medication; mood stabilizer", S(26), ["Seizure", "Bipolar disorder"], {
+     "moa": [("Inhibits voltage-gated sodium channels and reduces glutamate release.", S(26))], "ind": [("Focal and generalized seizures; bipolar maintenance (oral).", S(26))], "ae": [("Serious rash; dizziness, diplopia, ataxia.", S(27))],
+     "ix": [("Valproate markedly increases exposure.", S(27)), ("Enzyme inducers and estrogen-containing contraceptives lower exposure.", S(27))],
+     "pt": [("Slow titration reduces rash risk; retitrate after an interruption.", S(27)), ("Among the lowest known fetal risks.", "p. 456"), _EPI]})
+card(5, "Topiramate", "Broad-spectrum antiseizure medication", S(28), ["Seizure", "Migraine"], {
+     "moa": [("Multiple actions: sodium-channel inhibition, GABA enhancement, glutamate antagonism, carbonic anhydrase inhibition.", S(28))], "ind": [("Focal and generalized seizures; migraine prevention (oral).", S(28))],
+     "contra": [("Avoid in pregnancy when possible: oral clefts.", "p. 456")], "ae": [("Cognitive slowing, paresthesias, weight loss.", S(29)), ("Kidney stones, metabolic acidosis, eye emergency.", S(29))],
+     "ix": [("Other carbonic anhydrase inhibitors; hormonal contraception concerns at higher exposure.", S(29))], "pt": [("Sudden eye pain or blurred vision needs same-day care: angle-closure glaucoma.", S(29) + "; p. 447"), ("Monitor bicarbonate, stones, cognition, weight, vision.", S(29)), _EPI]})
+card(5, "Perampanel", "AMPA glutamate receptor antagonist", S(30), ["Seizure"], {
+     "moa": [("Noncompetitive antagonist of the AMPA glutamate receptor.", S(30))], "ind": [("Focal and generalized tonic-clonic seizures (oral).", S(30))], "ae": [("Dizziness, gait impairment, falls, aggression and serious behavioral effects.", S(31))],
+     "ix": [("Enzyme inducers reduce exposure; central depressants add sedation.", S(31))], "pt": [("Monitor mood, aggression, falls, and driving safety.", S(31)), ("Long half-life (70–110 hours) prolongs adverse effects.", S(31) + "; p. 443")]})
+card(5, "Phenobarbital", "Barbiturate; GABA-A receptor enhancer", S(22), ["Seizure"], {
+     "ind": [("Status epilepticus and selected chronic seizure syndromes.", S(22)), ("First-line for seizures in newborns.", "p. 444")], "ae": [("Sedation, respiratory depression, cognitive impairment, tolerance and dependence.", S(23))], "ix": [_DEPR, ("Enzyme induction.", S(23))],
+     "pt": [("Narrower safety margin than a benzodiazepine.", S(23)), _EPI]})
+for _n, _rt in (("Lorazepam", ("Intravenous first choice in status epilepticus; longer-lasting than diazepam.", S(39) + "; p. 455")), ("Midazolam", ("Intramuscular when there is no intravenous line.", S(39, 40) + "; p. 454")), ("Diazepam", ("Rectal gel or nasal spray for seizure clusters at home.", S(39) + "; p. 456"))):
+    card(5, _n, "Benzodiazepine", S(22), ["Seizure", "Status epilepticus"], {
+         "ind": [("Status epilepticus and out-of-hospital seizure rescue.", S(39))], "ae": [("Respiratory depression, hypotension, sedation.", S(40))], "ix": [("Opioids, ethanol, and other depressants.", S(40))],
+         "pt": [_rt, ("Give promptly while supporting the airway; repeat doses increase respiratory risk.", S(40))]})
+for _n, _w, _d in (("Tiagabine", "GABA reuptake inhibitor", ("Can cause nonconvulsive status epilepticus.", "p. 440")), ("Vigabatrin", "GABA transaminase inhibitor", ("Permanent bilateral visual field loss.", "p. 452")), ("Felbamate", "NMDA receptor antagonist", ("Aplastic anemia and hepatic failure: refractory seizures only.", "p. 445"))):
+    card(5, _n, _w, S(6), ["Seizure"], {"moa": [({"Tiagabine": "Inhibits GABA reuptake.", "Vigabatrin": "Inhibits GABA breakdown.", "Felbamate": "Antagonizes the NMDA glutamate receptor."}[_n], S(6))],
+         "ind": [({"Tiagabine": "Adjunct for focal seizures.", "Vigabatrin": "Infantile spasms; refractory focal seizures.", "Felbamate": "Refractory focal seizures and Lennox-Gastaut syndrome."}[_n], {"Tiagabine": "p. 440", "Vigabatrin": "p. 452", "Felbamate": "p. 445"}[_n])], "ae": [_d]})
+for _n, _r in (("Sumatriptan", "Oral, intranasal, subcutaneous."), ("Rizatriptan", ""), ("Zolmitriptan", ""), ("Naratriptan", "")):
+    card(5, _n, "Triptan (serotonin 1B/1D agonist)", S(45), ["Migraine"], {
+         "moa": [("Activates serotonin receptors in trigeminovascular pathways and reduces neuropeptide signaling.", S(45))], "ind": [("Acute migraine treatment.", S(45))],
+         "contra": [("Coronary artery disease, uncontrolled hypertension, significant vascular disease.", S(46)), ("Another triptan or an ergot within 24 hours.", S(46))],
+         "ae": [("Tingling or warmth, dizziness, neck or chest pressure, rare vasospasm.", S(46))], "ix": [("Other serotonergic medications.", S(46))],
+         "pt": [("Match the route to nausea and needed onset.", S(46)), ("Overuse headache at 10 or more days a month.", S(60))]})
+card(5, "Lasmiditan", "Serotonin 1F agonist", S(47), ["Migraine"], {
+     "moa": [("Activates serotonin type 1F receptors without direct vasoconstriction.", S(47))], "ind": [("Acute migraine treatment (oral).", S(47))], "ae": [("Dizziness, sedation, paresthesias, driving impairment.", S(48))],
+     "ix": [("Other central depressants and serotonergic medications.", S(48))], "pt": [("No driving for at least 8 hours after dosing.", S(48)), ("No vasoconstriction: an option when a triptan is unsafe.", S(48, 61))]})
+for _n, _ind, _r, _ae in (("Ubrogepant", "Acute migraine treatment (oral).", S(49), ("Nausea, somnolence or dry mouth, hypersensitivity; hypertension, Raynaud phenomenon.", S(50))), ("Zavegepant", "Acute migraine treatment (intranasal).", S(49), ("Nausea, hypersensitivity; hypertension, Raynaud phenomenon.", S(50))),
+                          ("Rimegepant", "Acute migraine treatment and prevention (oral).", S(49, 57), ("Nausea, hypersensitivity, constipation, fatigue; hypertension, Raynaud phenomenon.", S(50, 58))), ("Atogepant", "Migraine prevention (oral).", S(57), ("Nausea, constipation, fatigue; hypertension, Raynaud phenomenon.", S(58)))):
+    card(5, _n, "CGRP receptor antagonist (gepant)", _r, ["Migraine"], {
+         "moa": [("Blocks calcitonin gene-related peptide receptors.", _r)], "ind": [(_ind, _r)], "ae": [_ae],
+         "ix": [("Strong metabolism inhibitors or inducers affect oral agents.", S(50, 58))], "pt": [("No vasoconstriction.", S(50, 58)), ("Review liver/kidney function.", S(50, 58))]})
+for _n, _r in (("Eptinezumab", "Intravenous."), ("Fremanezumab", "Subcutaneous."), ("Galcanezumab", "Subcutaneous.")):
+    card(5, _n, "CGRP ligand antibody", S(53), ["Migraine"], {
+         "moa": [("Binds the calcitonin gene-related peptide ligand and reduces receptor activation.", S(53))], "ind": [("Migraine prevention.", S(53))], "ae": [("Injection or infusion reactions, hypersensitivity, constipation (varies), hypertension, Raynaud phenomenon.", S(54))],
+         "ix": [("Few pharmacokinetic interactions.", S(54))], "pt": [("Long duration simplifies adherence but prolongs adverse effects.", S(54)), ("Pregnancy experience is limited.", S(54))]})
+card(5, "Erenumab", "CGRP receptor antibody", S(55), ["Migraine"], {
+     "moa": [("Binds the calcitonin gene-related peptide receptor.", S(55))], "ind": [("Migraine prevention (subcutaneous).", S(55))], "ae": [("Constipation, injection reaction, hypertension warning, Raynaud phenomenon.", S(56))],
+     "ix": [("Few pharmacokinetic interactions.", S(56))], "pt": [("Monitor bowel function and blood pressure.", S(56)), ("The only one of the four antibodies that targets the receptor.", S(53, 55))]})
+for _n, _r in (("Dihydroergotamine", "Intranasal, intravenous, intramuscular."), ("Ergotamine", "Oral or rectal, depending on product.")):
+    card(5, _n, "Ergot alkaloid", S(51), ["Migraine"], {
+         "moa": [("Activates multiple serotonin and adrenergic receptors: prolonged vasoconstriction.", S(51))], "ind": [("Selected acute migraine treatment.", S(51))], "contra": [("Pregnancy and vascular disease.", S(52)), ("A triptan within 24 hours.", S(46))],
+         "ae": [("Nausea, vasospasm, ischemia; fibrotic complications with sustained exposure.", S(52))], "ix": [("Triptans, strong metabolism inhibitors, other vasoconstrictors: severe ischemia.", S(52))]})
+for _n, _pt in (("Propranolol", "Migraine prevention: consider airway, pulse, and blood pressure."), ("Amitriptyline", "Migraine prevention: useful when sleep is poor or pain is present."), ("Venlafaxine", "Migraine prevention: match to blood pressure.")):
+    card(5, _n, {"Propranolol": "Nonselective beta blocker", "Amitriptyline": "Tricyclic antidepressant", "Venlafaxine": "Serotonin-norepinephrine reuptake inhibitor (SNRI)"}[_n], S(59), ["Migraine"], {"ind": [(_pt, S(59))]})
+card(5, "OnabotulinumtoxinA", "Botulinum toxin", S(59), ["Migraine"], {"ind": [("Prevention of selected chronic migraine.", S(43, 59))], "pt": [("Patient-specific use.", S(59))]})

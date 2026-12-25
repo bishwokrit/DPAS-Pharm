@@ -1,0 +1,127 @@
+"""Study-guide extras for Pharmacology 2 · L05 (teaser, summary, flows, cram sheet)."""
+import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).parent))
+from names_L05 import *  # noqa: F401,F403
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from authoring import node  # noqa: E402
+
+TEASER = "Today: name the seizure, then the drug, then the one danger that comes with it. Run status epilepticus in order, and learn which migraine drugs squeeze a vessel, which make driving unsafe, and which only prevent."
+
+SUMMARY = [
+    ("**Seizure drugs** do one of two things: quiet excitation (sodium, calcium, glutamate, vesicle release) or strengthen GABA. The **seizure type** decides which one fits.", "S3; S5; S6; S64"),
+    ("**Broad spectrum:** levetiracetam, lamotrigine, valproate, topiramate. **Absence only:** ethosuximide. Sodium-channel drugs can worsen absence and myoclonic seizures.", "S10; S20; S21"),
+    ("**Phenytoin** has nonlinear kinetics. **Carbamazepine** induces itself and needs blood, liver, sodium, skin and gene checks. **Oxcarbazepine** lowers sodium. **Lacosamide** slows the heart’s conduction.", "S13; S15; S33; S34"),
+    ("**Valproate:** liver, pancreas, platelets, ammonia, fetus. **Lamotrigine:** rash, worse with valproate or a fast start. **Topiramate:** bicarbonate, stones, eyes, thinking.", "S25; S27; S29"),
+    ("**Pregnancy:** no letter categories. Plan ahead, avoid valproate, and never stop a seizure drug abruptly. Enzyme inducers can defeat the pill.", "S35"),
+    ("**Status epilepticus:** stabilize, benzodiazepine at once, then intravenous levetiracetam, fosphenytoin or valproate, then anesthesia. Testing never delays treatment.", "S38; S41"),
+    ("**Acute migraine:** triptans (never in coronary artery disease, never within 24 hours of an ergot), lasmiditan (no driving for 8 hours), gepants (no vasoconstriction).", "S46; S48; S50; S52"),
+    ("**Prevention:** propranolol, topiramate, amitriptyline, venlafaxine, CGRP drugs, onabotulinumtoxinA. **Overuse headache** starts at 10 days a month for triptans and 15 for simple analgesics.", "S43; S59; S60"),
+]
+
+FLOWS = {
+    EXC: [("Before you pick a seizure drug", ["Focal, generalized or unknown onset?", "Any absence or myoclonic seizures?", "Unsure → choose broad spectrum", "Then age, pregnancy, other drugs"], "S3; S9; S10")],
+    NAC: [("Patient on phenytoin is unsteady", ["Look for nystagmus, ataxia, confusion", "Check the level and the albumin", "Ask what was added or raised", "Change the dose in small steps"], "S33; p. 437; p. 438")],
+    SVC: [("Levetiracetam follow-up", ["Seizures controlled?", "Ask the family about irritability", "Check kidney function and dose", "Mood trouble → rethink the drug"], "S17; S36")],
+    BRD: [("Starting lamotrigine", ["On valproate? Much lower start", "On an inducer or estrogen? Expect lower levels", "Go up slowly", "Any rash → call the same day", "Missed days → start the titration again"], "S27; p. 442")],
+    GAB: [("Rescue or maintenance?", ["Seizing now → benzodiazepine", "Clusters at home → rescue dose to carry", "Every day → choose another class"], "S22; S23; p. 454; p. 456")],
+    PRG: [("She says she may want a baby", ["Keep taking the drug", "Review valproate, topiramate, phenobarbital", "Check the contraceptive against inducers", "Plan folate and the registry"], "S25; S35; p. 456")],
+    STA: [("Still seizing at 5 minutes", ["Airway, breathing, circulation, glucose", "Benzodiazepine by the fastest route", "Load a longer-acting drug", "Continues → anesthesia and EEG"], "S38; S40; p. 455")],
+    MIG: [("Headaches are getting more frequent", ["Count acute-drug days per month", "Include over-the-counter pills", "10 or 15 days reached → overuse", "Start prevention; plan the withdrawal"], "S60")],
+    TRP: [("Is a triptan safe today?", ["Coronary or vascular disease? No", "Uncontrolled blood pressure? No", "Triptan or ergot in the last 24 hours? No", "Vomiting → spray or injection"], "S46")],
+    CGR: [("Sort a new CGRP drug by its name", ["Ends in -gepant → blocks the receptor", "Ends in -mab → antibody, prevention", "Erenumab → the only receptor antibody", "Check pressure and bowels"], "S49; S53; S55; S56")],
+}
+
+CRAM = [
+    ("Broad-spectrum four", "Levetiracetam, lamotrigine, valproate, topiramate", "S10"),
+    ("Absence seizures only", "Ethosuximide", "S20"),
+    ("Worsen absence", "Some sodium-channel drugs", "S10"),
+    ("Phenytoin kinetics", "Nonlinear: small dose, big change", "S33"),
+    ("Phenytoin toxicity", "Nystagmus, ataxia, confusion", "S33"),
+    ("Phenytoin long term", "Gingival overgrowth", "S33"),
+    ("Speeds its own breakdown", "Carbamazepine", "S34"),
+    ("Low sodium", "Oxcarbazepine", "S34"),
+    ("Slows cardiac conduction", "Lacosamide", "S15"),
+    ("Irritable on a seizure drug", "Levetiracetam", "S17"),
+    ("Gabapentin binds", "Alpha-2-delta, not GABA", "S18; S19"),
+    ("Gabapentin + opioid", "Respiratory depression", "S19"),
+    ("Valproate fears", "Liver, pancreas, platelets, ammonia, fetus", "S25"),
+    ("Valproate + lamotrigine", "Lamotrigine climbs: rash", "S25; S27"),
+    ("Estrogen + lamotrigine", "Lamotrigine falls: seizure", "S27"),
+    ("Topiramate", "Acidosis, stones, eye pain, slow thinking", "S29"),
+    ("Perampanel blocks", "AMPA receptor; aggression, falls", "S30; S31"),
+    ("Positive pregnancy test", "Do not stop abruptly", "S35"),
+    ("Status epilepticus, first drug", "Benzodiazepine", "S38"),
+    ("Status, second drug", "Levetiracetam, fosphenytoin or valproate", "S38"),
+    ("Status, bad liver", "Not valproate", "S41"),
+    ("Triptan receptor", "Serotonin 1B and 1D", "S45"),
+    ("Triptan: never in", "Coronary artery disease", "S46"),
+    ("Triptan + ergot", "24 hours apart", "S46"),
+    ("Lasmiditan", "1F; no driving for 8 hours", "S47; S48"),
+    ("Ergots", "Prolonged vasoconstriction; not in pregnancy", "S51; S52"),
+    ("Acute and prevention", "Rimegepant", "S49; S57"),
+    ("Binds the CGRP receptor (antibody)", "Erenumab", "S55"),
+    ("Erenumab watch", "Constipation, blood pressure", "S56"),
+    ("Overuse: triptan", "10 days a month", "S60"),
+    ("Overuse: simple analgesic", "15 days a month", "S60"),
+    ("Migraine prevention in asthma", "Not propranolol", "S59"),
+]
+
+FIGURES = {
+    SVC: [
+        {"image": "P2L05_three.png", "title": "Three quiet mechanisms", "src": "S16; S17; S18; S19; S20; S21",
+         "caption": "Schematic (illustrative): levetiracetam works on the vesicle, gabapentin on the calcium channel’s alpha-2-delta subunit, ethosuximide on the thalamic T-type current that drives absence seizures.",
+         "viz": {"type": "pathway", "title": "vesicle, alpha-2-delta, T-type", "h": 340, "point": "Three targets, three jobs. Only ethosuximide is limited to absence seizures.",
+                 "nodes": [node("sv", "Vesicle\nprotein 2A", 10, 10, 140, "blue", "cell"), node("ad", "Alpha-2-delta\nsubunit", 200, 10, 140, "amber", "membrane"), node("tt", "Thalamic T-type\ncalcium current", 420, 10, 160, "teal", "membrane"),
+                           node("rel", "Transmitter\nrelease", 110, 150, 140, "coral", "molecule"), node("foc", "Focal\nseizures", 110, 270, 140, "coral", "brain"), node("abs", "Absence\nseizures", 430, 270, 140, "coral", "brain")],
+                 "edges": [["sv", "rel"], ["ad", "rel"], ["rel", "foc"], ["tt", "abs"]],
+                 "drugs": [{"label": "Levetiracetam", "at": "sv", "less": ["sv", "rel", "foc"], "note": "Also selected generalized seizures. Watch mood and behavior; adjust for the kidney. (S16; S17)"},
+                           {"label": "Gabapentin", "at": "ad", "less": ["ad", "rel", "foc"], "note": "Add-on for focal seizures, and nerve pain. Sedation, edema, misuse; dangerous with an opioid. (S18; S19)"},
+                           {"label": "Ethosuximide", "at": "tt", "less": ["tt", "abs"], "note": "A focused option for absence seizures, not broad spectrum. (S20; S21)"}],
+                 "read": "Pick a drug and see which seizure it quiets."}},
+    ],
+    GAB: [
+        {"image": "P2L05_gaba.png", "title": "One strengthens the brake, one lifts the pedal", "src": "S22; S23; S30; S31",
+         "caption": "Schematic (illustrative): benzodiazepines and phenobarbital enhance GABA-A receptor inhibition. Perampanel blocks the AMPA receptor that glutamate uses to excite.",
+         "viz": {"type": "pathway", "title": "GABA-A and AMPA receptors", "h": 340, "point": "More brake or less pedal: both quiet the neuron.",
+                 "nodes": [node("glu", "Glutamate", 10, 10, 130, "coral", "molecule"), node("gab", "GABA", 420, 10, 130, "teal", "molecule"), node("ampa", "AMPA\nreceptor", 10, 130, 130, "coral", "membrane"), node("ga", "GABA-A\nreceptor", 420, 130, 130, "teal", "membrane"), node("fire", "Neuron\nfiring", 220, 250, 130, "deep", "nerve")],
+                 "edges": [["glu", "ampa"], ["gab", "ga"], ["ampa", "fire"], ["ga", "fire"]],
+                 "drugs": [{"label": "Benzodiazepine", "at": "ga", "act": "up", "more": ["ga"], "less": ["fire"], "note": "Rapid rescue. Sedation and respiratory depression, worse with opioids or ethanol. (S22; S23)"},
+                           {"label": "Phenobarbital", "at": "ga", "act": "up", "more": ["ga"], "less": ["fire"], "note": "Narrower safety margin and enzyme induction. (S22; S23)"},
+                           {"label": "Perampanel", "at": "ampa", "less": ["ampa", "fire"], "note": "Noncompetitive AMPA antagonist. Falls, aggression; the long half-life prolongs them. (S30; S31)"}],
+                 "read": "Pick a drug: brake or pedal?"}},
+    ],
+    PRG: [
+        {"image": "P2L05_dash.png", "title": "Name the drug, then the organ to check", "src": "S13; S15; S17; S25; S29; S36",
+         "caption": "Schematic (illustrative): the same safety dashboard serves every seizure drug, but each drug fills different boxes.",
+         "viz": {"type": "pathway", "title": "seizure drug monitoring", "chart": True, "h": 400, "point": "You do not check everything on everyone. The drug tells you where to look.",
+                 "nodes": [node("d1", "Carbamazepine", 10, 10, 180, "teal"), node("m1", "Blood, liver, sodium,\nskin, genetic risk", 300, 10, 270, "teal"), node("d2", "Lacosamide", 10, 88, 180, "blue"), node("m2", "Cardiac conduction,\nkidney, liver", 300, 88, 270, "blue"),
+                           node("d3", "Levetiracetam", 10, 166, 180, "amber"), node("m3", "Behavior, mood,\nkidney", 300, 166, 270, "amber"), node("d4", "Valproate", 10, 244, 180, "coral"), node("m4", "Liver, platelets, ammonia,\npregnancy", 300, 244, 270, "coral"),
+                           node("d5", "Topiramate", 10, 322, 180, "sage"), node("m5", "Bicarbonate, stones,\neyes, cognition", 300, 322, 270, "sage")],
+                 "edges": [["d1", "m1"], ["d2", "m2"], ["d3", "m3"], ["d4", "m4"], ["d5", "m5"]],
+                 "drugs": [{"label": "Carbamazepine", "at": "d1", "on": ["m1"], "note": "Requires blood, liver, sodium, skin, and genetic-risk review. (S13)"}, {"label": "Lacosamide", "at": "d2", "on": ["m2"], "note": "Review cardiac conduction risk and kidney/liver function. (S15)"},
+                           {"label": "Levetiracetam", "at": "d3", "on": ["m3"], "note": "Monitor behavioral and psychiatric effects; adjust for the kidney. (S17)"}, {"label": "Valproate", "at": "d4", "on": ["m4"], "note": "Liver injury, thrombocytopenia, hyperammonemia, major fetal risk. (S25)"},
+                           {"label": "Topiramate", "at": "d5", "on": ["m5"], "note": "Bicarbonate, stones, cognition, weight, vision and reproductive safety. (S29)"}],
+                 "read": "Pick a drug and see what to check."}},
+    ],
+    TRP: [
+        {"image": "P2L05_triptan.png", "title": "Three attack drugs, three effects on the vessel", "src": "S45; S46; S47; S48; S51; S52",
+         "caption": "Schematic (illustrative): triptans and ergots can tighten arteries; lasmiditan does not, but it sedates. That is what decides who may take them.",
+         "viz": {"type": "pathway", "title": "triptan, lasmiditan, ergot", "chart": True, "h": 330, "point": "Ask about the heart before a triptan, and about driving before lasmiditan.",
+                 "nodes": [node("t1", "Serotonin\n1B and 1D", 10, 10, 170, "teal"), node("e1", "Less pain signal,\nrare vasospasm", 300, 10, 260, "teal"), node("t2", "Serotonin 1F", 10, 120, 170, "blue"), node("e2", "Less pain signal,\nsedation", 300, 120, 260, "blue"),
+                           node("t3", "Many serotonin and\nadrenergic receptors", 10, 230, 200, "coral"), node("e3", "Prolonged\nvasoconstriction", 300, 230, 260, "coral")],
+                 "edges": [["t1", "e1"], ["t2", "e2"], ["t3", "e3"]],
+                 "drugs": [{"label": "Sumatriptan", "at": "t1", "on": ["e1"], "note": "Avoid in coronary artery disease and uncontrolled hypertension. (S45; S46)"}, {"label": "Lasmiditan", "at": "t2", "on": ["e2"], "note": "No vasoconstriction. No driving for at least 8 hours. (S47; S48)"},
+                           {"label": "Dihydroergotamine", "at": "t3", "on": ["e3"], "note": "Avoid in pregnancy and vascular disease. (S51; S52)"}],
+                 "read": "Pick a drug and see what it does to the vessel."}},
+    ],
+    CGR: [
+        {"image": "P2L05_cgrp.png", "title": "Catch the peptide, or cover its receptor", "src": "S49; S50; S53; S55; S56; S57",
+         "caption": "Schematic (illustrative): ligand antibodies bind CGRP before it arrives. Erenumab and the gepants cover the receptor. The pain signal falls without tightening the vessel.",
+         "viz": {"type": "pathway", "title": "CGRP ligand and receptor", "h": 340, "point": "Same pathway, two places to stop it. None of them constricts the vessel.",
+                 "nodes": [node("lig", "CGRP\npeptide", 60, 20, 130, "blue", "molecule"), node("rec", "CGRP\nreceptor", 270, 130, 130, "amber", "membrane"), node("sig", "Migraine\nsignal", 270, 260, 130, "coral", "effect")],
+                 "edges": [["lig", "rec"], ["rec", "sig"]],
+                 "drugs": [{"label": "Fremanezumab", "at": "lig", "less": ["lig", "rec", "sig"], "note": "Binds the ligand, like galcanezumab and eptinezumab. Prevention. (S53)"}, {"label": "Erenumab", "at": "rec", "less": ["rec", "sig"], "note": "The antibody that binds the receptor. Prevention; watch bowels and blood pressure. (S55; S56)"},
+                           {"label": "Ubrogepant", "at": "rec", "less": ["rec", "sig"], "note": "Oral, for an acute attack. (S49)"}, {"label": "Atogepant", "at": "rec", "less": ["rec", "sig"], "note": "Oral, for prevention. (S57)"},
+                           {"label": "Rimegepant", "at": "rec", "less": ["rec", "sig"], "note": "Oral, for both. (S49; S57)"}],
+                 "read": "Pick a drug: peptide or receptor?"}},
+    ],
+}

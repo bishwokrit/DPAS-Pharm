@@ -195,3 +195,37 @@ SCENES["P2 L04"] = {
                   D("cl", "Clozapine", {"bl": ["risk", "absolute neutrophil count"], "he": ["risk", "myocarditis signs, pressure"], "me": ["risk", "weight, glucose, lipids"], "br": ["risk", "seizure, sedation"]}, "The most monitoring of any drug in this lecture. (S47; S48)"),
                   D("st", "Stimulant", {"he": ["risk", "pulse, pressure"], "br": ["risk", "sleep, mood, diversion"], "me": ["risk", "appetite and growth"]}, "Cardiovascular, growth, sleep, mood, adherence and diversion. (S61; S62)")]},
 }
+
+# ---------------------------------------------------------------- Period 5: seizure and migraine
+ANAT["P2 L05"] = {
+    "P2L05_targets.png": {"bg": "synapse", "opts": {"pre": "Nerve endings"}, "h": 460, "pos": {"na": [176, 66], "ca": [176, 138], "sv": [320, 96], "gat": [470, 104], "glu": [210, 222], "gaba": [450, 222], "ampa": [210, 306], "gabaa": [450, 306], "fire": [320, 400]},
+        "lab": {"na": "l", "ca": "l", "sv": "b", "gat": "r", "glu": "l", "gaba": "r", "ampa": "l", "gabaa": "r", "fire": "b"}, "labels": {"sv": "SV2A on\nthe vesicle"}, "icons": {"glu": "molecule", "gaba": "molecule", "gat": "enzyme", "fire": "nerve", "sv": "cell"}},
+    "P2L05_sodium.png": {"bg": "membrane", "opts": {"chan": "sodium channel"}, "h": 400, "pos": {"rest": [120, 104], "open": [320, 104], "inact": [530, 104], "fire": [430, 300], "sz": [190, 300]},
+        "lab": {"rest": "t", "open": "t", "inact": "t", "fire": "b", "sz": "b"}, "normal": "The normal cycle", "fix": {0: {"act": "up"}, 1: {"act": "up"}}},
+    "P2L05_three.png": {"bg": "brain", "h": 390, "opts": {"front": False}, "pos": {"sv": [190, 104], "ad": [330, 84], "rel": [250, 196], "tt": [450, 150], "foc": [70, 330], "abs": [580, 320]},
+        "lab": {"sv": "b", "ad": "r", "rel": "r", "tt": "t", "foc": "b", "abs": "b"}, "icons": {"sv": "cell", "foc": "effect", "abs": "effect"}},
+    "P2L05_lamo.png": {"bg": "cell", "opts": {**HEP, "left": "Gut to blood", "right": "Body", "rightCls": "tissue"}, "h": 390, "pos": {"dose": [72, 200], "liv": [240, 200], "lev": [400, 200], "rash": [555, 90], "sz": [555, 290]},
+        "lab": {"dose": "b", "liv": "b", "lev": "b", "rash": "b", "sz": "b"}, "icons": {"dose": "pill", "liv": "enzyme"}, "labels": {"liv": "Clearance"}, "noring": True},
+    "P2L05_gaba.png": {"bg": "synapse", "opts": {"pre": "Nerve endings"}, "h": 430, "pos": {"glu": [200, 120], "gab": [440, 120], "ampa": [200, 294], "ga": [440, 294], "fire": [320, 374]},
+        "lab": {"glu": "b", "gab": "b", "ampa": "l", "ga": "r", "fire": "b"}},
+    "P2L05_status.png": {"bg": "steps", "opts": {"n": 4, "axis": "Minutes →"}, "h": 410, "verb": "Used in", "noring": True, "normal": "In this order, without waiting",
+        "pos": {"s1": [110, 296], "s2": [250, 222], "s3": [390, 148], "s4": [530, 74]}, "lab": {k: "b" for k in ("s1", "s2", "s3", "s4")}, "icons": {"s1": "lungs", "s2": "receptor", "s3": "drop", "s4": "brain"}, "labels": {"s4": "Anesthesia,\nairway, EEG", "s3": "Longer-acting\ndrug (IV)"}},
+    "P2L05_migraine.png": {"bg": "brain", "h": 400, "opts": {"front": False}, "pos": {"tri": [390, 292], "cgrp": [300, 190], "rec": [250, 96], "ves": [450, 110], "pain": [80, 330]},
+        "lab": {"tri": "r", "cgrp": "r", "rec": "l", "ves": "b", "pain": "b"}, "icons": {"tri": "nerve", "ves": "vessel", "pain": "effect"}, "bend": {"rec>pain": 0.25}},
+    "P2L05_cgrp.png": {"bg": "membrane", "opts": {"out": "Around the meningeal vessel", "in": "Inside the cell", "chan": "CGRP receptor"}, "h": 400, "pos": {"lig": [320, 66], "rec": [320, 190], "sig": [320, 320]},
+        "lab": {"lig": "r", "rec": "l", "sig": "r"}, "labels": {"rec": "Receptor"}},
+}
+SCENES["P2 L05"] = {
+    "P2L05_dash.png": {"type": "tissues", "point": "You do not check everything on everyone. The drug tells you where to look.",
+        "tissues": [T("br", "Mood, thinking, balance", "brain", "behavior, cognition, falls"), T("ey", "Eyes", "face", "vision"), T("he", "Heart", "heart", "conduction"), T("li", "Liver", "liver", "injury, ammonia"), T("ki", "Kidney", "kidneyL", "dose, stones, bicarbonate"), T("bl", "Blood", "blood", "counts, platelets, sodium"), T("ut", "Pregnancy", "uterus", "fetal risk")],
+        "drugs": [D("cbz", "Carbamazepine", {"br": ["risk", "dizziness, ataxia"], "li": ["risk", "liver tests"], "bl": ["risk", "blood counts, sodium"]}, "Also skin and genetic-risk review. Induces its own metabolism. (S13; S34)"),
+                  D("lcm", "Lacosamide", {"br": ["risk", "dizziness, ataxia"], "he": ["risk", "conduction slowing"], "li": ["risk", "review function"], "ki": ["risk", "review function"]}, "Review cardiac conduction risk and kidney/liver function. (S15)"),
+                  D("lev", "Levetiracetam", {"br": ["risk", "irritability, aggression"], "ki": ["risk", "adjust the dose"]}, "Monitor behavioral and psychiatric effects. (S17)"),
+                  D("vpa", "Valproate", {"br": ["risk", "tremor"], "li": ["risk", "liver injury, ammonia"], "bl": ["risk", "low platelets"], "ut": ["risk", "major fetal risk"]}, "Also pancreatitis and weight gain. (S25)"),
+                  D("tpm", "Topiramate", {"br": ["risk", "cognitive slowing"], "ey": ["risk", "eye emergency"], "ki": ["risk", "stones, low bicarbonate"], "ut": ["risk", "review reproductive safety"]}, "Also paresthesias and weight loss. (S29)")]},
+    "P2L05_triptan.png": {"type": "tissues", "point": "Ask about the heart before a triptan, and about driving before lasmiditan.",
+        "tissues": [T("br", "Brain", "brain", "pain signal, alertness"), T("he", "Coronary arteries", "heart", "can go into spasm"), T("ve", "Other vessels", "artery", "tone, pressure"), T("st", "Stomach", "stomach", "tolerability"), T("ut", "Pregnancy", "uterus", "fetal safety")],
+        "drugs": [D("sum", "Sumatriptan", {"br": ["act", "less neuropeptide signaling"], "he": ["risk", "rare vasospasm: never in coronary disease"], "ve": ["risk", "avoid in uncontrolled hypertension"]}, "Serotonin 1B and 1D agonist. No other triptan or ergot within 24 hours. (S45; S46)"),
+                  D("las", "Lasmiditan", {"br": ["act", "less pain, but sedation: no driving for 8 hours"], "he": ["none", "no vasoconstriction"], "ve": ["none", "no vasoconstriction"]}, "Serotonin 1F agonist. (S47; S48)"),
+                  D("dhe", "Dihydroergotamine", {"br": ["act", "selected attacks"], "he": ["risk", "vasospasm, ischemia"], "ve": ["risk", "prolonged vasoconstriction"], "st": ["risk", "nausea"], "ut": ["risk", "avoid"]}, "Strong metabolism inhibitors can cause severe ischemia. (S51; S52)")]},
+}
