@@ -46,22 +46,22 @@
   const root = document.getElementById("calcapp"), froot = document.getElementById("finalapp");
   if (root) {
     const ticks = D.scale.filter(([, min]) => min > 0), final = D.items.find((i) => i.key === "final");
-    const cats = D.items.filter((it) => it.key !== "final"), ASSUME = [75, 80, 85, 90, 95];
-    const SHORT = { exam: "Exams", quiz: "Quizzes", db: "Discussions", case: "Cases", ...Object.fromEntries(D.items.filter((i) => i.short).map((i) => [i.key, i.short])) };
+    const cats = D.items, ASSUME = [75, 80, 85, 90, 95];
+    const SHORT = { exam: "Exams", final: "Final", quiz: "Quizzes", db: "Discussions", case: "Cases", ...Object.fromEntries(D.items.filter((i) => i.short).map((i) => [i.key, i.short])) };
     root.innerHTML = `<div class="gs">
-      <div class="gs-panel">${cats.map((it) => `<div class="gs-sec" style="--c:var(--c-${it.key})">
-          <div class="gs-h"><span class="gs-dot"></span>${it.label}<span>${it.weight}%</span></div>
-          <div class="gs-in" style="--n:${it.count}">${Array.from({ length: it.count }, (_, i) => `<input type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="${it.count === 1 ? "%" : NAMES[it.key](i).replace(/^(\w+) (\d+)$/, (m, a, n) => (it.key === "db" ? "DB " : a.slice(0, 1) + "") + n)}" aria-label="${it.count === 1 ? it.label : NAMES[it.key](i)} percent" data-k="${it.key}" data-i="${i}">`).join("")}</div></div>`).join("")}
+      <div class="gs-panel">${cats.map((it) => `<div class="gs-sec${it.count === 1 ? " one" : ""}" style="--c:var(--c-${it.key})">
+          <div class="gs-h"><span class="gs-dot"></span>${it.label}<span>${it.weight}% of the grade</span></div>
+          <div class="gs-in" style="--n:${it.count === 1 ? 1 : it.count > 8 ? 6 : it.count}">${Array.from({ length: it.count }, (_, i) => `<input type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="${it.count === 1 ? "%" : NAMES[it.key](i).replace(/^(\w+) (\d+)$/, (m, a, n) => (it.key === "db" ? "DB " : a.slice(0, 1) + "") + n)}" aria-label="${it.count === 1 ? it.label : NAMES[it.key](i)} percent" data-k="${it.key}" data-i="${i}">`).join("")}</div></div>`).join("")}
         ${!B ? "</div>" : `<div class="gs-sec" style="--c:var(--c-bonus)"><div class="gs-h"><span class="gs-dot"></span>Bonus checkpoints<span id="bonus-pts">+0</span></div>
           <div class="gs-in gs-cpin" style="--n:${D.bonus.count}">${Array.from({ length: D.bonus.count }, (_, i) => `<input type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="CP${i + 1}" title="Checkpoint ${i + 1}: your highest score (≥90% earns ${D.bonus.points_each})" aria-label="Checkpoint ${i + 1} highest percent" data-cp="${i}">`).join("")}</div></div></div>`}
       <div class="gs-chart">
-        <div class="gs-sum"><div><div class="gs-big" id="pd-big" aria-live="polite">—</div><div class="gs-lbl">Projected grade</div></div><div class="gs-pct" id="pd-pct">—</div></div>
+        <div class="gs-sum"><div class="gs-lbl">Projected grade</div><div class="gs-now"><span class="gs-big" id="pd-big" aria-live="polite">—</span><span class="gs-pct" id="pd-pct">—</span></div></div>
         <div class="gs-math" id="pd-math"></div>
         <div class="gs-prog" id="pd-prog" aria-live="polite"></div>
-        <div class="gs-plot"><div class="gs-grid"><div class="gs-line base" style="bottom:0"><span>50</span></div>${ticks.map(([L, min]) => `<div class="gs-line" style="bottom:${(min / 10 - 50) * 2}%"><span>${L} ${min / 10}</span></div>`).join("")}</div>
+        <div class="gs-plot" style="--cols:${cats.length}"><div class="gs-grid"><div class="gs-line base" style="bottom:0"><em>50%</em></div>${ticks.map(([L, min]) => `<div class="gs-line" style="bottom:${(min / 10 - 50) * 2}%"><em>${min / 10}%</em><span>${L}</span></div>`).join("")}</div>
           ${cats.map((it) => `<div class="gs-col" style="--c:var(--c-${it.key})"><span class="gs-val" data-avg="${it.key}"></span><div class="gs-bar" data-bar="${it.key}"></div></div>`).join("")}</div>
-        <div class="gs-axis"><span>100</span><span>50</span></div><div class="gs-x">${cats.map((it) => `<span>${SHORT[it.key] || it.label}</span>`).join("")}</div>
-        <p class="gs-hint" id="gs-hint">Enter your first score on the left. Until then, the faded bars show the "ungraded work" setting below.</p>
+        <div class="gs-axis"><span>100</span><span>50</span></div><div class="gs-x" style="--cols:${cats.length}">${cats.map((it) => `<span>${SHORT[it.key] || it.label}</span>`).join("")}</div>
+        <p class="gs-hint" id="gs-hint">Faded bars are not graded yet. They use the setting below.</p>
         <div class="gs-foot"><span id="assume-lbl">Ungraded work at</span><div class="seg" id="assume">${ASSUME.map((v) => `<button data-v="${v}">${v}%</button>`).join("")}</div><button class="pc-clear" data-clear>Clear</button></div>
       </div></div>`;
     if (froot) froot.innerHTML = `<div class="fs">
@@ -77,6 +77,7 @@
       if (v !== undefined && v !== null && v !== "") inp.value = v;
       inp.addEventListener("input", () => {
         (S[inp.dataset.k] ||= [])[inp.dataset.i] = inp.value === "" ? null : Math.max(0, Math.min(100, +inp.value));
+        all.forEach((o) => { if (o !== inp && o.dataset.k === inp.dataset.k && o.dataset.i === inp.dataset.i) o.value = inp.value; });  // the final has a box in both cards
         saveAll(S); calc();
       });
     });
@@ -143,7 +144,7 @@
         root.querySelector("#pd-prog").innerHTML = done ? `<div class="gs-prog-h"><span><strong>${f1(pct)}%</strong> of the semester graded</span><span><strong>${f1(left)}%</strong> still to come</span></div>
           <div class="gs-prog-bar" role="img" aria-label="${f1(pct)} percent of the course grade is graded, ${f1(left)} percent is still to come">${rows.filter((r) => r.done).map((r) => `<i style="width:${r.done / 10}%;--c:var(--c-${r.it.key})" title="${r.it.label}: ${r.n} of ${r.it.count} graded"></i>`).join("")}</div>
           <div class="gs-prog-f">You have earned <strong>${PTS ? f1(got) : f1(got / 10) + "%"}</strong> of the ${PTS ? f1(done) + " points" : f1(pct) + "%"} graded so far (${f1((got / done) * 100)}%). ${left > 0 ? `<strong>${PTS ? f1(1000 - done) : f1(left) + "%"}</strong> ${PTS ? "points are" : "is"} still open: ${rows.filter((r) => r.n < r.it.count).map((r) => r.it.key === "final" ? "the final" : `${r.it.count - r.n} ${r.it.count - r.n === 1 ? (SHORT[r.it.key] || "final").replace(/(zes|s)$/, (m) => (m === "zes" ? "z" : "")).toLowerCase() : (SHORT[r.it.key] || "final").toLowerCase()}`).join(", ")}.` : "Everything is graded."}</div>`
-          : `<div class="gs-prog-f">Enter a score and this shows how much of the semester is graded and how much is still to come.</div>`;
+          : `<div class="gs-prog-f">Enter your first score to see how much of the semester is graded.</div>`;
       }
       root.querySelector("#gs-hint").hidden = D.items.some((it) => (S[it.key] || []).some((v) => v !== null && v !== undefined && v !== ""));
       // a checkpoint earns its bonus when the better of its two attempts is at least 90%

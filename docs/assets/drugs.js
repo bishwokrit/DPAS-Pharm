@@ -13,6 +13,16 @@
   // every card has the same fields, in this order (work/drugs.py SECTIONS)
   const SECS = [["moa", "Mechanism of action"], ["ind", "Indications"], ["contra", "Contraindications"], ["ae", "Adverse effects"],
     ["ix", "Clinically significant interactions"], ["pt", "Distinguishing characteristics / patient-specific factors"], ["extra", "Extra information"]];
+  // EKG trainer pages (docs/sketch/ekg/) shown on these drugs' sheets while Sketch mode is on
+  const NODE = [["learn/afrvr", "AF with a fast rate"], ["learn/afwpw", "Why never in AF with WPW"]];
+  const EKG = {
+    Atropine: [["cases/brady", "Slow pulse case"], ["learn/avb3", "Complete heart block"]],
+    Epinephrine: [["cases/vf", "VF arrest case"], ["cases/asys", "Asystole case"]],
+    Diltiazem: NODE, Verapamil: NODE, Metoprolol: NODE, Esmolol: NODE, Atenolol: NODE, Propranolol: NODE,
+    Digoxin: [["sheets/lytes", "Digoxin effect and toxicity"], ["learn/afwpw", "Why never in AF with WPW"]],
+    Insulin: [["learn/hyperk", "Hyperkalemia: peaked T waves"]], "Regular insulin": [["learn/hyperk", "Hyperkalemia: peaked T waves"]], Albuterol: [["learn/hyperk", "Hyperkalemia: peaked T waves"]],
+    Methadone: [["learn/longqt", "Long QT"], ["learn/tdp", "Torsades"]], Ondansetron: [["learn/longqt", "Long QT"], ["learn/tdp", "Torsades"]], Haloperidol: [["learn/longqt", "Long QT"], ["learn/tdp", "Torsades"]],
+  };
   const NONE = '<p class="dx-none">Not covered in the lectures or assigned reading yet.</p>';
   const clsLine = (d) => (d.cls === "Not covered in materials" ? '<span class="muted">Not covered yet — taught in a later period</span>' : `${esc(d.cls)}${cite(d.cls_src)}`);
   const secFacts = (d, k) => d.facts.filter((f) => (f.sec || "extra") === k && (showTb || !f.tb));  // textbook facts only when "Include textbook" is on
@@ -204,13 +214,9 @@
       <p class="small muted" style="margin-top:16px">Every field comes from the lecture slides or the assigned textbook pages (<span class="tag tb">TB</span> = textbook only). Fields fill in as later periods teach the drug.</p><p class="dx-med"><strong>For studying only, not medical advice.</strong> Doses and warnings here are simplified for the exam; confirm with current official prescribing information before any clinical use. <a href="../legal/index.html#medical">Medical disclaimer</a></p>`, from);
     const s = $("dx-sheet-in");
     window.dpasMolData?.("../").then((M) => { if (M[d.name] && s.querySelector("h2")?.textContent === d.name && !molKill) molKill = window.dpasMol3d($("dx-sheet"), $("dx-sheet"), M[d.name], { size: innerWidth < 700 ? 180 : 260 }); });
-    // Sketch mode only: your one-line memory hook for this drug, editable right here
+    // Sketch mode only: the EKG trainer pages that show this drug at work
     const sk = (() => { try { return JSON.parse(localStorage.getItem("sketch")) === true; } catch { return false; } })();
-    if (sk) {
-      const H = (() => { try { return JSON.parse(localStorage.getItem("sk:hooks")) || {}; } catch { return {}; } })();
-      s.querySelector(".dx-facts").insertAdjacentHTML("afterend", `<div class="dx-hook"><span class="dx-hook-k">Your hook</span><input maxlength="160" placeholder="One line, your own words…" value="${esc(H[d.name] || "")}" aria-label="Your memory hook for ${esc(d.name)}"></div>`);
-      s.querySelector(".dx-hook input").addEventListener("input", (e) => { const h = (() => { try { return JSON.parse(localStorage.getItem("sk:hooks")) || {}; } catch { return {}; } })(); e.target.value.trim() ? (h[d.name] = e.target.value.trim()) : delete h[d.name]; try { localStorage.setItem("sk:hooks", JSON.stringify(h)); } catch { /* */ } });
-    }
+    if (sk && EKG[d.name]) s.querySelector(".dx-facts").insertAdjacentHTML("afterend", `<div class="dx-ekg"><span class="dx-ekg-k">On the EKG</span>${EKG[d.name].map(([h, t]) => `<a href="../sketch/ekg/index.html#/${h}">${esc(t)} →</a>`).join("")}</div>`);
     s.querySelector("[data-quiz]").addEventListener("click", () => quizFor(d));
     s.querySelector("[data-vs]").addEventListener("change", (e) => { if (e.target.value) { picked = [d.name, e.target.value]; paintTray(); draw(); compare(); } });
   }

@@ -135,12 +135,12 @@
     app.innerHTML = `<div class="ak-main">
       <section class="ak-step"><div class="ak-sh"><span class="ak-n">1</span><div><h2 class="ak-h">What to cover</h2><p>Whole lectures or single parts. Everything stays cited.</p></div>
         <div class="ak-quick"><button data-all>All</button><button data-none>None</button></div></div>
-        ${units.map((u) => `<div class="ak-unit"><div class="ak-uh">Unit ${u} · ${esc(D.units[u] || "")}</div>${D.lectures.filter((l) => l.unit === u).map((l) => {
+        <div class="ak-units${units.length === D.lectures.length ? " flat" : ""}">${units.map((u) => `<div class="ak-unit">${units.length === D.lectures.length ? "" : `<div class="ak-uh">Unit ${u} · ${esc(D.units[u] || "")}</div>`}${D.lectures.filter((l) => l.unit === u).map((l) => {
           const on = lids.has(l.id), ps = S.parts[l.id] || [];
-          return `<div class="ak-lec${on ? " on" : ""}"><button class="ak-lrow" data-lec="${l.id}">${chk(on)}<span><strong>${l.id} · ${esc(l.title.replace(/^.*—\s*/, ""))}</strong><small>${esc(l.title.split(" — ")[0])} · ${l.parts.length} parts</small></span></button>
+          return `<div class="ak-lec${on ? " on" : ""}"><button class="ak-lrow" data-lec="${l.id}">${chk(on)}<span>${units.length === D.lectures.length ? `<strong>${esc(D.units[l.unit] || l.title)}</strong><small>Unit ${l.unit} · ${l.parts.length} parts</small>` : `<strong>${l.id} · ${esc(l.title.replace(/^.*—\s*/, ""))}</strong><small>${esc(l.title.split(" — ")[0])} · ${l.parts.length} parts</small>`}</span></button>
             <button class="ak-exp${open.has(l.id) ? " open" : ""}" data-exp="${l.id}" aria-label="Choose parts of ${l.id}">${ps.length < l.parts.length ? `${ps.length}/${l.parts.length} parts` : "All parts"}<i></i></button>
             ${open.has(l.id) ? `<div class="ak-parts">${l.parts.map((p) => `<button data-part="${l.id}:${p.n}" ${on ? "" : "disabled"}>${chk(ps.includes(p.n))}<span>Part ${p.n} · ${esc(p.name)}</span></button>`).join("")}</div>` : ""}</div>`;
-        }).join("")}</div>`).join("")}
+        }).join("")}</div>`).join("")}</div>
         <div class="ak-filter"><input type="search" id="ak-q" placeholder="Only cards about… (e.g. CYP3A4, half-life, warfarin)" value="${esc(S.q)}" aria-label="Filter by keyword">
         <button class="ak-tog${S.missed ? " on" : ""}" data-missed>${chk(S.missed)}Only questions I've missed</button></div></section>
 

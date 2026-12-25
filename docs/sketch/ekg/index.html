@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.anthropic.com; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <script>(function(){try{var L=localStorage;if(!["sketch", "p2:sketch"].some(function(k){return L.getItem(k)==="true"}))location.replace("../../index.html");var t=JSON.parse(L.getItem("theme")||'"auto"');if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";L.setItem("ekg-theme",t)}catch(e){}})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EKG trainer · PA–S Rx</title>
+  <meta name="description" content="Learn ECG rhythms and 12-leads with a live ECG-paper strip, an animated conduction model and a daily ten-question practice.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2304121c'/><path d='M3 18h7l2-6 3 12 3-16 2 10h9' fill='none' stroke='%233ee8ff' stroke-width='2.4' stroke-linejoin='round'/></svg>">
+  <script>
+    // apply the saved theme before the page paints (dark is the default)
+    try { const t = localStorage.getItem('ekg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+    // color-blind-safe colors and reduced motion (see js/prefs.js)
+    try { const d = document.documentElement, m = localStorage.getItem('ekg-motion') || 'auto';
+      if (localStorage.getItem('ekg-cb') === '1') d.dataset.cb = '1';
+      if (m === 'reduce' || (m === 'auto' && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.dataset.motion = 'reduce'; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/host.css">
+</head>
+<body>
+  <div class="host"><div class="host-in"><a class="host-brand" href="../../index.html"><img src="../../assets/logo-mark.svg" alt="" width="40" height="26">PA–S Rx</a><nav class="host-links" aria-label="Site"><a href="../../index.html#study">Study</a><a href="../../drugs/index.html">Drugs</a><a href="../../practice/index.html">Prepare</a><a href="../../review/index.html">Insight</a><a href="../../syllabus/index.html">Syllabus</a><a href="../index.html" aria-current="page">Sketch</a></nav><a class="host-back" href="../index.html">‹ Sketch mode</a></div></div>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="#/home"><span class="logo"></span><span>EKG trainer<small>Rhythms from the inside out</small></span></a>
+      <nav class="main-nav">
+        <a href="#/home">Home</a>
+        <a href="#/path">Path</a>
+        <a href="#/learn">Learn</a>
+        <a href="#/axis">Leads &amp; axis</a>
+        <a href="#/twelve">12-lead</a>
+        <a href="#/calipers">Calipers</a>
+        <a href="#/explore">Simulator</a>
+        <a href="#/daily">Daily 10</a>
+        <a href="#/cases">Cases</a>
+        <a href="#/progress">Progress</a>
+        <a href="#/about">About</a>
+      </nav>
+      <button class="icon-btn" id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"></button>
+    </div>
+  </header>
+  <nav class="tabbar" aria-label="Main (phone)">
+    <a href="#/home"><span aria-hidden="true">&#8962;</span>Home</a>
+    <a href="#/path"><span aria-hidden="true">&#9776;</span>Path</a>
+    <a href="#/daily"><span aria-hidden="true">&#10003;</span>Daily 10</a>
+    <a href="#/learn"><span aria-hidden="true">&#9654;</span>Learn</a>
+    <button id="morebtn" aria-haspopup="dialog"><span aria-hidden="true">&#8943;</span>More</button>
+  </nav>
+  <dialog class="moresheet" id="moresheet" aria-label="All pages"></dialog>
+  <main id="main"><noscript>This app needs JavaScript.</noscript></main>
+  <footer class="foot">
+    <div class="foot-in">
+      <div><b>EKG Mastery</b>A free study tool for ECG rhythms and 12-leads. Study aid only: not a medical device and not for clinical decisions. Follow current guidelines and local protocols. Press <kbd>?</kbd> for keyboard and ring-controller shortcuts.</div>
+      <div><b>Learn</b><a href="#/path">Learning path</a><a href="#/learn">Quick explainers</a><a href="#/axis">Leads &amp; axis</a><a href="#/twelve">12-lead trainer</a><a href="#/calipers">Caliper practice</a><a href="#/artifacts">Artifact</a><a href="#/explore">Simulator</a><a href="#/daily">Daily 10</a><a href="#/cases">Case runs</a><a href="#/sheets">Cheat sheets</a><a href="#/progress">Progress</a><a href="#/about/display">Display &amp; accessibility</a></div>
+      <div><b>Sources</b><a href="https://physionet.org/content/ptb-xl/" target="_blank" rel="noopener">PTB-XL (PhysioNet)</a><a href="https://physionet.org/content/mitdb/" target="_blank" rel="noopener">MIT-BIH (PhysioNet)</a><a href="https://litfl.com/ecg-library/" target="_blank" rel="noopener">LITFL ECG Library</a><a href="#/about">Credits &amp; licences</a></div>
+    </div>
+  </footer>
+  <script>document.getElementById("theme").addEventListener("click",function(){setTimeout(function(){try{localStorage.setItem("theme",JSON.stringify(document.documentElement.dataset.theme))}catch(e){}},0)})</script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

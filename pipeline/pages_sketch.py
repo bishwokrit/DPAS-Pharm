@@ -1,9 +1,6 @@
-"""Sketch mode (hidden): Kahoot spreadsheets built from each unit's practice-exam questions, and a map of
-Sketchy Pharm videos to our lectures and drugs. The tab only appears after Ctrl+Alt+S and the password.
-
-Sketchy itself is paid, copyrighted material: the raw docs stay in the private repo (dpas-textbook/sketchy/).
-Only work/sketchy.json is published — video titles and which of our drugs/lectures they cover, plus notes
-written in our own words — never Sketchy's scenes, symbols or text."""
+"""Sketch mode (hidden): the EKG trainer first, then a drug a day, then the games (head-to-head, Kahoot decks built from
+each lecture's questions, Jeopardy). The tab only appears after Ctrl+Alt+S and the password.
+The trainer itself lives in docs/sketch/ekg/ (pipeline/ekg.py); this page is its front door."""
 import hashlib, html, json, re
 from pathlib import Path
 
@@ -115,50 +112,110 @@ def build_kahoots():
     return [{"unit": u, "name": syl["units"].get(str(u), ""), "decks": d, "total": sum(x["n"] for x in d)} for u, d in sorted(units.items())]
 
 
+# ---- the EKG section: every card opens a page of the trainer (docs/sketch/ekg/). Wording and doses come from the trainer's
+# own explainers, cases and cheat sheets, never from anywhere else.
+EKG = [
+    ("learn", "Learn", [
+        ("path", "Learning path", "Ten steps from the P wave to the 12-lead. A 10-question check opens the next one."),
+        ("learn", "Quick explainers", "One idea in about 20 seconds: the strip and the heart move together."),
+        ("axis", "Leads & axis", "How each lead sees the heart, and how to find the axis."),
+        ("explore", "Simulator", "47 rhythms and real recordings. Slow them down, freeze them, step through a beat."),
+        ("artifacts", "Artifact", "Is it the heart, or the wires? Tremor, loose leads, CPR and more."),
+        ("sheets/normals", "Normal values", "The intervals to know and how to measure them, on one page.")]),
+    ("practice", "Practice", [
+        ("daily", "Daily 10", "Ten questions a day. What you miss comes back until it sticks."),
+        ("cases", "Case runs", "Six patients. Read the rhythm, choose the treatment, see what happens next."),
+        ("rapid", "Rapid fire", "Name the rhythm fast. Good for the five minutes before class."),
+        ("calipers", "Calipers", "Measure PR, QRS, QT and R–R yourself, then see how close you were."),
+        ("artifacts", "Artifact or arrhythmia?", "Tell a shaking patient from a dangerous rhythm."),
+        ("progress", "My progress", "Accuracy, streak and what is due. Saved in this browser only.")]),
+    ("twelve", "12-lead", [
+        ("twelve", "Read a real 12-lead", "Rate, rhythm, axis, intervals, hypertrophy, ST. Every step is graded on its own."),
+        ("twelve/stemi", "STEMI territories", "Which wall, which artery, which leads, and the look-alikes."),
+        ("axis", "Axis practice", "Turn the axis and watch every lead change.")]),
+    ("drugs", "Drugs & the EKG", None),
+    ("sheets", "Cheat sheets", [
+        ("sheets/normals", "Normal values & measuring", "Made to print, one page."),
+        ("sheets/avblock", "AV block: which degree?", "Made to print, one page."),
+        ("sheets/tachy", "Tachycardia: narrow or wide?", "Made to print, one page."),
+        ("sheets/stemi", "STEMI: criteria, territories, mimics", "Made to print, one page."),
+        ("sheets/lytes", "Electrolytes, drugs and the QT", "Made to print, one page."),
+        ("sheets/acls", "ACLS doses at a glance", "Made to print, one page.")]),
+]
+# (drugs as named in our library, or plain text) · when · how · watch · (trainer page, link text)
+EKG_DRUGS = [
+    (["Atropine"], "Bradycardia with poor perfusion", "1 mg every 3–5 min, up to 3 mg", "Often fails when the block is below the AV node. Do not let it delay pacing.", ("cases/brady", "Slow pulse case")),
+    (["Adenosine"], "Stable, regular, narrow tachycardia, after vagal maneuvers", "6 mg rapid push and flush, then 12 mg", "Never in AF with WPW.", ("cases/svt", "SVT case")),
+    (["Diltiazem", "Verapamil", "Beta-blockers"], "Stable AF with a fast ventricular rate", "Rate control", "Never in AF with WPW: they can push conduction down the pathway and set off VF.", ("learn/afwpw", "AF with WPW")),
+    (["Procainamide"], "Stable AF with WPW; stable wide tachycardia", "20–50 mg/min", "Avoid with a long QT or heart failure.", ("learn/afwpw", "AF with WPW")),
+    (["Amiodarone"], "Stable VT; VF after the third shock", "150 mg over 10 min; in arrest 300 mg, then 150 mg", "Prolongs the QT. Wrong for torsades and for AF with WPW.", ("cases/vt", "VT case")),
+    (["Epinephrine"], "Asystole or PEA at once; VF after the second shock", "1 mg every 3–5 min", "Asystole is not shockable, and atropine does not help in arrest.", ("cases/asys", "Arrest case")),
+    (["Magnesium (IV)"], "Torsades de pointes", "1–2 g IV", "Works even when the blood level is normal. No pulse: defibrillate.", ("learn/tdp", "Torsades")),
+    (["Calcium (IV)", "Insulin", "Albuterol"], "Hyperkalemia with EKG changes", "Calcium first, then insulin with glucose, and albuterol", "Calcium protects the heart but does not lower potassium.", ("learn/hyperk", "Peaked T waves")),
+    (["Digoxin"], "What it does to the strip", "Sagging ST segment, short QT", "Toxicity can cause almost any arrhythmia, classically atrial tachycardia with block.", ("sheets/lytes", "Drug effects sheet")),
+    (["Methadone", "Ondansetron", "Macrolides", "Fluoroquinolones", "Antipsychotics"], "What they do to the strip", "Prolong the QT", "Check the QTc before and after starting them. A long QT can lead to torsades.", ("learn/longqt", "Long QT")),
+]
+
+
+def ekg_section(drug_names):
+    e = html.escape
+    slug = lambda n: re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
+    cards = lambda rows: '<div class="ek-cards n%d">' % len(rows) + "".join(f'<a class="ek-card" href="ekg/index.html#/{h}"><strong>{e(t)}</strong><span>{e(d)}</span></a>' for h, t, d in rows) + "</div>"
+    name = lambda n: f'<a href="../drugs/index.html#{slug(n)}">{e(n)}</a>' if n in drug_names else e(n)
+    table = ('<div class="ek-tablewrap"><table class="ek-table"><thead><tr><th>Drug</th><th>When</th><th>How, or what you see</th><th>Watch for</th><th>See it</th></tr></thead><tbody>'
+             + "".join(f'<tr><th scope="row">{"<br>".join(name(n) for n in ds)}</th><td>{e(w)}</td><td>{e(h)}</td><td>{e(x)}</td><td><a href="ekg/index.html#/{l[0]}">{e(l[1])} →</a></td></tr>' for ds, w, h, x, l in EKG_DRUGS)
+             + '</tbody></table></div><p class="small muted ek-src">Adult doses, from the trainer’s own ACLS and electrolyte sheets (based on the AHA adult algorithms). For studying only: follow current guidelines and local protocols. Linked names open the drug sheet.</p>')
+    tabs = "".join(f'<button type="button" role="tab" id="ekt-{k}" aria-controls="ekp-{k}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=-1"}>{e(t)}</button>' for i, (k, t, _) in enumerate(EKG))
+    panes = "".join(f'<div class="ek-pane" role="tabpanel" id="ekp-{k}" aria-labelledby="ekt-{k}"{"" if i == 0 else " hidden"}>{cards(rows) if rows else table}</div>' for i, (k, _, rows) in enumerate(EKG))
+    return f"""<section class="section sx-sec" id="ekg"><div class="wrap">
+<div class="ek-hero"><div class="ek-text"><p class="kicker">EKG trainer</p><h2>See every beat from the inside out.</h2>
+<p>A live strip on ECG paper, a heart that fires in step with it, and ten questions a day that bring back what you miss.</p>
+<div class="btns"><a class="btn" href="ekg/index.html#/daily" id="ek-go">Start today’s Daily 10</a><a class="btn ghost" href="ekg/index.html#/path">Learning path</a><a class="btn ghost" href="ekg/index.html#/explore">Simulator</a></div>
+<p class="small muted" id="ek-stat"></p></div>
+<a class="ek-pic" href="ekg/index.html#/home" aria-label="Open the EKG trainer"><img src="ekg/assets/heart-four.webp" alt="A see-through heart showing its four chambers and conduction system" width="600" height="560" loading="lazy"></a></div>
+<div class="ek-tabs" role="tablist" aria-label="EKG trainer">{tabs}</div>{panes}</div></section>"""
+
+
 def sketch_page(page, SITE_NAME):
     kahoots = build_kahoots()
-    sk_file = WORK / "sketchy.json"
-    sk = json.loads(sk_file.read_text()) if sk_file.exists() else {"videos": []}
-    cards = "".join(
-        f'<div class="sx-unit"><div class="sx-unit-h"><strong>Unit {u["unit"]} <span>· {html.escape(u["name"])}</span></strong><span>{u["total"]} questions · {len(u["decks"])} deck{"s" if len(u["decks"]) != 1 else ""}</span></div>'
-        f'<div class="sx-files">' + "".join(
-            f'<a class="sx-file" href="kahoot/{d["name"]}" download><span>{d["lid"]}</span><em>{html.escape(d["title"])}</em><small>{d["n"]} questions · .xlsx</small></a>'
-            for d in u["decks"]) + "</div></div>" for u in kahoots)
-    vids = sk.get("videos", [])
-    if vids:
-        sketchy = '<div id="tracker-app"></div>'
+    file = lambda d: (f'<a class="sx-file" href="kahoot/{d["name"]}" download><span>{d["lid"]}</span><em>{html.escape(d["title"])}</em><small>{d["n"]} questions · .xlsx</small></a>')
+    if all(len(u["decks"]) == 1 for u in kahoots):  # one lecture per block: one tidy grid, not one row each
+        cards = f'<div class="sx-files flat">{"".join(file(u["decks"][0]) for u in kahoots)}</div>'
     else:
-        sketchy = '<div class="sx-empty"><strong>Waiting for your Sketchy docs</strong><span>Once they are uploaded, every Sketchy Pharm video is matched to the lectures and drugs it covers, right here.</span></div>'
+        cards = "".join(
+            f'<div class="sx-unit"><div class="sx-unit-h"><strong>Unit {u["unit"]} <span>· {html.escape(u["name"])}</span></strong><span>{u["total"]} questions · {len(u["decks"])} deck{"s" if len(u["decks"]) != 1 else ""}</span></div>'
+            f'<div class="sx-files">{"".join(file(d) for d in u["decks"])}</div></div>' for u in kahoots)
     import sys
     sys.path.insert(0, str(SHARED))
     import drugs as DR
+    import ekg
+    from build_site import SECURITY_META
+    from sem import ALL, ARCHIVE
+    has_ekg = not ARCHIVE and ekg.build(DOCS, ALL, SECURITY_META)
     syl = json.loads((WORK / "syllabus.json").read_text())
     built = {l["id"] for l in syl["lectures"] if (DOCS / l["id"] / "kb.json").exists()}
-    cfg = {"videos": vids, "units": syl["units"], "exams": syl.get("exams", []),
+    cfg = {"units": syl["units"], "exams": syl.get("exams", []),
            "lectures": [{"id": l["id"], "unit": l["unit"], "date": l["date"], "title": json.loads((DOCS / l["id"] / "kb.json").read_text())["title"]} for l in syl["lectures"] if l["id"] in built],
            "quizzes": [p.parent.name for p in sorted((DOCS / "exams").glob("*/quiz.json"))],
-           "drugs": [{"name": d["name"], "unit": d["unit"], "cls": d["cls"], "pattern": "|".join(re.escape(n) for n in [d["name"], *d["aliases"]]),
-                      "facts": [{"text": f["text"], "src": f["src"]} for f in d["facts"]]} for d in DR.DRUGS]}
+           "facts": {d["name"]: [{"text": f["text"], "src": f["src"]} for f in d["facts"]][:3] for d in DR.DRUGS}}
     cfg_json = json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/")
-    sec = lambda i, k, kick, h, inner="": f'<section class="section sx-sec" id="{i}"><div class="wrap"><p class="kicker">{k} · {kick}</p><h2>{h}</h2>{inner}<div id="{i}-app"></div></div></section>'
-    body = f"""<header class="hero wrap"><p class="eyebrow">Sketch</p><h1>Sketch mode</h1>
-<p class="lede">The sketchy stuff: decks and games built from your lectures, plus the sketches that make drugs stick.</p>
-<nav class="sx-jump"><a href="#sotd">Today</a><a href="#h2h">Head-to-head</a><a href="#kahoot">Kahoot</a><a href="#jeo">Jeopardy</a><a href="#sketchy">Sketchy</a><a href="#recall">Recall</a><a href="#hooks">Hooks</a></nav>
-<p><button class="btn ghost small" id="sx-lock" type="button">Lock Sketch mode</button></p></header>
-{sec("sotd", 1, "Sketch of the day", "One drug, its sketch, three questions")}
-{sec("h2h", 2, "Head-to-head", "2–4 players, one screen, your rules")}
-<section class="section sx-sec" id="kahoot"><div class="wrap"><p class="kicker">3 · Kahoot</p><h2>A deck for every lecture</h2>
+    sec = lambda i, kick, h, inner="": f'<section class="section sx-sec" id="{i}"><div class="wrap"><p class="kicker">{kick}</p><h2>{h}</h2>{inner}<div id="{i}-app"></div></div></section>'
+    nav = ('<a href="#ekg">EKG trainer</a>' if has_ekg else "") + '<a href="#sotd">Sketch of the day</a><a href="#h2h">Head-to-head</a><a href="#kahoot">Kahoot</a><a href="#jeo">Jeopardy</a>'
+    body = f"""<header class="hero wrap sx-hero"><div><p class="eyebrow">Sketch</p><h1>Sketch mode</h1>
+<p class="lede">EKGs from the inside out, one drug a day, and games for study night.</p></div>
+<button class="btn ghost small" id="sx-lock" type="button">Lock Sketch mode</button></header>
+{ekg_section({d["name"] for d in DR.DRUGS}) if has_ekg else ""}
+{sec("sotd", "Sketch of the day", "One drug, three questions")}
+{sec("h2h", "Games · Head-to-head", "2–4 players, one screen, your rules")}
+<section class="section sx-sec" id="kahoot"><div class="wrap"><p class="kicker">Games · Kahoot</p><h2>A deck for every lecture</h2>
 <p class="sx-how">In Kahoot: <b>Create</b> → <b>Kahoot</b> → <b>Add question</b> → <b>Import spreadsheet</b>, then drop in a deck. Each deck holds that lecture's practice-exam and self-test questions, then quick-fire flashcard rounds.</p>
 <div class="sx-units">{cards}</div><h3 class="sx-h3">Game-night builder</h3><div id="kahoot-app"></div></div></section>
-{sec("jeo", 4, "Jeopardy", "Your board, your categories, your rules")}
-{sec("sketchy", 5, "Sketchy Pharm", "Watch the right sketch", f'<div id="playlist-app"></div>{sketchy}')}
-{sec("recall", 6, "Recall drill", "Say it before you see it")}
-{sec("hooks", 7, "Memory hooks", "Your words, on every drug sheet")}
+{sec("jeo", "Games · Jeopardy", "Your board, your categories, your rules")}
 <script type="application/json" id="sketch-data">{cfg_json}</script>
 <script>if(!(function(){{try{{return JSON.parse(localStorage.getItem("sketch"))}}catch(e){{}}}})())location.replace("../index.html");
 document.getElementById("sx-lock").onclick=function(){{window.dpasSketchLock?window.dpasSketchLock():(localStorage.removeItem("sketch"),location.href="../index.html")}};</script>
 <script src="../assets/sketch.js"></script>"""
     out = DOCS / "sketch"
     out.mkdir(exist_ok=True)
-    (out / "index.html").write_text(page(f"Sketch · {SITE_NAME}", body, depth=1, active="sketch"))
-    print(f"  sketch: {sum(len(u['decks']) for u in kahoots)} Kahoot decks ({sum(u['total'] for u in kahoots)} questions), {len(vids)} Sketchy videos mapped")
+    (out / "index.html").write_text(page(f"Sketch · {SITE_NAME}", body, depth=1, nav_links=nav, active="sketch", subtitle="Sketch mode"))
+    print(f"  sketch: {sum(len(u['decks']) for u in kahoots)} Kahoot decks ({sum(u['total'] for u in kahoots)} questions)")

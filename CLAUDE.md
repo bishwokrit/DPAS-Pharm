@@ -20,6 +20,10 @@ browser; settings, AI key, drug library and drug flashcards are shared). Lecture
 - **No cramming on normal weeks** (owner's decision): with a quiz every week the site says "recap" and "review sheet". Cram content
   (the 2-hour plan, the exam-week panel) shows by itself only from 7 days before the midterm or final through exam day
   (`.when-cram` / `.when-calm`, set by `EXAM_WEEK` in `build_site.py`; dates come from `syllabus.json`).
+- **Sketch mode** (hidden page, Ctrl+Alt+S; never rename it) runs: EKG trainer with sub-tabs, sketch of the day, then the games at the
+  bottom. The EKG trainer is its own app at `docs/sketch/ekg/`: change it in the private `pa-ekg` repo, run `npm run check`,
+  `node tools/smoke.cjs` and `tools/build_site.sh` there, then `./run.sh ekg` here. Keep its scripts and styles separate from the site's,
+  keep its data credits and "study aid only" footer, and take EKG facts and doses only from the trainer's own sheets and cases.
 - Pharm 2 drug cards go in `work/drugs_p2.py` (set `LEC = "L05"`, then `card(period, name, …)`; `S(8, 9)` cites the slides).
   They join the shared library only when Pharm 2 is built; Pharm 1 citations then read `P1 L01 …`.
 - Pharm 2 author files use the helpers in `semesters/pharm2/work/authoring.py` (copy the shape of `L04/`: `names_`, `author_`,
@@ -84,7 +88,7 @@ Never weaken a gate to make it pass. Fix the content. `audit_skip` / `READING_SK
 before changing layout, motion or diagrams, and update it when you finish.
 
 ## Commands
-`./run.sh status` · `./run.sh new L05` · `./run.sh L05` (lecture only) · `./run.sh site` · `./run.sh exam U1` · `./run.sh check`
+`./run.sh status` · `./run.sh new L05` · `./run.sh L05` (lecture only) · `./run.sh site` · `./run.sh ekg` (EKG trainer) · `./run.sh exam U1` · `./run.sh check`
 (`check` takes a few minutes: run it in the background).
 `check` also proves no fact left a study-guide page, checks every diagram's wiring and sources, and reports screens whose
 look changed (`./run.sh looks accept` once a change is intended). After diagram work also run `node tests/figures_legible.mjs`.

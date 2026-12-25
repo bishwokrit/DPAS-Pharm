@@ -29,7 +29,7 @@ COURSE = SEM["course"]
 # Each semester keeps its own saved progress: the current semester's keys get a prefix (e.g. "p2:done:L01"); the
 # first semester keeps the original unprefixed keys so nobody's Pharmacology 1 progress moves. Settings, the AI key,
 # the drug library and drug flashcards are shared by every semester. dpasKeys() lists this semester's keys.
-STORE_SHIM = ("<script>(function(w){var NS=" + json.dumps(SEM["ns"]) + r",SH=/^(theme$|prefs$|sk:(key|model|calls|voice|rate|podrate)$|dx:|fc:|tip:|bk:last$|focus:)/,O=/^p\d+:/;"
+STORE_SHIM = ("<script>(function(w){var NS=" + json.dumps(SEM["ns"]) + r",SH=/^(theme$|prefs$|sk:(key|model|calls|voice|rate|podrate)$|dx:|fc:|tip:|ekg-|bk:last$|focus:)/,O=/^p\d+:/;"
               "try{var L=w.localStorage,P=Storage.prototype,G=P.getItem,T=P.setItem,R=P.removeItem;"
               "w.dpasRaw={get:function(k){return G.call(L,k)},set:function(k,v){return T.call(L,k,v)},remove:function(k){return R.call(L,k)}};"
               "function m(s,k){k=String(k);return NS&&s===L&&!SH.test(k)?NS+k:k}"
@@ -48,6 +48,10 @@ SECURITY_META = ('<meta http-equiv="Content-Security-Policy" content="default-sr
 def md(text):
     """Escape, then **bold** -> <strong>."""
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html.escape(str(text), quote=False))
+
+
+def _count(n):
+    return ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] if n <= 12 else str(n)
 
 
 def cite(src):
@@ -432,12 +436,15 @@ def guide_page(lec, c, slides, lec_dir, files):
                 '<li><span class="cite">S12</span> = slide 12 '  + ('' if PRIVATE else '· <span class="cite">S12 (notes)</span> = speaker notes · <span class="cite">SG U1-R3</span> = study guide item ') + '· <span class="cite">p. 17</span> = Katzung page</li>'
                 '<li>Open <strong>Sidekick</strong> (bottom right) to search, listen, drill flashcards, quiz, or chat about this lecture</li></ul></div></div></section>')
     # summary
-    body.append('<section class="section" id="summary"><div class="wrap narrow"><h2>The whole lecture in 6 sentences</h2><ol class="summary">' +
+    body.append('<section class="section" id="summary"><div class="wrap"><h2>The whole lecture in ' + _count(len(g.get("summary", []))) + ' points</h2><ol class="summary sum-two">' +
                 "".join(f"<li>{md(s['text'])}{cite(s['src'])} {jump(find(s['src']), 'Part ' + str(find(s['src'])[0]) + ' →' if find(s['src']) else '')}</li>" for s in g.get("summary", [])) + "</ol></div></section>")
     # objectives
     rows = []
     for o in c["objectives"]:
-        where = [f'<a href="#{anchors[cl["name"]][1]}">Part {anchors[cl["name"]][0]} · {html.escape(cl["name"])}</a>' for cl in c["classes"] if o["id"] in cl.get("objectives", [])]
+        on = [cl for cl in c["classes"] if o["id"] in cl.get("objectives", [])]
+        # a course-wide objective touches nearly every part: small numbered links instead of a long list of names
+        where = ([f'<a href="#{anchors[cl["name"]][1]}">Part {anchors[cl["name"]][0]} · {html.escape(cl["name"])}</a>' for cl in on] if len(on) < 4 or not TAG else
+                 ['<span class="ob-parts"><span>Parts</span>' + "".join(f'<a href="#{anchors[cl["name"]][1]}" title="{html.escape(cl["name"])}" aria-label="Part {anchors[cl["name"]][0]}: {html.escape(cl["name"])}">{anchors[cl["name"]][0]}</a>' for cl in on) + "</span>"])
         note = f'<div class="small" style="color:var(--warn)">⚠ {html.escape(o["thin_note"])}</div>' if o.get("thin_note") else ""
         rows.append(f'<tr><td>{o["id"]}</td><td>{md(o["text"])}{note}</td><td class="small covered">{"<br>".join(where) or "—"}</td></tr>')
     body.append('<section class="section" id="objectives"><div class="wrap"><h2>Learning objectives</h2><p class="muted">' + ('P = this period\'s objectives from the syllabus · G = the course\'s general objectives.' if TAG else 'IO = syllabus unit objective · SO = this session\'s objectives slide.') + '</p>'
@@ -648,7 +655,7 @@ def main(pdf=True):
     from pages_sketch import sketch_page
     sketch_page(page, SITE_NAME)
     if UNIT != "Unit":  # the site's own copy: "unit" -> "period" on this semester's pages and scripts
-        for f in [p for p in DOCS.rglob("*") if p.suffix in (".html", ".js") and p.is_file() and "vendor" not in p.parts and not _other_semester(p)]:
+        for f in [p for p in DOCS.rglob("*") if p.suffix in (".html", ".js") and p.is_file() and "vendor" not in p.parts and "ekg" not in p.parts and not _other_semester(p)]:  # the EKG trainer keeps its own words
             t = f.read_text()
             t2 = wording(t)
             if t2 != t:

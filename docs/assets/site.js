@@ -134,7 +134,7 @@
       pop.querySelector("[data-restore]").onclick = () => document.querySelector(".site-foot [data-restore]")?.click();
       const rb = pop.querySelector("[data-reset]");
       window.dpasHold?.(rb, () => {  // press and hold: no accidental wipes, no pop-up
-        try { (window.dpasKeys ? dpasKeys() : Object.keys(localStorage)).filter((k) => !["theme", "prefs", "sk:key", "sk:model"].includes(k) && !/^(dx:|fc:|tip:)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch { /* blocked */ }
+        try { (window.dpasKeys ? dpasKeys() : Object.keys(localStorage)).filter((k) => !["theme", "prefs", "sk:key", "sk:model"].includes(k) && !/^(dx:|fc:|tip:|ekg-)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch { /* blocked */ }
         location.reload();
       });
     };
@@ -158,7 +158,7 @@
 
   // back up / restore: a private file of your progress that you keep (the AI key is never included).
   // Only this site's keys: other sites on the same github.io address share this browser storage.
-  const OURS = /^(act:|ak:|bk:|bm:|check:|daily:|done:|dotd|dx:|exam:|fc:|focus:|semdone:|grades:|miss:|prefs$|quizprep:|rv:|sk:|sketch$|theme$|tip:)/;
+  const OURS = /^(act:|ak:|bk:|bm:|check:|daily:|done:|dotd|dx:|ekg-|exam:|fc:|focus:|semdone:|grades:|miss:|prefs$|quizprep:|rv:|sk:|sketch$|theme$|tip:)/;
   document.querySelector("[data-backup]")?.addEventListener("click", () => {
     const data = {};
     try { (window.dpasKeys ? dpasKeys() : Object.keys(localStorage)).forEach((k) => { if (k !== "sk:key" && OURS.test(k)) data[k] = localStorage.getItem(k); }); } catch { /* storage blocked */ }
@@ -429,8 +429,9 @@
     const ex = JSON.parse(pd.textContent).exams.find((e) => e.unit && new Date(e.date + "T00:00") >= t);
     const sec = ex && pu.querySelector(`[data-unit="${ex.unit}"]`);
     if (sec) { pu.prepend(sec); sec.querySelector(".pr-now").hidden = false; }
-    // earlier periods after the current one, newest first
-    [...pu.children].slice(1).sort((a, b) => b.dataset.unit - a.dataset.unit).forEach((s) => pu.append(s));
+    // after the current one: earlier periods, newest first, then the ones still to come, in order
+    const cur = ex ? ex.unit : 1e9, rank = (s) => { const u = +s.dataset.unit; return u < cur ? cur - u : 1e3 + u; };
+    [...pu.children].slice(sec ? 1 : 0).sort((a, b) => rank(a) - rank(b)).forEach((s) => pu.append(s));
   }
 
   // review sheet: hide answers for active recall; tap a cell to peek

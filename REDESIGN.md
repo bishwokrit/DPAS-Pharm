@@ -131,3 +131,14 @@ All of it stops under reduced motion or the Animations switch.
   (`PER_PERIOD`). It shows on Prepare, and it is the first card in the week of the midterm.
 - **Report a problem:** the legal page also has a write-and-copy box for people without a GitHub account. Nothing typed there is sent or saved.
 - **3D structures:** 75 more. Still missing (no trusted source reachable): daridorexant, deutetrabenazine, ubrogepant, zavegepant, atogepant.
+
+## Pharm 2 layouts, and EKGs in Sketch mode (Dec 2026)
+- **Layouts sized for Pharm 2:** the last block group in `site.css` ("layouts sized for Pharmacology 2's own counts"). Grade calculator: even score
+  boxes, projected grade and chart centered. Outcomes, period cards, Anki, Prepare and lecture summaries fill their rows at 13 periods and 5 practice cards.
+- **Prepare order:** current period, then earlier ones (newest first), then the ones still to come.
+- **Sketch mode:** EKG trainer first, with sub-tabs (Learn, Practice, 12-lead, Drugs & the EKG, Cheat sheets), then sketch of the day, then
+  head-to-head, Kahoot and Jeopardy. Sketchy, recall drill and memory hooks are gone. Lecture pickers fill whole rows for any number of lectures.
+- **EKG trainer** (`docs/sketch/ekg/`, built by `pipeline/ekg.py` from `site_src/ekg/`): every strip is ECG paper in both themes, the heart is a
+  rendered hologram, and it shares the site's light/dark setting, lock, backup and "delete my data". While Sketch mode is on, 15 drug sheets link to the
+  matching EKG page (`EKG` in `drugs.js`). `tests/pages.mjs` checks every link into the trainer.
+- Ideas for later: drug effects drawn live on the strip, a QTc calculator, a potassium slider.

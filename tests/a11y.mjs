@@ -7,6 +7,9 @@ const T = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javasc
 const srv = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(q.url.split("?")[0])); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { "content-type": T[path.extname(f)] || "x" }); r.end(d); } }); });
 await new Promise((ok) => srv.listen(0, ok)); const base = `http://localhost:${srv.address().port}/`;
 const pages = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html") && !fs.readFileSync(p, "utf8").includes('http-equiv="refresh"')) pages.push(path.relative(root, p)); } })(root);
+// the EKG trainer is one page with many screens inside: check each of its main screens too
+const EKG_SCREENS = ["path", "learn/hyperk", "axis", "twelve", "twelve/stemi", "calipers", "explore", "daily", "cases", "cases/brady", "rapid", "artifacts", "sheets", "progress", "about"];
+if (pages.includes("sketch/ekg/index.html")) pages.push(...EKG_SCREENS.map((s) => "sketch/ekg/index.html#/" + s));
 const exe = ["/opt/pw-browsers/chromium"].find((x) => fs.existsSync(x));
 const b = await chromium.launch(exe ? { executablePath: exe } : {});
 const A = "pharm-1/";  // the archived semester has the full set of pages; hard-coded checks run there
@@ -14,7 +17,7 @@ const found = new Map();
 // each page in each theme is independent, so two themes run side by side
 await Promise.all(["light", "dark"].map(async (scheme) => { for (const u of pages) {
   const p = await b.newPage({ colorScheme: scheme, reducedMotion: "reduce" });
-  await p.addInitScript(() => { localStorage.setItem("tip:welcome", "true"); localStorage.setItem("prefs", JSON.stringify({ motion: "off" })); });
+  await p.addInitScript(() => { localStorage.setItem("tip:welcome", "true"); localStorage.setItem("p2:sketch", "true"); localStorage.setItem("prefs", JSON.stringify({ motion: "off" })); });
   await p.goto(base + u); await p.waitForTimeout(600);
   await p.evaluate(() => document.querySelectorAll(".appear").forEach((e) => e.classList.add("in")));
   await p.addScriptTag({ path: axePath });

@@ -8,6 +8,7 @@
   ./run.sh all           build every lecture that has its slides + content, then the website
   ./run.sh site          rebuild the website (study guides, PDFs, home page) into docs/
   ./run.sh exam U1       rebuild a practice exam (bank in work/exams/U1/)
+  ./run.sh ekg           copy the finished EKG trainer from ../pa-ekg into Sketch mode, then rebuild the website
   ./run.sh check         test the built site before publishing (pages, links, answer balance, textbook facts)
 """
 import json
@@ -225,6 +226,11 @@ if __name__ == "__main__":
     elif arg == "site":
         import build_site
         build_site.main()
+    elif arg == "ekg":  # bring the EKG trainer's finished files in from ../pa-ekg, then rebuild the site
+        import ekg
+        ekg.sync()
+        import build_site
+        build_site.main(pdf=False)
     elif arg == "exam":
         import build_exam
         build_exam.main(sys.argv[2] if len(sys.argv) > 2 else "U1")

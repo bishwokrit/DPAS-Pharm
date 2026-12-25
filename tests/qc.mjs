@@ -12,6 +12,9 @@ const srv = http.createServer((q, r) => { let f = path.join(root, decodeURICompo
 await new Promise((ok) => srv.listen(0, ok));
 const base = `http://localhost:${srv.address().port}/`;
 const pages = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html") && !fs.readFileSync(p, "utf8").includes('http-equiv="refresh"')) pages.push(path.relative(root, p)); } })(root);
+// the EKG trainer is one page with many screens inside: check each of its main screens too
+const EKG_SCREENS = ["path", "learn/hyperk", "axis", "twelve", "twelve/stemi", "calipers", "explore", "daily", "cases", "cases/brady", "rapid", "artifacts", "sheets", "progress", "about"];
+if (pages.includes("sketch/ekg/index.html")) pages.push(...EKG_SCREENS.map((s) => "sketch/ekg/index.html#/" + s));
 const exe = ["/opt/pw-browsers/chromium"].find((p) => fs.existsSync(p));
 const b = await chromium.launch(exe ? { executablePath: exe } : {});
 const problems = {};
@@ -21,7 +24,7 @@ const VIEWS = [["desktop", { viewport: { width: 1280, height: 860 } }], ["phone"
 // the four size × theme passes are independent, so they run side by side
 await Promise.all(VIEWS.flatMap((v) => ["light", "dark"].map((scheme) => [v, scheme])).map(async ([[vname, vopt], scheme]) => {
   const ctx = await b.newContext({ ...vopt, colorScheme: scheme });
-  await ctx.addInitScript(() => { localStorage.setItem("tip:welcome", "true"); localStorage.setItem("sketch", "true"); });
+  await ctx.addInitScript(() => { localStorage.setItem("tip:welcome", "true"); localStorage.setItem("sketch", "true"); localStorage.setItem("p2:sketch", "true"); });
   for (const u of pages) {
     const p = await ctx.newPage(), tag = `${u} [${vname}, ${scheme}]`;
     p.on("pageerror", (e) => add(tag, "JS error: " + e.message));

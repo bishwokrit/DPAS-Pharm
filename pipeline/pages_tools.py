@@ -21,7 +21,7 @@ def stamp_versions():
     for f in sorted([*(DOCS / "assets").rglob("*.*"), *filter(mine, DOCS.rglob("*.json"))]):
         h.update(f.read_bytes())
     v = h.hexdigest()[:10]
-    for page_ in filter(mine, DOCS.rglob("*.html")):
+    for page_ in filter(lambda f: mine(f) and "ekg" not in f.parts, DOCS.rglob("*.html")):  # the EKG trainer has its own versioned offline copy
         t = page_.read_text()
         t2 = re.sub(r'(assets/[\w\-/]+\.(?:css|js|mjs|svg))(\?v=\w+)?"', rf'\1?v={v}"', t)
         t2 = re.sub(r'<html lang="en"( data-v="\w+")?', f'<html lang="en" data-v="{v}"', t2, count=1)

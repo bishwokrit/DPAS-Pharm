@@ -82,6 +82,22 @@ def unit_tiles(u, syl, built, exams_built, up="", full=False):
         for i, (lid, b) in enumerate(lecs):
             tiles.append(f'<a class="tile appear" style="--d:{.06 * (len(exs) + i + 1):.2f}s" href="{up}{lid}/index.html?quiz=1"><span class="tile-ic">{icon("check")}</span><div><div class="tile-k">{lid} self-test · {b["qs"]} Q</div>'
                          f'<h3>{html.escape(b["title"])}</h3><p>One question at a time, with the why behind every answer.</p></div><span class="tile-go">Start →</span></a>')
+    if full and WEEKLY:
+        def row(href, ic_, k, h, p, go, extra=""):
+            return (f'<a class="tile appear" style="--d:{.05 * len(out):.2f}s" href="{up}{href}"{extra}><span class="tile-ic">{icon(ic_)}</span><div><div class="tile-k">{k}</div><h3>{h}</h3><p>{p}</p>'
+                    + ('<div class="progress"></div>' if extra else "") + f'</div><span class="tile-go">{go} →</span></a>')
+        out = []
+        out.append(row(f"cram/u{u}/index.html", "book", "One page", "Recap", "Must-knows, every drug in one table, look-alikes and traps.", "Open"))
+        for lid, b in lecs:
+            out.append(row(f"{lid}/index.html?quiz=1", "check", f'{b["qs"]} questions', "Self-test", "One at a time, with the why behind every answer.", "Start"))
+        for ex in exs:
+            hard = ex["id"].endswith("b")
+            out.append(row(f'exams/{ex["id"]}/index.html', "timer", f'{ex["count"]} questions · {ex.get("minutes") or ex["count"]} min', "Harder quiz" if hard else "Practice quiz",
+                           "Longer cases where every option is a real drug." if hard else "Quiz-style questions, studied or timed, with a debrief.", "Start",
+                           f' data-progress="exam" data-slug="{ex["id"]}" data-total="{ex["count"]}"'))
+        out.append(row("review/index.html?scope=unit", "review", "Adapts to you", "Review", f"Daily 10, your misses and a timed mix, Unit {u} only.", "Open"))
+        if lecs:
+            return out
     if not tiles:
         tiles.append(f'<div class="tile appear"><span class="tile-ic">{icon("calendar")}</span><div><div class="tile-k">Unit {u} · {html.escape(syl["units"][u])}</div>'
                      f'<h3>Practice opens as lectures are posted</h3><p>Questions appear after each class. Meanwhile, keep earlier units fresh in Insight.</p></div></div>')
@@ -458,13 +474,18 @@ def syllabus_page(syl, sched, built):
                  + (f'<span>{html.escape(sched["readings"].get(str(lec["unit"]), ""))}</span>' if lec else "") + "</span>")
         span = f'{monday.strftime("%b %-d")} – {friday.strftime("%b %-d") if friday.month != monday.month else friday.strftime("%-d")}'
         wk_html.append(f'<details class="wk sch-week" data-week="{monday.isoformat()}" data-end="{date.fromordinal(monday.toordinal() + 6).isoformat()}">'
-                       f'<summary><span class="wk-when"><b>{span}</b><span>{f"{len(due)} due" if due else "No class" if all(it["label"].startswith("No class") for it in its) else "Classes only"}</span></span>{topic}<span class="wk-tags">{chips_}</span><span class="wk-chev" aria-hidden="true"></span></summary>'
+                       f'<summary><span class="wk-when"><b>{when(its[0]["date"]) if WEEKLY else span}</b><span>{f"Week {len(wk_html) + 1}" if WEEKLY else f"{len(due)} due" if due else "No class" if all(it["label"].startswith("No class") for it in its) else "Classes only"}</span></span>{topic}<span class="wk-tags">{chips_}</span><span class="wk-chev" aria-hidden="true"></span></summary>'
                        f'<div class="wk-body">{"".join(rows)}</div></details>')
     kinds = {it["kind"] for it in items} | {"all"}
     chips = "".join(f'<button class="sch-chip{" on" if k == "all" else ""}" data-filter="{k}">{lbl}</button>'
                     for k, lbl in [("all", "All"), ("exam", "Exams"), ("quiz", "Quizzes"), ("db", "Discussions"), ("case", "Cases"), ("checkpoint", "Bonus"), ("class", "Classes")] if k in kinds)
+    def legend_note(it):
+        n = round(it["points_each"], 2)
+        if g.get("points", True):
+            return f'{it["count"]} × {n:g} pts'
+        return f'{it["count"]} quizzes, {n:g} points each' if it["count"] > 1 else f'One score, {n:g} points'
     legend = "".join(f'<li data-key="{it["key"]}" style="--c:var(--c-{it["key"]})"><span class="lg-dot"></span><span class="lg-name">{html.escape(it["label"])}</span>'
-                     f'<span class="lg-w">{it["weight"]}%</span><span class="lg-pts">{it["count"]} × {round(it["points_each"], 2):g} pts</span></li>' for it in g["items"])
+                     f'<span class="lg-w">{it["weight"]}%</span><span class="lg-pts">{legend_note(it)}</span></li>' for it in g["items"])
     bonus, by_pts = g.get("bonus"), g.get("points", True)  # Pharm 1 grades on 1,000 points; a weighted course shows percents
     sc = g["scale"]
     def band(i):
@@ -479,7 +500,7 @@ def syllabus_page(syl, sched, built):
         objs = {o["id"]: o["text"] for l in syl["lectures"] if str(l["unit"]) == u for o in l["objectives"]}
         kind_, exam = assess(syl, u)
         units.append(f'<details class="card unit"><summary><span class="part">Unit {u}</span><strong>{html.escape(name)}</strong>'
-                     f'<span class="muted small">{(kind_ + " " + when(exam["date"])) if exam else ""}</span></summary>'
+                     f'<span class="muted small">{(kind_ + " " + when(exam["date"])) if exam else "No quiz: on the final" if WEEKLY else ""}</span></summary>'
                      f'<p class="small"><strong>Reading:</strong> {html.escape(sched["readings"].get(u, ""))}</p>'
                      + (f'<ul>{"".join(f"<li><strong>{k}</strong> {html.escape(v)}</li>" for k, v in objs.items())}</ul>' if objs else '<p class="small muted">Objectives listed in the syllabus PDF.</p>') + "</details>")
     data = json.dumps({"items": g["items"], "bonus": bonus, "scale": g["scale"], "finalMin": g.get("final_min", 75), "points": by_pts, "due": sched["due"]}, ensure_ascii=False).replace("</", "<\\/")
@@ -493,8 +514,7 @@ def syllabus_page(syl, sched, built):
 <p class="muted">Class-wide numbers from course announcements, compared side by side. Curves, counts and percentiles are statistical models — never real student scores.</p>
 <div id="csapp"></div>
 <script type="application/json" id="class-stats-data">""" + cstats + "</script></div></section>") if has_stats else (
-        '<section class="section" id="class"><div class="wrap"><p class="kicker">Class performance</p><h2>How the class has done</h2>'
-        '<p class="muted">Class averages appear here once the first quiz results are announced.</p></div></section>')
+        "")  # nothing to show until the first class average arrives; the section, its button and its nav link appear with it
     bonus_row = f'<li class="lg-bonus" data-key="bonus" style="--c:var(--c-bonus)"><span class="lg-dot"></span><span class="lg-name">Bonus checkpoints</span><span class="lg-w">+3%</span><span class="lg-pts">8 × 3.75 pts, max 30</span></li>' if bonus else ""
     policies = syl.get("policies") or ([] if UNIT != "Unit" else [
         "Program policies (attendance, grading, progression): PA Studies Student Program Guide.", "Religious observances: notify the course in the first week.",
@@ -502,9 +522,9 @@ def syllabus_page(syl, sched, built):
         "Grade concerns go to the course first. AI use: follow each assignment's instructions.", "Class cancellations are announced through official email."])
     body = f"""<header class="hero wrap syl-hero"><p class="eyebrow appear">{"Syllabus · v5 · October 9, 2026" if UNIT == "Unit" else "Syllabus"}</p>
 <h1 class="appear" style="--d:.05s">{html.escape(COURSE.rsplit(" ", 2)[0])}<br><span class="accent-text">{html.escape(" ".join(COURSE.rsplit(" ", 2)[1:]))}</span></h1>
-<p class="lede appear" style="--d:.12s">{html.escape(_SEM_LABEL if UNIT == "Unit" else SEM.get("term", ""))} · schedule, grading, a grade calculator and class stats in one place.</p>
+<p class="lede appear" style="--d:.12s">{html.escape(_SEM_LABEL if UNIT == "Unit" else SEM.get("term", ""))} · schedule, grading{", a grade calculator and class stats" if has_stats else " and a grade calculator"} in one place.</p>
 <div class="fact-pills appear" style="--d:.2s">{"".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in facts)}</div>
-<div class="btns noprint appear" style="--d:.28s"><a class="btn" href="#calc">Grade calculator</a><a class="btn ghost" href="#class">Class stats</a><a class="btn ghost" href="#schedule">Schedule</a></div></header>
+<div class="btns noprint appear" style="--d:.28s"><a class="btn" href="#calc">Grade calculator</a>{'<a class="btn ghost" href="#class">Class stats</a>' if has_stats else ""}<a class="btn ghost" href="#schedule">Schedule</a></div></header>
 {"" if SEM["status"] == "archive" else '<section class="section" id="next"><div class="wrap"><p class="kicker">Coming up</p><h2>What' + "'" + 's due next</h2><div class="upnext" id="upnext"></div></div></section>'}
 <section class="section" id="schedule"><div class="wrap"><p class="kicker">Schedule</p><h2>Week by week</h2><p class="muted">From the course syllabus; subject to revision. Any material covered in lecture or assigned as reading is testable.</p>
 <div class="sch-chips noprint">{chips}</div>
@@ -524,15 +544,15 @@ def syllabus_page(syl, sched, built):
 <section class="section" id="final"><div class="wrap"><p class="kicker">The final</p><h2>What you need on the final</h2>
 <div id="finalapp"></div></div></section>
 {class_sec}
-<section class="section" id="units"><div class="wrap"><p class="kicker">Units</p><h2>Readings &amp; objectives</h2><div class="grid two">{"".join(units)}</div></div></section>
-<section class="section" id="outcomes"><div class="wrap narrow"><p class="kicker">Outcomes</p><h2>Course goal &amp; outcomes</h2>
-<p>{html.escape(syl.get("goal") or "By the end of this course, students will integrate foundational pharmacologic principles with therapeutic reasoning to select, evaluate, and communicate safe, effective, evidence-based pharmacotherapy for common conditions encountered in clinical practice.")}</p>
-<ol class="summary">{"".join(f"<li>{html.escape(o)}</li>" for o in syl.get("outcomes") or OUTCOMES)}</ol>
-<h3 style="margin-top:28px">Texts</h3><ul><li><strong>Required:</strong> Katzung's Basic and Clinical Pharmacology, 16th ed. (Vanderah, 2025) — <a href="https://accessmedicine.mhmedical.com/book.aspx?bookid=3382" target="_blank" rel="noopener">AccessMedicine</a></li>
-{'<li><strong>Recommended:</strong> Pharmacotherapy Principles and Practice (Chisholm-Burns et al., 2022)</li>' if UNIT == "Unit" else ""}</ul>
+<section class="section" id="units"><div class="wrap"><p class="kicker">Units</p><h2>Readings &amp; objectives</h2><div class="grid two rd-cards">{"".join(units)}</div></div></section>
+<section class="section" id="outcomes"><div class="wrap"><p class="kicker">Outcomes</p><h2>Course goal &amp; outcomes</h2>
+<div class="oc-split"><div class="card oc-goal"><h3>The goal</h3><p>{html.escape(syl.get("goal") or "By the end of this course, students will integrate foundational pharmacologic principles with therapeutic reasoning to select, evaluate, and communicate safe, effective, evidence-based pharmacotherapy for common conditions encountered in clinical practice.")}</p>
+<h3>Textbook</h3><p>Katzung's Basic and Clinical Pharmacology, 16th ed. (Vanderah, 2025). Required. <a href="https://accessmedicine.mhmedical.com/book.aspx?bookid=3382" target="_blank" rel="noopener">AccessMedicine</a></p>
+{'<p>Pharmacotherapy Principles and Practice (Chisholm-Burns et al., 2022). Recommended.</p>' if UNIT == "Unit" else ""}</div>
+<ol class="summary">{"".join(f"<li>{html.escape(o)}</li>" for o in syl.get("outcomes") or OUTCOMES)}</ol></div>
 {f'<h3 style="margin-top:28px">Policies (summary)</h3><ul class="small">{"".join(f"<li>{html.escape(x)}</li>" for x in policies)}</ul>' if policies else ""}</div></section>
 <script src="../assets/grades.js"></script>{'<script src="../assets/classstats.js"></script>' if has_stats else ""}"""
-    nav = ("" if SEM["status"] == "archive" else '<a href="#next">Coming up</a>') + '<a href="#schedule">Schedule</a><a href="#grading">Grading</a><a href="#calc">Calculator</a><a href="#class">Class stats</a><a href="#units">Units</a><a href="#outcomes">Outcomes</a>'
+    nav = ("" if SEM["status"] == "archive" else '<a href="#next">Coming up</a>') + '<a href="#schedule">Schedule</a><a href="#grading">Grading</a><a href="#calc">Calculator</a>' + ('<a href="#class">Class stats</a>' if has_stats else "") + '<a href="#units">Units</a><a href="#outcomes">Outcomes</a>'
     return page(f"Syllabus · {SITE_NAME}", body, depth=1, nav_links=nav, active="syllabus", subtitle="Syllabus")
 
 
