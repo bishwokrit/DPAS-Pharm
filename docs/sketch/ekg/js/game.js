@@ -6,6 +6,7 @@ import { mountCompare } from './compare.js';
 import { REAL_CATS, CONFUSERS, PAIR_HINTS, SCENARIOS, ACTIONS, CONCEPTS, LITFL, TWELVE_FEATURES } from './content.js';
 import { Monitor, drawStatic } from './monitor.js';
 import { Heart3D } from './heart3d.js';
+import { heartBar, saved } from './heart-ui.js';
 import { attachCalipers, caliperButton, monitorScale } from './caliper-tool.js';
 import { printoutHTML, headerSwitch, wireHeader, headerOn } from './printout.js';
 import * as store from './store.js';
@@ -291,7 +292,7 @@ export class DailyGame {
           ${(q.type === 'identify' || q.type === 'twelve') && q.src ? '<button class="btn" id="qlink" title="Copy a link to this exact strip">Copy link</button>' : ''}
           <button class="btn primary" id="next">${this.i + 1 < this.qs.length ? 'Next' : 'Finish'} →</button>
         </div>
-        <div class="heart-reveal" hidden><div class="heart-host h3-dark"></div></div>
+        <div class="heart-reveal" hidden><div class="holo"><div class="heart-host h3-dark"></div><div class="gbar"></div></div></div>
       </section>`;
     if (q.src && q.type !== 'grid' && q.type !== 'concept') {
       const m = this.monitor = new Monitor(this.root.querySelector('#qmon'), { onTick: (t, mon) => this.heartTick?.(t, mon) });
@@ -323,7 +324,7 @@ export class DailyGame {
   revealHeart() {
     const box = this.root.querySelector('.heart-reveal'); box.hidden = false;
     const src = this.q.type === 'grid' ? this.q.tiles.find((t) => t.key === this.q.answer) : this.q.src;
-    const heart = this.heart = new Heart3D(box.querySelector('.heart-host'), { inside: true }); heart.setSource(src);
+    const heart = this.heart = new Heart3D(box.querySelector('.heart-host'), saved()); heart.setSource(src); heartBar(box.querySelector('.gbar'), heart);
     this.heartTick = (t) => heart.update(t);
     if (this.q.type === 'grid') { // grid has no live monitor: start one for the answer strip
       const wrap = document.createElement('div'); wrap.className = 'monitor-wrap'; wrap.innerHTML = '<canvas class="monitor"></canvas>';

@@ -7,6 +7,7 @@ import { SCENARIOS } from './content.js';
 import { axisCat, CAT_NAME } from './axis.js';
 import { Monitor } from './monitor.js';
 import { Heart3D } from './heart3d.js';
+import { heartBar, saved } from './heart-ui.js';
 import { mountCompare } from './compare.js';
 import { attachCalipers, caliperButton, monitorScale } from './caliper-tool.js';
 import { printoutHTML, headerSwitch, wireHeader, levelOf, readOn } from './printout.js';
@@ -94,7 +95,7 @@ export class PracticePage {
     if (!fb.ok && q.type === 'identify') { let shown = q.src, twin = false; if (shown.kind === 'real') { shown = byId[q.answer] ? simSource(q.answer, undefined, 20) : null; twin = true; }
       const box = document.createElement('div'); box.className = 'panel cmp'; this.$('#pmore').appendChild(box); if (!shown || !mountCompare(box, shown, nameOf(q.answer), k, nameOf(k), null, twin)) box.remove(); }
   }
-  showHeart() { if (this.heart) return; const box = document.createElement('div'); box.className = 'holo prac-heart'; box.innerHTML = '<div class="heart-host"></div>'; this.$('#pmore').prepend(box); this.heart = new Heart3D(box.querySelector('.heart-host'), { inside: true }); this.heart.setSource(this.q.src); if (this.mon.mode === 'twelve') this.view('sweep'); this.mon.speed = 0.5; if (this.mon.frozen) this.mon.freeze(false); this.$('#pheart').hidden = true; box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  showHeart() { if (this.heart) return; const box = document.createElement('div'); box.className = 'holo prac-heart'; box.innerHTML = '<div class="heart-host"></div><div class="gbar"></div>'; this.$('#pmore').prepend(box); this.heart = new Heart3D(box.querySelector('.heart-host'), saved()); this.heart.setSource(this.q.src); heartBar(box.querySelector('.gbar'), this.heart); if (this.mon.mode === 'twelve') this.view('sweep'); this.mon.speed = 0.5; if (this.mon.frozen) this.mon.freeze(false); this.$('#pheart').hidden = true; box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   key(e) {
     const i = { 1: 0, 2: 1, 3: 2, ' ': 2, 4: 3 }[e.key]; if (e.target.closest?.('button') && (e.key === 'Enter' || e.key === ' ')) return;
     if (i != null && !this.done) { e.preventDefault(); const o = this.q?.options[i]; if (o) this.answer(o.key); } else if (this.done && (i != null || e.key === 'Enter' || e.key === 'ArrowRight')) { e.preventDefault(); this.next(); } else if (e.key === 'f' || e.key === 'F') this.mon.freeze(); else if (e.key === 'c' || e.key === 'C') this.cal.toggle();

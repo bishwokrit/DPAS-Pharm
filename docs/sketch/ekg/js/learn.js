@@ -5,6 +5,7 @@ import { hashQuery, setHash, copyLink } from './share.js';
 import { simSource } from './sources.js';
 import { Monitor } from './monitor.js';
 import { Heart3D } from './heart3d.js';
+import { heartBar, saved } from './heart-ui.js';
 import { SegmentBar, beatAt, segments } from './strip.js';
 import * as store from './store.js';
 
@@ -306,6 +307,7 @@ export class LearnPage {
           <div class="reel-bars" id="bars"></div>
           <div class="reel-head"><span class="title" id="xtitle"></span><span class="sp"></span><span class="muted small" id="xcount"></span></div>
           <div class="heart-host" id="xheart"></div>
+          <div id="xbar"></div>
           <p class="reel-cap" id="xcap"></p>
           <canvas class="segbar" id="xseg"></canvas>
           <div class="reel-mon"><canvas class="monitor" id="xmon"></canvas></div>
@@ -321,7 +323,7 @@ export class LearnPage {
           </div>
         </div>
       </section>`;
-    this.heart = new Heart3D(main.querySelector('#xheart'), { inside: true });
+    this.heart = new Heart3D(main.querySelector('#xheart'), saved()); heartBar(main.querySelector('#xbar'), this.heart);
     this.seg = new SegmentBar(main.querySelector('#xseg'));
     this.mon = new Monitor(main.querySelector('#xmon'), { onTick: (t) => this.tick(t) });
     this.paused = false;

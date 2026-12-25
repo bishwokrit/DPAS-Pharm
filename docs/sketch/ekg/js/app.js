@@ -4,6 +4,7 @@ import { simSource, realSource, realIndex, RHYTHMS, byId } from './sources.js';
 import { Monitor } from './monitor.js';
 import { Narrator, Ladder } from './heart.js';
 import { Heart3D } from './heart3d.js';
+import { heartBar, saved } from './heart-ui.js';
 import { AUDIT, HV } from './heart-audit.js';
 import { attachCalipers, caliperButton, monitorScale } from './caliper-tool.js';
 import { printoutHTML, headerSwitch, wireHeader, levelOf, readOn } from './printout.js';
@@ -119,12 +120,6 @@ window.addEventListener('hashchange', route);
 // offline support and "add to home screen" (not on localhost, where files change constantly)
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
-// buttons that turn the heart, look inside it, or show it in natural color
-const HEART_KEYS = '<span class="h3-keys"><button class="chip" data-h="inside" aria-pressed="false">Look inside</button><button class="chip" data-h="natural" aria-pressed="false">Natural color</button></span>';
-function heartKeys(root, heart) {
-  root.querySelectorAll('[data-h]').forEach((b) => { const k = b.dataset.h, set = (on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); heart[k](on); store.setSetting(`heart-${k}`, on); }; if (store.get().settings[`heart-${k}`]) set(true); b.onclick = () => set(!b.classList.contains('on')); });
-}
-
 // ---------------------------------------------------------------- Home
 class HomePage {
   constructor() {
@@ -139,7 +134,7 @@ class HomePage {
           <div class="row"><a class="btn primary big" href="#/practice">Practice ECGs</a><a class="btn big" href="#/sheets/cram">Cram sheet</a></div>
           <div class="hero-stats"><div><b>${today}</b>answered today</div><div><b>${s.streak.count}</b>day streak</div><div><a href="#/daily"><b>${due}</b>reviews due</a></div><div><b id="nreal">…</b>real recordings</div></div>
         </div>
-        <div class="holo hero-heart"><div class="heart-host" id="hheart"></div><div class="h3-bar">${HEART_KEYS}<span class="sp"></span><span class="h3-tip">Drag to turn</span><button class="chip" id="hpause" aria-pressed="false">Pause</button></div></div>
+        <div class="holo hero-heart"><div class="heart-host" id="hheart"></div><div id="hbar"></div></div>
       </section>
       <section class="section"><h2>Sharpen the skill</h2><div class="go-grid">
         ${go('#/practice', 'Practice', 'One ECG after another, four choices each, for as long as you like.', 'Start here')}
@@ -157,7 +152,7 @@ class HomePage {
         <p class="muted small src-note">Real ECGs come from open research databases on PhysioNet (PTB-XL, MIT-BIH). Simulated strips are measured blind by separate code before they are used. <a href="#/about">Sources and licences</a></p></section>`;
     realIndex().then((idx) => { const n = $('#nreal'); if (n) n.textContent = idx.records.length; });
     this.src = simSource('nsr', 7);
-    this.heart = new Heart3D($('#hheart'), { zoom: 1.04 }); this.heart.setSource(this.src); heartKeys(main, this.heart);
+    this.heart = new Heart3D($('#hheart'), saved()); this.heart.setSource(this.src); heartBar($('#hbar'), this.heart, { extra: '<button class="chip" id="hpause" aria-pressed="false">Pause</button>' });
     this.running = true; let paused = prefs.reducedMotion(), at = 1.0, last = null;
     const L = this.src.loop, S = this.src.loopStart, pb = $('#hpause');
     const syncP = () => { pb.textContent = paused ? 'Play' : 'Pause'; pb.setAttribute('aria-pressed', String(paused)); }; pb.onclick = () => { paused = !paused; syncP(); }; syncP();
@@ -192,7 +187,7 @@ class ExplorePage {
               <button class="btn" id="simlink" title="Copies a web address that reopens this exact strip">Share this strip</button></div></details>
           </div>
         </div>
-        <div class="holo sim-heart"><div class="heart-host" id="heart"></div><div class="h3-bar">${HEART_KEYS}<span class="sp"></span><span class="h3-tip">Drag to turn</span></div></div>
+        <div class="holo sim-heart"><div class="heart-host" id="heart"></div><div id="hbar"></div></div>
       </div>
       <div class="panel info" id="info"></div>
       <details class="panel closer" id="stepper"><summary><b>Step through one beat</b><span>Pause on the P wave, PR, QRS, ST or T and read what the heart is doing</span></summary>
@@ -207,7 +202,7 @@ class ExplorePage {
     this.kind = 'sim';
     this.mon = new Monitor($('#mon'), { onTick: (t, m) => this.tick(t, m), onFreeze: (on) => { if (!on && this.mon.mode === 'sweep') this.cal.close(); this.syncKeys(); } }); this.mon.noHead = true;
     this.cal = attachCalipers(this.mon.c, monitorScale(this.mon), { onOpen: () => { if (this.mon.mode === 'sweep' && !this.mon.frozen) this.mon.freeze(true); setCal(true); }, onClose: () => setCal(false) }); const setCal = caliperButton($('#scal'), this.cal);
-    this.heart = new Heart3D($('#heart')); heartKeys($('.sim-heart'), this.heart); this.nar = new Narrator(); this.ladder = new Ladder($('#ladder')); this.ap = new APPanel($('#apc'), $('#aptxt')); this.seg = new SegmentBar($('#segbar'));
+    this.heart = new Heart3D($('#heart'), saved()); heartBar($('#hbar'), this.heart, { extra: '<span class="h3-tip">Drag to turn</span>' }); this.nar = new Narrator(); this.ladder = new Ladder($('#ladder')); this.ap = new APPanel($('#apc'), $('#aptxt')); this.seg = new SegmentBar($('#segbar'));
     this.mon.grid = store.get().settings.grid;
     $('#kind').onclick = (e) => { const b = e.target.closest('button'); if (b) this.setKind(b.dataset.k); };
     $('#pick').onchange = () => this.load();
@@ -474,7 +469,9 @@ async function aboutPage() {
       <ul>${Object.values(idx.sources).map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a> — ${esc(s.licence)}. ${esc(s.cite)}</li>`).join('')}</ul>
       <p class="muted small">Recordings were filtered (baseline wander and mains hum removed) and resampled to 250 Hz; otherwise unchanged. ${idx.records.length} recordings are included.</p>
       <h2 class="h3">The 3D heart</h2>
-      <p>The heart's surface, vessels and valves come from <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC Attribution-Share Alike 2.1 Japan</a>. The model was cut to the heart, smoothed, simplified and colored; the adapted model (assets/heart3d) is shared under the same licence. </p>
+      <p>The heart's surface, vessels and valves come from <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC Attribution-Share Alike 2.1 Japan</a>. The model was cut to the heart, smoothed, simplified and colored; the adapted model (assets/heart3d) is shared under the same licence.</p>
+      <p><b>Why it looks like this:</b> it sits between a scan and a diagram on purpose. The shapes come from the scan. The see-through front half and one color per chamber follow teaching research, where in single small studies <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11269326/" target="_blank" rel="noopener">color-coded 3D models beat photo-realistic ones</a> and <a href="https://nschwartz.yourweb.csuchico.edu/2006%20Butcher%20LearningWithDiagrams.pdf" target="_blank" rel="noopener">simpler heart diagrams were learned best</a>. Customize, under any heart, switches to plain hologram or natural colors.</p>
+      <p><b>The cut:</b> a true coronal slice (one that splits front from back) misses the left atrium, because that chamber lies at the very back. So the slice is tilted <span id="htilt">35</span> degrees, about the least that opens all four chambers well.</p>
       <h3 class="h3" id="heart-check">How accurate is it?</h3>
       <p>The shape is one real adult man's heart from a whole-body MRI, sliced every 2 mm, with finer detail added by its makers through anatomical illustration. The conduction system is too small for a scan to show, so it is placed by its anatomical landmarks. The gold wave is then calculated through the thickness of the wall, starting where mapping studies of human hearts saw it start.</p>
       <div class="tbl"><table class="hc" id="hcheck"><thead><tr><th>Checked</th><th>This heart</th><th>Published</th><th>Source</th></tr></thead><tbody></tbody></table></div>
@@ -483,7 +480,7 @@ async function aboutPage() {
         <li><b>No wires between the two nodes:</b> many textbooks draw three internodal tracts. Under the microscope that is ordinary atrial muscle (<a href="https://pubmed.ncbi.nlm.nih.gov/33477750/" target="_blank" rel="noopener">Anderson</a>), so the wave crosses the atrial walls instead.</li>
         <li><b>The squeeze:</b> the base drops about 13 mm toward the apex (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4045599/" target="_blank" rel="noopener">normal 13 to 15 mm</a>) and the apex twists about 7 degrees (<a href="https://www.researchgate.net/publication/11801686_Delineation_of_Normal_Human_Left_Ventricular_Twist_Throughout_Systole_by_Tagged_Cine_Magnetic_Resonance_Imaging" target="_blank" rel="noopener">tagged MRI</a>).</li>
       </ul>
-      <p><b>What is simplified:</b> it is one heart, and people vary. The scan does not show the valves opening, the atrial appendages in detail or the left papillary muscles, and the fine Purkinje branches are drawn as a pattern, not traced from tissue. Beats are stretched to fit the QRS width of the strip you are watching. In scar, drug effects and rare circuits, treat the picture as a teaching sketch.</p>
+      <p><b>What is simplified:</b> it is one heart, and people vary. The valves do not open and close, and the atrial appendages lack detail. The left ventricle has two papillary muscles; the scan files hold only one, so only one is drawn. The fine Purkinje branches are drawn as a pattern, not traced from tissue. Beats are stretched to fit the QRS width of the strip you are watching. In scar, drug effects and rare circuits, treat the picture as a teaching sketch.</p>
       <h2 class="h3">Clinical references</h2>
       <p>Teaching text was checked against current guidelines: the AHA Guidelines for CPR and Emergency Cardiovascular Care (adult ALS algorithms); the ACC/AHA/HRS guidelines on bradycardia and conduction delay (2018), SVT (2015), atrial fibrillation (2023) and ventricular arrhythmias (2017); the AHA/ACCF/HRS recommendations for ECG standardization and interpretation (2009); and the Fourth Universal Definition of Myocardial Infarction (2018). Thresholds used: PR 120–200 ms, QRS wide at ≥120 ms, QTc prolonged at ≥450 ms (men) / ≥460 ms (women) and high risk above 500 ms.</p>
       <h2 class="h3">Further reading</h2>
@@ -491,7 +488,8 @@ async function aboutPage() {
       <h2 class="h3">Privacy</h2>
       <p>No accounts, no tracking. Your answers and progress stay in this browser's local storage.</p>
     </section>`;
-  fetch('assets/heart3d.json').then((r) => r.json()).then(({ audit }) => {
+  fetch('assets/heart3d.json').then((r) => r.json()).then(({ audit, cut }) => {
+    $('#htilt').textContent = cut.tilt;
     $('#hcheck tbody').innerHTML = [...AUDIT.map((r) => ({ ...r, value: audit[r.key] })), HV].map((r) => `<tr><td>${r.what}</td><td><b>${r.unit === 'mm' ? (+r.value).toFixed(1) : Math.round(r.value)} ${r.unit}</b></td><td>${r.min} to ${r.max} ${r.unit}</td><td><a href="${r.src[1]}" target="_blank" rel="noopener">${r.src[0]}</a></td></tr>`).join('');
   }).catch(() => $('#hcheck').remove());
   const lt = $('#pf-light'), cb = $('#pf-cb'), mo = $('#pf-motion');
