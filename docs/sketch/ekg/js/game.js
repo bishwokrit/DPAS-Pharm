@@ -7,7 +7,7 @@ import { REAL_CATS, CONFUSERS, PAIR_HINTS, SCENARIOS, ACTIONS, CONCEPTS, LITFL, 
 import { Monitor, drawStatic } from './monitor.js';
 import { Heart3D } from './heart3d.js';
 import { attachCalipers, caliperButton, monitorScale } from './caliper-tool.js';
-import { printoutHTML } from './printout.js';
+import { printoutHTML, headerSwitch, wireHeader, headerOn } from './printout.js';
 import * as store from './store.js';
 
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -267,13 +267,13 @@ export class DailyGame {
     const opts = q.options.map((o, j) => `<button class="opt" data-k="${esc(o.key)}"><span class="kbd">${j + 1}</span>${esc(o.label)}</button>`).join('');
     let display = '';
     if (q.type === 'identify' || q.type === 'scenario' || q.type === 'measure' || q.type === 'twelve') {
-      display = `<div class="monitor-wrap ${q.type === 'twelve' ? 'tall' : ''}">${printoutHTML(q.src, { level: store.get().settings.printout === 'off' ? 'off' : 'numbers', hide: q.type === 'measure' ? [q.kind === 'rate' ? 'hr' : q.kind] : [] })}<canvas class="monitor" id="qmon"></canvas></div>
+      display = `<div class="monitor-wrap ${q.type === 'twelve' ? 'tall' : ''}"><div id="qhead"></div><canvas class="monitor" id="qmon"></canvas></div>
         <div class="toolbar small">
           ${q.type !== 'twelve' ? `<label>Lead <select id="qlead">${q.src.leadNames.map((l) => `<option ${l === 'II' || l === 'MLII' ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
           <button class="btn" id="qfreeze">Freeze</button>` : ''}
           ${q.src.twelve && q.type !== 'twelve' ? '<button class="btn" id="q12">12-lead</button>' : ''}
           <label>Gain <select id="qgain"><option value="0.5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option></select></label>
-          <button class="btn" id="qcal">Calipers</button>
+          <button class="btn" id="qcal">Calipers</button>${headerSwitch('qhdr')}
         </div>`;
     } else if (q.type === 'grid') {
       display = `<div class="grid4">${q.tiles.map((t, j) => `<button class="tile" data-k="${esc(t.key)}"><span class="kbd">${j + 1}</span><canvas></canvas></button>`).join('')}</div>`;
@@ -295,8 +295,10 @@ export class DailyGame {
       </section>`;
     if (q.src && q.type !== 'grid' && q.type !== 'concept') {
       const m = this.monitor = new Monitor(this.root.querySelector('#qmon'), { onTick: (t, mon) => this.heartTick?.(t, mon) });
+      const head = () => { const on = headerOn(); this.root.querySelector('#qhead').innerHTML = printoutHTML(q.src, { level: on ? 'numbers' : 'off', hide: q.type === 'measure' ? [q.kind === 'rate' ? 'hr' : q.kind] : [] }); m.bare = on; m.resize(); m.draw(); };
       m.setSource(q.src);
       if (q.type === 'twelve') m.mode = 'twelve';
+      wireHeader(this.root.querySelector('#qhdr'), head); head();
       if (q.src.leadNames.includes('MLII')) m.lead1 = 'MLII';
       m.hideHR = q.type === 'measure' && q.kind === 'rate';
       m.start();

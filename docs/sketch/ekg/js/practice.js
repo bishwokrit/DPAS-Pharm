@@ -9,7 +9,7 @@ import { Monitor } from './monitor.js';
 import { Heart3D } from './heart3d.js';
 import { mountCompare } from './compare.js';
 import { attachCalipers, caliperButton, monitorScale } from './caliper-tool.js';
-import { printoutHTML, LEVELS } from './printout.js';
+import { printoutHTML, headerSwitch, wireHeader, levelOf, readOn } from './printout.js';
 import * as store from './store.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -36,14 +36,13 @@ async function qAxis() {
 export class PracticePage {
   constructor(main, focus) {
     this.main = main; this.n = 0; this.right = 0; this.run = 0; this.back = []; this.recent = []; this.focus = FOCUS.some((f) => f.id === focus) ? focus : store.get().settings.practice || 'mix';
-    this.level = store.get().settings.printout || 'numbers';
     main.innerHTML = `
       <section class="prac">
         <div class="prac-top"><h1>Practice</h1><p class="prac-stats" id="pstats" aria-live="polite"></p></div>
         <div class="prac-focus" role="group" aria-label="What to practice">${FOCUS.map((f) => `<button class="chip" data-f="${f.id}" title="${esc(f.d)}">${esc(f.name)}</button>`).join('')}</div>
         <div class="prac-grid">
           <div class="sheet-paper"><div id="phead"></div><canvas class="monitor" id="pmon"></canvas>
-            <div class="paper-bar"><span class="seg" id="pview"><button data-v="sweep">Live strip</button><button data-v="twelve">12-lead</button></span><label id="pleadl">Lead <select id="plead"></select></label><button class="btn" id="pfreeze">Freeze</button><button class="btn" id="pcal">Calipers</button><span class="sp"></span><label>Machine printout <select id="plevel">${Object.entries(LEVELS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label></div>
+            <div class="paper-bar"><span class="seg" id="pview"><button data-v="sweep">Live strip</button><button data-v="twelve">12-lead</button></span><label id="pleadl">Lead <select id="plead"></select></label><button class="btn" id="pfreeze">Freeze</button><button class="btn" id="pcal">Calipers</button><span class="sp"></span><label title="Off: the machine's read appears after you answer"><input type="checkbox" id="pread"> Suspected read first</label>${headerSwitch('phdr')}</div>
           </div>
           <div class="prac-q panel"><h2 id="pq"></h2><div class="opts one" id="popts"></div><div class="feedback" id="pfb" aria-live="polite" hidden></div><div class="prac-next" id="pafter" hidden><button class="btn primary big" id="pnext">Next ECG</button><button class="btn" id="pheart">See it on the heart</button></div><p class="muted small prac-keys" id="pkeys">Keys 1 to 4 answer. Enter moves on.</p></div>
         </div>
@@ -55,7 +54,7 @@ export class PracticePage {
     this.$('.prac-focus').onclick = (e) => { const b = e.target.closest('[data-f]'); if (b) this.setFocus(b.dataset.f); };
     this.$('#pview').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b && !b.disabled) this.view(b.dataset.v); };
     this.$('#pfreeze').onclick = () => m.freeze(); this.$('#plead').onchange = (e) => { m.lead1 = e.target.value; m.draw(); };
-    this.$('#plevel').value = this.level; this.$('#plevel').onchange = (e) => { this.level = e.target.value; store.setSetting('printout', this.level); this.head(); };
+    wireHeader(this.$('#phdr'), () => this.head()); this.$('#pread').checked = readOn('prac'); this.$('#pread').onchange = (e) => { store.setSetting('read', e.target.checked); this.head(); };
     this.$('#pnext').onclick = () => this.next(); this.$('#pheart').onclick = () => this.showHeart();
     m.start(); this.setFocus(this.focus);
   }
@@ -82,7 +81,7 @@ export class PracticePage {
     this.$('#pq').textContent = q.type === 'identify' && [q.answer, ...q.options.map((o) => o.key)].some((k) => !byId[k]) ? 'What does this ECG show?' : q.prompt; this.$('#popts').innerHTML = q.options.map((o, i) => `<button class="opt" data-k="${esc(o.key)}"><span class="kbd">${i + 1}</span><span>${esc(o.label)}</span></button>`).join(''); this.$('#popts').querySelectorAll('.opt').forEach((b) => { b.onclick = () => this.answer(b.dataset.k); });
     this.$('#pfb').hidden = true; this.$('#pafter').hidden = true; this.$('#pkeys').hidden = false; this.stats();
   }
-  head() { const q = this.q; if (!q) return; const lv = this.level; this.mon.bare = lv !== 'off'; this.mon.resize(); this.mon.draw(); requestAnimationFrame(() => this.cal.paint()); this.$('#phead').innerHTML = this.done ? printoutHTML(q.src, { level: lv === 'off' ? 'off' : 'full' }) : printoutHTML(q.src, { level: lv, hide: q.hide }); }
+  head() { const q = this.q; if (!q) return; const lv = levelOf('prac'); this.mon.bare = lv !== 'off'; this.mon.resize(); this.mon.draw(); requestAnimationFrame(() => this.cal.paint()); this.$('#phead').innerHTML = this.done ? printoutHTML(q.src, { level: lv === 'off' ? 'off' : 'full' }) : printoutHTML(q.src, { level: lv, hide: q.hide }); }
   view(v) { const m = this.mon; m.mode = v; this.main.querySelector('.sheet-paper').classList.toggle('tall', v === 'twelve'); this.main.querySelectorAll('#pview [data-v]').forEach((b) => b.classList.toggle('on', b.dataset.v === v)); this.$('#pleadl').hidden = this.$('#pfreeze').hidden = v === 'twelve'; m.resize(); m.draw(); this.cal.paint(); }
   stats() { const s = store.get(), d = store.today(), today = s.attempts.filter((a) => a.day === d).length; this.$('#pstats').innerHTML = `<span><b>${this.right}</b> of ${this.n} right</span><span><b>${this.run}</b> in a row</span><span><b>${today}</b> today</span>${this.q?.again ? '<span class="again">You missed this one earlier</span>' : ''}${this.focus === 'weak' && this.noWeak ? '<span class="again">No weak spots yet, so this is a mix</span>' : ''}`; }
   answer(k) {

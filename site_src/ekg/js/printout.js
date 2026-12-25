@@ -1,23 +1,28 @@
 // The block of text a 12-lead machine prints above the tracing: who, when, the measurements, and its own (unconfirmed) read.
-// Numbers come from headerMeasurements(). Simulated strips get an invented patient; real recordings show only the age and sex in the database.
+// Numbers come from headerMeasurements(). Every patient is John or Jane Doe; real recordings add only the age and sex in the database.
+import * as store from './store.js';
 import { headerMeasurements, byId } from './sources.js';
 import { REAL_CATS } from './content.js';
 import { axisCat } from './axis.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const LAST = ['Rivera', 'Okafor', 'Lindqvist', 'Haddad', 'Moreau', 'Tanaka', 'Novak', 'Whitlock', 'Castellano', 'Mbeki', 'Iyer', 'Donovan', 'Petrova', 'Salazar', 'Fenwick', 'Abara'];
-const FIRST = ['Alex', 'Jordan', 'Sam', 'Casey', 'Morgan', 'Robin', 'Taylor', 'Jamie', 'Quinn', 'Avery', 'Drew', 'Reese'];
+const NAME = { Male: 'John Doe', Female: 'Jane Doe' }; // the placeholder names hospitals use: nobody on this page is a real, named patient
 const hash = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 
-export const LEVELS = { off: 'Off', numbers: 'Numbers', full: 'Numbers + suspected read' };
+// One switch for every strip on the site: the block above the paper is on or off. The machine's own read is a second, smaller switch.
+export const headerOn = () => { const s = store.get().settings; return s.header ?? s.printout !== 'off'; };
+export const readOn = (page) => { const s = store.get().settings; return page === 'sim' ? s.simRead ?? true : s.read ?? s.printout === 'full'; };
+export const levelOf = (page) => (headerOn() ? (readOn(page) ? 'full' : 'numbers') : 'off');
+export const headerSwitch = (id) => `<button class="btn sw" id="${id}" type="button" role="switch" aria-label="Patient header" title="Show or hide the ID, name and measurements above the strip"><i aria-hidden="true"></i>Header</button>`;
+export function wireHeader(btn, redraw) { const paint = () => btn.setAttribute('aria-checked', headerOn()); btn.onclick = () => { store.setSetting('header', !headerOn()); paint(); redraw(); }; paint(); }
 const CRITICAL = /^(vt|vf_|torsades|asystole|p_asystole|avb3|avb_high|mobitz2|af_wpw|vtach|vfib|stemi|hyperk|pace_fail)/;
 const NORMAL = new Set(['nsr', 'normal', 'sinus_arrhythmia', 'early_repol']);
 
 export function patientOf(src) {
-  if (src.anon) return { id: '–', name: '–', age: null, sex: null, when: 'See the story' }; // the question describes the patient
-  if (src.kind === 'real') { const m = src.meta; return { id: String(m.id || src.id).toUpperCase(), name: 'De-identified', age: m.age == null ? null : m.age >= 89 ? '89+' : Math.round(m.age), sex: { M: 'Male', F: 'Female' }[m.sex] || null, when: 'Research recording' }; }
-  const h = hash(`${src.id}:${src.seed}`), d = new Date();
-  return { id: String(100000 + (h % 899999)), name: `${LAST[h % LAST.length]}, ${FIRST[(h >>> 5) % FIRST.length]}`, age: 24 + ((h >>> 9) % 62), sex: (h >>> 3) & 1 ? 'Female' : 'Male',
+  if (src.anon) return { id: '–', name: 'John or Jane Doe', age: null, sex: null, when: 'See the story' }; // the question describes the patient
+  if (src.kind === 'real') { const m = src.meta, sex = { M: 'Male', F: 'Female' }[m.sex] || null; return { id: String(m.id || src.id).toUpperCase(), name: NAME[sex] || 'John or Jane Doe', age: m.age == null ? null : m.age >= 89 ? '89+' : Math.round(m.age), sex, when: 'Research recording' }; }
+  const h = hash(`${src.id}:${src.seed}`), d = new Date(), sex = (h >>> 3) & 1 ? 'Female' : 'Male';
+  return { id: String(100000 + (h % 899999)), name: NAME[sex], age: 24 + ((h >>> 9) % 62), sex,
     when: `${d.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' })}  ${String(6 + (h % 16)).padStart(2, '0')}:${String((h >>> 7) % 60).padStart(2, '0')}` };
 }
 // The machine's read: the rhythm or diagnosis, then what the measured numbers alone would add

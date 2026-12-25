@@ -6,7 +6,7 @@ import { Narrator, Ladder } from './heart.js';
 import { Heart3D } from './heart3d.js';
 import { AUDIT, HV } from './heart-audit.js';
 import { attachCalipers, caliperButton, monitorScale } from './caliper-tool.js';
-import { printoutHTML, LEVELS } from './printout.js';
+import { printoutHTML, headerSwitch, wireHeader, levelOf, readOn } from './printout.js';
 import { PracticePage } from './practice.js';
 import * as prefs from './prefs.js';
 import { SegmentBar, beatAt, segments, jumpTarget } from './strip.js';
@@ -183,12 +183,12 @@ class ExplorePage {
         <div class="sheet-paper device" id="device">
           <div id="shead"></div><canvas class="monitor" id="mon"></canvas>
           <div class="paper-bar">
-            <button class="btn" id="play">Freeze</button><button class="btn" id="scal">Calipers</button>${sk('skMarks', 'Mark waves', 'OFF', ' title="Mark the P waves, QRS complexes and T waves (M)"')}${sk('sk12', '12-lead', 'VIEW')}
+            <button class="btn" id="play">Freeze</button><button class="btn" id="scal">Calipers</button>${headerSwitch('shdr')}${sk('skMarks', 'Mark waves', 'OFF', ' title="Mark the P waves, QRS complexes and T waves (M)"')}${sk('sk12', '12-lead', 'VIEW')}
             <div class="seg" id="speeds" role="group" aria-label="Speed">${SPEEDS.map((v) => `<button data-v="${v}" class="${v === 1 ? 'on' : ''}">${v === 1 ? '1\u00d7' : v + '\u00d7'}</button>`).join('')}</div>
             <span class="sp"></span>
             <details class="sim-more"><summary class="btn">More</summary><div class="sim-pop">
               ${sk('skL1', 'Top lead', '')}${sk('skL2', 'Bottom lead', '')}${sk('skSize', 'Size', '')}${sk('skGrid', 'Grid', '')}${sk('skTone', 'QRS tone', 'OFF')}
-              <label>Machine printout <select id="slevel">${Object.entries(LEVELS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+              <label><input type="checkbox" id="sread"> Suspected read in the header</label>
               <button class="btn" id="simlink" title="Copies a web address that reopens this exact strip">Share this strip</button></div></details>
           </div>
         </div>
@@ -221,7 +221,7 @@ class ExplorePage {
     $('#skGrid').onclick = () => { this.mon.grid = !this.mon.grid; store.setSetting('grid', this.mon.grid); this.syncKeys(); };
     $('#skMarks').onclick = () => { this.mon.marks = !this.mon.marks; store.setSetting('marks', this.mon.marks); this.syncKeys(); };
     this.mon.marks = !!store.get().settings.marks;
-    $('#slevel').value = store.get().settings.simPrintout || 'full'; $('#slevel').onchange = (e) => { store.setSetting('simPrintout', e.target.value); this.head(); };
+    wireHeader($('#shdr'), () => this.head()); $('#sread').checked = readOn('sim'); $('#sread').onchange = (e) => { store.setSetting('simRead', e.target.checked); this.head(); };
     $('#play').onclick = () => this.mon.freeze();
     $('#replay').onclick = () => { const b = beatAt(this.src, this.mon.localTime()); if (b) { this.setSpeed(0.25); this.mon.seek((b.p || b.q).t - 0.08); this.mon.freeze(false); } };
     $('#scrub').oninput = (e) => { if (!this.mon.frozen) this.mon.freeze(true); this.mon.seek((this.src.loopStart || 0) + (e.target.value / 1000) * (this.src.loop || this.src.duration)); this.tick(this.mon.localTime(), this.mon); this.say(); };
@@ -234,7 +234,7 @@ class ExplorePage {
     this.setKind(this.want.real ? 'real' : 'sim');
     this.mon.start();
   }
-  head() { const lv = $('#slevel').value; $('#shead').innerHTML = printoutHTML(this.src, { level: lv }); this.mon.bare = lv !== 'off'; this.mon.resize(); this.mon.draw(); this.cal.paint(); }
+  head() { const lv = levelOf('sim'); $('#shead').innerHTML = printoutHTML(this.src, { level: lv }); this.mon.bare = lv !== 'off'; this.mon.resize(); this.mon.draw(); this.cal.paint(); }
   say() { $('#nar').textContent = this.nar.narrate(this.mon.localTime()); } // only when the reader has stopped on a moment
   setSpeed(v) { this.mon.speed = v; document.querySelectorAll('#speeds button').forEach((b) => b.classList.toggle('on', +b.dataset.v === v)); }
   jump(k) {

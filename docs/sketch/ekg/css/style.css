@@ -590,7 +590,7 @@ p a:not(.btn):not(.chip), li a:not(.btn):not(.chip), .muted a:not(.btn):not(.chi
 .sheet-paper { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); min-width: 0; margin: 0; }
 .sheet-paper canvas.monitor { width: 100%; height: 400px; display: block; border-radius: 10px; touch-action: pan-y; }
 .sheet-paper.tall canvas.monitor { height: 540px; }
-.sheet-paper .po + .calwrap canvas.monitor { border-radius: 0 0 10px 10px; }
+.sheet-paper .po + .calwrap canvas.monitor, .sheet-paper div:has(> .po) + .calwrap canvas.monitor, .monitor-wrap div:has(> .po) + .calwrap canvas.monitor { border-radius: 0 0 10px 10px; }
 .monitor-wrap .po + .calwrap canvas.monitor { border-radius: 0 0 10px 10px; }
 .po { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr); gap: 0 26px; padding: 12px 16px 11px; background: #fffaf3; color: #26242a; border-radius: 10px 10px 0 0; box-shadow: inset 0 0 0 1px rgba(120, 60, 50, 0.18); font: 500 13px/1.5 var(--mono); }
 .po dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; align-content: start; }
@@ -666,3 +666,10 @@ p a:not(.btn):not(.chip), li a:not(.btn):not(.chip), .muted a:not(.btn):not(.chi
 @media (max-width: 700px) { .prac-focus { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; } .prac-focus .chip { white-space: nowrap; } }
 
 .hc { width: 100%; max-width: 760px; border-collapse: collapse; font-size: 14.5px; margin: 6px 0 14px; } .hc th { text-align: left; font-weight: 600; color: var(--muted); font-size: 13px; } .hc th, .hc td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); } .tbl { overflow-x: auto; }
+
+/* on and off, read at a glance */
+.btn.sw { display: inline-flex; align-items: center; gap: 9px; } .btn.sw i { position: relative; width: 32px; height: 19px; border-radius: 10px; background: var(--line); box-shadow: inset 0 0 0 1px rgba(110, 125, 145, 0.55); transition: background 0.2s; flex: none; }
+.btn.sw i::after { content: ''; position: absolute; top: 2.5px; left: 2.5px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); transition: transform 0.2s; } .btn.sw[aria-checked="true"] i { background: var(--accent); } .btn.sw[aria-checked="true"] i::after { transform: translateX(13px); }
+/* with the header off the paper grows by the height the header had, so nothing on the page moves */
+@media (min-width: 701px) { .sheet-paper:not(:has(.po)) canvas.monitor { height: 521px; } .sheet-paper.tall:not(:has(.po)) canvas.monitor { height: 661px; } }
+.device .paper-bar { gap: 6px; } .device .paper-bar .btn, .device .paper-bar .sk { padding-inline: 11px; } .device .paper-bar .seg button { padding-inline: 9px; }
