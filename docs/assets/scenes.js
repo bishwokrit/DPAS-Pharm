@@ -1313,7 +1313,7 @@
         const lv = level(S, n.id), on = isOn(S, n.id), state = on ? "on" : lv > 1 ? "up" : lv < 0.2 ? "off" : lv < 1 ? "dn" : "";
         const apply = () => {
           g.style.opacity = lv < 0.2 ? 0.45 : lv < 1 ? 0.78 : 1; g.classList.toggle("up", lv > 1 || on);
-          badge.textContent = on ? "✓ happens" : lv > 1 ? "↑ more" : lv < 1 ? (lv < 0.2 ? offTxt(S, n.id) : "↓ less") : "";
+          badge.textContent = on ? (cfg.badge || "✓ happens") : lv > 1 ? "↑ more" : lv < 1 ? (lv < 0.2 ? offTxt(S, n.id) : "↓ less") : "";
           badge.setAttribute("class", `vz-an-badge ${state}`); ringS.setAttribute("class", `vz-an-state ${state}`);
           if (state && !calm) { pulse.setAttribute("class", "vz-an-pulse"); void pulse.getBBox(); pulse.setAttribute("class", `vz-an-pulse go ${state}`); }
         };

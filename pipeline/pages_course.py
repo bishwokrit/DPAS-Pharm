@@ -47,6 +47,16 @@ def final_exam_tile(up):
             '<h3>Comprehensive final mock</h3><p>A fixed exam across all six units, in your exam’s decision style, with a debrief at the end.</p></div><span class="tile-go">Start →</span></a>')
 
 
+def midterm_tile(up):
+    """The cumulative midterm mock (work/exams/MID), on the practice page of a weekly-quiz semester and in the exam-week panel."""
+    f = DOCS / "exams" / "midterm" / "meta.json"
+    if not f.exists():
+        return ""
+    m = json.loads(f.read_text())
+    return (f'<a class="tile appear" style="--d:.06s" href="{up}exams/midterm/index.html" data-progress="exam" data-slug="midterm" data-total="{m["count"]}"><span class="tile-ic">{icon("timer")}</span><div><div class="tile-k">{m["count"]} questions · {m["minutes"]} minutes</div>'
+            '<h3>Midterm practice exam</h3><p>Periods 1–7 together, with questions that need two periods to answer.</p><div class="progress"></div></div><span class="tile-go">Start →</span></a>')
+
+
 def unit_tiles(u, syl, built, exams_built, up="", full=False):
     """A unit's practice. Home (full=False): its review + the main practice exam. Practice page (full=True):
     every practice exam, every lecture self-test, and the cumulative card."""
@@ -140,7 +150,7 @@ def practice_page(syl, built, exams_built):
 <script type="application/json" id="qp-data">{qp_json}</script>
 <section class="section" id="tools"><div class="wrap"><p class="kicker">Tools</p><h2>Cards and quick sets</h2><div class="bento bento-2">{tools}</div></div></section>
 <div id="pr-units">{secs}</div>
-<section class="section" id="final"><div class="wrap"><p class="kicker">Cumulative</p><h2>{"Keep it all fresh" if WEEKLY and not FINAL_PREP else "Final prep"}</h2><div class="bento bento-2">{final_prep}{final_tile("../")}{final_exam_tile("../") if FINAL_PREP else ""}</div></div></section>
+<section class="section" id="final"><div class="wrap"><p class="kicker">Cumulative</p><h2>{"Keep it all fresh" if WEEKLY and not FINAL_PREP else "Final prep"}</h2><div class="bento bento-2">{final_prep}{final_tile("../")}{final_exam_tile("../") if FINAL_PREP else midterm_tile("../")}</div></div></section>
 <script type="application/json" id="practice-data">{upnext}</script>
 <script src="../assets/mol3d.js"></script><script src="../assets/dotd.js"></script><script src="../assets/quizprep.js"></script>"""
     return page(f"Prepare · {SITE_NAME}", body, depth=1, active="practice")
@@ -331,12 +341,15 @@ def exam_week(syl, built, up=""):
     if not WEEKLY:
         return ""
     chips = "".join(f'<a href="{up}cram/u{b["unit"]}/index.html#plan" data-d="{b["date"]}"><b>Unit {b["unit"]}</b><span>{html.escape(syl["units"][str(b["unit"])])}</span></a>' for b in built.values())
+    # the week of the midterm its own mock is the first card; any other big exam gets the mix from every period so far
+    mid = midterm_tile(up).replace('class="tile appear"', 'class="tile" data-mid').replace("<h3>Midterm practice exam", "<h3>Take the midterm mock first")
     return f"""<section class="section when-cram" id="exam-week"><div class="wrap"><p class="kicker">Exam week</p><h2 id="ew-h">Exam week</h2>
 <div class="bento bento-2">
-<a class="tile" href="{up}review/index.html?scope=all"><span class="tile-ic">{icon("timer")}</span><div><div class="tile-k">50 questions · timed</div><h3>Take a mock first</h3><p>A timed mix from every unit so far. It shows you which periods need the time.</p></div><span class="tile-go">Start →</span></a>
+{mid}<a class="tile" data-mix href="{up}review/index.html?scope=all"><span class="tile-ic">{icon("timer")}</span><div><div class="tile-k">50 questions · timed</div><h3>Take a mock first</h3><p>A timed mix from every unit so far. It shows you which periods need the time.</p></div><span class="tile-go">Start →</span></a>
 <a class="tile" href="{up}cram/u{next(iter(built.values()))["unit"] if built else 1}/index.html#plan" id="ew-plan"><span class="tile-ic">{icon("check")}</span><div><div class="tile-k">Two hours, one period</div><h3>Then cram your weakest period</h3><p>A block-by-block plan: quiz, must-knows, cram sheet, every drug, look-alikes, traps.</p></div><span class="tile-go">Pick a period below ↓</span></a>
 </div><div class="fh-units" id="ew-units">{chips}</div>
 <script>(function(){{var d=document.documentElement.dataset;if(!d.big)return;var n=+d.bigDays,h=document.getElementById("ew-h");h.textContent=d.big+(n===0?" today.":n===1?" tomorrow.":" in "+n+" days.")+(n<2?" You\u2019ve got this.":" Here\u2019s the plan.");
+var mid=document.querySelector("#exam-week [data-mid]"),mix=document.querySelector("#exam-week [data-mix]");if(mid)(d.big==="Midterm"?mix:mid).hidden=true;
 document.querySelectorAll("#ew-units a").forEach(function(a){{a.hidden=a.dataset.d>=d.bigDate}});document.getElementById("ew-plan").addEventListener("click",function(e){{e.preventDefault();document.getElementById("ew-units").scrollIntoView({{behavior:"smooth",block:"center"}})}})}})();</script></div></section>"""
 
 

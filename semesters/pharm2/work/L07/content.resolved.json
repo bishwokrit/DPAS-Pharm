@@ -1,0 +1,7231 @@
+{
+ "lecture": {
+  "id": "L07",
+  "title": "Opioid and Substance-Use Pharmacology",
+  "date": "February 18, 2027"
+ },
+ "textbook_status": "included",
+ "objectives": [
+  {
+   "id": "P7.1",
+   "src": "Syllabus; S2",
+   "text": "Distinguish full agonists, partial agonists, antagonists, tolerance, dependence, and withdrawal in clinical scenarios."
+  },
+  {
+   "id": "P7.2",
+   "src": "Syllabus; S2",
+   "text": "Apply overdose-response, medication-for-opioid-use-disorder, and harm-reduction principles to patient care."
+  },
+  {
+   "id": "G1",
+   "src": "S2",
+   "text": "Classify representative medications by pharmacologic and therapeutic class and identify key exemplars."
+  },
+  {
+   "id": "G2",
+   "src": "S2",
+   "text": "Explain the molecular or receptor target, mechanism of action, and resulting physiologic/therapeutic effect."
+  },
+  {
+   "id": "G3",
+   "src": "S2",
+   "text": "Identify the principal clinical indications and situations in which a class is preferred or avoided."
+  },
+  {
+   "id": "G4",
+   "src": "S2",
+   "text": "Compare clinically important pharmacokinetic characteristics, routes, dosing considerations, and onset/duration."
+  },
+  {
+   "id": "G5",
+   "src": "S2",
+   "text": "Differentiate contraindications and precautions, including important patient-specific risk factors."
+  },
+  {
+   "id": "G6",
+   "src": "S2",
+   "text": "Recognize common and serious adverse effects, clinically significant interactions, and high-risk combinations."
+  },
+  {
+   "id": "G7",
+   "src": "S2",
+   "text": "Select appropriate baseline and follow-up monitoring, response measures, and reasons for reassessment."
+  },
+  {
+   "id": "G8",
+   "src": "S2",
+   "text": "Explain practical patient counseling: administration, adherence, precautions, warning signs, and follow-up."
+  }
+ ],
+ "about": [
+  {
+   "text": "Pharmacology II · Period 7, **Opioid and substance-use pharmacology**: opioid analgesics, overdose, medications for opioid use disorder, and other substances.",
+   "src": "S1"
+  },
+  {
+   "text": "Eight sections: **Opioid Foundations** · **Opioid Analgesics** · **Overdose and Withdrawal** · **Medications for Opioid Use Disorder** · **Substance-Use Neuropharmacology** · **Stimulants** · **Cannabinoids and Other Substances** · **Integration and Safety**.",
+   "src": "S1; S4; S8; S19; S24; S33; S36; S44; S54"
+  },
+  {
+   "text": "Assigned reading: Katzung 16e, Ch. 32 (drugs of abuse), Ch. 63 (cannabinoids), plus Ch. 31 (opioids), which the syllabus lists for Period 6.",
+   "src": "Syllabus"
+  },
+  {
+   "text": "Taught earlier: alcohol and benzodiazepines (intoxication, receptor pharmacology, dependence, withdrawal and treatment) in Period 3, and tobacco-cessation pharmacotherapy in Period 1.",
+   "src": "S56"
+  }
+ ],
+ "classes": [
+  {
+   "name": "Opioid Receptors & Key Terms",
+   "template": "concept",
+   "objectives": [
+    "P7.1",
+    "G1",
+    "G2"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Opioid:** the broad term for compounds acting at opioid receptors. This is the preferred pharmacology terminology.",
+      "src": "S6"
+     },
+     {
+      "text": "**Opiate:** a naturally occurring opium alkaloid such as morphine or codeine.",
+      "src": "S6"
+     },
+     {
+      "text": "**Narcotic:** a historical sleep-inducing term, now largely a legal category. Avoid it as a pharmacologic class.",
+      "src": "S6"
+     },
+     {
+      "text": "**Intoxication:** acute substance effects. **Tolerance:** reduced response after repeated exposure.",
+      "src": "S3"
+     },
+     {
+      "text": "**Dependence:** adaptation with withdrawal if stopped. **Withdrawal:** symptoms after reduction or cessation.",
+      "src": "S3"
+     },
+     {
+      "text": "**Substance use disorder:** compulsive use despite harm.",
+      "src": "S3"
+     }
+    ],
+    "how": [
+     {
+      "text": "Presynaptic: reduced calcium entry, so reduced neurotransmitter release.",
+      "src": "S7"
+     },
+     {
+      "text": "Postsynaptic: increased potassium conductance, so hyperpolarization.",
+      "src": "S7"
+     },
+     {
+      "text": "Mu system effects: analgesia, sedation, respiratory depression, constipation, and reward.",
+      "src": "S7"
+     },
+     {
+      "text": "Kappa: analgesia, but also dysphoria and psychotomimetic effects. Delta: analgesia.",
+      "src": "S5"
+     },
+     {
+      "text": "**Full agonist:** rising effect with rising dose. **Partial agonist:** a ceiling-like effect. **Antagonist:** blocks, with no effect of its own.",
+      "src": "S5; S9; S25; S29"
+     },
+     {
+      "text": "**Endogenous opioid peptides:** endorphins favor the mu receptor, enkephalins delta, and dynorphins kappa. They are the body’s own pain control.",
+      "src": "p. 583",
+      "tb": true
+     }
+    ],
+    "clinical": [
+     {
+      "text": "**Physical dependence and tolerance can occur during appropriate treatment and do not alone establish a substance use disorder.**",
+      "src": "S3"
+     },
+     {
+      "text": "Opioid receptor activity produces analgesia but also respiratory depression, constipation, tolerance, and physical dependence.",
+      "src": "S57"
+     },
+     {
+      "text": "Tolerance, physical dependence, withdrawal, and substance use disorder are not interchangeable terms.",
+      "src": "S57"
+     }
+    ],
+    "examples": [],
+    "traps": [
+     {
+      "text": "Buprenorphine’s ceiling makes breathing safer, but it is not overdose-proof. Alcohol or a benzodiazepine removes the safety.",
+      "src": "S5; S26"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L07_mu.png",
+     "title": "What the mu receptor does to a pain synapse",
+     "src": "S5; S7; S9; S21",
+     "caption": "Schematic (illustrative): the opioid quiets both sides of the synapse. Less calcium means less transmitter leaves the ending; more potassium leaving makes the next neuron harder to fire.",
+     "viz": {
+      "type": "pathway",
+      "title": "mu receptor at the pain synapse",
+      "h": 340,
+      "point": "One receptor, two brakes: less signal sent, and a quieter neuron to receive it.",
+      "nodes": [
+       {
+        "id": "mu1",
+        "label": "Mu receptor,\nsending side",
+        "x": 10,
+        "y": 20,
+        "w": 150,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "ca",
+        "label": "Calcium\nentry",
+        "x": 230,
+        "y": 20,
+        "w": 130,
+        "col": "amber",
+        "glyph": "molecule"
+       },
+       {
+        "id": "tx",
+        "label": "Transmitter\nreleased",
+        "x": 230,
+        "y": 130,
+        "w": 140,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "mu2",
+        "label": "Mu receptor,\nreceiving side",
+        "x": 10,
+        "y": 250,
+        "w": 150,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "k",
+        "label": "Potassium\nleaving",
+        "x": 230,
+        "y": 250,
+        "w": 140,
+        "col": "sage",
+        "glyph": "molecule"
+       },
+       {
+        "id": "pain",
+        "label": "Pain signal",
+        "x": 460,
+        "y": 200,
+        "w": 130,
+        "col": "coral",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "mu1",
+        "ca"
+       ],
+       [
+        "ca",
+        "tx"
+       ],
+       [
+        "tx",
+        "pain"
+       ],
+       [
+        "mu2",
+        "k"
+       ],
+       [
+        "k",
+        "pain"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Morphine",
+        "at": "mu1",
+        "act": "up",
+        "more": [
+         "mu1",
+         "mu2",
+         "k"
+        ],
+        "less": [
+         "ca",
+         "tx",
+         "pain"
+        ],
+        "note": "Full agonist at both sites. (S7; S9)"
+       },
+       {
+        "label": "Naloxone after morphine",
+        "at": "mu1",
+        "less": [
+         "mu1",
+         "mu2",
+         "k"
+        ],
+        "more": [
+         "ca",
+         "tx",
+         "pain"
+        ],
+        "note": "Competitive blocker: the brakes come off and pain returns. (S21; S22)"
+       }
+      ],
+      "read": "Pick morphine, then naloxone. Watch the pain signal fall and come back."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Agonist, partial agonist, antagonist",
+     "columns": [
+      "",
+      "Full agonist",
+      "Partial agonist",
+      "Antagonist"
+     ],
+     "rows": [
+      [
+       "Example",
+       "Morphine, methadone, fentanyl",
+       "Buprenorphine",
+       "Naloxone, naltrexone"
+      ],
+      [
+       "Breathing as the dose rises",
+       "Keeps falling",
+       "Ceiling-like",
+       "Not depressed"
+      ],
+      [
+       "Given to a dependent person",
+       "Relieves withdrawal",
+       "Can cause it if too early",
+       "Causes it"
+      ],
+      [
+       "Relieves pain?",
+       "Yes",
+       "Yes, selected uses",
+       "No, blocks relief"
+      ]
+     ],
+     "src": "S5; S9; S21; S22; S25; S26; S29; S30"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why is a cancer patient on morphine not “addicted”? The patient’s body has adapted, so stopping causes withdrawal. That is dependence. Addiction means compulsive use despite harm.",
+     "src": "S3"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Dependence is the body adapting. Disorder is compulsive use despite harm.",
+     "src": "S3"
+    },
+    {
+     "text": "Mu: pain relief, slow breathing, constipation, reward.",
+     "src": "S7"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A man takes oxycodone exactly as prescribed after major burns. When a dose is missed he sweats and yawns. What does this show?",
+     "correct": "Physical dependence",
+     "why_correct": "Adaptation with withdrawal if stopped; not a disorder by itself (S3).",
+     "distractors": [
+      {
+       "text": "Opioid use disorder",
+       "why": "That needs compulsive use despite harm (S3)."
+      },
+      {
+       "text": "Opioid intoxication",
+       "why": "That is an acute effect (S3)."
+      },
+      {
+       "text": "An opioid allergy",
+       "why": "Not the pattern (S23)."
+      },
+      {
+       "text": "Drug-seeking behavior",
+       "why": "He uses it as prescribed (S3)."
+      }
+     ],
+     "src": "S3",
+     "number": 1,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Opioid intoxication",
+       "why": "That is an acute effect (S3).",
+       "correct": false
+      },
+      "B": {
+       "text": "Physical dependence",
+       "why": "Adaptation with withdrawal if stopped; not a disorder by itself (S3).",
+       "correct": true
+      },
+      "C": {
+       "text": "An opioid allergy",
+       "why": "Not the pattern (S23).",
+       "correct": false
+      },
+      "D": {
+       "text": "Drug-seeking behavior",
+       "why": "He uses it as prescribed (S3).",
+       "correct": false
+      },
+      "E": {
+       "text": "Opioid use disorder",
+       "why": "That needs compulsive use despite harm (S3).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does morphine reduce transmitter release from a pain fiber?",
+     "correct": "It reduces calcium entry",
+     "why_correct": "Presynaptic effect (S7).",
+     "distractors": [
+      {
+       "text": "It raises calcium entry",
+       "why": "The opposite (S7)."
+      },
+      {
+       "text": "It blocks sodium channels",
+       "why": "Cocaine does (S37)."
+      },
+      {
+       "text": "It destroys the transmitter",
+       "why": "Not its action (S7)."
+      },
+      {
+       "text": "It opens chloride channels",
+       "why": "Not its action (S7)."
+      }
+     ],
+     "src": "S7",
+     "number": 2,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "It raises calcium entry",
+       "why": "The opposite (S7).",
+       "correct": false
+      },
+      "B": {
+       "text": "It destroys the transmitter",
+       "why": "Not its action (S7).",
+       "correct": false
+      },
+      "C": {
+       "text": "It opens chloride channels",
+       "why": "Not its action (S7).",
+       "correct": false
+      },
+      "D": {
+       "text": "It reduces calcium entry",
+       "why": "Presynaptic effect (S7).",
+       "correct": true
+      },
+      "E": {
+       "text": "It blocks sodium channels",
+       "why": "Cocaine does (S37).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which statement uses the word “opiate” correctly?",
+     "correct": "Morphine is an opiate from the poppy",
+     "why_correct": "Opiates are natural opium alkaloids (S6).",
+     "distractors": [
+      {
+       "text": "Fentanyl is an opiate from the poppy",
+       "why": "It is synthetic (S11)."
+      },
+      {
+       "text": "Methadone is an opiate from the poppy",
+       "why": "Not an opium alkaloid (S6)."
+      },
+      {
+       "text": "Naloxone is an opiate for deep sleep",
+       "why": "It is an antagonist (S21)."
+      },
+      {
+       "text": "Cocaine is an opiate that blocks pain",
+       "why": "It is a stimulant (S37)."
+      }
+     ],
+     "src": "S6",
+     "number": 3,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Naloxone is an opiate for deep sleep",
+       "why": "It is an antagonist (S21).",
+       "correct": false
+      },
+      "B": {
+       "text": "Methadone is an opiate from the poppy",
+       "why": "Not an opium alkaloid (S6).",
+       "correct": false
+      },
+      "C": {
+       "text": "Morphine is an opiate from the poppy",
+       "why": "Opiates are natural opium alkaloids (S6).",
+       "correct": true
+      },
+      "D": {
+       "text": "Cocaine is an opiate that blocks pain",
+       "why": "It is a stimulant (S37).",
+       "correct": false
+      },
+      "E": {
+       "text": "Fentanyl is an opiate from the poppy",
+       "why": "It is synthetic (S11).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which receptor’s activation is most linked to dysphoria and psychotomimetic effects?",
+     "correct": "Kappa",
+     "why_correct": "Kappa effects (S5; p. 583).",
+     "distractors": [
+      {
+       "text": "Mu",
+       "why": "Analgesia and reward (S7)."
+      },
+      {
+       "text": "Delta",
+       "why": "Analgesia (S5)."
+      },
+      {
+       "text": "GABA type A",
+       "why": "Not an opioid receptor (S34)."
+      },
+      {
+       "text": "NMDA",
+       "why": "Not an opioid receptor (S51)."
+      }
+     ],
+     "src": "S5; p. 583",
+     "number": 4,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Mu",
+       "why": "Analgesia and reward (S7).",
+       "correct": false
+      },
+      "B": {
+       "text": "Kappa",
+       "why": "Kappa effects (S5; p. 583).",
+       "correct": true
+      },
+      "C": {
+       "text": "GABA type A",
+       "why": "Not an opioid receptor (S34).",
+       "correct": false
+      },
+      "D": {
+       "text": "NMDA",
+       "why": "Not an opioid receptor (S51).",
+       "correct": false
+      },
+      "E": {
+       "text": "Delta",
+       "why": "Analgesia (S5).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman with chronic pain needs a higher dose than last year for the same relief. She has no cravings and works full time. What is this?",
+     "correct": "Tolerance",
+     "why_correct": "Reduced response after repeated exposure (S3).",
+     "distractors": [
+      {
+       "text": "Withdrawal",
+       "why": "She has not reduced the drug (S3)."
+      },
+      {
+       "text": "Intoxication",
+       "why": "Not an acute effect (S3)."
+      },
+      {
+       "text": "Addiction",
+       "why": "No compulsive use or harm (S3)."
+      },
+      {
+       "text": "Overdose",
+       "why": "She is well (S20)."
+      }
+     ],
+     "src": "S3",
+     "number": 5,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Intoxication",
+       "why": "Not an acute effect (S3).",
+       "correct": false
+      },
+      "B": {
+       "text": "Addiction",
+       "why": "No compulsive use or harm (S3).",
+       "correct": false
+      },
+      "C": {
+       "text": "Tolerance",
+       "why": "Reduced response after repeated exposure (S3).",
+       "correct": true
+      },
+      "D": {
+       "text": "Withdrawal",
+       "why": "She has not reduced the drug (S3).",
+       "correct": false
+      },
+      "E": {
+       "text": "Overdose",
+       "why": "She is well (S20).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Is it dependence or a disorder?",
+     "steps": [
+      "Withdrawal if stopped? Dependence",
+      "Needs more for the same effect? Tolerance",
+      "Compulsive use despite harm? Disorder"
+     ],
+     "src": "S3"
+    }
+   ],
+   "deeper": {
+    "chapter": 31,
+    "first": 583,
+    "last": 589,
+    "why": "Receptors, endogenous opioids and how tolerance forms"
+   }
+  },
+  {
+   "name": "Morphine & Other Full Agonists",
+   "template": "drug_class",
+   "objectives": [
+    "P7.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "The standard strong pain drugs. Tolerance forms to the pain relief, but the constipation stays, and the breathing risk multiplies with any other sedative.",
+      "src": "S9; S10; S18"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Morphine**, hydromorphone, oxycodone, hydrocodone: Full Mu Opioid Receptor Agonists (oral, intravenous, subcutaneous, intramuscular).",
+      "src": "S9"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Activate mu opioid receptors in brain, spinal cord, and peripheral tissues.",
+      "src": "S9"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Moderate to severe acute pain and selected chronic pain. Prefer nonopioid therapy when appropriate.",
+      "src": "S9; S10"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Sedation and respiratory depression. The depression is dose-related.",
+      "src": "S10; S18"
+     },
+     {
+      "text": "Constipation persists; nausea may improve. A bowel regimen is often needed.",
+      "src": "S10; S18"
+     },
+     {
+      "text": "Miosis, pruritus, urinary retention.",
+      "src": "S10"
+     },
+     {
+      "text": "Falls, hyperalgesia, hormonal effects, tolerance and dependence.",
+      "src": "S18"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Avoid a full agonist together with a partial agonist: pain relief falls and withdrawal can start.",
+      "src": "p. 596",
+      "tb": true
+     },
+     {
+      "text": "Head injury: slow breathing raises carbon dioxide, which raises the pressure in the skull.",
+      "src": "p. 596",
+      "tb": true
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Benzodiazepines, ethanol, gabapentinoids, and other depressants increase toxicity.",
+      "src": "S10"
+     },
+     {
+      "text": "**Meperidine** builds up normeperidine in kidney failure, which can cause seizures. Any opioid with an MAO inhibitor risks a hyperpyrexic coma.",
+      "src": "p. 584; p. 597",
+      "tb": true
+     }
+    ],
+    "pk": [
+     {
+      "text": "**Kidney impairment:** polar metabolites of morphine and hydromorphone can accumulate. Prolonged sedation or neuroexcitation may occur.",
+      "src": "S17"
+     },
+     {
+      "text": "Fentanyl and methadone have no clinically important active kidney-cleared metabolites. They still require careful dosing and interaction review.",
+      "src": "S17"
+     },
+     {
+      "text": "**Codeine** must be turned into morphine by CYP2D6. Poor metabolizers get no relief; ultra-rapid metabolizers can stop breathing.",
+      "src": "p. 585",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Start bowel prevention when appropriate and monitor breathing, sedation, falls, and misuse risk.",
+      "src": "S10"
+     },
+     {
+      "text": "Assess pain mechanism and function.",
+      "src": "S10"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Initiate immediate-release formulations, not long-acting ones.",
+      "src": "S10"
+     },
+     {
+      "text": "Sleep apnea and co-sedatives magnify the breathing risk.",
+      "src": "S18"
+     },
+     {
+      "text": "Little or no tolerance: miosis, constipation, convulsions. High tolerance: pain relief, sedation, slowed breathing.",
+      "src": "p. 590",
+      "tb": true
+     },
+     {
+      "text": "**Opioid-induced hyperalgesia:** the longer the opioid, the more it hurts. More drug makes it worse.",
+      "src": "p. 590",
+      "tb": true
+     },
+     {
+      "text": "**Antitussives:** codeine calms cough at a low dose. **Diarrhea:** loperamide and diphenoxylate stay mostly out of the brain.",
+      "src": "p. 599; p. 601",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L07_organs.png",
+     "title": "One receptor, head to toe",
+     "src": "S7; S9; S10; S18",
+     "caption": "Schematic (illustrative): mu receptors sit in the brain, the spinal cord and peripheral tissues such as the gut. Pain relief and harm come from the same action.",
+     "viz": {
+      "type": "pathway",
+      "title": "full opioid agonist effects",
+      "chart": true,
+      "h": 360,
+      "point": "Constipation persists. Nausea may improve.",
+      "nodes": [
+       {
+        "id": "br",
+        "label": "Brain: relief, sedation",
+        "x": 10,
+        "y": 10,
+        "w": 220,
+        "col": "blue"
+       },
+       {
+        "id": "lu",
+        "label": "Breathing",
+        "x": 10,
+        "y": 110,
+        "w": 220,
+        "col": "coral"
+       },
+       {
+        "id": "ey",
+        "label": "Pupils",
+        "x": 10,
+        "y": 210,
+        "w": 220,
+        "col": "amber"
+       },
+       {
+        "id": "gut",
+        "label": "Bowel",
+        "x": 330,
+        "y": 10,
+        "w": 220,
+        "col": "amber"
+       },
+       {
+        "id": "bl",
+        "label": "Bladder",
+        "x": 330,
+        "y": 110,
+        "w": 220,
+        "col": "amber"
+       },
+       {
+        "id": "sk",
+        "label": "Skin",
+        "x": 330,
+        "y": 210,
+        "w": 220,
+        "col": "amber"
+       }
+      ],
+      "edges": [
+       [
+        "br",
+        "gut"
+       ],
+       [
+        "lu",
+        "bl"
+       ],
+       [
+        "ey",
+        "sk"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Morphine",
+        "at": "br",
+        "on": [
+         "br",
+         "lu",
+         "ey",
+         "gut",
+         "bl",
+         "sk"
+        ],
+        "note": "Avoid in kidney impairment: metabolites accumulate. (S9; S10; S17)"
+       },
+       {
+        "label": "Morphine + a benzodiazepine",
+        "at": "br",
+        "on": [
+         "br",
+         "lu"
+        ],
+        "note": "The two depress breathing together. (S10; S18)"
+       }
+      ],
+      "read": "Pick a drug and see every place it acts."
+     }
+    }
+   ],
+   "comparisons": [],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does the laxative never stop? The gut does not become tolerant to opioids. The nausea fades in days; the constipation lasts as long as the drug.",
+     "src": "S18; p. 591"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Opioid started: laxative started.",
+     "src": "S10; S18"
+    },
+    {
+     "text": "Kidney failure: avoid morphine; fentanyl or methadone have no important active metabolites.",
+     "src": "S17"
+    },
+    {
+     "text": "Opioid + benzodiazepine or gabapentin: breathing risk.",
+     "src": "S10"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A woman with kidney failure has had morphine for three days. She is now hard to wake and her arms jerk. What is the best explanation?",
+     "correct": "Morphine metabolites have built up",
+     "why_correct": "Polar metabolites accumulate: sedation and neuroexcitation (S17).",
+     "distractors": [
+      {
+       "text": "She has become tolerant to morphine",
+       "why": "She has too much effect (S3)."
+      },
+      {
+       "text": "Her pain has finally been controlled",
+       "why": "Jerking is toxicity (S17)."
+      },
+      {
+       "text": "She is in withdrawal from morphine",
+       "why": "She still receives it (S23)."
+      },
+      {
+       "text": "Her morphine was cleared too quickly",
+       "why": "The kidney clears less (S17)."
+      }
+     ],
+     "src": "S17",
+     "number": 6,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Her morphine was cleared too quickly",
+       "why": "The kidney clears less (S17).",
+       "correct": false
+      },
+      "B": {
+       "text": "Her pain has finally been controlled",
+       "why": "Jerking is toxicity (S17).",
+       "correct": false
+      },
+      "C": {
+       "text": "She has become tolerant to morphine",
+       "why": "She has too much effect (S3).",
+       "correct": false
+      },
+      "D": {
+       "text": "Morphine metabolites have built up",
+       "why": "Polar metabolites accumulate: sedation and neuroexcitation (S17).",
+       "correct": true
+      },
+      "E": {
+       "text": "She is in withdrawal from morphine",
+       "why": "She still receives it (S23).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man starts oxycodone after surgery. Which second prescription is most often needed too?",
+     "correct": "A bowel regimen",
+     "why_correct": "Constipation persists (S10; S18).",
+     "distractors": [
+      {
+       "text": "A sleeping pill",
+       "why": "It adds respiratory depression (S10)."
+      },
+      {
+       "text": "A daily steroid",
+       "why": "Not taught (S10)."
+      },
+      {
+       "text": "A stimulant",
+       "why": "Not taught (S10)."
+      },
+      {
+       "text": "A muscle relaxant",
+       "why": "It adds sedation (S10)."
+      }
+     ],
+     "src": "S10; S18",
+     "number": 7,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "A bowel regimen",
+       "why": "Constipation persists (S10; S18).",
+       "correct": true
+      },
+      "B": {
+       "text": "A muscle relaxant",
+       "why": "It adds sedation (S10).",
+       "correct": false
+      },
+      "C": {
+       "text": "A sleeping pill",
+       "why": "It adds respiratory depression (S10).",
+       "correct": false
+      },
+      "D": {
+       "text": "A stimulant",
+       "why": "Not taught (S10).",
+       "correct": false
+      },
+      "E": {
+       "text": "A daily steroid",
+       "why": "Not taught (S10).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "Which patient on hydrocodone has the highest risk of slowed breathing?",
+     "correct": "A man with sleep apnea on lorazepam",
+     "why_correct": "Sleep apnea and co-sedatives magnify risk (S18).",
+     "distractors": [
+      {
+       "text": "A man with eczema on a steroid cream",
+       "why": "No breathing risk (S18)."
+      },
+      {
+       "text": "A woman with gout on allopurinol",
+       "why": "Not a sedative (S10)."
+      },
+      {
+       "text": "A man with reflux on famotidine",
+       "why": "Not a sedative (S10)."
+      },
+      {
+       "text": "A woman with asthma on fluticasone",
+       "why": "Not a sedative (S10)."
+      }
+     ],
+     "src": "S10; S18",
+     "number": 8,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "A woman with gout on allopurinol",
+       "why": "Not a sedative (S10).",
+       "correct": false
+      },
+      "B": {
+       "text": "A woman with asthma on fluticasone",
+       "why": "Not a sedative (S10).",
+       "correct": false
+      },
+      "C": {
+       "text": "A man with reflux on famotidine",
+       "why": "Not a sedative (S10).",
+       "correct": false
+      },
+      "D": {
+       "text": "A man with eczema on a steroid cream",
+       "why": "No breathing risk (S18).",
+       "correct": false
+      },
+      "E": {
+       "text": "A man with sleep apnea on lorazepam",
+       "why": "Sleep apnea and co-sedatives magnify risk (S18).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which opioid effect does not fade with time, so it must be treated for as long as the drug is used?",
+     "correct": "Constipation",
+     "why_correct": "It persists (S18).",
+     "distractors": [
+      {
+       "text": "Nausea",
+       "why": "It may improve (S18)."
+      },
+      {
+       "text": "Sedation",
+       "why": "Tolerance forms (p. 590)."
+      },
+      {
+       "text": "Euphoria",
+       "why": "Tolerance forms (p. 590)."
+      },
+      {
+       "text": "Pain relief",
+       "why": "Tolerance forms (p. 590)."
+      }
+     ],
+     "src": "S18; p. 590",
+     "number": 9,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Sedation",
+       "why": "Tolerance forms (p. 590).",
+       "correct": false
+      },
+      "B": {
+       "text": "Constipation",
+       "why": "It persists (S18).",
+       "correct": true
+      },
+      "C": {
+       "text": "Nausea",
+       "why": "It may improve (S18).",
+       "correct": false
+      },
+      "D": {
+       "text": "Pain relief",
+       "why": "Tolerance forms (p. 590).",
+       "correct": false
+      },
+      "E": {
+       "text": "Euphoria",
+       "why": "Tolerance forms (p. 590).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which finding shows opioid effect even in a person who is highly tolerant?",
+     "correct": "Pinpoint pupils",
+     "why_correct": "Little tolerance develops to miosis (S10; p. 591).",
+     "distractors": [
+      {
+       "text": "Vomiting",
+       "why": "Tolerance develops (p. 590)."
+      },
+      {
+       "text": "Deep sedation",
+       "why": "Tolerance develops (p. 590)."
+      },
+      {
+       "text": "Strong euphoria",
+       "why": "Tolerance develops (p. 590)."
+      },
+      {
+       "text": "Dilated pupils",
+       "why": "Seen in withdrawal (S23)."
+      }
+     ],
+     "src": "S10; p. 591",
+     "number": 10,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Vomiting",
+       "why": "Tolerance develops (p. 590).",
+       "correct": false
+      },
+      "B": {
+       "text": "Deep sedation",
+       "why": "Tolerance develops (p. 590).",
+       "correct": false
+      },
+      "C": {
+       "text": "Strong euphoria",
+       "why": "Tolerance develops (p. 590).",
+       "correct": false
+      },
+      "D": {
+       "text": "Dilated pupils",
+       "why": "Seen in withdrawal (S23).",
+       "correct": false
+      },
+      "E": {
+       "text": "Pinpoint pupils",
+       "why": "Little tolerance develops to miosis (S10; p. 591).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A child is given codeine after a tonsillectomy and becomes very sleepy, with shallow breathing. The dose was correct. What is the best explanation?",
+     "correct": "The child turns codeine into morphine very fast",
+     "why_correct": "Ultra-rapid CYP2D6 metabolism (p. 585).",
+     "distractors": [
+      {
+       "text": "The child cannot turn codeine into morphine",
+       "why": "That gives no pain relief (p. 585)."
+      },
+      {
+       "text": "The child is allergic to all of the opioids",
+       "why": "Not an allergy."
+      },
+      {
+       "text": "The child clears morphine far too quickly",
+       "why": "Would shorten the effect."
+      },
+      {
+       "text": "The child has withdrawal from an old dose",
+       "why": "Breathing would not slow (S23)."
+      }
+     ],
+     "src": "p. 585",
+     "tb": true,
+     "number": 11,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "The child clears morphine far too quickly",
+       "why": "Would shorten the effect.",
+       "correct": false
+      },
+      "B": {
+       "text": "The child cannot turn codeine into morphine",
+       "why": "That gives no pain relief (p. 585).",
+       "correct": false
+      },
+      "C": {
+       "text": "The child has withdrawal from an old dose",
+       "why": "Breathing would not slow (S23).",
+       "correct": false
+      },
+      "D": {
+       "text": "The child turns codeine into morphine very fast",
+       "why": "Ultra-rapid CYP2D6 metabolism (p. 585).",
+       "correct": true
+      },
+      "E": {
+       "text": "The child is allergic to all of the opioids",
+       "why": "Not an allergy.",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Starting an opioid",
+     "steps": [
+      "Can a nonopioid do it?",
+      "Check kidneys, sleep apnea, sedatives",
+      "Immediate-release first",
+      "Add a bowel regimen",
+      "Recheck breathing and function"
+     ],
+     "src": "S10; S17; S18"
+    }
+   ],
+   "deeper": {
+    "chapter": 31,
+    "first": 590,
+    "last": 598,
+    "why": "Organ effects, cautions and the individual opioids"
+   }
+  },
+  {
+   "name": "Fentanyl & Methadone",
+   "template": "drug_class",
+   "objectives": [
+    "P7.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Two full agonists with their own rules. Fentanyl is fast and potent; its patch is slow. Methadone is slow, variable, and affects the heart.",
+      "src": "S11; S12; S13; S14"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Fentanyl** (intravenous, transdermal): Highly Potent Synthetic Opioid Agonist.",
+      "src": "S11"
+     },
+     {
+      "text": "**Methadone** (oral, intravenous): Long-Acting Mu Opioid Receptor Agonist.",
+      "src": "S13"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Fentanyl: potent full mu opioid receptor agonism with rapid brain entry.",
+      "src": "S11"
+     },
+     {
+      "text": "Methadone: mu opioid receptor agonism plus N-methyl-D-aspartate (NMDA) receptor and monoamine effects.",
+      "src": "S13"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Fentanyl: anesthesia and severe pain. Transdermal therapy only for opioid-tolerant chronic pain patients.",
+      "src": "S11"
+     },
+     {
+      "text": "Methadone: pain and opioid use disorder treatment.",
+      "src": "S13"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Fentanyl: profound respiratory depression, sedation, constipation. Chest-wall rigidity with rapid high exposure.",
+      "src": "S12"
+     },
+     {
+      "text": "Methadone: respiratory depression, sedation, constipation, and QT prolongation with torsades de pointes.",
+      "src": "S14"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Fentanyl patches are not for acute pain or opioid-naive patients.",
+      "src": "S12"
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Fentanyl: strong metabolism inhibitors increase exposure. Other depressants add toxicity.",
+      "src": "S12"
+     },
+     {
+      "text": "Methadone: many metabolism interactions, plus other cardiac-risk and sedative medications.",
+      "src": "S14"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Heat can increase fentanyl patch absorption: no heating pads, and watch a fever.",
+      "src": "S12"
+     },
+     {
+      "text": "Methadone’s long, variable half-life creates accumulation risk. Breathing can fail days after a dose increase.",
+      "src": "S14; S28"
+     },
+     {
+      "text": "A fentanyl patch may take 24–48 hours to peak. It is reserved for patients already on at least 60 mg of oral morphine a day.",
+      "src": "p. 594",
+      "tb": true
+     },
+     {
+      "text": "Methadone is cleared by CYP2B6 and CYP3A4. For pain it is dosed about every 8 hours; for opioid use disorder, once daily.",
+      "src": "p. 597; p. 616",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Methadone requires careful titration, interaction review, and program-specific rules for opioid use disorder.",
+      "src": "S14"
+     }
+    ],
+    "pearls": []
+   },
+   "figures": [
+    {
+     "image": "P2L07_vent.png",
+     "title": "Two ways to stop breathing, one way to stop the heart",
+     "src": "S10; S11; S12; S14",
+     "caption": "Schematic (illustrative): opioids slow the breathing drive in the brainstem. Fentanyl given fast can also stiffen the chest wall. Methadone adds a rhythm risk.",
+     "viz": {
+      "type": "pathway",
+      "title": "breathing, chest wall, rhythm",
+      "chart": true,
+      "h": 360,
+      "point": "Every opioid slows breathing. Ask what else this one does.",
+      "nodes": [
+       {
+        "id": "bs",
+        "label": "Breathing drive",
+        "x": 10,
+        "y": 10,
+        "w": 220,
+        "col": "coral"
+       },
+       {
+        "id": "ch",
+        "label": "Chest wall",
+        "x": 10,
+        "y": 110,
+        "w": 220,
+        "col": "amber"
+       },
+       {
+        "id": "ht",
+        "label": "Heart rhythm",
+        "x": 10,
+        "y": 210,
+        "w": 220,
+        "col": "coral"
+       },
+       {
+        "id": "gut",
+        "label": "Bowel",
+        "x": 330,
+        "y": 10,
+        "w": 220,
+        "col": "amber"
+       }
+      ],
+      "edges": [
+       [
+        "bs",
+        "ch"
+       ],
+       [
+        "ch",
+        "ht"
+       ],
+       [
+        "ht",
+        "gut"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Fentanyl",
+        "at": "bs",
+        "on": [
+         "bs",
+         "ch",
+         "gut"
+        ],
+        "note": "Chest-wall rigidity with rapid high exposure. (S11; S12)"
+       },
+       {
+        "label": "Methadone",
+        "at": "bs",
+        "on": [
+         "bs",
+         "ht",
+         "gut"
+        ],
+        "note": "Long, variable half-life; QT prolongation. (S13; S14)"
+       }
+      ],
+      "read": "Pick a drug and see every place it acts."
+     }
+    }
+   ],
+   "comparisons": [],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why can a methadone patient die on day four of a dose that seemed fine on day one? The half-life is long and varies widely. Each dose lands on what is left of the last one.",
+     "src": "S14; S28; p. 597"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Fentanyl patch: opioid-tolerant patients only, no heat.",
+     "src": "S11; S12"
+    },
+    {
+     "text": "Methadone: long QT, builds up.",
+     "src": "S14"
+    },
+    {
+     "text": "Stiff chest after rapid IV fentanyl.",
+     "src": "S12"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mechanism",
+     "stem": "Why can methadone cause trouble days after a dose increase?",
+     "correct": "Its half-life is long and variable",
+     "why_correct": "Accumulation risk (S14; S28).",
+     "distractors": [
+      {
+       "text": "Its half-life is only a few minutes",
+       "why": "It is long (S14)."
+      },
+      {
+       "text": "Its metabolites collect in the kidney",
+       "why": "None important (S17)."
+      },
+      {
+       "text": "Its absorption rises with body heat",
+       "why": "That is the fentanyl patch (S12)."
+      },
+      {
+       "text": "Its receptor binding is irreversible",
+       "why": "Not taught (S13)."
+      }
+     ],
+     "src": "S14; S28",
+     "number": 12,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Its half-life is long and variable",
+       "why": "Accumulation risk (S14; S28).",
+       "correct": true
+      },
+      "B": {
+       "text": "Its metabolites collect in the kidney",
+       "why": "None important (S17).",
+       "correct": false
+      },
+      "C": {
+       "text": "Its half-life is only a few minutes",
+       "why": "It is long (S14).",
+       "correct": false
+      },
+      "D": {
+       "text": "Its receptor binding is irreversible",
+       "why": "Not taught (S13).",
+       "correct": false
+      },
+      "E": {
+       "text": "Its absorption rises with body heat",
+       "why": "That is the fentanyl patch (S12).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman who has never taken an opioid sprains her ankle. A friend offers a fentanyl patch. Why is this dangerous?",
+     "correct": "It is only for opioid-tolerant patients",
+     "why_correct": "Not for acute pain or opioid-naive patients (S11; S12).",
+     "distractors": [
+      {
+       "text": "It works too weakly to treat a sprain",
+       "why": "It is highly potent (S11)."
+      },
+      {
+       "text": "It cannot pass through normal skin",
+       "why": "It is transdermal (S11)."
+      },
+      {
+       "text": "It causes seizures in every new user",
+       "why": "Not taught (S12)."
+      },
+      {
+       "text": "It must be swallowed with some food",
+       "why": "It is a patch (S11)."
+      }
+     ],
+     "src": "S11; S12",
+     "number": 13,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "It cannot pass through normal skin",
+       "why": "It is transdermal (S11).",
+       "correct": false
+      },
+      "B": {
+       "text": "It must be swallowed with some food",
+       "why": "It is a patch (S11).",
+       "correct": false
+      },
+      "C": {
+       "text": "It is only for opioid-tolerant patients",
+       "why": "Not for acute pain or opioid-naive patients (S11; S12).",
+       "correct": true
+      },
+      "D": {
+       "text": "It works too weakly to treat a sprain",
+       "why": "It is highly potent (S11).",
+       "correct": false
+      },
+      "E": {
+       "text": "It causes seizures in every new user",
+       "why": "Not taught (S12).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man with a stable fentanyl patch falls asleep on a heating pad and is found drowsy, breathing 6 times a minute. What happened?",
+     "correct": "Heat increased the drug’s absorption",
+     "why_correct": "Heat can increase patch absorption (S12).",
+     "distractors": [
+      {
+       "text": "Heat destroyed the drug in the patch",
+       "why": "He has too much effect (S12)."
+      },
+      {
+       "text": "Heat put him into opioid withdrawal",
+       "why": "Withdrawal does not slow breathing (S23)."
+      },
+      {
+       "text": "Heat turned fentanyl into morphine",
+       "why": "Not taught (S12)."
+      },
+      {
+       "text": "Heat blocked his opioid receptors",
+       "why": "He has excess effect (S12)."
+      }
+     ],
+     "src": "S12",
+     "number": 14,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Heat put him into opioid withdrawal",
+       "why": "Withdrawal does not slow breathing (S23).",
+       "correct": false
+      },
+      "B": {
+       "text": "Heat increased the drug’s absorption",
+       "why": "Heat can increase patch absorption (S12).",
+       "correct": true
+      },
+      "C": {
+       "text": "Heat destroyed the drug in the patch",
+       "why": "He has too much effect (S12).",
+       "correct": false
+      },
+      "D": {
+       "text": "Heat blocked his opioid receptors",
+       "why": "He has excess effect (S12).",
+       "correct": false
+      },
+      "E": {
+       "text": "Heat turned fentanyl into morphine",
+       "why": "Not taught (S12).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man on methadone starts an antibiotic, then faints. His heart tracing shows a very long QT interval. What is the danger?",
+     "correct": "Torsades de pointes",
+     "why_correct": "QT prolongation; torsades (S14).",
+     "distractors": [
+      {
+       "text": "Serotonin syndrome",
+       "why": "Does not explain the QT (S14)."
+      },
+      {
+       "text": "Chest-wall rigidity",
+       "why": "That is fast fentanyl (S12)."
+      },
+      {
+       "text": "Pulmonary edema",
+       "why": "Rare with naloxone (S22)."
+      },
+      {
+       "text": "Hyponatremia",
+       "why": "That is MDMA (S42)."
+      }
+     ],
+     "src": "S14",
+     "number": 15,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Hyponatremia",
+       "why": "That is MDMA (S42).",
+       "correct": false
+      },
+      "B": {
+       "text": "Pulmonary edema",
+       "why": "Rare with naloxone (S22).",
+       "correct": false
+      },
+      "C": {
+       "text": "Chest-wall rigidity",
+       "why": "That is fast fentanyl (S12).",
+       "correct": false
+      },
+      "D": {
+       "text": "Torsades de pointes",
+       "why": "QT prolongation; torsades (S14).",
+       "correct": true
+      },
+      "E": {
+       "text": "Serotonin syndrome",
+       "why": "Does not explain the QT (S14).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which two extra actions does methadone have besides the mu receptor?",
+     "correct": "NMDA receptor and monoamine effects",
+     "why_correct": "Mechanism (S13).",
+     "distractors": [
+      {
+       "text": "Sodium channel and calcium effects",
+       "why": "Cocaine blocks sodium channels (S37)."
+      },
+      {
+       "text": "Cannabinoid and serotonin 2A effects",
+       "why": "Other substances (S45; S49)."
+      },
+      {
+       "text": "GABA receptor and histamine effects",
+       "why": "Not taught (S13)."
+      },
+      {
+       "text": "Dopamine blocker and nicotine effects",
+       "why": "Not taught (S13)."
+      }
+     ],
+     "src": "S13",
+     "number": 16,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Cannabinoid and serotonin 2A effects",
+       "why": "Other substances (S45; S49).",
+       "correct": false
+      },
+      "B": {
+       "text": "Dopamine blocker and nicotine effects",
+       "why": "Not taught (S13).",
+       "correct": false
+      },
+      "C": {
+       "text": "NMDA receptor and monoamine effects",
+       "why": "Mechanism (S13).",
+       "correct": true
+      },
+      "D": {
+       "text": "Sodium channel and calcium effects",
+       "why": "Cocaine blocks sodium channels (S37).",
+       "correct": false
+      },
+      "E": {
+       "text": "GABA receptor and histamine effects",
+       "why": "Not taught (S13).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "During anesthesia, fentanyl is pushed rapidly. The chest becomes stiff and the patient cannot be ventilated. What is this?",
+     "correct": "Chest-wall rigidity from fentanyl",
+     "why_correct": "Rapid high exposure (S12).",
+     "distractors": [
+      {
+       "text": "Bronchospasm from an asthma attack",
+       "why": "The chest wall itself is stiff (S12)."
+      },
+      {
+       "text": "Withdrawal from an earlier opioid",
+       "why": "Not the pattern (S23)."
+      },
+      {
+       "text": "Torsades from a prolonged QT",
+       "why": "That is methadone (S14)."
+      },
+      {
+       "text": "A seizure from tramadol use",
+       "why": "Not the drug given (S16)."
+      }
+     ],
+     "src": "S12",
+     "number": 17,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Chest-wall rigidity from fentanyl",
+       "why": "Rapid high exposure (S12).",
+       "correct": true
+      },
+      "B": {
+       "text": "Torsades from a prolonged QT",
+       "why": "That is methadone (S14).",
+       "correct": false
+      },
+      "C": {
+       "text": "Withdrawal from an earlier opioid",
+       "why": "Not the pattern (S23).",
+       "correct": false
+      },
+      "D": {
+       "text": "A seizure from tramadol use",
+       "why": "Not the drug given (S16).",
+       "correct": false
+      },
+      "E": {
+       "text": "Bronchospasm from an asthma attack",
+       "why": "The chest wall itself is stiff (S12).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Before a fentanyl patch",
+     "steps": [
+      "Chronic pain, not acute?",
+      "Already opioid-tolerant?",
+      "No strong metabolism inhibitor?",
+      "Teach: no heat on the patch"
+     ],
+     "src": "S11; S12"
+    }
+   ]
+  },
+  {
+   "name": "Tramadol & Tapentadol",
+   "template": "drug_class",
+   "objectives": [
+    "P7.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Half opioid, half antidepressant. They look mild, but they add two dangers of their own: seizures and serotonin syndrome.",
+      "src": "S15; S16"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Tramadol**, tapentadol (oral): Atypical Opioid Analgesics.",
+      "src": "S15"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Mu opioid receptor agonism plus monoamine reuptake effects. Tramadol depends partly on active metabolism.",
+      "src": "S15"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Selected moderate pain.",
+      "src": "S15"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Sedation, respiratory depression, nausea.",
+      "src": "S16"
+     },
+     {
+      "text": "Seizure and serotonin syndrome.",
+      "src": "S16"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Monoamine oxidase inhibitors are contraindicated (14-day washout).",
+      "src": "S16"
+     },
+     {
+      "text": "Tramadol is contraindicated in children under 12.",
+      "src": "S16"
+     },
+     {
+      "text": "Tramadol is contraindicated under 18 following tonsillectomy or adenoidectomy.",
+      "src": "S16"
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Serotonergic medications and other depressants.",
+      "src": "S16"
+     }
+    ],
+    "pk": [],
+    "monitoring": [],
+    "pearls": [
+     {
+      "text": "Not safer substitutes for opioids. Tramadol response varies with metabolism; both require kidney/liver and interaction review.",
+      "src": "S16"
+     },
+     {
+      "text": "Naloxone only weakly reverses tramadol’s pain relief, because much of it does not come from the mu receptor.",
+      "src": "p. 600",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L07_tram.png",
+     "title": "One drug, two targets, two kinds of trouble",
+     "src": "S15; S16",
+     "caption": "Schematic (illustrative): tramadol eases pain through the mu receptor and by keeping monoamines in the synapse. The same two actions explain its adverse effects.",
+     "viz": {
+      "type": "pathway",
+      "title": "atypical opioids",
+      "h": 340,
+      "point": "Pain relief from both sides. Slow breathing from one, serotonin trouble from the other.",
+      "nodes": [
+       {
+        "id": "re",
+        "label": "Monoamine\nreuptake",
+        "x": 10,
+        "y": 20,
+        "w": 150,
+        "col": "amber",
+        "glyph": "membrane"
+       },
+       {
+        "id": "mo",
+        "label": "Monoamines\nin the synapse",
+        "x": 230,
+        "y": 20,
+        "w": 150,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "mu",
+        "label": "Mu receptor",
+        "x": 10,
+        "y": 220,
+        "w": 150,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "pr",
+        "label": "Pain relief",
+        "x": 230,
+        "y": 220,
+        "w": 130,
+        "col": "sage",
+        "glyph": "shield"
+       },
+       {
+        "id": "ss",
+        "label": "Serotonin\nsyndrome",
+        "x": 460,
+        "y": 20,
+        "w": 140,
+        "col": "coral",
+        "glyph": "effect"
+       },
+       {
+        "id": "rd",
+        "label": "Slow\nbreathing",
+        "x": 460,
+        "y": 220,
+        "w": 140,
+        "col": "coral",
+        "glyph": "lungs"
+       }
+      ],
+      "edges": [
+       [
+        "re",
+        "mo"
+       ],
+       [
+        "mo",
+        "pr"
+       ],
+       [
+        "mo",
+        "ss"
+       ],
+       [
+        "mu",
+        "pr"
+       ],
+       [
+        "mu",
+        "rd"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Tramadol",
+        "at": "re",
+        "less": [
+         "re"
+        ],
+        "more": [
+         "mo",
+         "mu",
+         "pr",
+         "rd"
+        ],
+        "note": "Also lowers the seizure threshold. (S15; S16)"
+       },
+       {
+        "label": "Tramadol + a serotonergic drug",
+        "at": "re",
+        "less": [
+         "re"
+        ],
+        "more": [
+         "mo",
+         "mu",
+         "pr",
+         "ss",
+         "rd"
+        ],
+        "note": "The serotonin adds up. With an MAO inhibitor it is contraindicated. (S16)"
+       }
+      ],
+      "read": "Compare tramadol alone with tramadol plus a serotonergic drug."
+     }
+    }
+   ],
+   "comparisons": [],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why did tramadol do nothing for one patient and too much for another? The body must convert it, and people convert at different speeds. Some barely do; some do it fast.",
+     "src": "S15; S16; p. 600"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Tramadol + SSRI: serotonin syndrome and seizures.",
+     "src": "S16"
+    },
+    {
+     "text": "Never in children under 12.",
+     "src": "S16"
+    },
+    {
+     "text": "MAO inhibitor: 14 days apart.",
+     "src": "S16"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A woman on sertraline starts tramadol. Two days later she is sweating, shaking and has overactive reflexes. What is happening?",
+     "correct": "Serotonin syndrome",
+     "why_correct": "Serotonergic medications plus tramadol (S16).",
+     "distractors": [
+      {
+       "text": "Opioid withdrawal",
+       "why": "She just started the drug (S23)."
+      },
+      {
+       "text": "Opioid overdose",
+       "why": "Overdose is quiet and slow (S20)."
+      },
+      {
+       "text": "Kidney failure",
+       "why": "Not the pattern (S17)."
+      },
+      {
+       "text": "Torsades de pointes",
+       "why": "That is methadone (S14)."
+      }
+     ],
+     "src": "S16",
+     "number": 18,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Opioid overdose",
+       "why": "Overdose is quiet and slow (S20).",
+       "correct": false
+      },
+      "B": {
+       "text": "Torsades de pointes",
+       "why": "That is methadone (S14).",
+       "correct": false
+      },
+      "C": {
+       "text": "Opioid withdrawal",
+       "why": "She just started the drug (S23).",
+       "correct": false
+      },
+      "D": {
+       "text": "Kidney failure",
+       "why": "Not the pattern (S17).",
+       "correct": false
+      },
+      "E": {
+       "text": "Serotonin syndrome",
+       "why": "Serotonergic medications plus tramadol (S16).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 10-year-old needs pain relief after breaking an arm. Which drug is contraindicated at this age?",
+     "correct": "Tramadol",
+     "why_correct": "Contraindicated under 12 (S16).",
+     "distractors": [
+      {
+       "text": "Acetaminophen",
+       "why": "A nonopioid (S10)."
+      },
+      {
+       "text": "Ibuprofen",
+       "why": "A nonopioid (S10)."
+      },
+      {
+       "text": "Ice and a splint",
+       "why": "Not a drug problem."
+      },
+      {
+       "text": "Naproxen",
+       "why": "A nonopioid (S10)."
+      }
+     ],
+     "src": "S16",
+     "number": 19,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Tramadol",
+       "why": "Contraindicated under 12 (S16).",
+       "correct": true
+      },
+      "B": {
+       "text": "Acetaminophen",
+       "why": "A nonopioid (S10).",
+       "correct": false
+      },
+      "C": {
+       "text": "Naproxen",
+       "why": "A nonopioid (S10).",
+       "correct": false
+      },
+      "D": {
+       "text": "Ice and a splint",
+       "why": "Not a drug problem.",
+       "correct": false
+      },
+      "E": {
+       "text": "Ibuprofen",
+       "why": "A nonopioid (S10).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man with epilepsy asks for tramadol because it is “not a real opioid.” Which reply is best?",
+     "correct": "It is an opioid, and it can cause seizures",
+     "why_correct": "Mu agonist; seizure risk (S15; S16).",
+     "distractors": [
+      {
+       "text": "It is not an opioid, so it is safe for you",
+       "why": "It is a mu agonist (S15)."
+      },
+      {
+       "text": "It is an opioid, but it prevents seizures",
+       "why": "It can cause them (S16)."
+      },
+      {
+       "text": "It is not an opioid, but it slows the heart",
+       "why": "It is an opioid (S15)."
+      },
+      {
+       "text": "It is safe if you skip your seizure drug",
+       "why": "Dangerous advice (S16)."
+      }
+     ],
+     "src": "S15; S16",
+     "number": 20,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "It is an opioid, but it prevents seizures",
+       "why": "It can cause them (S16).",
+       "correct": false
+      },
+      "B": {
+       "text": "It is not an opioid, so it is safe for you",
+       "why": "It is a mu agonist (S15).",
+       "correct": false
+      },
+      "C": {
+       "text": "It is safe if you skip your seizure drug",
+       "why": "Dangerous advice (S16).",
+       "correct": false
+      },
+      "D": {
+       "text": "It is not an opioid, but it slows the heart",
+       "why": "It is an opioid (S15).",
+       "correct": false
+      },
+      "E": {
+       "text": "It is an opioid, and it can cause seizures",
+       "why": "Mu agonist; seizure risk (S15; S16).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "What do tramadol and tapentadol do that morphine does not?",
+     "correct": "They slow monoamine reuptake",
+     "why_correct": "Added monoamine reuptake effects (S15).",
+     "distractors": [
+      {
+       "text": "They block the mu receptor",
+       "why": "They activate it (S15)."
+      },
+      {
+       "text": "They empty dopamine vesicles",
+       "why": "Amphetamine disrupts storage (S39)."
+      },
+      {
+       "text": "They open potassium channels",
+       "why": "Mu agonists all do (S7)."
+      },
+      {
+       "text": "They block NMDA channels",
+       "why": "Ketamine does (S51)."
+      }
+     ],
+     "src": "S9; S15",
+     "number": 21,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "They open potassium channels",
+       "why": "Mu agonists all do (S7).",
+       "correct": false
+      },
+      "B": {
+       "text": "They slow monoamine reuptake",
+       "why": "Added monoamine reuptake effects (S15).",
+       "correct": true
+      },
+      "C": {
+       "text": "They block the mu receptor",
+       "why": "They activate it (S15).",
+       "correct": false
+      },
+      "D": {
+       "text": "They empty dopamine vesicles",
+       "why": "Amphetamine disrupts storage (S39).",
+       "correct": false
+      },
+      "E": {
+       "text": "They block NMDA channels",
+       "why": "Ketamine does (S51).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Two patients take the same tramadol dose. One gets no relief. What best explains this?",
+     "correct": "Its effect depends partly on metabolism",
+     "why_correct": "Response varies with metabolism (S15; S16).",
+     "distractors": [
+      {
+       "text": "Its effect depends on the patient’s height",
+       "why": "Not taught."
+      },
+      {
+       "text": "It works only if injected into muscle",
+       "why": "It is oral (S15)."
+      },
+      {
+       "text": "It blocks the pain relief of others",
+       "why": "Not its action (S15)."
+      },
+      {
+       "text": "It needs a month to begin working",
+       "why": "Not taught (S15)."
+      }
+     ],
+     "src": "S15; S16",
+     "number": 22,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "It works only if injected into muscle",
+       "why": "It is oral (S15).",
+       "correct": false
+      },
+      "B": {
+       "text": "It needs a month to begin working",
+       "why": "Not taught (S15).",
+       "correct": false
+      },
+      "C": {
+       "text": "It blocks the pain relief of others",
+       "why": "Not its action (S15).",
+       "correct": false
+      },
+      "D": {
+       "text": "Its effect depends partly on metabolism",
+       "why": "Response varies with metabolism (S15; S16).",
+       "correct": true
+      },
+      "E": {
+       "text": "Its effect depends on the patient’s height",
+       "why": "Not taught.",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Before tramadol",
+     "steps": [
+      "12 or older?",
+      "No recent tonsil surgery under 18?",
+      "No seizures, no MAO inhibitor?",
+      "Any serotonergic drug? Choose another"
+     ],
+     "src": "S16"
+    }
+   ]
+  },
+  {
+   "name": "Overdose & Naloxone",
+   "template": "drug_class",
+   "objectives": [
+    "P7.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Air first, naloxone next, then stay. Naloxone is short, and many opioids outlast it.",
+      "src": "S20; S22; S57"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Naloxone** (intranasal, intramuscular, intravenous, subcutaneous): Opioid Receptor Antagonist for Emergency Reversal.",
+      "src": "S21"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Competitively blocks opioid receptors, so it pushes the opioid off.",
+      "src": "S21"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Emergency reversal of opioid-induced respiratory depression.",
+      "src": "S21"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Precipitated withdrawal, agitation, vomiting, pain recurrence.",
+      "src": "S22"
+     },
+     {
+      "text": "Rare pulmonary edema.",
+      "src": "S22"
+     }
+    ],
+    "contra": [],
+    "interactions": [
+     {
+      "text": "Opioids are antagonized; no reversal of nonopioid sedatives.",
+      "src": "S22"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Naloxone lasts only 1 to 2 hours. A patient can wake, look normal, and slip back into coma.",
+      "src": "p. 601; p. 602",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Support ventilation before and after naloxone. Repeat treatment and monitoring may be needed because naloxone can wear off first.",
+      "src": "S22"
+     },
+     {
+      "text": "Repeat intranasal naloxone every 2–3 minutes as needed.",
+      "src": "S22"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "**Recognize:** unresponsive, slow or absent breathing, pinpoint pupils, blue lips. Do not wait for every sign.",
+      "src": "S20"
+     },
+     {
+      "text": "**Respond:** call 911, support the airway and breathing, give naloxone, repeat, stay. Recovery position only once breathing is normal.",
+      "src": "S20"
+     },
+     {
+      "text": "**Higher risk:** fentanyl or unknown supply, benzodiazepines or alcohol, reduced tolerance, kidney or liver impairment, sleep apnea.",
+      "src": "S20"
+     },
+     {
+      "text": "Naloxone reverses opioid effects temporarily; breathing support and continued monitoring remain essential.",
+      "src": "S57"
+     },
+     {
+      "text": "**Nalmefene** is an overdose antagonist with a longer half-life, 8–10 hours.",
+      "src": "p. 601",
+      "tb": true
+     },
+     {
+      "text": "**Methylnaltrexone, naloxegol, naldemedine** block opioid receptors in the gut only. They treat opioid constipation without causing withdrawal.",
+      "src": "p. 602; p. 603",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L07_overdose.png",
+     "title": "Opioid overdose, step by step",
+     "src": "S20; S21; S22",
+     "caption": "Schematic (illustrative): the order matters. Breathing support comes before the drug and continues after it.",
+     "viz": {
+      "type": "pathway",
+      "title": "overdose response",
+      "chart": true,
+      "h": 360,
+      "point": "Do not wait for every sign. The patient dies from lack of air, not lack of naloxone.",
+      "nodes": [
+       {
+        "id": "call",
+        "label": "Call 911",
+        "x": 10,
+        "y": 10,
+        "w": 140,
+        "col": "blue",
+        "glyph": "clock"
+       },
+       {
+        "id": "air",
+        "label": "Support\nbreathing",
+        "x": 130,
+        "y": 80,
+        "w": 140,
+        "col": "blue",
+        "glyph": "lungs"
+       },
+       {
+        "id": "nal",
+        "label": "Give\nnaloxone",
+        "x": 260,
+        "y": 150,
+        "w": 140,
+        "col": "sage",
+        "glyph": "pill"
+       },
+       {
+        "id": "rep",
+        "label": "Repeat every\n2–3 minutes",
+        "x": 390,
+        "y": 220,
+        "w": 140,
+        "col": "amber",
+        "glyph": "clock"
+       },
+       {
+        "id": "stay",
+        "label": "Stay and\nmonitor",
+        "x": 500,
+        "y": 290,
+        "w": 140,
+        "col": "deep",
+        "glyph": "shield"
+       }
+      ],
+      "edges": [
+       [
+        "call",
+        "air"
+       ],
+       [
+        "air",
+        "nal"
+       ],
+       [
+        "nal",
+        "rep"
+       ],
+       [
+        "rep",
+        "stay"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Intranasal naloxone",
+        "at": "nal",
+        "act": "up",
+        "on": [
+         "call",
+         "air",
+         "nal",
+         "rep",
+         "stay"
+        ],
+        "note": "Competitively blocks opioid receptors. It can wear off first. (S21; S22)"
+       },
+       {
+        "label": "A benzodiazepine is also present",
+        "at": "air",
+        "act": "up",
+        "on": [
+         "call",
+         "air",
+         "nal",
+         "rep",
+         "stay"
+        ],
+        "note": "Naloxone does not reverse it, so breathing support matters even more. (S20; S22)"
+       }
+      ],
+      "read": "Walk the steps, then add a benzodiazepine."
+     }
+    }
+   ],
+   "comparisons": [],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why stay after the patient wakes up? Naloxone lasts about an hour or two. The opioid may last longer, so the patient can stop breathing again once it wears off.",
+     "src": "S22; p. 601; p. 602"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Pinpoint pupils + slow breathing: support air, give naloxone.",
+     "src": "S20"
+    },
+    {
+     "text": "Awake now does not mean safe: watch for re-sedation.",
+     "src": "S22"
+    },
+    {
+     "text": "No response to naloxone: think of another sedative.",
+     "src": "S22"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A man is found blue and unresponsive, breathing three times a minute, with tiny pupils. You have called 911. What comes next?",
+     "correct": "Support his breathing, then give naloxone",
+     "why_correct": "Support ventilation before and after naloxone (S20; S22).",
+     "distractors": [
+      {
+       "text": "Place him on his side and wait for help",
+       "why": "Recovery position only once breathing is normal (S20)."
+      },
+      {
+       "text": "Give naloxone and leave to find his friends",
+       "why": "Stay with him (S20)."
+      },
+      {
+       "text": "Wait to see whether a second sign appears",
+       "why": "Do not wait for every sign (S20)."
+      },
+      {
+       "text": "Give him flumazenil and then black coffee",
+       "why": "Not an opioid reversal (S22)."
+      }
+     ],
+     "src": "S20; S22",
+     "number": 23,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Wait to see whether a second sign appears",
+       "why": "Do not wait for every sign (S20).",
+       "correct": false
+      },
+      "B": {
+       "text": "Give naloxone and leave to find his friends",
+       "why": "Stay with him (S20).",
+       "correct": false
+      },
+      "C": {
+       "text": "Support his breathing, then give naloxone",
+       "why": "Support ventilation before and after naloxone (S20; S22).",
+       "correct": true
+      },
+      "D": {
+       "text": "Place him on his side and wait for help",
+       "why": "Recovery position only once breathing is normal (S20).",
+       "correct": false
+      },
+      "E": {
+       "text": "Give him flumazenil and then black coffee",
+       "why": "Not an opioid reversal (S22).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman wakes after one naloxone dose and wants to leave. She had swallowed long-acting oxycodone. What is the risk?",
+     "correct": "The naloxone may wear off first",
+     "why_correct": "Monitoring must continue (S22).",
+     "distractors": [
+      {
+       "text": "The naloxone may last for days",
+       "why": "It is short (S22)."
+      },
+      {
+       "text": "The oxycodone has left her body",
+       "why": "It is long acting."
+      },
+      {
+       "text": "The naloxone may cause addiction",
+       "why": "Not taught (S22)."
+      },
+      {
+       "text": "The oxycodone has turned to morphine",
+       "why": "Not taught (S22)."
+      }
+     ],
+     "src": "S22",
+     "number": 24,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "The naloxone may cause addiction",
+       "why": "Not taught (S22).",
+       "correct": false
+      },
+      "B": {
+       "text": "The oxycodone has left her body",
+       "why": "It is long acting.",
+       "correct": false
+      },
+      "C": {
+       "text": "The oxycodone has turned to morphine",
+       "why": "Not taught (S22).",
+       "correct": false
+      },
+      "D": {
+       "text": "The naloxone may wear off first",
+       "why": "Monitoring must continue (S22).",
+       "correct": true
+      },
+      "E": {
+       "text": "The naloxone may last for days",
+       "why": "It is short (S22).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "After three doses of naloxone a man’s pupils are larger, but he still barely breathes. An empty alprazolam bottle is nearby. What explains this?",
+     "correct": "Naloxone does not reverse alprazolam",
+     "why_correct": "No reversal of nonopioid sedatives (S22).",
+     "distractors": [
+      {
+       "text": "Naloxone needs a full day to work",
+       "why": "It works in minutes (p. 601)."
+      },
+      {
+       "text": "Naloxone makes alprazolam stronger",
+       "why": "Not taught (S22)."
+      },
+      {
+       "text": "Naloxone was given by a wrong route",
+       "why": "His pupils responded (S21)."
+      },
+      {
+       "text": "Naloxone works only for fentanyl",
+       "why": "It blocks opioids generally (S21)."
+      }
+     ],
+     "src": "S22",
+     "number": 25,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Naloxone works only for fentanyl",
+       "why": "It blocks opioids generally (S21).",
+       "correct": false
+      },
+      "B": {
+       "text": "Naloxone needs a full day to work",
+       "why": "It works in minutes (p. 601).",
+       "correct": false
+      },
+      "C": {
+       "text": "Naloxone was given by a wrong route",
+       "why": "His pupils responded (S21).",
+       "correct": false
+      },
+      "D": {
+       "text": "Naloxone makes alprazolam stronger",
+       "why": "Not taught (S22).",
+       "correct": false
+      },
+      "E": {
+       "text": "Naloxone does not reverse alprazolam",
+       "why": "No reversal of nonopioid sedatives (S22).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "Seconds after a large naloxone dose, a man who uses heroin daily vomits, shouts and sweats. What is this?",
+     "correct": "Precipitated withdrawal",
+     "why_correct": "Adverse effects of naloxone (S22).",
+     "distractors": [
+      {
+       "text": "A naloxone allergy",
+       "why": "The pattern is withdrawal (S22)."
+      },
+      {
+       "text": "A second overdose",
+       "why": "He is alert and agitated (S20)."
+      },
+      {
+       "text": "Serotonin syndrome",
+       "why": "Naloxone is not serotonergic (S21)."
+      },
+      {
+       "text": "Cocaine toxicity",
+       "why": "The timing fits naloxone (S22)."
+      }
+     ],
+     "src": "S22",
+     "number": 26,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "A second overdose",
+       "why": "He is alert and agitated (S20).",
+       "correct": false
+      },
+      "B": {
+       "text": "Precipitated withdrawal",
+       "why": "Adverse effects of naloxone (S22).",
+       "correct": true
+      },
+      "C": {
+       "text": "Serotonin syndrome",
+       "why": "Naloxone is not serotonergic (S21).",
+       "correct": false
+      },
+      "D": {
+       "text": "A naloxone allergy",
+       "why": "The pattern is withdrawal (S22).",
+       "correct": false
+      },
+      "E": {
+       "text": "Cocaine toxicity",
+       "why": "The timing fits naloxone (S22).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does naloxone reverse an overdose?",
+     "correct": "It competes for the opioid receptor",
+     "why_correct": "Competitive blocker (S21).",
+     "distractors": [
+      {
+       "text": "It speeds clearance of the opioid",
+       "why": "It blocks receptors (S21)."
+      },
+      {
+       "text": "It stimulates the breathing center",
+       "why": "Not directly (S21)."
+      },
+      {
+       "text": "It binds the opioid in the blood",
+       "why": "Not its action (S21)."
+      },
+      {
+       "text": "It partly activates the receptor",
+       "why": "That is buprenorphine (S25)."
+      }
+     ],
+     "src": "S21",
+     "number": 27,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "It stimulates the breathing center",
+       "why": "Not directly (S21).",
+       "correct": false
+      },
+      "B": {
+       "text": "It speeds clearance of the opioid",
+       "why": "It blocks receptors (S21).",
+       "correct": false
+      },
+      "C": {
+       "text": "It competes for the opioid receptor",
+       "why": "Competitive blocker (S21).",
+       "correct": true
+      },
+      "D": {
+       "text": "It partly activates the receptor",
+       "why": "That is buprenorphine (S25).",
+       "correct": false
+      },
+      "E": {
+       "text": "It binds the opioid in the blood",
+       "why": "Not its action (S21).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which patient has the highest overdose risk from their usual old dose?",
+     "correct": "One released from prison yesterday",
+     "why_correct": "Reduced tolerance sharply raises risk (S20; S32).",
+     "distractors": [
+      {
+       "text": "One who has used it daily for a year",
+       "why": "Tolerance is present (S3)."
+      },
+      {
+       "text": "One who carries naloxone at home",
+       "why": "That lowers the risk (S32)."
+      },
+      {
+       "text": "One who has never used it alone",
+       "why": "That lowers the risk (S32)."
+      },
+      {
+       "text": "One who started methadone last year",
+       "why": "Treatment lowers mortality (S57)."
+      }
+     ],
+     "src": "S20; S32",
+     "number": 28,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "One released from prison yesterday",
+       "why": "Reduced tolerance sharply raises risk (S20; S32).",
+       "correct": true
+      },
+      "B": {
+       "text": "One who carries naloxone at home",
+       "why": "That lowers the risk (S32).",
+       "correct": false
+      },
+      "C": {
+       "text": "One who has never used it alone",
+       "why": "That lowers the risk (S32).",
+       "correct": false
+      },
+      "D": {
+       "text": "One who has used it daily for a year",
+       "why": "Tolerance is present (S3).",
+       "correct": false
+      },
+      "E": {
+       "text": "One who started methadone last year",
+       "why": "Treatment lowers mortality (S57).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man with cancer takes daily opioids. Laxatives have failed. Which drug can relieve the constipation without bringing back his pain?",
+     "correct": "Methylnaltrexone",
+     "why_correct": "It blocks opioid receptors in the gut and does not enter the brain (p. 602; p. 603).",
+     "distractors": [
+      {
+       "text": "Naloxone by vein",
+       "why": "It would reverse his pain relief (S22)."
+      },
+      {
+       "text": "Oral naltrexone",
+       "why": "It blocks opioid analgesia (S30)."
+      },
+      {
+       "text": "Buprenorphine",
+       "why": "It may displace the full agonist (S26)."
+      },
+      {
+       "text": "Loperamide",
+       "why": "It slows the gut (p. 599)."
+      }
+     ],
+     "src": "S22; S30; p. 602; p. 603",
+     "tb": true,
+     "number": 29,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Buprenorphine",
+       "why": "It may displace the full agonist (S26).",
+       "correct": false
+      },
+      "B": {
+       "text": "Methylnaltrexone",
+       "why": "It blocks opioid receptors in the gut and does not enter the brain (p. 602; p. 603).",
+       "correct": true
+      },
+      "C": {
+       "text": "Naloxone by vein",
+       "why": "It would reverse his pain relief (S22).",
+       "correct": false
+      },
+      "D": {
+       "text": "Loperamide",
+       "why": "It slows the gut (p. 599).",
+       "correct": false
+      },
+      "E": {
+       "text": "Oral naltrexone",
+       "why": "It blocks opioid analgesia (S30).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Unresponsive with tiny pupils",
+     "steps": [
+      "Call 911",
+      "Support breathing",
+      "Give naloxone",
+      "Repeat every 2–3 minutes",
+      "Stay: it wears off"
+     ],
+     "src": "S20; S22"
+    }
+   ],
+   "deeper": {
+    "chapter": 31,
+    "first": 601,
+    "last": 602,
+    "why": "Naloxone, naltrexone and the gut-only blockers"
+   }
+  },
+  {
+   "name": "Withdrawal & Opioid Use Disorder Drugs",
+   "template": "drug_class",
+   "objectives": [
+    "P7.1",
+    "P7.2",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Three drugs with distinct roles: buprenorphine partly fills the receptor, methadone fully fills it, naltrexone blocks it. Medication treatment is first-line care, not a reward for abstinence.",
+      "src": "S31; S32; S57"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Buprenorphine**, buprenorphine/naloxone (sublingual/buccal, long-acting injection): Partial Mu Opioid Receptor Agonist.",
+      "src": "S25"
+     },
+     {
+      "text": "**Methadone** (oral): Full Mu Opioid Receptor Agonist for Opioid Use Disorder.",
+      "src": "S27"
+     },
+     {
+      "text": "**Naltrexone** (intramuscular extended release preferred; oral): Long-Acting Opioid Receptor Antagonist.",
+      "src": "S29"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Buprenorphine: high-affinity partial mu agonism and kappa antagonism.",
+      "src": "S25"
+     },
+     {
+      "text": "Methadone: long-acting full mu opioid receptor agonism suppresses withdrawal and craving.",
+      "src": "S27"
+     },
+     {
+      "text": "Naltrexone: blocks opioid receptors and prevents opioid effects.",
+      "src": "S29"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Buprenorphine: opioid use disorder and selected pain applications. Flexible office-based treatment.",
+      "src": "S25; S31"
+     },
+     {
+      "text": "Methadone: opioid use disorder through an authorized program. Useful with high tolerance or prior treatment response.",
+      "src": "S27; S31"
+     },
+     {
+      "text": "Naltrexone: relapse prevention after complete opioid withdrawal; also alcohol use disorder.",
+      "src": "S29"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Buprenorphine: sedation, constipation, precipitated withdrawal, respiratory depression with co-sedatives.",
+      "src": "S26"
+     },
+     {
+      "text": "Methadone: respiratory depression, sedation, constipation, QT prolongation with torsades de pointes.",
+      "src": "S28"
+     },
+     {
+      "text": "Naltrexone: nausea, headache, liver effects, precipitated withdrawal.",
+      "src": "S30"
+     }
+    ],
+    "contra": [],
+    "interactions": [
+     {
+      "text": "Buprenorphine: benzodiazepines, alcohol, and other depressants. Full agonists may be displaced.",
+      "src": "S26"
+     },
+     {
+      "text": "Methadone: many metabolism and cardiac interactions; other depressants.",
+      "src": "S28"
+     },
+     {
+      "text": "Naltrexone: blocks opioid analgesia; other hepatotoxic medications.",
+      "src": "S30"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Heroin or morphine withdrawal starts within 6–10 hours, peaks at 36–48 hours and mostly ends by 5 days. Methadone withdrawal is milder but can last 2 weeks.",
+      "src": "p. 595",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Buprenorphine: begin when appropriate withdrawal or a validated alternative induction strategy is present.",
+      "src": "S26"
+     },
+     {
+      "text": "Methadone: early treatment and dose changes carry accumulation risk. Monitor sedation, breathing, interactions, and cardiac risk.",
+      "src": "S28"
+     },
+     {
+      "text": "Naltrexone: requires opioid abstinence, typically 7–14 days. Plan pain management before initiation.",
+      "src": "S30"
+     },
+     {
+      "text": "Naltrexone is an antagonist with no opioid agonist effect. It requires complete withdrawal before initiation.",
+      "src": "S31"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "**Withdrawal:** anxiety and craving, yawning, lacrimation, rhinorrhea, piloerection, sweating, mydriasis, pain, vomiting, diarrhea.",
+      "src": "S23"
+     },
+     {
+      "text": "Withdrawal is usually not fatal by itself. Dehydration and pregnancy require attention.",
+      "src": "S23"
+     },
+     {
+      "text": "Relapse after lost tolerance creates overdose risk. So does stopping naltrexone.",
+      "src": "S23; S30"
+     },
+     {
+      "text": "Do not withhold buprenorphine solely because benzodiazepines are used; manage risk.",
+      "src": "S26"
+     },
+     {
+      "text": "**Neonatal abstinence syndrome:** a baby exposed to opioids before birth has irritability, shrill crying, diarrhea or seizures.",
+      "src": "p. 596",
+      "tb": true
+     },
+     {
+      "text": "**Clonidine** eases withdrawal symptoms. It does not treat craving.",
+      "src": "p. 620",
+      "tb": true
+     },
+     {
+      "text": "Buprenorphine holds the receptor so tightly that naloxone may not fully reverse it.",
+      "src": "p. 600",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L07_moud.png",
+     "title": "Fill it, half-fill it, or block it",
+     "src": "S25; S26; S27; S29; S30; S31",
+     "caption": "Schematic (illustrative): the three drugs meet the same receptor in different ways. That decides who can start, and when.",
+     "viz": {
+      "type": "pathway",
+      "title": "opioid use disorder drugs",
+      "h": 340,
+      "point": "Methadone fills the receptor, buprenorphine partly fills it, naltrexone blocks it.",
+      "nodes": [
+       {
+        "id": "her",
+        "label": "Heroin or\nfentanyl",
+        "x": 10,
+        "y": 110,
+        "w": 140,
+        "col": "coral",
+        "glyph": "molecule"
+       },
+       {
+        "id": "mu",
+        "label": "Mu receptor",
+        "x": 230,
+        "y": 110,
+        "w": 140,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "wd",
+        "label": "Withdrawal\nand craving",
+        "x": 460,
+        "y": 20,
+        "w": 150,
+        "col": "amber",
+        "glyph": "effect"
+       },
+       {
+        "id": "rd",
+        "label": "Slow\nbreathing",
+        "x": 460,
+        "y": 220,
+        "w": 150,
+        "col": "coral",
+        "glyph": "lungs"
+       }
+      ],
+      "edges": [
+       [
+        "her",
+        "mu"
+       ],
+       [
+        "mu",
+        "wd"
+       ],
+       [
+        "mu",
+        "rd"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Methadone",
+        "at": "mu",
+        "act": "up",
+        "more": [
+         "mu",
+         "rd"
+        ],
+        "less": [
+         "wd"
+        ],
+        "note": "Full agonist, in an authorized program. Long QT; builds up. (S27; S28)"
+       },
+       {
+        "label": "Buprenorphine, already in withdrawal",
+        "at": "mu",
+        "act": "up",
+        "more": [
+         "mu"
+        ],
+        "less": [
+         "wd"
+        ],
+        "note": "Partial agonist with high affinity. Office-based. (S25; S26; S31)"
+       },
+       {
+        "label": "Buprenorphine, too early",
+        "at": "mu",
+        "less": [
+         "mu"
+        ],
+        "more": [
+         "wd"
+        ],
+        "note": "It displaces the full agonist but activates less: precipitated withdrawal. (S26)"
+       },
+       {
+        "label": "Naltrexone, too early",
+        "at": "mu",
+        "less": [
+         "mu",
+         "rd"
+        ],
+        "more": [
+         "wd"
+        ],
+        "note": "Needs 7–14 days without opioids. (S29; S30)"
+       }
+      ],
+      "read": "Compare buprenorphine at the right time with buprenorphine too early."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Which drug fits which patient?",
+     "columns": [
+      "",
+      "Buprenorphine",
+      "Methadone",
+      "Naltrexone"
+     ],
+     "rows": [
+      [
+       "Receptor action",
+       "Partial agonist",
+       "Full agonist",
+       "Antagonist"
+      ],
+      [
+       "Where",
+       "Office",
+       "Authorized program",
+       "Office; monthly injection preferred"
+      ],
+      [
+       "Before starting",
+       "Already in withdrawal, or a validated alternative",
+       "No withdrawal needed",
+       "7–14 days without opioids"
+      ],
+      [
+       "Main danger",
+       "Precipitated withdrawal; co-sedatives",
+       "Accumulation; long QT",
+       "Overdose after stopping; no opioid pain relief"
+      ],
+      [
+       "Good fit",
+       "Wants flexible care",
+       "High tolerance, prior response",
+       "Fully withdrawn; also alcohol use disorder"
+      ]
+     ],
+     "src": "S25; S26; S27; S28; S29; S30; S31"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why wait for withdrawal before buprenorphine? It holds the receptor tighter than heroin but turns it on less. Give it too early and it swaps a full signal for half a signal.",
+     "src": "S26"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Buprenorphine too early: precipitated withdrawal.",
+     "src": "S26"
+    },
+    {
+     "text": "Naltrexone: 7–14 days opioid-free first.",
+     "src": "S30"
+    },
+    {
+     "text": "Withdrawal: big pupils, runny nose, gooseflesh, diarrhea.",
+     "src": "S23"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A man used heroin two hours ago and has no withdrawal signs. He asks for buprenorphine now. What is the concern?",
+     "correct": "It could cause sudden withdrawal",
+     "why_correct": "It displaces the full agonist (S26).",
+     "distractors": [
+      {
+       "text": "It could cause fatal liver failure",
+       "why": "Not the taught concern (S26)."
+      },
+      {
+       "text": "It could prolong his QT interval",
+       "why": "That is methadone (S28)."
+      },
+      {
+       "text": "It could raise his blood sugar",
+       "why": "Not taught (S26)."
+      },
+      {
+       "text": "It could block it for two weeks",
+       "why": "Not taught (S26)."
+      }
+     ],
+     "src": "S26",
+     "number": 30,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "It could cause fatal liver failure",
+       "why": "Not the taught concern (S26).",
+       "correct": false
+      },
+      "B": {
+       "text": "It could prolong his QT interval",
+       "why": "That is methadone (S28).",
+       "correct": false
+      },
+      "C": {
+       "text": "It could block it for two weeks",
+       "why": "Not taught (S26).",
+       "correct": false
+      },
+      "D": {
+       "text": "It could cause sudden withdrawal",
+       "why": "It displaces the full agonist (S26).",
+       "correct": true
+      },
+      "E": {
+       "text": "It could raise his blood sugar",
+       "why": "Not taught (S26).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman stopped heroin yesterday. She wants the monthly naltrexone injection today. What should you do?",
+     "correct": "Wait until she is opioid-free 7–14 days",
+     "why_correct": "Requires opioid abstinence (S30).",
+     "distractors": [
+      {
+       "text": "Give it today to stop her cravings faster",
+       "why": "Precipitated withdrawal (S30)."
+      },
+      {
+       "text": "Give half the injection today and half later",
+       "why": "Still precipitates withdrawal (S30)."
+      },
+      {
+       "text": "Give it today together with methadone",
+       "why": "It blocks methadone (S29)."
+      },
+      {
+       "text": "Refuse, since it treats only alcohol use",
+       "why": "It treats both (S29)."
+      }
+     ],
+     "src": "S29; S30",
+     "number": 31,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Wait until she is opioid-free 7–14 days",
+       "why": "Requires opioid abstinence (S30).",
+       "correct": true
+      },
+      "B": {
+       "text": "Give it today together with methadone",
+       "why": "It blocks methadone (S29).",
+       "correct": false
+      },
+      "C": {
+       "text": "Refuse, since it treats only alcohol use",
+       "why": "It treats both (S29).",
+       "correct": false
+      },
+      "D": {
+       "text": "Give it today to stop her cravings faster",
+       "why": "Precipitated withdrawal (S30).",
+       "correct": false
+      },
+      "E": {
+       "text": "Give half the injection today and half later",
+       "why": "Still precipitates withdrawal (S30).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A yawning, sweating patient has a runny nose, gooseflesh, wide pupils and diarrhea. Which state is this?",
+     "correct": "Opioid withdrawal",
+     "why_correct": "Features (S23).",
+     "distractors": [
+      {
+       "text": "Opioid overdose",
+       "why": "Pinpoint pupils, slow breathing (S20)."
+      },
+      {
+       "text": "Cocaine toxicity",
+       "why": "No runny nose or gooseflesh pattern (S38)."
+      },
+      {
+       "text": "Cannabis intoxication",
+       "why": "Not the pattern (S46)."
+      },
+      {
+       "text": "Naloxone allergy",
+       "why": "Not the pattern (S22)."
+      }
+     ],
+     "src": "S23",
+     "number": 32,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Cocaine toxicity",
+       "why": "No runny nose or gooseflesh pattern (S38).",
+       "correct": false
+      },
+      "B": {
+       "text": "Cannabis intoxication",
+       "why": "Not the pattern (S46).",
+       "correct": false
+      },
+      "C": {
+       "text": "Opioid overdose",
+       "why": "Pinpoint pupils, slow breathing (S20).",
+       "correct": false
+      },
+      "D": {
+       "text": "Naloxone allergy",
+       "why": "Not the pattern (S22).",
+       "correct": false
+      },
+      "E": {
+       "text": "Opioid withdrawal",
+       "why": "Features (S23).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man on daily high-dose fentanyl has failed buprenorphine twice. He is willing to visit a clinic every day. Which drug fits best?",
+     "correct": "Methadone",
+     "why_correct": "High tolerance; structured program (S31).",
+     "distractors": [
+      {
+       "text": "Naltrexone",
+       "why": "Needs complete withdrawal (S31)."
+      },
+      {
+       "text": "Naloxone",
+       "why": "Emergency reversal only (S21)."
+      },
+      {
+       "text": "Tramadol",
+       "why": "Not an opioid use disorder drug (S15)."
+      },
+      {
+       "text": "Clonidine alone",
+       "why": "Eases withdrawal only (p. 620)."
+      }
+     ],
+     "src": "S27; S31",
+     "number": 33,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Clonidine alone",
+       "why": "Eases withdrawal only (p. 620).",
+       "correct": false
+      },
+      "B": {
+       "text": "Naltrexone",
+       "why": "Needs complete withdrawal (S31).",
+       "correct": false
+      },
+      "C": {
+       "text": "Methadone",
+       "why": "High tolerance; structured program (S31).",
+       "correct": true
+      },
+      "D": {
+       "text": "Naloxone",
+       "why": "Emergency reversal only (S21).",
+       "correct": false
+      },
+      "E": {
+       "text": "Tramadol",
+       "why": "Not an opioid use disorder drug (S15).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A patient with opioid use disorder also takes a prescribed benzodiazepine. Should buprenorphine be refused?",
+     "correct": "No, start it and manage the added risk",
+     "why_correct": "Do not withhold solely for this (S26).",
+     "distractors": [
+      {
+       "text": "Yes, until the benzodiazepine is stopped",
+       "why": "Do not withhold (S26)."
+      },
+      {
+       "text": "Yes, because the pair is always fatal",
+       "why": "Manage the risk (S26)."
+      },
+      {
+       "text": "No, because the pair has no added risk",
+       "why": "Co-sedatives add risk (S26)."
+      },
+      {
+       "text": "No, because buprenorphine is a stimulant",
+       "why": "It is an opioid (S25)."
+      }
+     ],
+     "src": "S26",
+     "number": 34,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "No, start it and manage the added risk",
+       "why": "Do not withhold solely for this (S26).",
+       "correct": true
+      },
+      "B": {
+       "text": "Yes, because the pair is always fatal",
+       "why": "Manage the risk (S26).",
+       "correct": false
+      },
+      "C": {
+       "text": "No, because the pair has no added risk",
+       "why": "Co-sedatives add risk (S26).",
+       "correct": false
+      },
+      "D": {
+       "text": "No, because buprenorphine is a stimulant",
+       "why": "It is an opioid (S25).",
+       "correct": false
+      },
+      "E": {
+       "text": "Yes, until the benzodiazepine is stopped",
+       "why": "Do not withhold (S26).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which description fits buprenorphine?",
+     "correct": "High affinity, partial effect at mu",
+     "why_correct": "Partial mu agonist, kappa antagonist (S25).",
+     "distractors": [
+      {
+       "text": "Low affinity, full effect at mu",
+       "why": "It has high affinity (S25)."
+      },
+      {
+       "text": "High affinity, no effect at mu",
+       "why": "That is an antagonist (S29)."
+      },
+      {
+       "text": "High affinity, full effect at kappa",
+       "why": "It blocks kappa (S25)."
+      },
+      {
+       "text": "Low affinity, no effect at mu",
+       "why": "Not buprenorphine (S25)."
+      }
+     ],
+     "src": "S25",
+     "number": 35,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "High affinity, no effect at mu",
+       "why": "That is an antagonist (S29).",
+       "correct": false
+      },
+      "B": {
+       "text": "Low affinity, no effect at mu",
+       "why": "Not buprenorphine (S25).",
+       "correct": false
+      },
+      "C": {
+       "text": "Low affinity, full effect at mu",
+       "why": "It has high affinity (S25).",
+       "correct": false
+      },
+      "D": {
+       "text": "High affinity, partial effect at mu",
+       "why": "Partial mu agonist, kappa antagonist (S25).",
+       "correct": true
+      },
+      "E": {
+       "text": "High affinity, full effect at kappa",
+       "why": "It blocks kappa (S25).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "A woman on monthly naltrexone needs surgery. Why must the team plan ahead?",
+     "correct": "Opioid pain drugs will not work",
+     "why_correct": "Naltrexone blocks opioid analgesia (S30).",
+     "distractors": [
+      {
+       "text": "Anesthesia gases will not work",
+       "why": "Not taught (S30)."
+      },
+      {
+       "text": "Local numbing will not work",
+       "why": "Not an opioid (S30)."
+      },
+      {
+       "text": "Antibiotics will not work",
+       "why": "Not affected (S30)."
+      },
+      {
+       "text": "Acetaminophen will not work",
+       "why": "Not an opioid (S30)."
+      }
+     ],
+     "src": "S30",
+     "number": 36,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Local numbing will not work",
+       "why": "Not an opioid (S30).",
+       "correct": false
+      },
+      "B": {
+       "text": "Anesthesia gases will not work",
+       "why": "Not taught (S30).",
+       "correct": false
+      },
+      "C": {
+       "text": "Antibiotics will not work",
+       "why": "Not affected (S30).",
+       "correct": false
+      },
+      "D": {
+       "text": "Acetaminophen will not work",
+       "why": "Not an opioid (S30).",
+       "correct": false
+      },
+      "E": {
+       "text": "Opioid pain drugs will not work",
+       "why": "Naltrexone blocks opioid analgesia (S30).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A newborn is irritable with a shrill cry, diarrhea and a seizure on day two. The mother took opioids through pregnancy. What is this?",
+     "correct": "Neonatal abstinence syndrome",
+     "why_correct": "Withdrawal after exposure in the womb (p. 596).",
+     "distractors": [
+      {
+       "text": "Neonatal opioid overdose",
+       "why": "Would be quiet with slow breathing (S20)."
+      },
+      {
+       "text": "Neonatal serotonin syndrome",
+       "why": "No serotonergic drug."
+      },
+      {
+       "text": "Neonatal cannabis effect",
+       "why": "Not this pattern."
+      },
+      {
+       "text": "Neonatal naloxone allergy",
+       "why": "Not given."
+      }
+     ],
+     "src": "S23; p. 596",
+     "tb": true,
+     "number": 37,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Neonatal naloxone allergy",
+       "why": "Not given.",
+       "correct": false
+      },
+      "B": {
+       "text": "Neonatal serotonin syndrome",
+       "why": "No serotonergic drug.",
+       "correct": false
+      },
+      "C": {
+       "text": "Neonatal abstinence syndrome",
+       "why": "Withdrawal after exposure in the womb (p. 596).",
+       "correct": true
+      },
+      "D": {
+       "text": "Neonatal opioid overdose",
+       "why": "Would be quiet with slow breathing (S20).",
+       "correct": false
+      },
+      "E": {
+       "text": "Neonatal cannabis effect",
+       "why": "Not this pattern.",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Choosing a drug for opioid use disorder",
+     "steps": [
+      "Wants office care → buprenorphine",
+      "High tolerance or prior response → methadone",
+      "Fully withdrawn 7–14 days → naltrexone",
+      "Everyone → naloxone at home"
+     ],
+     "src": "S30; S31; S32"
+    }
+   ],
+   "deeper": {
+    "chapter": 32,
+    "first": 620,
+    "last": 621,
+    "why": "Drugs used to treat dependence and addiction"
+   }
+  },
+  {
+   "name": "Reward, Craving & Addiction",
+   "template": "concept",
+   "objectives": [
+    "P7.1",
+    "G2"
+   ],
+   "sections": {
+    "definitions": [
+     {
+      "text": "**Dependence versus addiction:** dependence happens to everyone with enough exposure. Addiction happens to some.",
+      "src": "p. 606",
+      "tb": true
+     }
+    ],
+    "how": [
+     {
+      "text": "Acute effect: substances increase dopamine signaling through different targets.",
+      "src": "S35"
+     },
+     {
+      "text": "Reward and reinforcement strengthen learned associations.",
+      "src": "S35"
+     },
+     {
+      "text": "Repeated exposure: neural adaptation, then tolerance and withdrawal.",
+      "src": "S35"
+     },
+     {
+      "text": "Cue-driven craving and compulsive use can persist after withdrawal ends.",
+      "src": "S35"
+     }
+    ],
+    "clinical": [
+     {
+      "text": "Physical withdrawal ends in days. Craving can return months later, set off by a place, a person, or stress.",
+      "src": "S35; p. 610"
+     },
+     {
+      "text": "Relapse has three common triggers: re-exposure to the drug, stress, and a familiar place or cue.",
+      "src": "p. 610",
+      "tb": true
+     }
+    ],
+    "examples": [
+     {
+      "text": "**Opioids** quiet the GABA neurons that hold dopamine cells back, so dopamine is released.",
+      "src": "S34"
+     },
+     {
+      "text": "**Nicotine** opens alpha-4 beta-2 nicotinic receptors. **Cocaine** blocks monoamine transporters. **Amphetamine** reverses them.",
+      "src": "S34"
+     },
+     {
+      "text": "**THC** acts at cannabinoid type 1 receptors. **Benzodiazepines** act at GABA type A receptors.",
+      "src": "S34"
+     },
+     {
+      "text": "**Psilocybin** partly activates serotonin 2A receptors. **Ketamine and phencyclidine** block NMDA channels.",
+      "src": "S34"
+     },
+     {
+      "text": "**Nonaddictive drugs of abuse:** LSD, psilocybin, ketamine and PCP change perception but do not drive the reward pathway the same way.",
+      "src": "p. 612; p. 613",
+      "tb": true
+     }
+    ],
+    "traps": [
+     {
+      "text": "Finishing withdrawal is not a cure. It removes tolerance and leaves the craving, which is the most dangerous mix.",
+      "src": "S23; S32; S35"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L07_reward.png",
+     "title": "Different targets, one reward pathway",
+     "src": "S34; S35; S37; S39",
+     "caption": "Schematic (illustrative): dopamine cells in the midbrain send their signal to the nucleus accumbens. Each drug raises that signal at a different point.",
+     "viz": {
+      "type": "pathway",
+      "title": "mesolimbic reward circuit",
+      "h": 340,
+      "point": "Opioids release the brake. Cocaine blocks the exit. Amphetamine reverses it.",
+      "nodes": [
+       {
+        "id": "gaba",
+        "label": "GABA neuron:\nthe brake",
+        "x": 10,
+        "y": 200,
+        "w": 150,
+        "col": "amber",
+        "glyph": "nerve"
+       },
+       {
+        "id": "vta",
+        "label": "Dopamine\nneuron",
+        "x": 230,
+        "y": 200,
+        "w": 150,
+        "col": "blue",
+        "glyph": "nerve"
+       },
+       {
+        "id": "dat",
+        "label": "Dopamine\ntransporter",
+        "x": 430,
+        "y": 230,
+        "w": 140,
+        "col": "amber",
+        "glyph": "membrane"
+       },
+       {
+        "id": "da",
+        "label": "Dopamine in\nthe accumbens",
+        "x": 330,
+        "y": 60,
+        "w": 150,
+        "col": "teal",
+        "glyph": "molecule"
+       },
+       {
+        "id": "rw",
+        "label": "Reward and\nlearning",
+        "x": 500,
+        "y": 20,
+        "w": 130,
+        "col": "coral",
+        "glyph": "brain"
+       }
+      ],
+      "edges": [
+       [
+        "gaba",
+        "vta"
+       ],
+       [
+        "vta",
+        "da"
+       ],
+       [
+        "dat",
+        "da"
+       ],
+       [
+        "da",
+        "rw"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Heroin",
+        "at": "gaba",
+        "less": [
+         "gaba"
+        ],
+        "more": [
+         "vta",
+         "da",
+         "rw"
+        ],
+        "note": "Opioids inhibit the GABA neurons, so dopamine cells are set free. (S34; S35)"
+       },
+       {
+        "label": "Nicotine",
+        "at": "vta",
+        "act": "up",
+        "more": [
+         "vta",
+         "da",
+         "rw"
+        ],
+        "note": "Opens alpha-4 beta-2 nicotinic receptors. (S34)"
+       },
+       {
+        "label": "Cocaine",
+        "at": "dat",
+        "off": [
+         "dat"
+        ],
+        "more": [
+         "da",
+         "rw"
+        ],
+        "note": "Blocks the transporter: dopamine cannot leave. (S34; S37)"
+       },
+       {
+        "label": "Amphetamine",
+        "at": "dat",
+        "act": "up",
+        "more": [
+         "da",
+         "rw"
+        ],
+        "note": "Reverses the transporter and empties the vesicles. (S34; S39)"
+       }
+      ],
+      "read": "Try all four. Every path ends at the same place."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "How fast does each drug capture its users?",
+     "columns": [
+      "Drug",
+      "Main target",
+      "Relative risk of addiction (1 low, 5 high)"
+     ],
+     "rows": [
+      [
+       "Cocaine, amphetamine",
+       "Monoamine transporters",
+       "5"
+      ],
+      [
+       "Opioids",
+       "Mu receptor",
+       "4"
+      ],
+      [
+       "Nicotine",
+       "Nicotinic receptor",
+       "4"
+      ],
+      [
+       "Cannabinoids",
+       "Cannabinoid 1 receptor",
+       "2"
+      ],
+      [
+       "LSD, PCP",
+       "Serotonin 2A; NMDA",
+       "1"
+      ]
+     ],
+     "src": "p. 608"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does a clean needle or an old street corner trigger craving years later? Dopamine teaches the brain which cues predict the drug. That learning outlasts the withdrawal.",
+     "src": "S35"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Cocaine blocks the transporter. Amphetamine reverses it.",
+     "src": "S34; S57"
+    },
+    {
+     "text": "Opioids: less GABA brake, more dopamine.",
+     "src": "S34"
+    },
+    {
+     "text": "Craving outlasts withdrawal.",
+     "src": "S35"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "Two years after his last heroin use, a man passes his old apartment and has intense craving. What explains it?",
+     "correct": "A learned cue in the reward circuit",
+     "why_correct": "Cue-driven craving can persist after withdrawal ends (S35).",
+     "distractors": [
+      {
+       "text": "A late phase of physical withdrawal",
+       "why": "Withdrawal ended long ago (S35)."
+      },
+      {
+       "text": "A small amount of heroin still in fat",
+       "why": "Not taught."
+      },
+      {
+       "text": "A slow liver breakdown of heroin",
+       "why": "Not taught."
+      },
+      {
+       "text": "A new allergy to his surroundings",
+       "why": "Not the pattern."
+      }
+     ],
+     "src": "S35",
+     "number": 38,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "A new allergy to his surroundings",
+       "why": "Not the pattern.",
+       "correct": false
+      },
+      "B": {
+       "text": "A learned cue in the reward circuit",
+       "why": "Cue-driven craving can persist after withdrawal ends (S35).",
+       "correct": true
+      },
+      "C": {
+       "text": "A small amount of heroin still in fat",
+       "why": "Not taught.",
+       "correct": false
+      },
+      "D": {
+       "text": "A slow liver breakdown of heroin",
+       "why": "Not taught.",
+       "correct": false
+      },
+      "E": {
+       "text": "A late phase of physical withdrawal",
+       "why": "Withdrawal ended long ago (S35).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How do opioids raise dopamine in the reward circuit?",
+     "correct": "They quiet the GABA neurons that hold it back",
+     "why_correct": "Disinhibition (S34).",
+     "distractors": [
+      {
+       "text": "They block the transporter that takes it up",
+       "why": "That is cocaine (S37)."
+      },
+      {
+       "text": "They reverse the transporter that clears it",
+       "why": "That is amphetamine (S39)."
+      },
+      {
+       "text": "They stimulate the receptors that respond to it",
+       "why": "That is a dopamine agonist (P2 L06 S12)."
+      },
+      {
+       "text": "They destroy the enzyme that breaks it down",
+       "why": "Not taught (S34)."
+      }
+     ],
+     "src": "S34",
+     "number": 39,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "They destroy the enzyme that breaks it down",
+       "why": "Not taught (S34).",
+       "correct": false
+      },
+      "B": {
+       "text": "They block the transporter that takes it up",
+       "why": "That is cocaine (S37).",
+       "correct": false
+      },
+      "C": {
+       "text": "They quiet the GABA neurons that hold it back",
+       "why": "Disinhibition (S34).",
+       "correct": true
+      },
+      "D": {
+       "text": "They reverse the transporter that clears it",
+       "why": "That is amphetamine (S39).",
+       "correct": false
+      },
+      "E": {
+       "text": "They stimulate the receptors that respond to it",
+       "why": "That is a dopamine agonist (P2 L06 S12).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which target does nicotine act on in the reward circuit?",
+     "correct": "Alpha-4 beta-2 nicotinic receptors",
+     "why_correct": "Nicotine (S34).",
+     "distractors": [
+      {
+       "text": "Cannabinoid type 1 receptors",
+       "why": "That is THC (S34)."
+      },
+      {
+       "text": "Serotonin type 2A receptors",
+       "why": "That is psilocybin (S34)."
+      },
+      {
+       "text": "NMDA receptor channels",
+       "why": "That is ketamine (S34)."
+      },
+      {
+       "text": "GABA type A receptors",
+       "why": "That is a benzodiazepine (S34)."
+      }
+     ],
+     "src": "S34",
+     "number": 40,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Cannabinoid type 1 receptors",
+       "why": "That is THC (S34).",
+       "correct": false
+      },
+      "B": {
+       "text": "Serotonin type 2A receptors",
+       "why": "That is psilocybin (S34).",
+       "correct": false
+      },
+      "C": {
+       "text": "GABA type A receptors",
+       "why": "That is a benzodiazepine (S34).",
+       "correct": false
+      },
+      "D": {
+       "text": "Alpha-4 beta-2 nicotinic receptors",
+       "why": "Nicotine (S34).",
+       "correct": true
+      },
+      "E": {
+       "text": "NMDA receptor channels",
+       "why": "That is ketamine (S34).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "What do all addictive drugs share, although their targets differ?",
+     "correct": "They raise dopamine signaling",
+     "why_correct": "Different targets, same circuit (S35).",
+     "distractors": [
+      {
+       "text": "They block opioid receptors",
+       "why": "Only antagonists do (S29)."
+      },
+      {
+       "text": "They cause pinpoint pupils",
+       "why": "Only opioids do (S10)."
+      },
+      {
+       "text": "They all slow the breathing",
+       "why": "Stimulants do not (S43)."
+      },
+      {
+       "text": "They all raise body heat",
+       "why": "Opioids do not (S20)."
+      }
+     ],
+     "src": "S35",
+     "number": 41,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "They block opioid receptors",
+       "why": "Only antagonists do (S29).",
+       "correct": false
+      },
+      "B": {
+       "text": "They raise dopamine signaling",
+       "why": "Different targets, same circuit (S35).",
+       "correct": true
+      },
+      "C": {
+       "text": "They all slow the breathing",
+       "why": "Stimulants do not (S43).",
+       "correct": false
+      },
+      "D": {
+       "text": "They all raise body heat",
+       "why": "Opioids do not (S20).",
+       "correct": false
+      },
+      "E": {
+       "text": "They cause pinpoint pupils",
+       "why": "Only opioids do (S10).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which statement separates dependence from addiction?",
+     "correct": "Dependence occurs in anyone; addiction in some",
+     "why_correct": "Dependence follows enough exposure in everyone; addiction affects a fraction (S3; p. 606).",
+     "distractors": [
+      {
+       "text": "Dependence means use despite harm; addiction does not",
+       "why": "The reverse (S3)."
+      },
+      {
+       "text": "Dependence needs illegal use; addiction does not",
+       "why": "It can occur in treatment (S3)."
+      },
+      {
+       "text": "Dependence never causes any withdrawal at all",
+       "why": "It does (S3)."
+      },
+      {
+       "text": "Dependence and addiction are the same thing",
+       "why": "They are not interchangeable (S57)."
+      }
+     ],
+     "src": "S3; S57; p. 606",
+     "tb": true,
+     "number": 42,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Dependence occurs in anyone; addiction in some",
+       "why": "Dependence follows enough exposure in everyone; addiction affects a fraction (S3; p. 606).",
+       "correct": true
+      },
+      "B": {
+       "text": "Dependence and addiction are the same thing",
+       "why": "They are not interchangeable (S57).",
+       "correct": false
+      },
+      "C": {
+       "text": "Dependence means use despite harm; addiction does not",
+       "why": "The reverse (S3).",
+       "correct": false
+      },
+      "D": {
+       "text": "Dependence needs illegal use; addiction does not",
+       "why": "It can occur in treatment (S3).",
+       "correct": false
+      },
+      "E": {
+       "text": "Dependence never causes any withdrawal at all",
+       "why": "It does (S3).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "From first use to craving",
+     "steps": [
+      "Drug raises dopamine",
+      "Brain links cue and reward",
+      "Tolerance and withdrawal",
+      "Cue brings craving back, even years later"
+     ],
+     "src": "S35"
+    }
+   ],
+   "deeper": {
+    "chapter": 32,
+    "first": 606,
+    "last": 612,
+    "why": "How drugs change the reward circuit"
+   }
+  },
+  {
+   "name": "Cocaine",
+   "template": "drug_class",
+   "objectives": [
+    "P7.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Two drugs in one: a stimulant that squeezes arteries, and a local anesthetic that slows the heart’s wiring.",
+      "src": "S37; S38"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Cocaine** (intranasal, smoked, intravenous, oral/mucosal exposure): Monoamine Transporter Inhibitor.",
+      "src": "S37"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Blocks dopamine, norepinephrine, and serotonin transporters; also blocks sodium channels.",
+      "src": "S37"
+     }
+    ],
+    "indications": [
+     {
+      "text": "No routine therapeutic systemic use; local anesthetic use is specialized.",
+      "src": "S37"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Hypertension, tachycardia, arrhythmia, ischemia.",
+      "src": "S38"
+     },
+     {
+      "text": "Seizure, hyperthermia, psychosis.",
+      "src": "S38"
+     }
+    ],
+    "contra": [],
+    "interactions": [
+     {
+      "text": "Other sympathomimetics; cardiac-risk and serotonergic medications.",
+      "src": "S38"
+     }
+    ],
+    "pk": [],
+    "monitoring": [
+     {
+      "text": "Acute toxicity: supportive care, and benzodiazepines for agitation or seizure. Coronary vasoconstriction and sodium-channel effects matter.",
+      "src": "S38"
+     },
+     {
+      "text": "Sodium bicarbonate for sodium-channel blockade cardiotoxicity.",
+      "src": "S38"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Cocaine blocks monoamine transporters, whereas amphetamine reverses transport and disrupts vesicular storage.",
+      "src": "S57"
+     },
+     {
+      "text": "No drug reverses cocaine. Treatment is supportive.",
+      "src": "p. 614",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L07_cocaine.png",
+     "title": "What cocaine does to the heart and brain",
+     "src": "S37; S38",
+     "caption": "Schematic (illustrative): the transporter block drives pressure, pulse and spasm; the sodium-channel block slows conduction. Each has its own antidote.",
+     "viz": {
+      "type": "pathway",
+      "title": "cocaine toxicity",
+      "chart": true,
+      "h": 360,
+      "point": "Agitated and hot: benzodiazepine. Slowed conduction: sodium bicarbonate.",
+      "nodes": [
+       {
+        "id": "br",
+        "label": "Brain: seizure, psychosis",
+        "x": 10,
+        "y": 10,
+        "w": 230,
+        "col": "coral"
+       },
+       {
+        "id": "ht",
+        "label": "Heart: arrhythmia",
+        "x": 10,
+        "y": 110,
+        "w": 230,
+        "col": "coral"
+       },
+       {
+        "id": "ar",
+        "label": "Arteries: spasm",
+        "x": 10,
+        "y": 210,
+        "w": 230,
+        "col": "amber"
+       },
+       {
+        "id": "tp",
+        "label": "Heat",
+        "x": 330,
+        "y": 10,
+        "w": 200,
+        "col": "coral"
+       }
+      ],
+      "edges": [
+       [
+        "br",
+        "ht"
+       ],
+       [
+        "ht",
+        "ar"
+       ],
+       [
+        "ar",
+        "tp"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Cocaine",
+        "at": "br",
+        "on": [
+         "br",
+         "ht",
+         "ar",
+         "tp"
+        ],
+        "note": "Blocks monoamine transporters and sodium channels. (S37; S38)"
+       },
+       {
+        "label": "Benzodiazepine",
+        "at": "br",
+        "on": [
+         "br"
+        ],
+        "note": "For agitation or seizure. (S38)"
+       },
+       {
+        "label": "Sodium bicarbonate",
+        "at": "ht",
+        "on": [
+         "ht"
+        ],
+        "note": "For sodium-channel blockade. (S38)"
+       }
+      ],
+      "read": "Pick cocaine, then each treatment."
+     }
+    }
+   ],
+   "comparisons": [],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why can a healthy 28-year-old have a heart attack? Cocaine raises the heart’s demand and squeezes the coronary arteries at the same time.",
+     "src": "S38"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Young + chest pain + big pupils: ask about cocaine.",
+     "src": "S38; S43"
+    },
+    {
+     "text": "Cocaine agitation or seizure: benzodiazepine.",
+     "src": "S38"
+    },
+    {
+     "text": "Cocaine cardiotoxicity from sodium-channel block: sodium bicarbonate.",
+     "src": "S38"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mechanism",
+     "stem": "Which ion channel does cocaine block, besides the monoamine transporters?",
+     "correct": "Sodium",
+     "why_correct": "It also blocks sodium channels (S37).",
+     "distractors": [
+      {
+       "text": "Potassium",
+       "why": "Opioids open it (S7)."
+      },
+      {
+       "text": "Calcium",
+       "why": "Opioids reduce its entry (S7)."
+      },
+      {
+       "text": "Chloride",
+       "why": "Not taught (S37)."
+      },
+      {
+       "text": "Magnesium",
+       "why": "Not taught (S37)."
+      }
+     ],
+     "src": "S37",
+     "number": 43,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Magnesium",
+       "why": "Not taught (S37).",
+       "correct": false
+      },
+      "B": {
+       "text": "Chloride",
+       "why": "Not taught (S37).",
+       "correct": false
+      },
+      "C": {
+       "text": "Calcium",
+       "why": "Opioids reduce its entry (S7).",
+       "correct": false
+      },
+      "D": {
+       "text": "Potassium",
+       "why": "Opioids open it (S7).",
+       "correct": false
+      },
+      "E": {
+       "text": "Sodium",
+       "why": "It also blocks sodium channels (S37).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 27-year-old has crushing chest pain an hour after using cocaine. His pupils are wide and his pressure is 200/115. What caused the pain?",
+     "correct": "Coronary artery spasm",
+     "why_correct": "Coronary vasoconstriction (S38).",
+     "distractors": [
+      {
+       "text": "Chest-wall rigidity",
+       "why": "That is fast fentanyl (S12)."
+      },
+      {
+       "text": "Pulmonary edema",
+       "why": "Rare with naloxone (S22)."
+      },
+      {
+       "text": "Opioid withdrawal",
+       "why": "Not with this picture (S23)."
+      },
+      {
+       "text": "Low blood pressure",
+       "why": "It is very high (S38)."
+      }
+     ],
+     "src": "S38",
+     "number": 44,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Chest-wall rigidity",
+       "why": "That is fast fentanyl (S12).",
+       "correct": false
+      },
+      "B": {
+       "text": "Pulmonary edema",
+       "why": "Rare with naloxone (S22).",
+       "correct": false
+      },
+      "C": {
+       "text": "Coronary artery spasm",
+       "why": "Coronary vasoconstriction (S38).",
+       "correct": true
+      },
+      "D": {
+       "text": "Low blood pressure",
+       "why": "It is very high (S38).",
+       "correct": false
+      },
+      "E": {
+       "text": "Opioid withdrawal",
+       "why": "Not with this picture (S23).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man who used cocaine is agitated, sweating and has a seizure. Which drug is given first?",
+     "correct": "Lorazepam",
+     "why_correct": "Benzodiazepines for agitation or seizure (S38).",
+     "distractors": [
+      {
+       "text": "Naloxone",
+       "why": "Reverses opioids (S21)."
+      },
+      {
+       "text": "Haloperidol",
+       "why": "Not the taught first choice (S38)."
+      },
+      {
+       "text": "Naltrexone",
+       "why": "Prevents opioid relapse (S29)."
+      },
+      {
+       "text": "Flumazenil",
+       "why": "Reverses benzodiazepines."
+      }
+     ],
+     "src": "S38",
+     "number": 45,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Naltrexone",
+       "why": "Prevents opioid relapse (S29).",
+       "correct": false
+      },
+      "B": {
+       "text": "Naloxone",
+       "why": "Reverses opioids (S21).",
+       "correct": false
+      },
+      "C": {
+       "text": "Haloperidol",
+       "why": "Not the taught first choice (S38).",
+       "correct": false
+      },
+      "D": {
+       "text": "Lorazepam",
+       "why": "Benzodiazepines for agitation or seizure (S38).",
+       "correct": true
+      },
+      "E": {
+       "text": "Flumazenil",
+       "why": "Reverses benzodiazepines.",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "Heart tracing in a cocaine overdose shows slowed conduction from sodium-channel block. What is the specific treatment?",
+     "correct": "Sodium bicarbonate",
+     "why_correct": "For sodium-channel blockade cardiotoxicity (S38).",
+     "distractors": [
+      {
+       "text": "Calcium gluconate",
+       "why": "Not the taught treatment (S38)."
+      },
+      {
+       "text": "Potassium chloride",
+       "why": "Not the taught treatment (S38)."
+      },
+      {
+       "text": "Magnesium oxide",
+       "why": "Not the taught treatment (S38)."
+      },
+      {
+       "text": "Oral naltrexone",
+       "why": "Blocks opioids (S29)."
+      }
+     ],
+     "src": "S38",
+     "number": 46,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Sodium bicarbonate",
+       "why": "For sodium-channel blockade cardiotoxicity (S38).",
+       "correct": true
+      },
+      "B": {
+       "text": "Potassium chloride",
+       "why": "Not the taught treatment (S38).",
+       "correct": false
+      },
+      "C": {
+       "text": "Oral naltrexone",
+       "why": "Blocks opioids (S29).",
+       "correct": false
+      },
+      "D": {
+       "text": "Calcium gluconate",
+       "why": "Not the taught treatment (S38).",
+       "correct": false
+      },
+      "E": {
+       "text": "Magnesium oxide",
+       "why": "Not the taught treatment (S38).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Which two actions explain cocaine’s effects?",
+     "correct": "Transporter block and sodium-channel block",
+     "why_correct": "Mechanism (S37).",
+     "distractors": [
+      {
+       "text": "Transporter reversal and vesicle emptying",
+       "why": "That is amphetamine (S39)."
+      },
+      {
+       "text": "Mu activation and slower gut movement",
+       "why": "That is an opioid (S7)."
+      },
+      {
+       "text": "NMDA block and serotonin 2A activation",
+       "why": "Other substances (S49; S51)."
+      },
+      {
+       "text": "GABA activation and calcium-channel block",
+       "why": "Not cocaine (S37)."
+      }
+     ],
+     "src": "S37",
+     "number": 47,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "GABA activation and calcium-channel block",
+       "why": "Not cocaine (S37).",
+       "correct": false
+      },
+      "B": {
+       "text": "Transporter block and sodium-channel block",
+       "why": "Mechanism (S37).",
+       "correct": true
+      },
+      "C": {
+       "text": "NMDA block and serotonin 2A activation",
+       "why": "Other substances (S49; S51).",
+       "correct": false
+      },
+      "D": {
+       "text": "Transporter reversal and vesicle emptying",
+       "why": "That is amphetamine (S39).",
+       "correct": false
+      },
+      "E": {
+       "text": "Mu activation and slower gut movement",
+       "why": "That is an opioid (S7).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Cocaine toxicity",
+     "steps": [
+      "Agitated or seizing → benzodiazepine",
+      "Chest pain → think coronary spasm",
+      "Slowed conduction → sodium bicarbonate",
+      "Hot → cool"
+     ],
+     "src": "S38"
+    }
+   ]
+  },
+  {
+   "name": "Amphetamines & MDMA",
+   "template": "drug_class",
+   "objectives": [
+    "P7.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "They do not block the exit; they push monoamines out. Heat is the killer. MDMA adds serotonin and low sodium.",
+      "src": "S39; S40; S41; S42"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Amphetamine**, methamphetamine (oral, smoked, intranasal, intravenous): Monoamine Releasing Stimulants.",
+      "src": "S39"
+     },
+     {
+      "text": "**MDMA**, methylenedioxymethamphetamine (oral): Substituted Amphetamine.",
+      "src": "S41"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Amphetamines reverse monoamine transporters and disrupt vesicular monoamine storage.",
+      "src": "S39"
+     },
+     {
+      "text": "MDMA reverses monoamine transporters, prominently increasing serotonin release.",
+      "src": "S41"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Selected agents treat attention deficit hyperactivity disorder or narcolepsy; high misuse risk.",
+      "src": "S39"
+     },
+     {
+      "text": "MDMA: no routine approved therapeutic use.",
+      "src": "S41"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Amphetamines: hypertension, tachycardia, hyperthermia, agitation, psychosis, seizure.",
+      "src": "S40"
+     },
+     {
+      "text": "MDMA: hyperthermia, hyponatremia, serotonin syndrome, cardiovascular toxicity, mood decline after use.",
+      "src": "S42"
+     }
+    ],
+    "contra": [
+     {
+      "text": "Amphetamines: monoamine oxidase inhibitors are contraindicated (14-day washout).",
+      "src": "S40"
+     }
+    ],
+    "interactions": [
+     {
+      "text": "Amphetamines: other sympathomimetics and serotonergic medications.",
+      "src": "S40"
+     },
+     {
+      "text": "MDMA: other serotonergic medications and stimulants.",
+      "src": "S42"
+     }
+    ],
+    "pk": [],
+    "monitoring": [
+     {
+      "text": "Treat severe agitation and hyperthermia promptly. Benzodiazepines are first-line for severe agitation.",
+      "src": "S40"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "**Stimulant intoxication:** tachycardia, hypertension, diaphoresis, mydriasis, hyperthermia, agitation, paranoia, psychosis, seizure.",
+      "src": "S43"
+     },
+     {
+      "text": "Its complications: arrhythmia, myocardial and cerebral ischemia, rhabdomyolysis, acidosis.",
+      "src": "S43"
+     },
+     {
+      "text": "Withdrawal commonly includes fatigue, sleep change, depressed mood, and craving.",
+      "src": "S40"
+     },
+     {
+      "text": "MDMA: high ambient temperature, exertion, and excessive water intake can worsen toxicity.",
+      "src": "S42"
+     },
+     {
+      "text": "**GHB** (gamma-hydroxybutyric acid): sleepiness and amnesia; colorless, so used in drug-facilitated assault. Sodium oxybate, its medical form, treats narcolepsy.",
+      "src": "p. 617",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L07_release.png",
+     "title": "Block the exit, or push out the door",
+     "src": "S37; S39; S41; S42",
+     "caption": "Schematic (illustrative): normally the transporter takes monoamines back. Cocaine blocks it. Amphetamines run it backwards and empty the vesicles.",
+     "viz": {
+      "type": "pathway",
+      "title": "monoamine transporter",
+      "h": 340,
+      "point": "Both raise monoamines. Amphetamine does not need the nerve to fire.",
+      "nodes": [
+       {
+        "id": "ves",
+        "label": "Monoamine\nvesicle",
+        "x": 60,
+        "y": 20,
+        "w": 140,
+        "col": "blue",
+        "glyph": "cell"
+       },
+       {
+        "id": "cyt",
+        "label": "Monoamines\nin the ending",
+        "x": 270,
+        "y": 20,
+        "w": 150,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "tr",
+        "label": "Transporter",
+        "x": 460,
+        "y": 60,
+        "w": 140,
+        "col": "amber",
+        "glyph": "membrane"
+       },
+       {
+        "id": "syn",
+        "label": "Monoamines in\nthe synapse",
+        "x": 270,
+        "y": 170,
+        "w": 160,
+        "col": "teal",
+        "glyph": "molecule"
+       },
+       {
+        "id": "sym",
+        "label": "Pressure,\npulse, heat",
+        "x": 160,
+        "y": 270,
+        "w": 140,
+        "col": "coral",
+        "glyph": "heart"
+       },
+       {
+        "id": "ser",
+        "label": "Serotonin\nsyndrome",
+        "x": 420,
+        "y": 270,
+        "w": 140,
+        "col": "coral",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "ves",
+        "cyt"
+       ],
+       [
+        "cyt",
+        "tr"
+       ],
+       [
+        "tr",
+        "syn"
+       ],
+       [
+        "syn",
+        "sym"
+       ],
+       [
+        "syn",
+        "ser"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Cocaine",
+        "at": "tr",
+        "off": [
+         "tr"
+        ],
+        "more": [
+         "syn",
+         "sym"
+        ],
+        "note": "Blocks reuptake. (S37)"
+       },
+       {
+        "label": "Methamphetamine",
+        "at": "tr",
+        "act": "up",
+        "less": [
+         "ves"
+        ],
+        "more": [
+         "cyt",
+         "syn",
+         "sym"
+        ],
+        "note": "Reverses the transporter and disrupts storage. (S39; S40)"
+       },
+       {
+        "label": "MDMA",
+        "at": "tr",
+        "act": "up",
+        "less": [
+         "ves"
+        ],
+        "more": [
+         "cyt",
+         "syn",
+         "sym",
+         "ser"
+        ],
+        "note": "Mostly serotonin. Heat, water and exertion make it worse. (S41; S42)"
+       }
+      ],
+      "read": "Compare cocaine with methamphetamine at the transporter."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Three stimulants",
+     "columns": [
+      "",
+      "Cocaine",
+      "Amphetamine",
+      "MDMA"
+     ],
+     "rows": [
+      [
+       "At the transporter",
+       "Blocks it",
+       "Reverses it",
+       "Reverses it, mostly serotonin"
+      ],
+      [
+       "Medical use",
+       "Specialized local anesthetic",
+       "ADHD, narcolepsy (selected)",
+       "None approved"
+      ],
+      [
+       "Signature danger",
+       "Coronary spasm, sodium-channel block",
+       "Heat, psychosis",
+       "Low sodium, serotonin syndrome"
+      ],
+      [
+       "First treatment for agitation",
+       "Benzodiazepine",
+       "Benzodiazepine",
+       "Benzodiazepine; cool the patient"
+      ]
+     ],
+     "src": "S37; S38; S39; S40; S41; S42"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why is drinking lots of water at a rave dangerous? MDMA can already lower sodium. Water dilutes it further, and the brain swells and seizes.",
+     "src": "S42"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Rave, hot, confused, low sodium: MDMA.",
+     "src": "S42"
+    },
+    {
+     "text": "Stimulant crash: sleep, hunger, low mood, craving.",
+     "src": "S40"
+    },
+    {
+     "text": "Severe stimulant agitation: benzodiazepine first.",
+     "src": "S40"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "At an all-night dance event, a woman drinks many bottles of water and then has a seizure. Her sodium is 116. Which drug fits?",
+     "correct": "MDMA",
+     "why_correct": "Hyponatremia (S42).",
+     "distractors": [
+      {
+       "text": "Heroin",
+       "why": "Slow breathing, tiny pupils (S20)."
+      },
+      {
+       "text": "Cannabis",
+       "why": "Not taught to lower sodium (S46)."
+      },
+      {
+       "text": "Ketamine",
+       "why": "Dissociation, nystagmus (S52)."
+      },
+      {
+       "text": "Psilocybin",
+       "why": "Perceptual change (S50)."
+      }
+     ],
+     "src": "S42",
+     "number": 48,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Heroin",
+       "why": "Slow breathing, tiny pupils (S20).",
+       "correct": false
+      },
+      "B": {
+       "text": "Psilocybin",
+       "why": "Perceptual change (S50).",
+       "correct": false
+      },
+      "C": {
+       "text": "Ketamine",
+       "why": "Dissociation, nystagmus (S52).",
+       "correct": false
+      },
+      "D": {
+       "text": "Cannabis",
+       "why": "Not taught to lower sodium (S46).",
+       "correct": false
+      },
+      "E": {
+       "text": "MDMA",
+       "why": "Hyponatremia (S42).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man who used methamphetamine is violent, with a temperature of 41 °C. What is the best first plan?",
+     "correct": "Give a benzodiazepine and cool him",
+     "why_correct": "Treat agitation and hyperthermia promptly (S40).",
+     "distractors": [
+      {
+       "text": "Give naloxone and let him sleep",
+       "why": "Not an opioid (S21)."
+      },
+      {
+       "text": "Give an SSRI and dim the lights",
+       "why": "Adds serotonin (S40)."
+      },
+      {
+       "text": "Give phenelzine and extra fluids",
+       "why": "MAO inhibitors are contraindicated (S40)."
+      },
+      {
+       "text": "Give nothing until he calms down",
+       "why": "Treat promptly (S40)."
+      }
+     ],
+     "src": "S40",
+     "number": 49,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Give phenelzine and extra fluids",
+       "why": "MAO inhibitors are contraindicated (S40).",
+       "correct": false
+      },
+      "B": {
+       "text": "Give an SSRI and dim the lights",
+       "why": "Adds serotonin (S40).",
+       "correct": false
+      },
+      "C": {
+       "text": "Give a benzodiazepine and cool him",
+       "why": "Treat agitation and hyperthermia promptly (S40).",
+       "correct": true
+      },
+      "D": {
+       "text": "Give naloxone and let him sleep",
+       "why": "Not an opioid (S21).",
+       "correct": false
+      },
+      "E": {
+       "text": "Give nothing until he calms down",
+       "why": "Treat promptly (S40).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "Two days after a week of methamphetamine use, a woman sleeps 16 hours, feels hopeless and craves the drug. What is this?",
+     "correct": "Stimulant withdrawal",
+     "why_correct": "Fatigue, sleep change, depressed mood, craving (S40).",
+     "distractors": [
+      {
+       "text": "Stimulant intoxication",
+       "why": "That is fast and hot (S43)."
+      },
+      {
+       "text": "Opioid withdrawal",
+       "why": "Would have diarrhea and gooseflesh (S23)."
+      },
+      {
+       "text": "Serotonin syndrome",
+       "why": "Not the pattern (S42)."
+      },
+      {
+       "text": "Opioid overdose",
+       "why": "Not the pattern (S20)."
+      }
+     ],
+     "src": "S40",
+     "number": 50,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Opioid overdose",
+       "why": "Not the pattern (S20).",
+       "correct": false
+      },
+      "B": {
+       "text": "Stimulant withdrawal",
+       "why": "Fatigue, sleep change, depressed mood, craving (S40).",
+       "correct": true
+      },
+      "C": {
+       "text": "Opioid withdrawal",
+       "why": "Would have diarrhea and gooseflesh (S23).",
+       "correct": false
+      },
+      "D": {
+       "text": "Serotonin syndrome",
+       "why": "Not the pattern (S42).",
+       "correct": false
+      },
+      "E": {
+       "text": "Stimulant intoxication",
+       "why": "That is fast and hot (S43).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does amphetamine differ from cocaine at the nerve ending?",
+     "correct": "It reverses the transporter instead of blocking it",
+     "why_correct": "Reverse transport, disrupt storage (S39; S57).",
+     "distractors": [
+      {
+       "text": "It blocks the transporter instead of reversing it",
+       "why": "That is cocaine (S37)."
+      },
+      {
+       "text": "It activates the mu receptor instead of blocking it",
+       "why": "That is an opioid (S9)."
+      },
+      {
+       "text": "It fills the vesicles instead of emptying them",
+       "why": "It disrupts storage (S39)."
+      },
+      {
+       "text": "It lowers dopamine instead of raising its level",
+       "why": "It raises it (S39)."
+      }
+     ],
+     "src": "S37; S39; S57",
+     "number": 51,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "It blocks the transporter instead of reversing it",
+       "why": "That is cocaine (S37).",
+       "correct": false
+      },
+      "B": {
+       "text": "It activates the mu receptor instead of blocking it",
+       "why": "That is an opioid (S9).",
+       "correct": false
+      },
+      "C": {
+       "text": "It fills the vesicles instead of emptying them",
+       "why": "It disrupts storage (S39).",
+       "correct": false
+      },
+      "D": {
+       "text": "It reverses the transporter instead of blocking it",
+       "why": "Reverse transport, disrupt storage (S39; S57).",
+       "correct": true
+      },
+      "E": {
+       "text": "It lowers dopamine instead of raising its level",
+       "why": "It raises it (S39).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man took phenelzine until five days ago. He now wants to restart amphetamine for narcolepsy. What do you advise?",
+     "correct": "Wait until 14 days have passed",
+     "why_correct": "Contraindicated; 14-day washout (S40).",
+     "distractors": [
+      {
+       "text": "Restart at half of the old dose",
+       "why": "Still inside the washout (S40)."
+      },
+      {
+       "text": "Restart now and check a pressure",
+       "why": "Contraindicated (S40)."
+      },
+      {
+       "text": "Restart now with an SSRI added",
+       "why": "Adds serotonin (S40)."
+      },
+      {
+       "text": "Wait until one day has passed",
+       "why": "Too short (S40)."
+      }
+     ],
+     "src": "S40",
+     "number": 52,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Wait until one day has passed",
+       "why": "Too short (S40).",
+       "correct": false
+      },
+      "B": {
+       "text": "Restart at half of the old dose",
+       "why": "Still inside the washout (S40).",
+       "correct": false
+      },
+      "C": {
+       "text": "Restart now and check a pressure",
+       "why": "Contraindicated (S40).",
+       "correct": false
+      },
+      "D": {
+       "text": "Restart now with an SSRI added",
+       "why": "Adds serotonin (S40).",
+       "correct": false
+      },
+      "E": {
+       "text": "Wait until 14 days have passed",
+       "why": "Contraindicated; 14-day washout (S40).",
+       "correct": true
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Hot, agitated, wide pupils",
+     "steps": [
+      "Benzodiazepine first",
+      "Cool quickly",
+      "Check sodium if MDMA",
+      "Watch for muscle breakdown"
+     ],
+     "src": "S40; S42; S43"
+    }
+   ]
+  },
+  {
+   "name": "THC & Cannabidiol",
+   "template": "drug_class",
+   "objectives": [
+    "P7.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Two cannabinoids, two different drugs. THC activates the receptor and impairs. Cannabidiol does not, and treats rare epilepsies.",
+      "src": "S45; S47"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Tetrahydrocannabinol (THC)**, dronabinol, nabilone (inhalation, oral): Cannabinoid Receptor Agonists.",
+      "src": "S45"
+     },
+     {
+      "text": "**Cannabidiol** (oral): Purified Cannabidiol.",
+      "src": "S47"
+     }
+    ],
+    "moa": [
+     {
+      "text": "THC: activate cannabinoid type 1 and type 2 receptors; central effects are mainly type 1.",
+      "src": "S45"
+     },
+     {
+      "text": "Cannabidiol: a complex mechanism that does not depend on direct cannabinoid type 1 or type 2 receptor agonism.",
+      "src": "S47"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Dronabinol: refractory chemotherapy-induced nausea; AIDS-related anorexia.",
+      "src": "S45"
+     },
+     {
+      "text": "Nabilone: refractory chemotherapy-induced nausea.",
+      "src": "S45"
+     },
+     {
+      "text": "Cannabidiol: Lennox-Gastaut syndrome, Dravet syndrome, tuberous sclerosis complex.",
+      "src": "S47"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "THC: dizziness, drowsiness, tachycardia, orthostasis, impaired memory and coordination. Psychosis at high exposure.",
+      "src": "S46"
+     },
+     {
+      "text": "Cannabidiol: somnolence, diarrhea, reduced appetite, liver injury.",
+      "src": "S48"
+     }
+    ],
+    "contra": [],
+    "interactions": [
+     {
+      "text": "THC: alcohol and other depressants add impairment; metabolism interactions.",
+      "src": "S46"
+     },
+     {
+      "text": "Cannabidiol: clobazam and valproate interactions; many metabolism interactions.",
+      "src": "S48"
+     }
+    ],
+    "pk": [
+     {
+      "text": "Inhaled THC works within minutes, and effects peak at 1–2 hours.",
+      "src": "p. 616",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Cannabidiol: monitor liver tests and drug interactions.",
+      "src": "S48"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Cannabis products vary in composition and exposure. Driving and cognitive impairment are clinically important.",
+      "src": "S46"
+     },
+     {
+      "text": "Do not equate purified cannabidiol with nonstandard retail products.",
+      "src": "S48"
+     },
+     {
+      "text": "**Cannabis use disorder** has no approved drug treatment. Care is supportive.",
+      "src": "p. 1190",
+      "tb": true
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L07_cb1.png",
+     "title": "THC turns down the sending neuron",
+     "src": "S34; S45; S46; S47",
+     "caption": "Schematic (illustrative): THC activates the cannabinoid type 1 receptor, and less transmitter is released. Cannabidiol does not work by activating that receptor.",
+     "viz": {
+      "type": "pathway",
+      "title": "cannabinoid type 1 receptor",
+      "h": 340,
+      "point": "THC needs the receptor. Cannabidiol does not, so it does not cause the same high.",
+      "nodes": [
+       {
+        "id": "cb",
+        "label": "Cannabinoid 1\nreceptor",
+        "x": 60,
+        "y": 30,
+        "w": 150,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "tx",
+        "label": "Transmitter\nreleased",
+        "x": 270,
+        "y": 120,
+        "w": 150,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "mem",
+        "label": "Memory and\ncoordination",
+        "x": 460,
+        "y": 230,
+        "w": 150,
+        "col": "sage",
+        "glyph": "brain"
+       }
+      ],
+      "edges": [
+       [
+        "cb",
+        "tx"
+       ],
+       [
+        "tx",
+        "mem"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "THC",
+        "at": "cb",
+        "act": "up",
+        "more": [
+         "cb"
+        ],
+        "less": [
+         "tx",
+         "mem"
+        ],
+        "note": "Impaired memory and coordination; tachycardia. (S34; S45; S46)"
+       },
+       {
+        "label": "Dronabinol",
+        "at": "cb",
+        "act": "up",
+        "more": [
+         "cb"
+        ],
+        "less": [
+         "tx",
+         "mem"
+        ],
+        "note": "Oral, for refractory chemotherapy nausea and AIDS-related anorexia. (S45)"
+       }
+      ],
+      "read": "Pick THC and follow the signal down."
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "THC drugs or cannabidiol?",
+     "columns": [
+      "",
+      "THC, dronabinol, nabilone",
+      "Cannabidiol"
+     ],
+     "rows": [
+      [
+       "Cannabinoid 1 receptor",
+       "Activates",
+       "No direct activation"
+      ],
+      [
+       "Use",
+       "Refractory chemotherapy nausea; AIDS-related anorexia (dronabinol)",
+       "Lennox-Gastaut, Dravet, tuberous sclerosis"
+      ],
+      [
+       "Appetite",
+       "Raises it",
+       "Lowers it"
+      ],
+      [
+       "Watch",
+       "Driving, psychosis, falls",
+       "Liver tests; clobazam, valproate"
+      ]
+     ],
+     "src": "S45; S46; S47; S48"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why does one cannabinoid raise appetite and the other lower it? They work in different ways. Dronabinol activates the receptor; cannabidiol does not.",
+     "src": "S45; S47; S48"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Dronabinol: chemotherapy nausea, AIDS-related anorexia.",
+     "src": "S45"
+    },
+    {
+     "text": "Cannabidiol + valproate: liver.",
+     "src": "S48"
+    },
+    {
+     "text": "Cannabidiol: not a cannabinoid receptor agonist.",
+     "src": "S47"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mechanism",
+     "stem": "Which receptor causes most of the central effects of THC?",
+     "correct": "Cannabinoid type 1",
+     "why_correct": "Central effects are mainly type 1 (S45).",
+     "distractors": [
+      {
+       "text": "Cannabinoid type 2",
+       "why": "Activated, but not the main central one (S45)."
+      },
+      {
+       "text": "Serotonin type 2A",
+       "why": "That is psilocybin (S49)."
+      },
+      {
+       "text": "Mu opioid receptor",
+       "why": "That is morphine (S9)."
+      },
+      {
+       "text": "Nicotinic receptor",
+       "why": "That is nicotine (S34)."
+      }
+     ],
+     "src": "S45",
+     "number": 53,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Cannabinoid type 1",
+       "why": "Central effects are mainly type 1 (S45).",
+       "correct": true
+      },
+      "B": {
+       "text": "Mu opioid receptor",
+       "why": "That is morphine (S9).",
+       "correct": false
+      },
+      "C": {
+       "text": "Nicotinic receptor",
+       "why": "That is nicotine (S34).",
+       "correct": false
+      },
+      "D": {
+       "text": "Cannabinoid type 2",
+       "why": "Activated, but not the main central one (S45).",
+       "correct": false
+      },
+      "E": {
+       "text": "Serotonin type 2A",
+       "why": "That is psilocybin (S49).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man with AIDS has lost weight and has no appetite. Which cannabinoid is indicated?",
+     "correct": "Dronabinol",
+     "why_correct": "AIDS-related anorexia (S45).",
+     "distractors": [
+      {
+       "text": "Cannabidiol",
+       "why": "It reduces appetite (S48)."
+      },
+      {
+       "text": "Naltrexone",
+       "why": "Not a cannabinoid (S29)."
+      },
+      {
+       "text": "Psilocybin",
+       "why": "No approved use (S49)."
+      },
+      {
+       "text": "Ketamine",
+       "why": "Not a cannabinoid (S51)."
+      }
+     ],
+     "src": "S45",
+     "number": 54,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Psilocybin",
+       "why": "No approved use (S49).",
+       "correct": false
+      },
+      "B": {
+       "text": "Dronabinol",
+       "why": "AIDS-related anorexia (S45).",
+       "correct": true
+      },
+      "C": {
+       "text": "Ketamine",
+       "why": "Not a cannabinoid (S51).",
+       "correct": false
+      },
+      "D": {
+       "text": "Cannabidiol",
+       "why": "It reduces appetite (S48).",
+       "correct": false
+      },
+      "E": {
+       "text": "Naltrexone",
+       "why": "Not a cannabinoid (S29).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A child with Dravet syndrome takes valproate and starts purified cannabidiol. Which test matters most?",
+     "correct": "Liver tests",
+     "why_correct": "Liver injury; valproate interaction (S48).",
+     "distractors": [
+      {
+       "text": "Kidney stones",
+       "why": "Not taught (S48)."
+      },
+      {
+       "text": "Eye pressure",
+       "why": "Not taught (S48)."
+      },
+      {
+       "text": "Heart tracing",
+       "why": "Not taught (S48)."
+      },
+      {
+       "text": "Bone density",
+       "why": "Not taught (S48)."
+      }
+     ],
+     "src": "S47; S48",
+     "number": 55,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Eye pressure",
+       "why": "Not taught (S48).",
+       "correct": false
+      },
+      "B": {
+       "text": "Heart tracing",
+       "why": "Not taught (S48).",
+       "correct": false
+      },
+      "C": {
+       "text": "Kidney stones",
+       "why": "Not taught (S48).",
+       "correct": false
+      },
+      "D": {
+       "text": "Bone density",
+       "why": "Not taught (S48).",
+       "correct": false
+      },
+      "E": {
+       "text": "Liver tests",
+       "why": "Liver injury; valproate interaction (S48).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A mother wants to swap her son’s prescribed cannabidiol for a cheaper oil from a gas station. What do you say?",
+     "correct": "Retail products are not equivalent",
+     "why_correct": "Do not equate them (S48).",
+     "distractors": [
+      {
+       "text": "Retail products are always stronger",
+       "why": "They are nonstandard (S48)."
+      },
+      {
+       "text": "Retail products are the same drug",
+       "why": "They are not equivalent (S48)."
+      },
+      {
+       "text": "Retail products have no side effects",
+       "why": "Not known (S48)."
+      },
+      {
+       "text": "Retail products need no liver tests",
+       "why": "Not taught (S48)."
+      }
+     ],
+     "src": "S48",
+     "number": 56,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "Retail products are the same drug",
+       "why": "They are not equivalent (S48).",
+       "correct": false
+      },
+      "B": {
+       "text": "Retail products have no side effects",
+       "why": "Not known (S48).",
+       "correct": false
+      },
+      "C": {
+       "text": "Retail products are not equivalent",
+       "why": "Do not equate them (S48).",
+       "correct": true
+      },
+      "D": {
+       "text": "Retail products need no liver tests",
+       "why": "Not taught (S48).",
+       "correct": false
+      },
+      "E": {
+       "text": "Retail products are always stronger",
+       "why": "They are nonstandard (S48).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "How does cannabidiol differ from THC in how it works?",
+     "correct": "It does not directly activate CB1 or CB2",
+     "why_correct": "Complex mechanism (S47).",
+     "distractors": [
+      {
+       "text": "It activates CB1 much more strongly",
+       "why": "It does not (S47)."
+      },
+      {
+       "text": "It is turned into THC in the liver",
+       "why": "Not taught (S47)."
+      },
+      {
+       "text": "It activates the mu opioid receptor",
+       "why": "Not taught (S47)."
+      },
+      {
+       "text": "It reverses the dopamine transporter",
+       "why": "That is amphetamine (S39)."
+      }
+     ],
+     "src": "S45; S47",
+     "number": 57,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "It does not directly activate CB1 or CB2",
+       "why": "Complex mechanism (S47).",
+       "correct": true
+      },
+      "B": {
+       "text": "It reverses the dopamine transporter",
+       "why": "That is amphetamine (S39).",
+       "correct": false
+      },
+      "C": {
+       "text": "It activates the mu opioid receptor",
+       "why": "Not taught (S47).",
+       "correct": false
+      },
+      "D": {
+       "text": "It is turned into THC in the liver",
+       "why": "Not taught (S47).",
+       "correct": false
+      },
+      "E": {
+       "text": "It activates CB1 much more strongly",
+       "why": "It does not (S47).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 19-year-old who ate a strong cannabis edible is paranoid, with a pulse of 128 and unsteady walking. Which explanation fits?",
+     "correct": "High THC exposure",
+     "why_correct": "Tachycardia, impaired coordination, psychosis at high exposure (S46).",
+     "distractors": [
+      {
+       "text": "Pure cannabidiol",
+       "why": "Causes sleepiness and diarrhea (S48)."
+      },
+      {
+       "text": "Opioid overdose",
+       "why": "Slow breathing (S20)."
+      },
+      {
+       "text": "Opioid withdrawal",
+       "why": "Gooseflesh, diarrhea (S23)."
+      },
+      {
+       "text": "Fast fentanyl",
+       "why": "Chest-wall rigidity (S12)."
+      }
+     ],
+     "src": "S46",
+     "number": 58,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Pure cannabidiol",
+       "why": "Causes sleepiness and diarrhea (S48).",
+       "correct": false
+      },
+      "B": {
+       "text": "Opioid withdrawal",
+       "why": "Gooseflesh, diarrhea (S23).",
+       "correct": false
+      },
+      "C": {
+       "text": "Fast fentanyl",
+       "why": "Chest-wall rigidity (S12).",
+       "correct": false
+      },
+      "D": {
+       "text": "High THC exposure",
+       "why": "Tachycardia, impaired coordination, psychosis at high exposure (S46).",
+       "correct": true
+      },
+      "E": {
+       "text": "Opioid overdose",
+       "why": "Slow breathing (S20).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Which cannabinoid?",
+     "steps": [
+      "Chemotherapy nausea → dronabinol or nabilone",
+      "AIDS-related anorexia → dronabinol",
+      "Lennox-Gastaut or Dravet → cannabidiol",
+      "Cannabidiol → liver tests"
+     ],
+     "src": "S45; S47; S48"
+    }
+   ],
+   "deeper": {
+    "chapter": 63,
+    "first": 1187,
+    "last": 1190,
+    "why": "Cannabinoids: receptors, products and clinical use"
+   }
+  },
+  {
+   "name": "Psychedelics, Dissociatives & Inhalants",
+   "template": "drug_class",
+   "objectives": [
+    "P7.1",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "overview": [
+     {
+      "text": "Three groups that are often lumped together and should not be: serotonin 2A drugs, NMDA blockers, and solvents.",
+      "src": "S49; S51; S52; S53; S57"
+     }
+    ],
+    "prototype": [
+     {
+      "text": "**Psilocybin**, lysergic acid diethylamide (LSD), mescaline (oral): Serotonergic Psychedelics.",
+      "src": "S49"
+     },
+     {
+      "text": "**Ketamine** (intravenous/intramuscular for medical ketamine; nonmedical routes vary), **phencyclidine** (PCP): Dissociative N-Methyl-D-Aspartate (NMDA) Receptor Antagonists.",
+      "src": "S51"
+     },
+     {
+      "text": "Volatile solvents and gases: inhaled.",
+      "src": "S53"
+     }
+    ],
+    "moa": [
+     {
+      "text": "Psychedelics: partial agonism at serotonin type 2A receptors.",
+      "src": "S49"
+     },
+     {
+      "text": "Dissociatives: block N-methyl-D-aspartate receptor channels.",
+      "src": "S51"
+     }
+    ],
+    "indications": [
+     {
+      "text": "Psychedelics: no FDA-approved therapeutic indications; investigational use.",
+      "src": "S49"
+     },
+     {
+      "text": "Ketamine: anesthesia; off-label depression or pain treatment. Phencyclidine: no therapeutic use.",
+      "src": "S51"
+     }
+    ],
+    "adverse": [
+     {
+      "text": "Psychedelics: perceptual alteration, anxiety or panic, hypertension. Psychosis risk in susceptible patients.",
+      "src": "S50"
+     },
+     {
+      "text": "Dissociatives: dissociation, hypertension, agitation, psychosis, nystagmus, injury risk.",
+      "src": "S52"
+     },
+     {
+      "text": "Inhalants, acute: rapid intoxication, dizziness, ataxia, disinhibition.",
+      "src": "S53"
+     },
+     {
+      "text": "Inhalants, life-threatening: hypoxia, arrhythmia, aspiration, asphyxia, trauma, burn or frost injury.",
+      "src": "S53"
+     },
+     {
+      "text": "Inhalants, chronic: neurologic, liver or kidney injury. Bone-marrow and organ toxicity varies by substance.",
+      "src": "S53"
+     }
+    ],
+    "contra": [],
+    "interactions": [
+     {
+      "text": "Psychedelics: serotonergic and psychiatric medications may alter effects.",
+      "src": "S50"
+     },
+     {
+      "text": "Dissociatives: other central depressants and sympathomimetics.",
+      "src": "S52"
+     }
+    ],
+    "pk": [
+     {
+      "text": "LSD starts in about 30 minutes and lasts 6–12 hours. Flashbacks can come back years later.",
+      "src": "p. 619",
+      "tb": true
+     }
+    ],
+    "monitoring": [
+     {
+      "text": "Psychedelics: supportive care in a low-stimulation environment; persistent symptoms require evaluation.",
+      "src": "S50"
+     },
+     {
+      "text": "Dissociatives: severe agitation may require sedation and medical monitoring.",
+      "src": "S52"
+     }
+    ],
+    "pearls": [
+     {
+      "text": "Do not group dissociatives with serotonergic psychedelics.",
+      "src": "S52"
+     },
+     {
+      "text": "Cannabinoids, psychedelics, dissociatives, and inhalants require mechanism-specific teaching and safety assessment.",
+      "src": "S57"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L07_nmda.png",
+     "title": "Two receptors, two very different trips",
+     "src": "S34; S49; S50; S51; S52",
+     "caption": "Schematic (illustrative): psychedelics partly activate the serotonin 2A receptor. Dissociatives block the NMDA channel, so glutamate cannot get its message through.",
+     "viz": {
+      "type": "pathway",
+      "title": "serotonin 2A and NMDA",
+      "h": 340,
+      "point": "One switches a receptor on. The other plugs a channel.",
+      "nodes": [
+       {
+        "id": "ser",
+        "label": "Serotonin",
+        "x": 60,
+        "y": 10,
+        "w": 130,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "glu",
+        "label": "Glutamate",
+        "x": 400,
+        "y": 10,
+        "w": 130,
+        "col": "blue",
+        "glyph": "molecule"
+       },
+       {
+        "id": "s2a",
+        "label": "Serotonin 2A\nreceptor",
+        "x": 60,
+        "y": 30,
+        "w": 150,
+        "col": "teal",
+        "glyph": "membrane"
+       },
+       {
+        "id": "nmda",
+        "label": "NMDA\nchannel",
+        "x": 400,
+        "y": 30,
+        "w": 150,
+        "col": "amber",
+        "glyph": "membrane"
+       },
+       {
+        "id": "per",
+        "label": "Altered\nperception",
+        "x": 60,
+        "y": 230,
+        "w": 150,
+        "col": "coral",
+        "glyph": "brain"
+       },
+       {
+        "id": "dis",
+        "label": "Dissociation,\nnystagmus",
+        "x": 400,
+        "y": 230,
+        "w": 150,
+        "col": "coral",
+        "glyph": "effect"
+       }
+      ],
+      "edges": [
+       [
+        "ser",
+        "s2a"
+       ],
+       [
+        "glu",
+        "nmda"
+       ],
+       [
+        "s2a",
+        "per"
+       ],
+       [
+        "nmda",
+        "dis"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Psilocybin or LSD",
+        "at": "s2a",
+        "act": "up",
+        "more": [
+         "s2a",
+         "per"
+        ],
+        "note": "Quiet room and support. (S49; S50)"
+       },
+       {
+        "label": "Ketamine or PCP",
+        "at": "nmda",
+        "off": [
+         "nmda"
+        ],
+        "more": [
+         "dis"
+        ],
+        "note": "Agitation may need sedation and monitoring. (S51; S52)"
+       }
+      ],
+      "read": "Compare the two: which receptor, which patient?"
+     }
+    }
+   ],
+   "comparisons": [
+    {
+     "title": "Tell the three groups apart",
+     "columns": [
+      "",
+      "Psychedelics",
+      "Dissociatives",
+      "Inhalants"
+     ],
+     "rows": [
+      [
+       "Example",
+       "Psilocybin, LSD, mescaline",
+       "Ketamine, PCP",
+       "Solvents, gases"
+      ],
+      [
+       "Target",
+       "Serotonin 2A partial agonist",
+       "NMDA channel block",
+       "Varies"
+      ],
+      [
+       "Clue",
+       "Altered perception, panic",
+       "Nystagmus, detached, violent, injured",
+       "Ataxia, sudden collapse"
+      ],
+      [
+       "Danger",
+       "Psychosis if susceptible",
+       "Injury, high pressure",
+       "Hypoxia, arrhythmia, asphyxia"
+      ],
+      [
+       "Care",
+       "Quiet room, reassurance",
+       "Sedate and monitor",
+       "Oxygen and support"
+      ]
+     ],
+     "src": "S49; S50; S51; S52; S53; p. 619"
+    }
+   ],
+   "hooks": [
+    {
+     "kind": "mnemonic",
+     "text": "**N**ystagmus means **N**MDA: PCP or ketamine. **P**anic in a colorful world means **P**silocybin.",
+     "src": "S50; S51; S52"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Violent with nystagmus: PCP.",
+     "src": "S52"
+    },
+    {
+     "text": "Bad psychedelic trip: quiet room.",
+     "src": "S50"
+    },
+    {
+     "text": "Inhalant: sudden death from arrhythmia or lack of oxygen.",
+     "src": "S53"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A man is violent, feels no pain from a broken hand, and his eyes flicker back and forth. Which drug fits best?",
+     "correct": "Phencyclidine",
+     "why_correct": "Dissociation, agitation, nystagmus, injury (S52).",
+     "distractors": [
+      {
+       "text": "Psilocybin",
+       "why": "Perceptual change, no nystagmus taught (S50)."
+      },
+      {
+       "text": "Heroin",
+       "why": "Quiet, slow breathing (S20)."
+      },
+      {
+       "text": "Cannabidiol",
+       "why": "Sleepiness, diarrhea (S48)."
+      },
+      {
+       "text": "Nicotine",
+       "why": "Not the pattern (S34)."
+      }
+     ],
+     "src": "S52",
+     "number": 59,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Phencyclidine",
+       "why": "Dissociation, agitation, nystagmus, injury (S52).",
+       "correct": true
+      },
+      "B": {
+       "text": "Cannabidiol",
+       "why": "Sleepiness, diarrhea (S48).",
+       "correct": false
+      },
+      "C": {
+       "text": "Nicotine",
+       "why": "Not the pattern (S34).",
+       "correct": false
+      },
+      "D": {
+       "text": "Psilocybin",
+       "why": "Perceptual change, no nystagmus taught (S50).",
+       "correct": false
+      },
+      "E": {
+       "text": "Heroin",
+       "why": "Quiet, slow breathing (S20).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "After eating mushrooms, a student is panicking because the walls are breathing. Her pressure is mildly high. What is the best care?",
+     "correct": "A quiet, low-stimulation room and support",
+     "why_correct": "Supportive management (S50).",
+     "distractors": [
+      {
+       "text": "Naloxone every two minutes until she calms",
+       "why": "Not an opioid (S21)."
+      },
+      {
+       "text": "A bright, busy hallway with many visitors",
+       "why": "Low stimulation is needed (S50)."
+      },
+      {
+       "text": "Sodium bicarbonate by rapid infusion",
+       "why": "That is cocaine cardiotoxicity (S38)."
+      },
+      {
+       "text": "An SSRI at a high dose tonight",
+       "why": "Serotonergic drugs may alter effects (S50)."
+      }
+     ],
+     "src": "S50",
+     "number": 60,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "An SSRI at a high dose tonight",
+       "why": "Serotonergic drugs may alter effects (S50).",
+       "correct": false
+      },
+      "B": {
+       "text": "Naloxone every two minutes until she calms",
+       "why": "Not an opioid (S21).",
+       "correct": false
+      },
+      "C": {
+       "text": "A quiet, low-stimulation room and support",
+       "why": "Supportive management (S50).",
+       "correct": true
+      },
+      "D": {
+       "text": "A bright, busy hallway with many visitors",
+       "why": "Low stimulation is needed (S50).",
+       "correct": false
+      },
+      "E": {
+       "text": "Sodium bicarbonate by rapid infusion",
+       "why": "That is cocaine cardiotoxicity (S38).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A 14-year-old collapses while sniffing aerosol from a bag. What are the most likely causes of sudden death?",
+     "correct": "Arrhythmia and lack of oxygen",
+     "why_correct": "Life-threatening effects (S53).",
+     "distractors": [
+      {
+       "text": "Low sodium and brain swelling",
+       "why": "That is MDMA (S42)."
+      },
+      {
+       "text": "Liver failure and bleeding",
+       "why": "Chronic injury (S53)."
+      },
+      {
+       "text": "Torsades from slow buildup",
+       "why": "That is methadone (S14)."
+      },
+      {
+       "text": "Withdrawal and dehydration",
+       "why": "That is opioid withdrawal (S23)."
+      }
+     ],
+     "src": "S53",
+     "number": 61,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Low sodium and brain swelling",
+       "why": "That is MDMA (S42).",
+       "correct": false
+      },
+      "B": {
+       "text": "Arrhythmia and lack of oxygen",
+       "why": "Life-threatening effects (S53).",
+       "correct": true
+      },
+      "C": {
+       "text": "Liver failure and bleeding",
+       "why": "Chronic injury (S53).",
+       "correct": false
+      },
+      "D": {
+       "text": "Withdrawal and dehydration",
+       "why": "That is opioid withdrawal (S23).",
+       "correct": false
+      },
+      "E": {
+       "text": "Torsades from slow buildup",
+       "why": "That is methadone (S14).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "What is the receptor action of psilocybin?",
+     "correct": "Partial agonist at serotonin 2A",
+     "why_correct": "Mechanism (S49).",
+     "distractors": [
+      {
+       "text": "Full agonist at the mu receptor",
+       "why": "That is morphine (S9)."
+      },
+      {
+       "text": "Blocker of the NMDA channel",
+       "why": "That is ketamine (S51)."
+      },
+      {
+       "text": "Agonist at cannabinoid type 1",
+       "why": "That is THC (S45)."
+      },
+      {
+       "text": "Blocker of dopamine uptake",
+       "why": "That is cocaine (S37)."
+      }
+     ],
+     "src": "S49",
+     "number": 62,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "Blocker of dopamine uptake",
+       "why": "That is cocaine (S37).",
+       "correct": false
+      },
+      "B": {
+       "text": "Agonist at cannabinoid type 1",
+       "why": "That is THC (S45).",
+       "correct": false
+      },
+      "C": {
+       "text": "Full agonist at the mu receptor",
+       "why": "That is morphine (S9).",
+       "correct": false
+      },
+      "D": {
+       "text": "Partial agonist at serotonin 2A",
+       "why": "Mechanism (S49).",
+       "correct": true
+      },
+      "E": {
+       "text": "Blocker of the NMDA channel",
+       "why": "That is ketamine (S51).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why should ketamine not be grouped with LSD?",
+     "correct": "Ketamine blocks NMDA channels",
+     "why_correct": "Different mechanism (S49; S51; S52).",
+     "distractors": [
+      {
+       "text": "Ketamine activates serotonin 2A",
+       "why": "That is LSD (S49)."
+      },
+      {
+       "text": "Ketamine has no medical use",
+       "why": "It is an anesthetic (S51)."
+      },
+      {
+       "text": "Ketamine causes no dissociation",
+       "why": "It does (S52)."
+      },
+      {
+       "text": "Ketamine is taken only by mouth",
+       "why": "It is injected medically (S51)."
+      }
+     ],
+     "src": "S49; S51; S52",
+     "number": 63,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "Ketamine causes no dissociation",
+       "why": "It does (S52).",
+       "correct": false
+      },
+      "B": {
+       "text": "Ketamine is taken only by mouth",
+       "why": "It is injected medically (S51).",
+       "correct": false
+      },
+      "C": {
+       "text": "Ketamine has no medical use",
+       "why": "It is an anesthetic (S51).",
+       "correct": false
+      },
+      "D": {
+       "text": "Ketamine activates serotonin 2A",
+       "why": "That is LSD (S49).",
+       "correct": false
+      },
+      "E": {
+       "text": "Ketamine blocks NMDA channels",
+       "why": "Different mechanism (S49; S51; S52).",
+       "correct": true
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Which one is it?",
+     "steps": [
+      "Seeing colors, panicking → psychedelic",
+      "Nystagmus, violent, detached → PCP",
+      "Young, chemical smell, collapse → inhalant"
+     ],
+     "src": "S50; S52; S53"
+    }
+   ]
+  },
+  {
+   "name": "Assessment & Harm Reduction",
+   "template": "concept",
+   "objectives": [
+    "P7.2",
+    "G3",
+    "G7",
+    "G8"
+   ],
+   "sections": {
+    "definitions": [],
+    "how": [],
+    "clinical": [
+     {
+      "text": "**Identify** the substance, route, amount, timing, co-exposures, and prescribed medications.",
+      "src": "S55"
+     },
+     {
+      "text": "**Stabilize** airway, breathing, circulation, temperature, glucose, and seizures.",
+      "src": "S55"
+     },
+     {
+      "text": "**Assess** withdrawal risk separately from intoxication.",
+      "src": "S55"
+     },
+     {
+      "text": "**Screen** for substance use disorder, suicidal ideation, infection, trauma, pregnancy, housing and treatment access.",
+      "src": "S55"
+     },
+     {
+      "text": "**Offer** evidence-based medications and harm-reduction resources when available.",
+      "src": "S55"
+     }
+    ],
+    "examples": [
+     {
+      "text": "Provide naloxone and teach household members to use it.",
+      "src": "S32"
+     },
+     {
+      "text": "Avoid using alone; recognize that an unknown supply may contain fentanyl.",
+      "src": "S32"
+     },
+     {
+      "text": "Use sterile equipment and wound care resources.",
+      "src": "S32"
+     },
+     {
+      "text": "Test and treat human immunodeficiency virus and viral hepatitis as clinically indicated.",
+      "src": "S32"
+     },
+     {
+      "text": "Medication treatment is first-line care, not a reward for abstinence.",
+      "src": "S32"
+     },
+     {
+      "text": "Harm reduction and evidence-based treatment reduce mortality while recovery goals are addressed.",
+      "src": "S57"
+     }
+    ],
+    "traps": [
+     {
+      "text": "Use toxidromes while recognizing that unknown products may contain multiple substances.",
+      "src": "S55"
+     },
+     {
+      "text": "Reduced tolerance after incarceration, hospitalization, detoxification, or abstinence sharply increases overdose risk.",
+      "src": "S32"
+     }
+    ]
+   },
+   "figures": [
+    {
+     "image": "P2L07_toxid.png",
+     "title": "Read the pupils, the breathing and the heat",
+     "src": "S20; S23; S43; S55",
+     "caption": "Schematic (illustrative): four common pictures. A mixed supply can blur them, so treat what you see.",
+     "viz": {
+      "type": "pathway",
+      "title": "toxidromes",
+      "chart": true,
+      "h": 360,
+      "point": "Small pupils and slow breathing: opioid. Big pupils and hot: stimulant.",
+      "nodes": [
+       {
+        "id": "br",
+        "label": "Alertness",
+        "x": 10,
+        "y": 10,
+        "w": 200,
+        "col": "blue"
+       },
+       {
+        "id": "pu",
+        "label": "Pupils",
+        "x": 10,
+        "y": 110,
+        "w": 200,
+        "col": "amber"
+       },
+       {
+        "id": "lu",
+        "label": "Breathing",
+        "x": 330,
+        "y": 10,
+        "w": 200,
+        "col": "coral"
+       },
+       {
+        "id": "ht",
+        "label": "Pulse and pressure",
+        "x": 330,
+        "y": 110,
+        "w": 200,
+        "col": "coral"
+       }
+      ],
+      "edges": [
+       [
+        "br",
+        "pu"
+       ],
+       [
+        "pu",
+        "lu"
+       ],
+       [
+        "lu",
+        "ht"
+       ]
+      ],
+      "drugs": [
+       {
+        "label": "Opioid overdose",
+        "at": "br",
+        "on": [
+         "br",
+         "pu",
+         "lu"
+        ],
+        "note": "Air, then naloxone. (S20)"
+       },
+       {
+        "label": "Stimulant",
+        "at": "br",
+        "on": [
+         "br",
+         "pu",
+         "ht"
+        ],
+        "note": "Benzodiazepine, cooling. (S40; S43)"
+       },
+       {
+        "label": "Opioid withdrawal",
+        "at": "br",
+        "on": [
+         "br",
+         "pu"
+        ],
+        "note": "Usually not fatal by itself. (S23)"
+       }
+      ],
+      "read": "Pick a picture and compare."
+     }
+    }
+   ],
+   "comparisons": [],
+   "hooks": [
+    {
+     "kind": "why",
+     "text": "Why hand out naloxone to someone who is still using? A person who dies today cannot recover tomorrow. Harm reduction keeps the patient alive long enough to choose treatment.",
+     "src": "S32; S57"
+    }
+   ],
+   "high_yield": [
+    {
+     "text": "Naloxone in the home, and teach the family.",
+     "src": "S32"
+    },
+    {
+     "text": "Just out of jail, hospital or detox: highest overdose risk.",
+     "src": "S32"
+    },
+    {
+     "text": "Treat airway, temperature and glucose before naming the drug.",
+     "src": "S55"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "vignette",
+     "stem": "A man leaves a 30-day detox program with no medication. He plans to “never use again.” What is the most important warning?",
+     "correct": "His old dose could now kill him",
+     "why_correct": "Lost tolerance sharply raises overdose risk (S32).",
+     "distractors": [
+      {
+       "text": "His old dose will no longer work",
+       "why": "It will be too strong (S32)."
+      },
+      {
+       "text": "His withdrawal will begin next week",
+       "why": "It has passed (S23)."
+      },
+      {
+       "text": "His tolerance will now be higher",
+       "why": "It is lower (S32)."
+      },
+      {
+       "text": "His craving cannot ever return",
+       "why": "It can persist (S35)."
+      }
+     ],
+     "src": "S32",
+     "number": 64,
+     "answer": "C",
+     "options": {
+      "A": {
+       "text": "His withdrawal will begin next week",
+       "why": "It has passed (S23).",
+       "correct": false
+      },
+      "B": {
+       "text": "His old dose will no longer work",
+       "why": "It will be too strong (S32).",
+       "correct": false
+      },
+      "C": {
+       "text": "His old dose could now kill him",
+       "why": "Lost tolerance sharply raises overdose risk (S32).",
+       "correct": true
+      },
+      "D": {
+       "text": "His tolerance will now be higher",
+       "why": "It is lower (S32).",
+       "correct": false
+      },
+      "E": {
+       "text": "His craving cannot ever return",
+       "why": "It can persist (S35).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A woman who injects drugs is not ready to stop. What should you offer today?",
+     "correct": "Naloxone, sterile supplies and testing",
+     "why_correct": "Harm reduction (S32).",
+     "distractors": [
+      {
+       "text": "Nothing until she agrees to stop",
+       "why": "Care is not a reward (S32)."
+      },
+      {
+       "text": "Only a warning about legal risks",
+       "why": "Not harm reduction (S32)."
+      },
+      {
+       "text": "Naltrexone by injection this visit",
+       "why": "She must be opioid-free (S30)."
+      },
+      {
+       "text": "A fentanyl patch to use at home",
+       "why": "Not for this use (S12)."
+      }
+     ],
+     "src": "S30; S32",
+     "number": 65,
+     "answer": "B",
+     "options": {
+      "A": {
+       "text": "Only a warning about legal risks",
+       "why": "Not harm reduction (S32).",
+       "correct": false
+      },
+      "B": {
+       "text": "Naloxone, sterile supplies and testing",
+       "why": "Harm reduction (S32).",
+       "correct": true
+      },
+      "C": {
+       "text": "Nothing until she agrees to stop",
+       "why": "Care is not a reward (S32).",
+       "correct": false
+      },
+      "D": {
+       "text": "Naltrexone by injection this visit",
+       "why": "She must be opioid-free (S30).",
+       "correct": false
+      },
+      "E": {
+       "text": "A fentanyl patch to use at home",
+       "why": "Not for this use (S12).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "An unresponsive patient arrives with an unknown pill. What comes first?",
+     "correct": "Airway, breathing and glucose",
+     "why_correct": "Stabilize first (S55).",
+     "distractors": [
+      {
+       "text": "A full social history",
+       "why": "After stabilizing (S55)."
+      },
+      {
+       "text": "A search for the pill maker",
+       "why": "After stabilizing (S55)."
+      },
+      {
+       "text": "A referral for counseling",
+       "why": "After stabilizing (S55)."
+      },
+      {
+       "text": "A hepatitis blood test",
+       "why": "After stabilizing (S55)."
+      }
+     ],
+     "src": "S55",
+     "number": 66,
+     "answer": "D",
+     "options": {
+      "A": {
+       "text": "A full social history",
+       "why": "After stabilizing (S55).",
+       "correct": false
+      },
+      "B": {
+       "text": "A hepatitis blood test",
+       "why": "After stabilizing (S55).",
+       "correct": false
+      },
+      "C": {
+       "text": "A referral for counseling",
+       "why": "After stabilizing (S55).",
+       "correct": false
+      },
+      "D": {
+       "text": "Airway, breathing and glucose",
+       "why": "Stabilize first (S55).",
+       "correct": true
+      },
+      "E": {
+       "text": "A search for the pill maker",
+       "why": "After stabilizing (S55).",
+       "correct": false
+      }
+     }
+    },
+    {
+     "kind": "vignette",
+     "stem": "A man bought “cocaine” and is now blue, with tiny pupils and four breaths a minute. How do you explain it?",
+     "correct": "The supply probably contained fentanyl",
+     "why_correct": "Unknown supply may contain fentanyl (S32; S55).",
+     "distractors": [
+      {
+       "text": "The cocaine dose was simply too small",
+       "why": "Not this picture (S43)."
+      },
+      {
+       "text": "The cocaine has started a withdrawal",
+       "why": "Not this picture (S40)."
+      },
+      {
+       "text": "The supply probably contained caffeine",
+       "why": "Would not slow breathing (S20)."
+      },
+      {
+       "text": "The cocaine blocked his opioid receptors",
+       "why": "Not its action (S37)."
+      }
+     ],
+     "src": "S20; S32; S55",
+     "number": 67,
+     "answer": "E",
+     "options": {
+      "A": {
+       "text": "The cocaine blocked his opioid receptors",
+       "why": "Not its action (S37).",
+       "correct": false
+      },
+      "B": {
+       "text": "The supply probably contained caffeine",
+       "why": "Would not slow breathing (S20).",
+       "correct": false
+      },
+      "C": {
+       "text": "The cocaine dose was simply too small",
+       "why": "Not this picture (S43).",
+       "correct": false
+      },
+      "D": {
+       "text": "The cocaine has started a withdrawal",
+       "why": "Not this picture (S40).",
+       "correct": false
+      },
+      "E": {
+       "text": "The supply probably contained fentanyl",
+       "why": "Unknown supply may contain fentanyl (S32; S55).",
+       "correct": true
+      }
+     }
+    },
+    {
+     "kind": "mechanism",
+     "stem": "Why is a clinic wrong to require months of abstinence before offering buprenorphine?",
+     "correct": "Medication is first-line care",
+     "why_correct": "Not a reward for abstinence (S32).",
+     "distractors": [
+      {
+       "text": "Medication works only for alcohol",
+       "why": "It treats opioid use disorder (S25)."
+      },
+      {
+       "text": "Medication needs no monitoring",
+       "why": "It does (S26)."
+      },
+      {
+       "text": "Medication has no risks at all",
+       "why": "It has risks (S26)."
+      },
+      {
+       "text": "Medication is given only once",
+       "why": "It is ongoing (S31)."
+      }
+     ],
+     "src": "S32",
+     "number": 68,
+     "answer": "A",
+     "options": {
+      "A": {
+       "text": "Medication is first-line care",
+       "why": "Not a reward for abstinence (S32).",
+       "correct": true
+      },
+      "B": {
+       "text": "Medication works only for alcohol",
+       "why": "It treats opioid use disorder (S25).",
+       "correct": false
+      },
+      "C": {
+       "text": "Medication has no risks at all",
+       "why": "It has risks (S26).",
+       "correct": false
+      },
+      "D": {
+       "text": "Medication needs no monitoring",
+       "why": "It does (S26).",
+       "correct": false
+      },
+      "E": {
+       "text": "Medication is given only once",
+       "why": "It is ongoing (S31).",
+       "correct": false
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "title": "Unknown substance",
+     "steps": [
+      "Airway, breathing, circulation",
+      "Temperature, glucose, seizures",
+      "Match the toxidrome, expect a mixture",
+      "Then withdrawal risk, screening, treatment"
+     ],
+     "src": "S55"
+    }
+   ]
+  }
+ ],
+ "notebooklm": {
+  "patient": "Jordan, 31, was released from jail three days ago and is found blue on a bathroom floor, breathing four times a minute, with tiny pupils and a bottle of alprazolam nearby.",
+  "suggested_questions": [
+   "Walk through Jordan’s overdose from the first minute to discharge.",
+   "Why is dependence not the same as a substance use disorder?",
+   "Compare buprenorphine, methadone and naltrexone: how each acts, who fits, and when to start.",
+   "Why does buprenorphine given too early cause withdrawal?",
+   "Compare cocaine and amphetamine at the nerve ending.",
+   "Which opioid would you avoid in kidney failure, and why?",
+   "Tell opioid, stimulant, MDMA and PCP intoxication apart at the bedside."
+  ]
+ },
+ "audit_skip": [
+  {
+   "ref": "S2",
+   "starts_with": "General Instructional",
+   "reason": "a heading above the objectives, not a fact"
+  }
+ ],
+ "guide": {
+  "summary": [
+   {
+    "text": "**Mu receptor:** pain relief, slow breathing, constipation, reward. **Dependence** is the body adapting; a **substance use disorder** is compulsive use despite harm.",
+    "src": "S3; S7; S57"
+   },
+   {
+    "text": "**Full agonists:** start immediate-release, prevent constipation, avoid other sedatives. In kidney failure avoid **morphine**.",
+    "src": "S10; S17"
+   },
+   {
+    "text": "**Fentanyl patch:** opioid-tolerant patients only, no heat. **Methadone:** builds up slowly and prolongs QT.",
+    "src": "S11; S12; S14"
+   },
+   {
+    "text": "**Tramadol:** seizures, serotonin syndrome. Never under age 12, or within 14 days of an MAO inhibitor.",
+    "src": "S16"
+   },
+   {
+    "text": "**Overdose:** 911, breathing, naloxone, repeat every 2–3 minutes, stay. Naloxone wears off first and does not reverse other sedatives.",
+    "src": "S20; S22"
+   },
+   {
+    "text": "**Opioid use disorder:** buprenorphine once in withdrawal; methadone in a program; naltrexone after 7–14 opioid-free days.",
+    "src": "S26; S27; S30; S31"
+   },
+   {
+    "text": "**Cocaine** blocks transporters and sodium channels: benzodiazepine, bicarbonate. **Amphetamine** reverses transporters. **MDMA:** heat, low sodium, serotonin.",
+    "src": "S37; S38; S39; S42"
+   },
+   {
+    "text": "**THC** activates the cannabinoid receptor; **cannabidiol** does not and needs liver tests. **PCP:** nystagmus and violence. **Inhalants:** arrhythmia, hypoxia.",
+    "src": "S45; S47; S48; S52; S53"
+   }
+  ],
+  "teaser": "Today: run an opioid overdose in the right order and know why the patient can stop breathing again an hour later. Choose between buprenorphine, methadone and naltrexone, and tell an opioid, a stimulant, MDMA and PCP apart from across the room.",
+  "cram": [
+   {
+    "prompt": "Mu receptor",
+    "answer": "Pain relief, slow breathing, constipation, reward",
+    "src": "S7"
+   },
+   {
+    "prompt": "Kappa receptor",
+    "answer": "Dysphoria, strange perceptions",
+    "src": "S5"
+   },
+   {
+    "prompt": "Dependence",
+    "answer": "Withdrawal if stopped; not a disorder by itself",
+    "src": "S3"
+   },
+   {
+    "prompt": "Opioid + kidney failure",
+    "answer": "Avoid morphine and hydromorphone buildup",
+    "src": "S17"
+   },
+   {
+    "prompt": "Always with an opioid",
+    "answer": "Bowel regimen",
+    "src": "S10; S18"
+   },
+   {
+    "prompt": "Fentanyl patch",
+    "answer": "Opioid-tolerant only; no heat",
+    "src": "S11; S12"
+   },
+   {
+    "prompt": "Rapid IV fentanyl",
+    "answer": "Stiff chest wall",
+    "src": "S12"
+   },
+   {
+    "prompt": "Methadone",
+    "answer": "Long QT, accumulation",
+    "src": "S14"
+   },
+   {
+    "prompt": "Tramadol",
+    "answer": "Seizure, serotonin syndrome",
+    "src": "S16"
+   },
+   {
+    "prompt": "Tramadol age limit",
+    "answer": "Not under 12; not under 18 after tonsillectomy",
+    "src": "S16"
+   },
+   {
+    "prompt": "Overdose signs",
+    "answer": "Unresponsive, slow breathing, pinpoint pupils",
+    "src": "S20"
+   },
+   {
+    "prompt": "Naloxone repeat",
+    "answer": "Every 2–3 minutes",
+    "src": "S22"
+   },
+   {
+    "prompt": "Naloxone does not reverse",
+    "answer": "Benzodiazepines, alcohol",
+    "src": "S22"
+   },
+   {
+    "prompt": "Opioid withdrawal",
+    "answer": "Wide pupils, runny nose, gooseflesh, diarrhea",
+    "src": "S23"
+   },
+   {
+    "prompt": "Buprenorphine",
+    "answer": "Partial agonist; start in withdrawal",
+    "src": "S25; S26"
+   },
+   {
+    "prompt": "Methadone for opioid use disorder",
+    "answer": "Full agonist; authorized program",
+    "src": "S27"
+   },
+   {
+    "prompt": "Naltrexone",
+    "answer": "7–14 days opioid-free first",
+    "src": "S30"
+   },
+   {
+    "prompt": "Highest overdose risk",
+    "answer": "Just out of jail, hospital or detox",
+    "src": "S32"
+   },
+   {
+    "prompt": "Cocaine",
+    "answer": "Blocks monoamine transporters and sodium channels",
+    "src": "S37"
+   },
+   {
+    "prompt": "Cocaine heart toxicity",
+    "answer": "Sodium bicarbonate",
+    "src": "S38"
+   },
+   {
+    "prompt": "Stimulant agitation",
+    "answer": "Benzodiazepine first",
+    "src": "S38; S40"
+   },
+   {
+    "prompt": "Amphetamine",
+    "answer": "Reverses transporters, empties vesicles",
+    "src": "S39"
+   },
+   {
+    "prompt": "MDMA",
+    "answer": "Heat, low sodium, serotonin syndrome",
+    "src": "S42"
+   },
+   {
+    "prompt": "Dronabinol",
+    "answer": "Chemotherapy nausea, AIDS-related anorexia",
+    "src": "S45"
+   },
+   {
+    "prompt": "Cannabidiol",
+    "answer": "Lennox-Gastaut, Dravet; liver tests",
+    "src": "S47; S48"
+   },
+   {
+    "prompt": "Psilocybin, LSD",
+    "answer": "Serotonin 2A partial agonist; quiet room",
+    "src": "S49; S50"
+   },
+   {
+    "prompt": "PCP, ketamine",
+    "answer": "NMDA block; nystagmus",
+    "src": "S51; S52"
+   },
+   {
+    "prompt": "Inhalants",
+    "answer": "Arrhythmia, hypoxia",
+    "src": "S53"
+   },
+   {
+    "prompt": "Codeine needs",
+    "answer": "CYP2D6, to become morphine",
+    "src": "p. 585",
+    "tb": true
+   },
+   {
+    "prompt": "Meperidine in kidney failure",
+    "answer": "Seizures from normeperidine",
+    "src": "p. 584",
+    "tb": true
+   },
+   {
+    "prompt": "Naloxone lasts",
+    "answer": "1–2 hours",
+    "src": "p. 601",
+    "tb": true
+   },
+   {
+    "prompt": "Opioid constipation, resistant",
+    "answer": "Methylnaltrexone, naloxegol, naldemedine",
+    "src": "p. 602",
+    "tb": true
+   },
+   {
+    "prompt": "Heroin withdrawal",
+    "answer": "Starts 6–10 h, peaks 36–48 h, mostly gone by 5 days",
+    "src": "p. 595",
+    "tb": true
+   },
+   {
+    "prompt": "No tolerance to",
+    "answer": "Miosis, constipation, convulsions",
+    "src": "p. 590",
+    "tb": true
+   }
+  ],
+  "discrepancies": [
+   {
+    "text": "**Methadone’s half-life:** the slides say long and variable. The textbook gives 25–52 hours in one chapter and 4–130 hours in another. Learn “long and unpredictable.”",
+    "src": "S14; p. 597; p. 620"
+   },
+   {
+    "text": "**Fentanyl and the kidney:** the slides list no important active metabolites. The textbook agrees, and clears it by CYP3A4, which is why inhibitors raise it.",
+    "src": "S12; S17; p. 584"
+   },
+   {
+    "text": "**Starting naltrexone:** the slides ask for 7–14 days without opioids. Use the slide number.",
+    "src": "S30"
+   }
+  ]
+ }
+}

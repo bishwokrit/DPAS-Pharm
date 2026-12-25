@@ -1,0 +1,1982 @@
+[
+ {
+  "topic": "Choosing by seizure type",
+  "objectives": [
+   "P5.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A baby with infantile spasms takes a drug that lowers GABA breakdown. Which test must be repeated during treatment?",
+  "correct": "Vision testing",
+  "distractors": [
+   {
+    "text": "Hearing testing",
+    "why": "Not the taught harm."
+   },
+   {
+    "text": "Serum sodium",
+    "why": "That is oxcarbazepine."
+   },
+   {
+    "text": "Ammonia level",
+    "why": "That is valproate."
+   },
+   {
+    "text": "Heart ultrasound",
+    "why": "That fits fenfluramine."
+   }
+  ],
+  "why_correct": "The drug is vigabatrin, which can cause permanent visual field loss.",
+  "takeaway": "Vigabatrin: vision.",
+  "discriminator": "Felbamate: marrow and liver.",
+  "src": "p. 452",
+  "id": "P5B-004",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Vision testing",
+    "why": "The drug is vigabatrin, which can cause permanent visual field loss.",
+    "correct": true
+   },
+   "B": {
+    "text": "Hearing testing",
+    "why": "Not the taught harm.",
+    "correct": false
+   },
+   "C": {
+    "text": "Ammonia level",
+    "why": "That is valproate.",
+    "correct": false
+   },
+   "D": {
+    "text": "Serum sodium",
+    "why": "That is oxcarbazepine.",
+    "correct": false
+   },
+   "E": {
+    "text": "Heart ultrasound",
+    "why": "That fits fenfluramine.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html",
+   "label": "Study this: L05 →"
+  }
+ },
+ {
+  "topic": "Sodium-channel drugs",
+  "objectives": [
+   "P5.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man of Asian ancestry needs a drug for focal seizures. He has a second-degree heart block and takes warfarin. Which drug avoids all three problems?",
+  "correct": "Levetiracetam",
+  "distractors": [
+   {
+    "text": "Carbamazepine",
+    "why": "Gene-linked rash, and it induces enzymes."
+   },
+   {
+    "text": "Lacosamide",
+    "why": "It slows cardiac conduction."
+   },
+   {
+    "text": "Phenytoin",
+    "why": "Many interactions."
+   },
+   {
+    "text": "Phenobarbital",
+    "why": "It induces enzymes."
+   }
+  ],
+  "why_correct": "Levetiracetam has few interactions, no conduction slowing, and no HLA-B*1502 warning.",
+  "takeaway": "Many problems: levetiracetam.",
+  "discriminator": "Its own price is mood.",
+  "src": "S13; S15; S17; p. 436",
+  "id": "P5B-006",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Carbamazepine",
+    "why": "Gene-linked rash, and it induces enzymes.",
+    "correct": false
+   },
+   "B": {
+    "text": "Levetiracetam",
+    "why": "Levetiracetam has few interactions, no conduction slowing, and no HLA-B*1502 warning.",
+    "correct": true
+   },
+   "C": {
+    "text": "Lacosamide",
+    "why": "It slows cardiac conduction.",
+    "correct": false
+   },
+   "D": {
+    "text": "Phenytoin",
+    "why": "Many interactions.",
+    "correct": false
+   },
+   "E": {
+    "text": "Phenobarbital",
+    "why": "It induces enzymes.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#sodium-channel-drugs",
+   "label": "Study this: L05 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Status epilepticus & rescue",
+  "objectives": [
+   "P5.2",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "Lorazepam stopped a 7-minute seizure. The team asks why you still order an intravenous antiseizure drug. What is the best answer?",
+  "correct": "It keeps control when lorazepam wears off",
+  "distractors": [
+   {
+    "text": "It reverses the sedation of lorazepam",
+    "why": "It does not."
+   },
+   {
+    "text": "It finds the cause of the seizure",
+    "why": "That is the parallel evaluation."
+   },
+   {
+    "text": "It prevents any drop in blood pressure",
+    "why": "Fosphenytoin can cause one."
+   },
+   {
+    "text": "It lets you skip watching her breathing",
+    "why": "Breathing is watched throughout."
+   }
+  ],
+  "why_correct": "Step 3 is one longer-acting drug to keep control and help prevent recurrence.",
+  "takeaway": "Stop it, then hold it.",
+  "discriminator": "Benzodiazepine first, always.",
+  "src": "S38",
+  "id": "P5B-014",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "It keeps control when lorazepam wears off",
+    "why": "Step 3 is one longer-acting drug to keep control and help prevent recurrence.",
+    "correct": true
+   },
+   "B": {
+    "text": "It prevents any drop in blood pressure",
+    "why": "Fosphenytoin can cause one.",
+    "correct": false
+   },
+   "C": {
+    "text": "It reverses the sedation of lorazepam",
+    "why": "It does not.",
+    "correct": false
+   },
+   "D": {
+    "text": "It lets you skip watching her breathing",
+    "why": "Breathing is watched throughout.",
+    "correct": false
+   },
+   "E": {
+    "text": "It finds the cause of the seizure",
+    "why": "That is the parallel evaluation.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#status-epilepticus",
+   "label": "Study this: L05 · Part 7 →"
+  }
+ },
+ {
+  "topic": "Broad-spectrum drugs",
+  "objectives": [
+   "P5.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A child with Dravet syndrome takes clobazam. After cannabidiol is added he cannot stay awake. What is the best change?",
+  "correct": "Lower the clobazam dose",
+  "distractors": [
+   {
+    "text": "Raise the clobazam dose",
+    "why": "Its active metabolite is already high."
+   },
+   {
+    "text": "Add a stimulant each day",
+    "why": "Fix the cause."
+   },
+   {
+    "text": "Stop both drugs this evening",
+    "why": "Never stop a seizure drug abruptly."
+   },
+   {
+    "text": "Add valproate for control",
+    "why": "It worsens liver risk with cannabidiol."
+   }
+  ],
+  "why_correct": "Cannabidiol raises clobazam’s active metabolite, so lower the dose if the patient is too sleepy.",
+  "takeaway": "Cannabidiol plus clobazam: lower clobazam.",
+  "discriminator": "With valproate the issue is the liver.",
+  "src": "p. 449; p. 450",
+  "id": "P5B-013",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Add a stimulant each day",
+    "why": "Fix the cause.",
+    "correct": false
+   },
+   "B": {
+    "text": "Add valproate for control",
+    "why": "It worsens liver risk with cannabidiol.",
+    "correct": false
+   },
+   "C": {
+    "text": "Lower the clobazam dose",
+    "why": "Cannabidiol raises clobazam’s active metabolite, so lower the dose if the patient is too sleepy.",
+    "correct": true
+   },
+   "D": {
+    "text": "Raise the clobazam dose",
+    "why": "Its active metabolite is already high.",
+    "correct": false
+   },
+   "E": {
+    "text": "Stop both drugs this evening",
+    "why": "Never stop a seizure drug abruptly.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#gaba-enhancers-perampanel",
+   "label": "Study this: L05 · Part 5 →"
+  }
+ },
+ {
+  "topic": "Migraine prevention",
+  "objectives": [
+   "P5.2",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 38-year-old has 9 migraine days a month, insomnia and chronic neck pain. She is slim and has a normal heart. Which preventive fits best?",
+  "correct": "Amitriptyline",
+  "distractors": [
+   {
+    "text": "Valproate",
+    "why": "Avoid with pregnancy potential."
+   },
+   {
+    "text": "Sumatriptan",
+    "why": "It treats attacks."
+   },
+   {
+    "text": "Propranolol",
+    "why": "It does not help sleep or pain."
+   },
+   {
+    "text": "Topiramate",
+    "why": "It takes weight off a slim patient."
+   }
+  ],
+  "why_correct": "Amitriptyline matches poor sleep and chronic pain.",
+  "takeaway": "Poor sleep and pain: amitriptyline.",
+  "discriminator": "High pressure: propranolol. Overweight: topiramate.",
+  "src": "S43; S59",
+  "id": "P5B-026",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Valproate",
+    "why": "Avoid with pregnancy potential.",
+    "correct": false
+   },
+   "B": {
+    "text": "Propranolol",
+    "why": "It does not help sleep or pain.",
+    "correct": false
+   },
+   "C": {
+    "text": "Amitriptyline",
+    "why": "Amitriptyline matches poor sleep and chronic pain.",
+    "correct": true
+   },
+   "D": {
+    "text": "Topiramate",
+    "why": "It takes weight off a slim patient.",
+    "correct": false
+   },
+   "E": {
+    "text": "Sumatriptan",
+    "why": "It treats attacks.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#migraine-acute-or-preventive",
+   "label": "Study this: L05 · Part 8 →"
+  }
+ },
+ {
+  "topic": "Broad-spectrum drugs",
+  "objectives": [
+   "P5.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man with epilepsy became hostile on levetiracetam and gained control only at a high dose. Which switch works at the same target and may spare his mood?",
+  "correct": "Brivaracetam",
+  "distractors": [
+   {
+    "text": "Perampanel",
+    "why": "It causes aggression itself."
+   },
+   {
+    "text": "Gabapentin",
+    "why": "A different target."
+   },
+   {
+    "text": "Phenobarbital",
+    "why": "A different target, and sedating."
+   },
+   {
+    "text": "Topiramate",
+    "why": "A different target."
+   }
+  ],
+  "why_correct": "Brivaracetam binds the same vesicle protein and may help a patient whose mood suffered. Do not combine them.",
+  "takeaway": "Mood trouble on levetiracetam: consider brivaracetam.",
+  "discriminator": "Switch, never add.",
+  "src": "S16; S17; p. 443",
+  "id": "P5B-012",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Brivaracetam",
+    "why": "Brivaracetam binds the same vesicle protein and may help a patient whose mood suffered. Do not combine them.",
+    "correct": true
+   },
+   "B": {
+    "text": "Phenobarbital",
+    "why": "A different target, and sedating.",
+    "correct": false
+   },
+   "C": {
+    "text": "Perampanel",
+    "why": "It causes aggression itself.",
+    "correct": false
+   },
+   "D": {
+    "text": "Topiramate",
+    "why": "A different target.",
+    "correct": false
+   },
+   "E": {
+    "text": "Gabapentin",
+    "why": "A different target.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#levetiracetam-gabapentinoids-ethosuximide",
+   "label": "Study this: L05 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Acute migraine",
+  "objectives": [
+   "P5.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man takes ibuprofen on 17 days and rizatriptan on 6 days each month for near-daily headache. Which statement is right?",
+  "correct": "The ibuprofen days alone meet the overuse limit",
+  "distractors": [
+   {
+    "text": "The rizatriptan days alone meet the limit",
+    "why": "The limit is 10 days."
+   },
+   {
+    "text": "Neither drug can cause this problem",
+    "why": "Both can."
+   },
+   {
+    "text": "Only prescription drugs can cause it",
+    "why": "Over-the-counter pills count."
+   },
+   {
+    "text": "He needs more ibuprofen, not less",
+    "why": "It would worsen the cycle."
+   }
+  ],
+  "why_correct": "Overuse is 15 or more days a month for simple analgesics and 10 or more for triptans.",
+  "takeaway": "Count days, not tablets.",
+  "discriminator": "Simple 15. Triptan, ergot, opioid 10.",
+  "src": "S60",
+  "id": "P5B-023",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Only prescription drugs can cause it",
+    "why": "Over-the-counter pills count.",
+    "correct": false
+   },
+   "B": {
+    "text": "Neither drug can cause this problem",
+    "why": "Both can.",
+    "correct": false
+   },
+   "C": {
+    "text": "He needs more ibuprofen, not less",
+    "why": "It would worsen the cycle.",
+    "correct": false
+   },
+   "D": {
+    "text": "The ibuprofen days alone meet the overuse limit",
+    "why": "Overuse is 15 or more days a month for simple analgesics and 10 or more for triptans.",
+    "correct": true
+   },
+   "E": {
+    "text": "The rizatriptan days alone meet the limit",
+    "why": "The limit is 10 days.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#migraine-acute-or-preventive",
+   "label": "Study this: L05 · Part 8 →"
+  }
+ },
+ {
+  "topic": "Sodium-channel drugs",
+  "objectives": [
+   "P5.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman had a blistering rash on carbamazepine last year. A colleague suggests oxcarbazepine, since it has “fewer problems.” What is your main worry?",
+  "correct": "A cross-reactive skin reaction",
+  "distractors": [
+   {
+    "text": "A much higher risk of gum overgrowth",
+    "why": "That is phenytoin."
+   },
+   {
+    "text": "A dangerous rise in her sodium",
+    "why": "It lowers sodium."
+   },
+   {
+    "text": "A loss of all her other drugs’ effect",
+    "why": "It has fewer enzyme interactions."
+   },
+   {
+    "text": "A sudden slowing of her heart block",
+    "why": "That is lacosamide."
+   }
+  ],
+  "why_correct": "After a carbamazepine rash, cross-reactive skin risk may occur with oxcarbazepine.",
+  "takeaway": "Rash on one: careful with the cousin.",
+  "discriminator": "Fewer interactions is not fewer rashes.",
+  "src": "S34",
+  "id": "P5B-007",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "A much higher risk of gum overgrowth",
+    "why": "That is phenytoin.",
+    "correct": false
+   },
+   "B": {
+    "text": "A sudden slowing of her heart block",
+    "why": "That is lacosamide.",
+    "correct": false
+   },
+   "C": {
+    "text": "A dangerous rise in her sodium",
+    "why": "It lowers sodium.",
+    "correct": false
+   },
+   "D": {
+    "text": "A loss of all her other drugs’ effect",
+    "why": "It has fewer enzyme interactions.",
+    "correct": false
+   },
+   "E": {
+    "text": "A cross-reactive skin reaction",
+    "why": "After a carbamazepine rash, cross-reactive skin risk may occur with oxcarbazepine.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#sodium-channel-drugs",
+   "label": "Study this: L05 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Acute migraine",
+  "objectives": [
+   "P5.2",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 61-year-old with angina has severe migraine and works from home. He takes a strong metabolism inhibitor this week. Which acute drug fits best?",
+  "correct": "Lasmiditan",
+  "distractors": [
+   {
+    "text": "Rizatriptan",
+    "why": "Avoid in coronary artery disease."
+   },
+   {
+    "text": "Ergotamine",
+    "why": "Vasospasm, and the inhibitor raises it."
+   },
+   {
+    "text": "Ubrogepant",
+    "why": "Strong metabolism inhibitors raise it."
+   },
+   {
+    "text": "Dihydroergotamine",
+    "why": "Avoid in vascular disease."
+   }
+  ],
+  "why_correct": "Lasmiditan does not constrict vessels. Gepants are safe for the heart but interact with strong inhibitors.",
+  "takeaway": "Heart disease: no triptan, no ergot.",
+  "discriminator": "After lasmiditan: no driving for 8 hours.",
+  "src": "S46; S47; S48; S50; S52",
+  "id": "P5B-021",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Lasmiditan",
+    "why": "Lasmiditan does not constrict vessels. Gepants are safe for the heart but interact with strong inhibitors.",
+    "correct": true
+   },
+   "B": {
+    "text": "Ergotamine",
+    "why": "Vasospasm, and the inhibitor raises it.",
+    "correct": false
+   },
+   "C": {
+    "text": "Ubrogepant",
+    "why": "Strong metabolism inhibitors raise it.",
+    "correct": false
+   },
+   "D": {
+    "text": "Rizatriptan",
+    "why": "Avoid in coronary artery disease.",
+    "correct": false
+   },
+   "E": {
+    "text": "Dihydroergotamine",
+    "why": "Avoid in vascular disease.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#triptans-lasmiditan-ergots",
+   "label": "Study this: L05 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Status epilepticus & rescue",
+  "objectives": [
+   "P5.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man still seizes after a benzodiazepine and a full dose of fosphenytoin. What is the next step?",
+  "correct": "Anesthesia with airway support and EEG",
+  "distractors": [
+   {
+    "text": "Oral lamotrigine at a full dose",
+    "why": "It must be started slowly."
+   },
+   {
+    "text": "A brain scan before any more drugs",
+    "why": "Do not delay treatment for testing."
+   },
+   {
+    "text": "Flumazenil to clear the benzodiazepine",
+    "why": "It can cause seizures."
+   },
+   {
+    "text": "Watchful waiting for thirty minutes",
+    "why": "Treat at 5 minutes, not 30."
+   }
+  ],
+  "why_correct": "Refractory status is treated with anesthetic therapy, critical care and continuous EEG monitoring.",
+  "takeaway": "Step 4: anesthesia.",
+  "discriminator": "Stabilize, benzodiazepine, load, anesthesia.",
+  "src": "S38",
+  "id": "P5B-016",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Flumazenil to clear the benzodiazepine",
+    "why": "It can cause seizures.",
+    "correct": false
+   },
+   "B": {
+    "text": "Anesthesia with airway support and EEG",
+    "why": "Refractory status is treated with anesthetic therapy, critical care and continuous EEG monitoring.",
+    "correct": true
+   },
+   "C": {
+    "text": "Oral lamotrigine at a full dose",
+    "why": "It must be started slowly.",
+    "correct": false
+   },
+   "D": {
+    "text": "Watchful waiting for thirty minutes",
+    "why": "Treat at 5 minutes, not 30.",
+    "correct": false
+   },
+   "E": {
+    "text": "A brain scan before any more drugs",
+    "why": "Do not delay treatment for testing.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#status-epilepticus",
+   "label": "Study this: L05 · Part 7 →"
+  }
+ },
+ {
+  "topic": "Acute migraine",
+  "objectives": [
+   "P5.2",
+   "G2"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "A gepant and a triptan both stop a migraine. Why is only one of them safe after a heart attack?",
+  "correct": "A gepant does not constrict vessels",
+  "distractors": [
+   {
+    "text": "A triptan does not reach the vessels",
+    "why": "It can cause vasospasm."
+   },
+   {
+    "text": "A gepant widens the coronary arteries",
+    "why": "It blocks a dilator; it does not widen."
+   },
+   {
+    "text": "A triptan blocks the CGRP receptor",
+    "why": "That is the gepant."
+   },
+   {
+    "text": "A gepant is a serotonin agonist",
+    "why": "That is the triptan."
+   }
+  ],
+  "why_correct": "Gepants block CGRP receptors without vasoconstriction. Triptans can rarely cause vasospasm.",
+  "takeaway": "Gepant: no squeeze.",
+  "discriminator": "Lasmiditan does not squeeze either.",
+  "src": "S45; S46; S49; S50",
+  "id": "P5B-024",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "A triptan blocks the CGRP receptor",
+    "why": "That is the gepant.",
+    "correct": false
+   },
+   "B": {
+    "text": "A gepant is a serotonin agonist",
+    "why": "That is the triptan.",
+    "correct": false
+   },
+   "C": {
+    "text": "A gepant widens the coronary arteries",
+    "why": "It blocks a dilator; it does not widen.",
+    "correct": false
+   },
+   "D": {
+    "text": "A triptan does not reach the vessels",
+    "why": "It can cause vasospasm.",
+    "correct": false
+   },
+   "E": {
+    "text": "A gepant does not constrict vessels",
+    "why": "Gepants block CGRP receptors without vasoconstriction. Triptans can rarely cause vasospasm.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#cgrp-drugs",
+   "label": "Study this: L05 · Part 10 →"
+  }
+ },
+ {
+  "topic": "Broad-spectrum drugs",
+  "objectives": [
+   "P5.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 30-year-old man has generalized seizures and migraine. He had two kidney stones last year and works as a translator. Which drug is the worst fit?",
+  "correct": "Topiramate",
+  "distractors": [
+   {
+    "text": "Levetiracetam",
+    "why": "No stones; it does not slow words."
+   },
+   {
+    "text": "Lamotrigine",
+    "why": "Fewer cognitive effects."
+   },
+   {
+    "text": "Valproate",
+    "why": "It does not cause stones."
+   },
+   {
+    "text": "Propranolol",
+    "why": "It treats only the migraine, but is safe here."
+   }
+  ],
+  "why_correct": "Topiramate can cause kidney stones and slowed, word-finding trouble.",
+  "takeaway": "Stones or words matter: not topiramate.",
+  "discriminator": "Valproate helps both problems in a man.",
+  "src": "S24; S28; S29; S59",
+  "id": "P5B-009",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Propranolol",
+    "why": "It treats only the migraine, but is safe here.",
+    "correct": false
+   },
+   "B": {
+    "text": "Levetiracetam",
+    "why": "No stones; it does not slow words.",
+    "correct": false
+   },
+   "C": {
+    "text": "Valproate",
+    "why": "It does not cause stones.",
+    "correct": false
+   },
+   "D": {
+    "text": "Lamotrigine",
+    "why": "Fewer cognitive effects.",
+    "correct": false
+   },
+   "E": {
+    "text": "Topiramate",
+    "why": "Topiramate can cause kidney stones and slowed, word-finding trouble.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#valproate-lamotrigine-topiramate",
+   "label": "Study this: L05 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Pregnancy & monitoring",
+  "objectives": [
+   "P5.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman with epilepsy plans a pregnancy next year. She takes valproate and has been seizure-free. What is the best plan?",
+  "correct": "Move her to a safer drug before she conceives",
+  "distractors": [
+   {
+    "text": "Stop valproate on the day she conceives",
+    "why": "A sudden stop can cause status epilepticus."
+   },
+   {
+    "text": "Keep valproate, since she is well controlled",
+    "why": "It has especially high fetal risk."
+   },
+   {
+    "text": "Change to topiramate for the pregnancy",
+    "why": "Avoid it if possible: oral clefts."
+   },
+   {
+    "text": "Use no drug from now until the birth",
+    "why": "Seizures harm both patients."
+   }
+  ],
+  "why_correct": "Lamotrigine and levetiracetam carry the lowest known risk. Change slowly and before pregnancy.",
+  "takeaway": "Plan early, change slowly.",
+  "discriminator": "The first weeks pass before the test.",
+  "src": "S25; S35; p. 456",
+  "id": "P5B-018",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Move her to a safer drug before she conceives",
+    "why": "Lamotrigine and levetiracetam carry the lowest known risk. Change slowly and before pregnancy.",
+    "correct": true
+   },
+   "B": {
+    "text": "Keep valproate, since she is well controlled",
+    "why": "It has especially high fetal risk.",
+    "correct": false
+   },
+   "C": {
+    "text": "Use no drug from now until the birth",
+    "why": "Seizures harm both patients.",
+    "correct": false
+   },
+   "D": {
+    "text": "Stop valproate on the day she conceives",
+    "why": "A sudden stop can cause status epilepticus.",
+    "correct": false
+   },
+   "E": {
+    "text": "Change to topiramate for the pregnancy",
+    "why": "Avoid it if possible: oral clefts.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#valproate-lamotrigine-topiramate",
+   "label": "Study this: L05 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Choosing by seizure type",
+  "objectives": [
+   "P5.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "An 8-year-old takes ethosuximide for absence seizures and stares less. Last night he had a tonic-clonic seizure. Which single drug would cover both types?",
+  "correct": "Valproate",
+  "distractors": [
+   {
+    "text": "Ethosuximide, more",
+    "why": "It treats only absence seizures."
+   },
+   {
+    "text": "Carbamazepine",
+    "why": "It can worsen absence seizures."
+   },
+   {
+    "text": "Gabapentin",
+    "why": "It may aggravate absence seizures."
+   },
+   {
+    "text": "Phenytoin",
+    "why": "It can worsen absence seizures."
+   }
+  ],
+  "why_correct": "Absence plus tonic-clonic: valproate. Ethosuximide alone does not cover tonic-clonic seizures.",
+  "takeaway": "Two types: one broad drug.",
+  "discriminator": "Ethosuximide: absence only.",
+  "src": "S10; S21; p. 448; p. 449",
+  "id": "P5B-001",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Gabapentin",
+    "why": "It may aggravate absence seizures.",
+    "correct": false
+   },
+   "B": {
+    "text": "Ethosuximide, more",
+    "why": "It treats only absence seizures.",
+    "correct": false
+   },
+   "C": {
+    "text": "Phenytoin",
+    "why": "It can worsen absence seizures.",
+    "correct": false
+   },
+   "D": {
+    "text": "Valproate",
+    "why": "Absence plus tonic-clonic: valproate. Ethosuximide alone does not cover tonic-clonic seizures.",
+    "correct": true
+   },
+   "E": {
+    "text": "Carbamazepine",
+    "why": "It can worsen absence seizures.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#levetiracetam-gabapentinoids-ethosuximide",
+   "label": "Study this: L05 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Migraine prevention",
+  "objectives": [
+   "P5.2",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 29-year-old has migraine and wants to become pregnant soon. Which preventive is contraindicated for migraine in her case?",
+  "correct": "Valproate",
+  "distractors": [
+   {
+    "text": "Propranolol",
+    "why": "Not the taught contraindication."
+   },
+   {
+    "text": "Amitriptyline",
+    "why": "Not the taught contraindication."
+   },
+   {
+    "text": "Atogepant",
+    "why": "Not the taught contraindication."
+   },
+   {
+    "text": "Venlafaxine",
+    "why": "Not the taught contraindication."
+   }
+  ],
+  "why_correct": "Valproate for migraine prevention is contraindicated in pregnancy or without effective contraception.",
+  "takeaway": "Migraine plus pregnancy: never valproate.",
+  "discriminator": "Topiramate: avoid if possible.",
+  "src": "S25; S43",
+  "id": "P5B-030",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Venlafaxine",
+    "why": "Not the taught contraindication.",
+    "correct": false
+   },
+   "B": {
+    "text": "Propranolol",
+    "why": "Not the taught contraindication.",
+    "correct": false
+   },
+   "C": {
+    "text": "Atogepant",
+    "why": "Not the taught contraindication.",
+    "correct": false
+   },
+   "D": {
+    "text": "Amitriptyline",
+    "why": "Not the taught contraindication.",
+    "correct": false
+   },
+   "E": {
+    "text": "Valproate",
+    "why": "Valproate for migraine prevention is contraindicated in pregnancy or without effective contraception.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#valproate-lamotrigine-topiramate",
+   "label": "Study this: L05 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Choosing by seizure type",
+  "objectives": [
+   "P5.1",
+   "G2"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Which drug strengthens inhibition by slowing the reuptake of GABA?",
+  "correct": "Tiagabine",
+  "distractors": [
+   {
+    "text": "Vigabatrin",
+    "why": "It reduces GABA breakdown."
+   },
+   {
+    "text": "Lorazepam",
+    "why": "It enhances the GABA type A receptor."
+   },
+   {
+    "text": "Gabapentin",
+    "why": "It binds a calcium-channel subunit."
+   },
+   {
+    "text": "Perampanel",
+    "why": "It blocks AMPA receptors."
+   }
+  ],
+  "why_correct": "Tiagabine reduces GABA reuptake, vigabatrin reduces its breakdown, and benzodiazepines enhance its receptor.",
+  "takeaway": "Reuptake: tiagabine. Breakdown: vigabatrin.",
+  "discriminator": "Gabapentin is not a GABA drug.",
+  "src": "S3; S6; S19",
+  "id": "P5B-003",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Vigabatrin",
+    "why": "It reduces GABA breakdown.",
+    "correct": false
+   },
+   "B": {
+    "text": "Gabapentin",
+    "why": "It binds a calcium-channel subunit.",
+    "correct": false
+   },
+   "C": {
+    "text": "Tiagabine",
+    "why": "Tiagabine reduces GABA reuptake, vigabatrin reduces its breakdown, and benzodiazepines enhance its receptor.",
+    "correct": true
+   },
+   "D": {
+    "text": "Lorazepam",
+    "why": "It enhances the GABA type A receptor.",
+    "correct": false
+   },
+   "E": {
+    "text": "Perampanel",
+    "why": "It blocks AMPA receptors.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#excitation-inhibition-seizure-types",
+   "label": "Study this: L05 · Part 1 →"
+  }
+ },
+ {
+  "topic": "Broad-spectrum drugs",
+  "objectives": [
+   "P5.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A toddler with a urea-cycle defect needs a broad-spectrum antiseizure drug. Which one is contraindicated?",
+  "correct": "Valproate",
+  "distractors": [
+   {
+    "text": "Levetiracetam",
+    "why": "Not contraindicated here."
+   },
+   {
+    "text": "Lamotrigine",
+    "why": "Not contraindicated here."
+   },
+   {
+    "text": "Topiramate",
+    "why": "Not the taught contraindication."
+   },
+   {
+    "text": "Clobazam",
+    "why": "Not contraindicated here."
+   }
+  ],
+  "why_correct": "Valproate raises ammonia and is contraindicated in urea-cycle defects. Liver toxicity is also greatest under age 2.",
+  "takeaway": "Urea-cycle defect: never valproate.",
+  "discriminator": "Under 2 years: highest liver risk.",
+  "src": "S25; p. 447",
+  "id": "P5B-010",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Topiramate",
+    "why": "Not the taught contraindication.",
+    "correct": false
+   },
+   "B": {
+    "text": "Lamotrigine",
+    "why": "Not contraindicated here.",
+    "correct": false
+   },
+   "C": {
+    "text": "Clobazam",
+    "why": "Not contraindicated here.",
+    "correct": false
+   },
+   "D": {
+    "text": "Valproate",
+    "why": "Valproate raises ammonia and is contraindicated in urea-cycle defects. Liver toxicity is also greatest under age 2.",
+    "correct": true
+   },
+   "E": {
+    "text": "Levetiracetam",
+    "why": "Not contraindicated here.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#valproate-lamotrigine-topiramate",
+   "label": "Study this: L05 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Pregnancy & monitoring",
+  "objectives": [
+   "P5.1",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man taking a seizure drug feels hopeless and has lost interest in life. He asks whether to stop the drug today. What do you do?",
+  "correct": "Assess suicide risk and do not stop suddenly",
+  "distractors": [
+   {
+    "text": "Tell him to stop the drug this evening",
+    "why": "Abrupt stopping can cause seizures."
+   },
+   {
+    "text": "Tell him that mood is not part of epilepsy",
+    "why": "Mood is on the safety list."
+   },
+   {
+    "text": "Add bupropion for his low mood",
+    "why": "Contraindicated with seizures."
+   },
+   {
+    "text": "Recheck his mood at the yearly visit",
+    "why": "He needs assessment now."
+   }
+  ],
+  "why_correct": "People with epilepsy have a higher suicide risk. Never stop a seizure drug abruptly.",
+  "takeaway": "Ask about mood at every visit.",
+  "discriminator": "Then change the drug with a plan.",
+  "src": "S35; S36; p. 457",
+  "id": "P5B-019",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Tell him to stop the drug this evening",
+    "why": "Abrupt stopping can cause seizures.",
+    "correct": false
+   },
+   "B": {
+    "text": "Recheck his mood at the yearly visit",
+    "why": "He needs assessment now.",
+    "correct": false
+   },
+   "C": {
+    "text": "Add bupropion for his low mood",
+    "why": "Contraindicated with seizures.",
+    "correct": false
+   },
+   "D": {
+    "text": "Tell him that mood is not part of epilepsy",
+    "why": "Mood is on the safety list.",
+    "correct": false
+   },
+   "E": {
+    "text": "Assess suicide risk and do not stop suddenly",
+    "why": "People with epilepsy have a higher suicide risk. Never stop a seizure drug abruptly.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#pregnancy-the-safety-dashboard",
+   "label": "Study this: L05 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Migraine prevention",
+  "objectives": [
+   "P5.2",
+   "G8"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man starts atogepant. He plans to take it only when he feels a migraine coming. What do you tell him?",
+  "correct": "Take it regularly; it does not stop attacks",
+  "distractors": [
+   {
+    "text": "That is correct; it works in an hour",
+    "why": "It is a preventive."
+   },
+   {
+    "text": "Take it with his triptan every time",
+    "why": "That is not how it is used."
+   },
+   {
+    "text": "Take it only if his triptan has failed",
+    "why": "It is a preventive."
+   },
+   {
+    "text": "Inject it once a month in the thigh",
+    "why": "It is oral."
+   }
+  ],
+  "why_correct": "Atogepant is a preventive gepant. Ubrogepant and zavegepant treat attacks; rimegepant does both.",
+  "takeaway": "Atogepant: prevention only.",
+  "discriminator": "Rimegepant: rescue and reduction.",
+  "src": "S49; S57",
+  "id": "P5B-029",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Take it regularly; it does not stop attacks",
+    "why": "Atogepant is a preventive gepant. Ubrogepant and zavegepant treat attacks; rimegepant does both.",
+    "correct": true
+   },
+   "B": {
+    "text": "Take it only if his triptan has failed",
+    "why": "It is a preventive.",
+    "correct": false
+   },
+   "C": {
+    "text": "Take it with his triptan every time",
+    "why": "That is not how it is used.",
+    "correct": false
+   },
+   "D": {
+    "text": "That is correct; it works in an hour",
+    "why": "It is a preventive.",
+    "correct": false
+   },
+   "E": {
+    "text": "Inject it once a month in the thigh",
+    "why": "It is oral.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#cgrp-drugs",
+   "label": "Study this: L05 · Part 10 →"
+  }
+ },
+ {
+  "topic": "Status epilepticus & rescue",
+  "objectives": [
+   "P5.2",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 26-year-old who is 20 weeks pregnant still seizes after two doses of a benzodiazepine. She has normal kidneys and an irregular heart rhythm. Which drug fits best?",
+  "correct": "Levetiracetam",
+  "distractors": [
+   {
+    "text": "Valproate",
+    "why": "Avoid with pregnancy potential."
+   },
+   {
+    "text": "Fosphenytoin",
+    "why": "Rhythm and pressure problems."
+   },
+   {
+    "text": "Ethosuximide",
+    "why": "Oral, for absence only."
+   },
+   {
+    "text": "Carbamazepine",
+    "why": "Not a step-3 drug."
+   }
+  ],
+  "why_correct": "Of the three step-3 drugs, valproate is out in pregnancy, and fosphenytoin needs a steady rhythm.",
+  "takeaway": "Match the load to the patient.",
+  "discriminator": "Levetiracetam: adjust for kidneys.",
+  "src": "S38; S41",
+  "id": "P5B-015",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Fosphenytoin",
+    "why": "Rhythm and pressure problems.",
+    "correct": false
+   },
+   "B": {
+    "text": "Ethosuximide",
+    "why": "Oral, for absence only.",
+    "correct": false
+   },
+   "C": {
+    "text": "Valproate",
+    "why": "Avoid with pregnancy potential.",
+    "correct": false
+   },
+   "D": {
+    "text": "Levetiracetam",
+    "why": "Of the three step-3 drugs, valproate is out in pregnancy, and fosphenytoin needs a steady rhythm.",
+    "correct": true
+   },
+   "E": {
+    "text": "Carbamazepine",
+    "why": "Not a step-3 drug.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#status-epilepticus",
+   "label": "Study this: L05 · Part 7 →"
+  }
+ },
+ {
+  "topic": "Sodium-channel drugs",
+  "objectives": [
+   "P5.1",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man with nephrotic syndrome and low albumin takes phenytoin. His total level is 14 mcg/mL, yet he has nystagmus and staggers. What explains this?",
+  "correct": "His unbound phenytoin is high",
+  "distractors": [
+   {
+    "text": "His total phenytoin is too low",
+    "why": "It is within 10–20 mcg/mL."
+   },
+   {
+    "text": "His seizures have come back",
+    "why": "Nystagmus and ataxia mean toxicity."
+   },
+   {
+    "text": "His kidneys no longer clear it",
+    "why": "The liver clears phenytoin."
+   },
+   {
+    "text": "His drug has become inactive",
+    "why": "He has too much effect."
+   }
+  ],
+  "why_correct": "Phenytoin is about 90% bound to albumin. With low albumin, a normal total level can still be toxic.",
+  "takeaway": "Low albumin: distrust the total level.",
+  "discriminator": "Treat the patient, not the number.",
+  "src": "S13; S33; p. 437; p. 438",
+  "id": "P5B-005",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "His kidneys no longer clear it",
+    "why": "The liver clears phenytoin.",
+    "correct": false
+   },
+   "B": {
+    "text": "His drug has become inactive",
+    "why": "He has too much effect.",
+    "correct": false
+   },
+   "C": {
+    "text": "His unbound phenytoin is high",
+    "why": "Phenytoin is about 90% bound to albumin. With low albumin, a normal total level can still be toxic.",
+    "correct": true
+   },
+   "D": {
+    "text": "His seizures have come back",
+    "why": "Nystagmus and ataxia mean toxicity.",
+    "correct": false
+   },
+   "E": {
+    "text": "His total phenytoin is too low",
+    "why": "It is within 10–20 mcg/mL.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#sodium-channel-drugs",
+   "label": "Study this: L05 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Broad-spectrum drugs",
+  "objectives": [
+   "P5.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman takes lamotrigine with an estrogen pill. She stops the pill to conceive. A week later she is dizzy with double vision. What happened?",
+  "correct": "Her lamotrigine level went up",
+  "distractors": [
+   {
+    "text": "Her lamotrigine level went down",
+    "why": "Estrogen had been lowering it."
+   },
+   {
+    "text": "Her pregnancy caused a new epilepsy",
+    "why": "The triad points to the drug."
+   },
+   {
+    "text": "Her sodium has fallen sharply",
+    "why": "That is oxcarbazepine."
+   },
+   {
+    "text": "Her eye pressure has risen",
+    "why": "That is topiramate."
+   }
+  ],
+  "why_correct": "Estrogen decreases lamotrigine exposure. Stopping it lets the level climb: dizziness, diplopia, ataxia.",
+  "takeaway": "Estrogen off: lamotrigine up.",
+  "discriminator": "Estrogen on: seizures return.",
+  "src": "S27",
+  "id": "P5B-011",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Her sodium has fallen sharply",
+    "why": "That is oxcarbazepine.",
+    "correct": false
+   },
+   "B": {
+    "text": "Her lamotrigine level went up",
+    "why": "Estrogen decreases lamotrigine exposure. Stopping it lets the level climb: dizziness, diplopia, ataxia.",
+    "correct": true
+   },
+   "C": {
+    "text": "Her lamotrigine level went down",
+    "why": "Estrogen had been lowering it.",
+    "correct": false
+   },
+   "D": {
+    "text": "Her eye pressure has risen",
+    "why": "That is topiramate.",
+    "correct": false
+   },
+   "E": {
+    "text": "Her pregnancy caused a new epilepsy",
+    "why": "The triad points to the drug.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#valproate-lamotrigine-topiramate",
+   "label": "Study this: L05 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Sodium-channel drugs",
+  "objectives": [
+   "P5.1",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man on carbamazepine has a fever, sore throat and mouth ulcers. Which test comes first?",
+  "correct": "Complete blood count",
+  "distractors": [
+   {
+    "text": "Serum ammonia",
+    "why": "That is valproate."
+   },
+   {
+    "text": "Serum bicarbonate",
+    "why": "That is topiramate."
+   },
+   {
+    "text": "Eye pressure",
+    "why": "That is topiramate."
+   },
+   {
+    "text": "Urine culture",
+    "why": "It misses the drug danger."
+   }
+  ],
+  "why_correct": "Carbamazepine can rarely cause agranulocytosis and aplastic anemia.",
+  "takeaway": "Carbamazepine plus fever: count the cells.",
+  "discriminator": "Confusion instead: check the sodium.",
+  "src": "S13; S34",
+  "id": "P5B-008",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Eye pressure",
+    "why": "That is topiramate.",
+    "correct": false
+   },
+   "B": {
+    "text": "Urine culture",
+    "why": "It misses the drug danger.",
+    "correct": false
+   },
+   "C": {
+    "text": "Serum ammonia",
+    "why": "That is valproate.",
+    "correct": false
+   },
+   "D": {
+    "text": "Complete blood count",
+    "why": "Carbamazepine can rarely cause agranulocytosis and aplastic anemia.",
+    "correct": true
+   },
+   "E": {
+    "text": "Serum bicarbonate",
+    "why": "That is topiramate.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#sodium-channel-drugs",
+   "label": "Study this: L05 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Pregnancy & monitoring",
+  "objectives": [
+   "P5.1",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman on topiramate breathes fast and is tired. Her glucose is normal. Which result do you expect?",
+  "correct": "Low bicarbonate",
+  "distractors": [
+   {
+    "text": "Low platelets",
+    "why": "That is valproate."
+   },
+   {
+    "text": "High ammonia",
+    "why": "That is valproate."
+   },
+   {
+    "text": "Low white cells",
+    "why": "That is carbamazepine."
+   },
+   {
+    "text": "High calcium",
+    "why": "Not a taught effect."
+   }
+  ],
+  "why_correct": "Topiramate inhibits carbonic anhydrase and can cause metabolic acidosis.",
+  "takeaway": "Topiramate: check bicarbonate.",
+  "discriminator": "The same action makes stones.",
+  "src": "S28; S29",
+  "id": "P5B-020",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "High calcium",
+    "why": "Not a taught effect.",
+    "correct": false
+   },
+   "B": {
+    "text": "Low bicarbonate",
+    "why": "Topiramate inhibits carbonic anhydrase and can cause metabolic acidosis.",
+    "correct": true
+   },
+   "C": {
+    "text": "Low white cells",
+    "why": "That is carbamazepine.",
+    "correct": false
+   },
+   "D": {
+    "text": "High ammonia",
+    "why": "That is valproate.",
+    "correct": false
+   },
+   "E": {
+    "text": "Low platelets",
+    "why": "That is valproate.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#valproate-lamotrigine-topiramate",
+   "label": "Study this: L05 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Choosing by seizure type",
+  "objectives": [
+   "P5.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman’s first drug, carbamazepine, stopped her focal seizures but she now jerks each morning. What is the best explanation?",
+  "correct": "The drug is worsening myoclonic seizures",
+  "distractors": [
+   {
+    "text": "The drug level is far too low",
+    "why": "Focal seizures are controlled."
+   },
+   {
+    "text": "The jerks are from low sodium only",
+    "why": "Not the taught link."
+   },
+   {
+    "text": "The jerks prove she is not taking it",
+    "why": "Her focal seizures stopped."
+   },
+   {
+    "text": "The drug has cured the wrong side",
+    "why": "Not a real mechanism."
+   }
+  ],
+  "why_correct": "Some sodium-channel medications can worsen absence or myoclonic seizures.",
+  "takeaway": "New jerks on carbamazepine: rethink the type.",
+  "discriminator": "Valproate or levetiracetam covers myoclonic seizures.",
+  "src": "S10; p. 448",
+  "id": "P5B-002",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "The drug has cured the wrong side",
+    "why": "Not a real mechanism.",
+    "correct": false
+   },
+   "B": {
+    "text": "The jerks are from low sodium only",
+    "why": "Not the taught link.",
+    "correct": false
+   },
+   "C": {
+    "text": "The jerks prove she is not taking it",
+    "why": "Her focal seizures stopped.",
+    "correct": false
+   },
+   "D": {
+    "text": "The drug level is far too low",
+    "why": "Focal seizures are controlled.",
+    "correct": false
+   },
+   "E": {
+    "text": "The drug is worsening myoclonic seizures",
+    "why": "Some sodium-channel medications can worsen absence or myoclonic seizures.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#excitation-inhibition-seizure-types",
+   "label": "Study this: L05 · Part 1 →"
+  }
+ },
+ {
+  "topic": "Status epilepticus & rescue",
+  "objectives": [
+   "P5.2",
+   "G8"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A mother of a child with seizure clusters lives an hour from a hospital. Which plan fits best?",
+  "correct": "Nasal midazolam to give at home",
+  "distractors": [
+   {
+    "text": "Daily lorazepam to prevent all seizures",
+    "why": "Tolerance develops; it is for rescue."
+   },
+   {
+    "text": "Oral ethosuximide at the first jerk",
+    "why": "Not a rescue drug."
+   },
+   {
+    "text": "An extra lamotrigine tablet at each cluster",
+    "why": "A fast rise risks a rash."
+   },
+   {
+    "text": "Waiting until she reaches the hospital",
+    "why": "Clusters need rescue at home."
+   }
+  ],
+  "why_correct": "Seizure clusters at home: rectal diazepam, or midazolam or diazepam nasal spray.",
+  "takeaway": "Rescue goes where the seizure is.",
+  "discriminator": "Rescue is not maintenance.",
+  "src": "S39; p. 454; p. 456",
+  "id": "P5B-017",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "An extra lamotrigine tablet at each cluster",
+    "why": "A fast rise risks a rash.",
+    "correct": false
+   },
+   "B": {
+    "text": "Oral ethosuximide at the first jerk",
+    "why": "Not a rescue drug.",
+    "correct": false
+   },
+   "C": {
+    "text": "Nasal midazolam to give at home",
+    "why": "Seizure clusters at home: rectal diazepam, or midazolam or diazepam nasal spray.",
+    "correct": true
+   },
+   "D": {
+    "text": "Waiting until she reaches the hospital",
+    "why": "Clusters need rescue at home.",
+    "correct": false
+   },
+   "E": {
+    "text": "Daily lorazepam to prevent all seizures",
+    "why": "Tolerance develops; it is for rescue.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#status-epilepticus",
+   "label": "Study this: L05 · Part 7 →"
+  }
+ },
+ {
+  "topic": "Acute migraine",
+  "objectives": [
+   "P5.2",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman vomits within 15 minutes of every migraine. Oral sumatriptan has “never worked.” She has a healthy heart. What is the best change?",
+  "correct": "Sumatriptan by injection",
+  "distractors": [
+   {
+    "text": "Two sumatriptan tablets at once",
+    "why": "She cannot absorb them."
+   },
+   {
+    "text": "Sumatriptan plus an ergot",
+    "why": "Contraindicated within 24 hours."
+   },
+   {
+    "text": "Atogepant at the first pain",
+    "why": "It is for prevention."
+   },
+   {
+    "text": "Erenumab at the first pain",
+    "why": "It is for prevention."
+   }
+  ],
+  "why_correct": "Match the triptan route to nausea and needed onset.",
+  "takeaway": "Vomiting: not a tablet.",
+  "discriminator": "Failed route is not a failed drug.",
+  "src": "S45; S46",
+  "id": "P5B-022",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Two sumatriptan tablets at once",
+    "why": "She cannot absorb them.",
+    "correct": false
+   },
+   "B": {
+    "text": "Sumatriptan by injection",
+    "why": "Match the triptan route to nausea and needed onset.",
+    "correct": true
+   },
+   "C": {
+    "text": "Sumatriptan plus an ergot",
+    "why": "Contraindicated within 24 hours.",
+    "correct": false
+   },
+   "D": {
+    "text": "Atogepant at the first pain",
+    "why": "It is for prevention.",
+    "correct": false
+   },
+   "E": {
+    "text": "Erenumab at the first pain",
+    "why": "It is for prevention.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#triptans-lasmiditan-ergots",
+   "label": "Study this: L05 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Migraine prevention",
+  "objectives": [
+   "P5.2",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man has depression, high blood pressure and frequent migraine. His clinician picks venlafaxine for two of the three. What must be watched?",
+  "correct": "His blood pressure",
+  "distractors": [
+   {
+    "text": "His visual fields",
+    "why": "That is vigabatrin."
+   },
+   {
+    "text": "His bicarbonate",
+    "why": "That is topiramate."
+   },
+   {
+    "text": "His platelet count",
+    "why": "That is valproate."
+   },
+   {
+    "text": "His gum tissue",
+    "why": "That is phenytoin."
+   }
+  ],
+  "why_correct": "Venlafaxine prevents migraine but can raise blood pressure.",
+  "takeaway": "Venlafaxine: watch pressure.",
+  "discriminator": "Propranolol fits pressure and migraine.",
+  "src": "S59",
+  "id": "P5B-027",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "His platelet count",
+    "why": "That is valproate.",
+    "correct": false
+   },
+   "B": {
+    "text": "His blood pressure",
+    "why": "Venlafaxine prevents migraine but can raise blood pressure.",
+    "correct": true
+   },
+   "C": {
+    "text": "His bicarbonate",
+    "why": "That is topiramate.",
+    "correct": false
+   },
+   "D": {
+    "text": "His gum tissue",
+    "why": "That is phenytoin.",
+    "correct": false
+   },
+   "E": {
+    "text": "His visual fields",
+    "why": "That is vigabatrin.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#migraine-acute-or-preventive",
+   "label": "Study this: L05 · Part 8 →"
+  }
+ },
+ {
+  "topic": "Acute migraine",
+  "objectives": [
+   "P5.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman takes ergotamine for migraine. She starts a strong metabolism inhibitor and her fingers turn cold and white. What is happening?",
+  "correct": "Ischemia from a higher ergot level",
+  "distractors": [
+   {
+    "text": "An allergy to the new inhibitor",
+    "why": "The pattern is vasospasm."
+   },
+   {
+    "text": "A normal tingling from a triptan",
+    "why": "She takes an ergot."
+   },
+   {
+    "text": "Medication-overuse headache",
+    "why": "This is not a headache."
+   },
+   {
+    "text": "A low ergot level and rebound",
+    "why": "The inhibitor raises it."
+   }
+  ],
+  "why_correct": "Strong metabolism inhibitors raise ergot exposure, and the ischemia can be severe.",
+  "takeaway": "Ergot plus inhibitor: ischemia.",
+  "discriminator": "Ergots squeeze a lot.",
+  "src": "S51; S52",
+  "id": "P5B-025",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "A normal tingling from a triptan",
+    "why": "She takes an ergot.",
+    "correct": false
+   },
+   "B": {
+    "text": "An allergy to the new inhibitor",
+    "why": "The pattern is vasospasm.",
+    "correct": false
+   },
+   "C": {
+    "text": "Ischemia from a higher ergot level",
+    "why": "Strong metabolism inhibitors raise ergot exposure, and the ischemia can be severe.",
+    "correct": true
+   },
+   "D": {
+    "text": "Medication-overuse headache",
+    "why": "This is not a headache.",
+    "correct": false
+   },
+   "E": {
+    "text": "A low ergot level and rebound",
+    "why": "The inhibitor raises it.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#triptans-lasmiditan-ergots",
+   "label": "Study this: L05 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Migraine prevention",
+  "objectives": [
+   "P5.2",
+   "G1"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Which drug prevents migraine by binding the CGRP receptor, not the peptide, and is injected?",
+  "correct": "Erenumab",
+  "distractors": [
+   {
+    "text": "Fremanezumab",
+    "why": "It binds the peptide."
+   },
+   {
+    "text": "Eptinezumab",
+    "why": "It binds the peptide."
+   },
+   {
+    "text": "Atogepant",
+    "why": "It binds the receptor but is oral."
+   },
+   {
+    "text": "Rimegepant",
+    "why": "It binds the receptor but is oral."
+   }
+  ],
+  "why_correct": "Erenumab is the one antibody that covers the receptor.",
+  "takeaway": "Erenumab: rEceptor.",
+  "discriminator": "Gepants also block the receptor, by mouth.",
+  "src": "S53; S55; S57",
+  "id": "P5B-028",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Fremanezumab",
+    "why": "It binds the peptide.",
+    "correct": false
+   },
+   "B": {
+    "text": "Rimegepant",
+    "why": "It binds the receptor but is oral.",
+    "correct": false
+   },
+   "C": {
+    "text": "Atogepant",
+    "why": "It binds the receptor but is oral.",
+    "correct": false
+   },
+   "D": {
+    "text": "Erenumab",
+    "why": "Erenumab is the one antibody that covers the receptor.",
+    "correct": true
+   },
+   "E": {
+    "text": "Eptinezumab",
+    "why": "It binds the peptide.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L05/index.html#cgrp-drugs",
+   "label": "Study this: L05 · Part 10 →"
+  }
+ }
+]

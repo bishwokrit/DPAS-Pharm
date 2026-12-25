@@ -1,0 +1,1982 @@
+[
+ {
+  "topic": "Huntington disease",
+  "objectives": [
+   "P6.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 24-year-old has new chorea, weight loss and a fast pulse. Her family has no neurologic disease. She takes an oral contraceptive. What comes next?",
+  "correct": "Look for another cause",
+  "distractors": [
+   {
+    "text": "Start deutetrabenazine this week",
+    "why": "Treat the cause first."
+   },
+   {
+    "text": "Test her children for the gene",
+    "why": "No cause has been found yet."
+   },
+   {
+    "text": "Start levodopa for her movement",
+    "why": "It worsens chorea."
+   },
+   {
+    "text": "Start riluzole for her weakness",
+    "why": "That is for ALS."
+   }
+  ],
+  "why_correct": "Other causes of chorea include thyrotoxicosis, lupus and drugs such as an oral contraceptive.",
+  "takeaway": "New chorea: look for a cause.",
+  "discriminator": "Phenytoin and lithium can do it too.",
+  "src": "p. 531",
+  "id": "P6B-018",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Test her children for the gene",
+    "why": "No cause has been found yet.",
+    "correct": false
+   },
+   "B": {
+    "text": "Start levodopa for her movement",
+    "why": "It worsens chorea.",
+    "correct": false
+   },
+   "C": {
+    "text": "Start deutetrabenazine this week",
+    "why": "Treat the cause first.",
+    "correct": false
+   },
+   "D": {
+    "text": "Start riluzole for her weakness",
+    "why": "That is for ALS.",
+    "correct": false
+   },
+   "E": {
+    "text": "Look for another cause",
+    "why": "Other causes of chorea include thyrotoxicosis, lupus and drugs such as an oral contraceptive.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#huntington-disease-vmat2-inhibitors",
+   "label": "Study this: L06 · Part 7 →"
+  }
+ },
+ {
+  "topic": "Dopamine agonists",
+  "objectives": [
+   "P6.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man will start apomorphine rescue. Which drug should he take beforehand for nausea?",
+  "correct": "Trimethobenzamide",
+  "distractors": [
+   {
+    "text": "Ondansetron",
+    "why": "Contraindicated with apomorphine."
+   },
+   {
+    "text": "Metoclopramide",
+    "why": "It blocks dopamine."
+   },
+   {
+    "text": "Prochlorperazine",
+    "why": "It blocks dopamine."
+   },
+   {
+    "text": "Granisetron",
+    "why": "It is a 5-HT3 antagonist: contraindicated."
+   }
+  ],
+  "why_correct": "Start trimethobenzamide 3 days before. All 5-HT3 antagonists are contraindicated.",
+  "takeaway": "Apomorphine: trimethobenzamide.",
+  "discriminator": "With levodopa, ondansetron is fine.",
+  "src": "S13; p. 526",
+  "id": "P6B-009",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Prochlorperazine",
+    "why": "It blocks dopamine.",
+    "correct": false
+   },
+   "B": {
+    "text": "Metoclopramide",
+    "why": "It blocks dopamine.",
+    "correct": false
+   },
+   "C": {
+    "text": "Trimethobenzamide",
+    "why": "Start trimethobenzamide 3 days before. All 5-HT3 antagonists are contraindicated.",
+    "correct": true
+   },
+   "D": {
+    "text": "Granisetron",
+    "why": "It is a 5-HT3 antagonist: contraindicated.",
+    "correct": false
+   },
+   "E": {
+    "text": "Ondansetron",
+    "why": "Contraindicated with apomorphine.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#dopamine-receptor-agonists",
+   "label": "Study this: L06 · Part 3 →"
+  }
+ },
+ {
+  "topic": "MAO-B & COMT inhibitors",
+  "objectives": [
+   "P6.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man on rasagiline takes three times his dose for a week. After aged cheese and wine he has a pounding headache and a pressure of 220/120. Why?",
+  "correct": "At high dose it is not selective",
+  "distractors": [
+   {
+    "text": "At high dose the drug blocks dopamine",
+    "why": "It protects dopamine."
+   },
+   {
+    "text": "At high dose the drug inhibits COMT",
+    "why": "A different enzyme."
+   },
+   {
+    "text": "At any dose the drug causes low pressure",
+    "why": "His pressure is high."
+   },
+   {
+    "text": "At high dose the drug becomes levodopa",
+    "why": "Not possible."
+   }
+  ],
+  "why_correct": "MAO-B selectivity decreases at excessive exposure, bringing hypertensive crisis risk.",
+  "takeaway": "Too much MAO-B inhibitor acts like the old ones.",
+  "discriminator": "Keep to the prescribed dose.",
+  "src": "S15",
+  "id": "P6B-010",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "At high dose the drug inhibits COMT",
+    "why": "A different enzyme.",
+    "correct": false
+   },
+   "B": {
+    "text": "At any dose the drug causes low pressure",
+    "why": "His pressure is high.",
+    "correct": false
+   },
+   "C": {
+    "text": "At high dose the drug blocks dopamine",
+    "why": "It protects dopamine.",
+    "correct": false
+   },
+   "D": {
+    "text": "At high dose the drug becomes levodopa",
+    "why": "Not possible.",
+    "correct": false
+   },
+   "E": {
+    "text": "At high dose it is not selective",
+    "why": "MAO-B selectivity decreases at excessive exposure, bringing hypertensive crisis risk.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#mao-b-comt-inhibitors",
+   "label": "Study this: L06 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Levodopa & complications",
+  "objectives": [
+   "P6.1",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 76-year-old with Parkinson disease sees children in the room. She has no fever and her tests are normal. She takes levodopa, pramipexole and trihexyphenidyl. What is the best first step?",
+  "correct": "Simplify her drug list",
+  "distractors": [
+   {
+    "text": "Add haloperidol at night",
+    "why": "It blocks dopamine receptors."
+   },
+   {
+    "text": "Raise her levodopa dose",
+    "why": "It can worsen hallucinations."
+   },
+   {
+    "text": "Stop all three drugs today",
+    "why": "Never stop suddenly."
+   },
+   {
+    "text": "Add amantadine for her mind",
+    "why": "It causes hallucinations."
+   }
+  ],
+  "why_correct": "Reducing and simplifying drugs is central to managing psychosis. Reduce trihexyphenidyl and pramipexole, and keep levodopa, the most effective one.",
+  "takeaway": "Psychosis: simplify first.",
+  "discriminator": "If it persists: quetiapine or pimavanserin.",
+  "src": "S13; S21; S23",
+  "id": "P6B-006",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Stop all three drugs today",
+    "why": "Never stop suddenly.",
+    "correct": false
+   },
+   "B": {
+    "text": "Raise her levodopa dose",
+    "why": "It can worsen hallucinations.",
+    "correct": false
+   },
+   "C": {
+    "text": "Add haloperidol at night",
+    "why": "It blocks dopamine receptors.",
+    "correct": false
+   },
+   "D": {
+    "text": "Add amantadine for her mind",
+    "why": "It causes hallucinations.",
+    "correct": false
+   },
+   "E": {
+    "text": "Simplify her drug list",
+    "why": "Reducing and simplifying drugs is central to managing psychosis. Reduce trihexyphenidyl and pramipexole, and keep levodopa, the most effective one.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#dopamine-receptor-agonists",
+   "label": "Study this: L06 · Part 3 →"
+  }
+ },
+ {
+  "topic": "ALS",
+  "objectives": [
+   "P6.2",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man with ALS reacts badly to sulfites. He already takes riluzole. Which added drug is the problem?",
+  "correct": "Edaravone",
+  "distractors": [
+   {
+    "text": "Tofersen",
+    "why": "Not a sulfite product as taught."
+   },
+   {
+    "text": "Baclofen",
+    "why": "Not the taught problem."
+   },
+   {
+    "text": "Riluzole",
+    "why": "He tolerates it."
+   },
+   {
+    "text": "Gabapentin",
+    "why": "Not the taught problem."
+   }
+  ],
+  "why_correct": "Edaravone carries sulfite hypersensitivity risk by mouth and by vein.",
+  "takeaway": "Sulfite allergy: no edaravone.",
+  "discriminator": "Both forms carry the risk.",
+  "src": "S52; S53",
+  "id": "P6B-028",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Edaravone",
+    "why": "Edaravone carries sulfite hypersensitivity risk by mouth and by vein.",
+    "correct": true
+   },
+   "B": {
+    "text": "Baclofen",
+    "why": "Not the taught problem.",
+    "correct": false
+   },
+   "C": {
+    "text": "Riluzole",
+    "why": "He tolerates it.",
+    "correct": false
+   },
+   "D": {
+    "text": "Tofersen",
+    "why": "Not a sulfite product as taught.",
+    "correct": false
+   },
+   "E": {
+    "text": "Gabapentin",
+    "why": "Not the taught problem.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#amyotrophic-lateral-sclerosis",
+   "label": "Study this: L06 · Part 11 →"
+  }
+ },
+ {
+  "topic": "Drug-induced & other movement",
+  "objectives": [
+   "P6.1",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man’s antipsychotic dose is halved because of tardive dyskinesia. Two weeks later the movements look worse. What is the best reading?",
+  "correct": "A lower dose can unmask it at first",
+  "distractors": [
+   {
+    "text": "The lower dose caused a new disease",
+    "why": "It was hidden by the drug."
+   },
+   {
+    "text": "The dose should be doubled for good",
+    "why": "A higher dose only hides it."
+   },
+   {
+    "text": "Benztropine should be added today",
+    "why": "It may worsen it."
+   },
+   {
+    "text": "The movements prove he needs levodopa",
+    "why": "Not a treatment."
+   }
+  ],
+  "why_correct": "Lowering the dose often makes tardive dyskinesia look worse at first. A higher dose can hide it.",
+  "takeaway": "Worse at first is expected.",
+  "discriminator": "Valbenazine or deutetrabenazine treats it.",
+  "src": "S40; S41; p. 532",
+  "id": "P6B-024",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Benztropine should be added today",
+    "why": "It may worsen it.",
+    "correct": false
+   },
+   "B": {
+    "text": "A lower dose can unmask it at first",
+    "why": "Lowering the dose often makes tardive dyskinesia look worse at first. A higher dose can hide it.",
+    "correct": true
+   },
+   "C": {
+    "text": "The dose should be doubled for good",
+    "why": "A higher dose only hides it.",
+    "correct": false
+   },
+   "D": {
+    "text": "The movements prove he needs levodopa",
+    "why": "Not a treatment.",
+    "correct": false
+   },
+   "E": {
+    "text": "The lower dose caused a new disease",
+    "why": "It was hidden by the drug.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#drug-induced-movement-disorders",
+   "label": "Study this: L06 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Levodopa & complications",
+  "objectives": [
+   "P6.1",
+   "G8"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man says his levodopa “stops working at lunch.” He takes it with a large chicken meal. His morning dose works well. What do you advise first?",
+  "correct": "Take it before the meal",
+  "distractors": [
+   {
+    "text": "Double the lunchtime dose of levodopa",
+    "why": "The meal is the problem."
+   },
+   {
+    "text": "Take it with even more protein than now",
+    "why": "Protein-rich meals alter absorption."
+   },
+   {
+    "text": "Skip the lunchtime dose on most days",
+    "why": "He needs it."
+   },
+   {
+    "text": "Stop carbidopa and use levodopa alone",
+    "why": "Less would reach the brain."
+   }
+  ],
+  "why_correct": "Protein-rich meals can alter levodopa absorption, so take it 30 to 60 minutes before meals.",
+  "takeaway": "Levodopa: before food.",
+  "discriminator": "Ask when it fails before raising the dose.",
+  "src": "S11; p. 519",
+  "id": "P6B-003",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Take it with even more protein than now",
+    "why": "Protein-rich meals alter absorption.",
+    "correct": false
+   },
+   "B": {
+    "text": "Skip the lunchtime dose on most days",
+    "why": "He needs it.",
+    "correct": false
+   },
+   "C": {
+    "text": "Stop carbidopa and use levodopa alone",
+    "why": "Less would reach the brain.",
+    "correct": false
+   },
+   "D": {
+    "text": "Take it before the meal",
+    "why": "Protein-rich meals can alter levodopa absorption, so take it 30 to 60 minutes before meals.",
+    "correct": true
+   },
+   "E": {
+    "text": "Double the lunchtime dose of levodopa",
+    "why": "The meal is the problem.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#levodopa-carbidopa",
+   "label": "Study this: L06 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Amantadine & antimuscarinics",
+  "objectives": [
+   "P6.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 74-year-old man has an enlarged prostate, glaucoma and a bothersome tremor. His son asks for “the tremor pill,” benztropine. What is the best reply?",
+  "correct": "It could confuse him",
+  "distractors": [
+   {
+    "text": "It would cure his tremor and slowness",
+    "why": "It mainly helps tremor."
+   },
+   {
+    "text": "It is safe since it is an old drug",
+    "why": "Its harms are worst in older adults."
+   },
+   {
+    "text": "It would lower his blood sugar",
+    "why": "Not taught."
+   },
+   {
+    "text": "It is safe if he takes it at night",
+    "why": "The effects remain."
+   }
+  ],
+  "why_correct": "Antimuscarinics also cause urinary retention, blurred vision and confusion. Avoid them in older adults.",
+  "takeaway": "Old, prostate, glaucoma: no benztropine.",
+  "discriminator": "Best fit: young, clear, tremor only.",
+  "src": "S20; S21",
+  "id": "P6B-015",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "It is safe if he takes it at night",
+    "why": "The effects remain.",
+    "correct": false
+   },
+   "B": {
+    "text": "It is safe since it is an old drug",
+    "why": "Its harms are worst in older adults.",
+    "correct": false
+   },
+   "C": {
+    "text": "It would cure his tremor and slowness",
+    "why": "It mainly helps tremor.",
+    "correct": false
+   },
+   "D": {
+    "text": "It could confuse him",
+    "why": "Antimuscarinics also cause urinary retention, blurred vision and confusion. Avoid them in older adults.",
+    "correct": true
+   },
+   "E": {
+    "text": "It would lower his blood sugar",
+    "why": "Not taught.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#amantadine-antimuscarinics",
+   "label": "Study this: L06 · Part 5 →"
+  }
+ },
+ {
+  "topic": "Multiple sclerosis",
+  "objectives": [
+   "P6.2",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman with relapsing multiple sclerosis has had severe depression and hepatitis. She prefers injections. Which one fits better, and why?",
+  "correct": "Glatiramer, since it spares mood and liver",
+  "distractors": [
+   {
+    "text": "Interferon beta, since it spares the liver",
+    "why": "It has liver effects."
+   },
+   {
+    "text": "Interferon beta, since it lifts mood",
+    "why": "Mood must be monitored."
+   },
+   {
+    "text": "Glatiramer, since it never causes reactions",
+    "why": "It can cause anaphylaxis."
+   },
+   {
+    "text": "Tofersen, since it is given once",
+    "why": "That is for ALS."
+   }
+  ],
+  "why_correct": "Interferon beta needs blood counts, liver tests and mood checks. Glatiramer’s danger is anaphylaxis.",
+  "takeaway": "Mood or liver trouble: not interferon.",
+  "discriminator": "Glatiramer: watch the minutes after the shot.",
+  "src": "S46",
+  "id": "P6B-027",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Tofersen, since it is given once",
+    "why": "That is for ALS.",
+    "correct": false
+   },
+   "B": {
+    "text": "Glatiramer, since it never causes reactions",
+    "why": "It can cause anaphylaxis.",
+    "correct": false
+   },
+   "C": {
+    "text": "Interferon beta, since it lifts mood",
+    "why": "Mood must be monitored.",
+    "correct": false
+   },
+   "D": {
+    "text": "Interferon beta, since it spares the liver",
+    "why": "It has liver effects.",
+    "correct": false
+   },
+   "E": {
+    "text": "Glatiramer, since it spares mood and liver",
+    "why": "Interferon beta needs blood counts, liver tests and mood checks. Glatiramer’s danger is anaphylaxis.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#multiple-sclerosis",
+   "label": "Study this: L06 · Part 10 →"
+  }
+ },
+ {
+  "topic": "Foundations",
+  "objectives": [
+   "P6.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 70-year-old on metoclopramide for three months is slow and stiff equally on both sides. The clinic wants to start levodopa. What should come first?",
+  "correct": "Stop metoclopramide and wait",
+  "distractors": [
+   {
+    "text": "Start levodopa and keep metoclopramide",
+    "why": "It blocks the receptor levodopa needs."
+   },
+   {
+    "text": "Start benztropine for the slowness",
+    "why": "Its benefit is mainly tremor."
+   },
+   {
+    "text": "Start pramipexole at a low dose",
+    "why": "Avoid starting an agonist over 70."
+   },
+   {
+    "text": "Start valbenazine for the stiffness",
+    "why": "It lowers dopamine further."
+   }
+  ],
+  "why_correct": "Review medication causes before escalating Parkinson therapy. Drug-induced parkinsonism clears over weeks to months.",
+  "takeaway": "New parkinsonism: read the drug list.",
+  "discriminator": "Both sides equal: suspect a drug.",
+  "src": "S24; S6",
+  "id": "P6B-001",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Start benztropine for the slowness",
+    "why": "Its benefit is mainly tremor.",
+    "correct": false
+   },
+   "B": {
+    "text": "Start levodopa and keep metoclopramide",
+    "why": "It blocks the receptor levodopa needs.",
+    "correct": false
+   },
+   "C": {
+    "text": "Stop metoclopramide and wait",
+    "why": "Review medication causes before escalating Parkinson therapy. Drug-induced parkinsonism clears over weeks to months.",
+    "correct": true
+   },
+   "D": {
+    "text": "Start valbenazine for the stiffness",
+    "why": "It lowers dopamine further.",
+    "correct": false
+   },
+   "E": {
+    "text": "Start pramipexole at a low dose",
+    "why": "Avoid starting an agonist over 70.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#parkinsonism-the-dopamine-balance",
+   "label": "Study this: L06 · Part 1 →"
+  }
+ },
+ {
+  "topic": "Drug-induced & other movement",
+  "objectives": [
+   "P6.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 19-year-old has a tremor, slurred speech and abnormal liver tests. A brown ring circles each cornea. Which treatment fits?",
+  "correct": "Penicillamine or trientine",
+  "distractors": [
+   {
+    "text": "Levodopa with carbidopa",
+    "why": "It does not remove copper."
+   },
+   {
+    "text": "Tetrabenazine or a relative",
+    "why": "It does not remove copper."
+   },
+   {
+    "text": "High-dose glucocorticoids",
+    "why": "That treats an MS relapse."
+   },
+   {
+    "text": "Propranolol or primidone",
+    "why": "That treats essential tremor."
+   }
+  ],
+  "why_correct": "Wilson disease: liver plus movement signs and Kayser-Fleischer rings.",
+  "takeaway": "Young, liver, movement: Wilson.",
+  "discriminator": "Zinc is also used.",
+  "src": "p. 534",
+  "id": "P6B-023",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "High-dose glucocorticoids",
+    "why": "That treats an MS relapse.",
+    "correct": false
+   },
+   "B": {
+    "text": "Tetrabenazine or a relative",
+    "why": "It does not remove copper.",
+    "correct": false
+   },
+   "C": {
+    "text": "Levodopa with carbidopa",
+    "why": "It does not remove copper.",
+    "correct": false
+   },
+   "D": {
+    "text": "Penicillamine or trientine",
+    "why": "Wilson disease: liver plus movement signs and Kayser-Fleischer rings.",
+    "correct": true
+   },
+   "E": {
+    "text": "Propranolol or primidone",
+    "why": "That treats essential tremor.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html",
+   "label": "Study this: L06 →"
+  }
+ },
+ {
+  "topic": "Multiple sclerosis",
+  "objectives": [
+   "P6.2",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman with multiple sclerosis lost vision in one eye over two days. She already takes glatiramer. What does she need now?",
+  "correct": "A short course of high-dose glucocorticoid",
+  "distractors": [
+   {
+    "text": "A second injection of glatiramer today",
+    "why": "It does not treat a relapse."
+   },
+   {
+    "text": "A long course of low-dose glucocorticoid",
+    "why": "Relapse treatment is short and high-dose."
+   },
+   {
+    "text": "Riluzole to protect the optic nerve",
+    "why": "That is for ALS."
+   },
+   {
+    "text": "Nothing, since she takes glatiramer",
+    "why": "A relapse has its own treatment."
+   }
+  ],
+  "why_correct": "Relapse treatment speeds recovery. It is separate from disease modification.",
+  "takeaway": "New deficit: steroid. Then review the long-term drug.",
+  "discriminator": "Steroids do not modify the disease.",
+  "src": "S44",
+  "id": "P6B-025",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "A long course of low-dose glucocorticoid",
+    "why": "Relapse treatment is short and high-dose.",
+    "correct": false
+   },
+   "B": {
+    "text": "A short course of high-dose glucocorticoid",
+    "why": "Relapse treatment speeds recovery. It is separate from disease modification.",
+    "correct": true
+   },
+   "C": {
+    "text": "Riluzole to protect the optic nerve",
+    "why": "That is for ALS.",
+    "correct": false
+   },
+   "D": {
+    "text": "A second injection of glatiramer today",
+    "why": "It does not treat a relapse.",
+    "correct": false
+   },
+   "E": {
+    "text": "Nothing, since she takes glatiramer",
+    "why": "A relapse has its own treatment.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#multiple-sclerosis",
+   "label": "Study this: L06 · Part 10 →"
+  }
+ },
+ {
+  "topic": "Dopamine agonists",
+  "objectives": [
+   "P6.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "Which patient is the best candidate for starting pramipexole?",
+  "correct": "A 52-year-old with a clear mind",
+  "distractors": [
+   {
+    "text": "A 78-year-old with early memory loss",
+    "why": "Avoid over 70 or with cognitive impairment."
+   },
+   {
+    "text": "A 60-year-old who already sees things",
+    "why": "It can worsen hallucinations."
+   },
+   {
+    "text": "A 55-year-old who gambles every week",
+    "why": "Impulse-control disorders."
+   },
+   {
+    "text": "A 49-year-old who fell asleep driving",
+    "why": "Sleep attacks."
+   }
+  ],
+  "why_correct": "Avoid initial agonist use over 70, with cognitive impairment or with hallucinations.",
+  "takeaway": "Agonist: younger and clear-headed.",
+  "discriminator": "Pramipexole is cleared by the kidney.",
+  "src": "S13; p. 524",
+  "id": "P6B-007",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "A 60-year-old who already sees things",
+    "why": "It can worsen hallucinations.",
+    "correct": false
+   },
+   "B": {
+    "text": "A 49-year-old who fell asleep driving",
+    "why": "Sleep attacks.",
+    "correct": false
+   },
+   "C": {
+    "text": "A 78-year-old with early memory loss",
+    "why": "Avoid over 70 or with cognitive impairment.",
+    "correct": false
+   },
+   "D": {
+    "text": "A 52-year-old with a clear mind",
+    "why": "Avoid initial agonist use over 70, with cognitive impairment or with hallucinations.",
+    "correct": true
+   },
+   "E": {
+    "text": "A 55-year-old who gambles every week",
+    "why": "Impulse-control disorders.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#dopamine-receptor-agonists",
+   "label": "Study this: L06 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Drug-induced & other movement",
+  "objectives": [
+   "P6.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man has a creeping discomfort in his legs each evening that eases when he walks. What should you check before giving a drug?",
+  "correct": "His iron stores",
+  "distractors": [
+   {
+    "text": "His sodium level",
+    "why": "Not the taught cause."
+   },
+   {
+    "text": "His SOD1 gene",
+    "why": "That is ALS."
+   },
+   {
+    "text": "His thyroid antibodies",
+    "why": "Not the taught cause."
+   },
+   {
+    "text": "His ammonia level",
+    "why": "Not the taught cause."
+   }
+  ],
+  "why_correct": "This is restless legs syndrome: correct iron first, then a long-acting dopamine agonist or gabapentin.",
+  "takeaway": "Restless legs: iron first.",
+  "discriminator": "Akathisia follows an antipsychotic, all day.",
+  "src": "p. 533",
+  "id": "P6B-022",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "His iron stores",
+    "why": "This is restless legs syndrome: correct iron first, then a long-acting dopamine agonist or gabapentin.",
+    "correct": true
+   },
+   "B": {
+    "text": "His thyroid antibodies",
+    "why": "Not the taught cause.",
+    "correct": false
+   },
+   "C": {
+    "text": "His sodium level",
+    "why": "Not the taught cause.",
+    "correct": false
+   },
+   "D": {
+    "text": "His ammonia level",
+    "why": "Not the taught cause.",
+    "correct": false
+   },
+   "E": {
+    "text": "His SOD1 gene",
+    "why": "That is ALS.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#drug-induced-movement-disorders",
+   "label": "Study this: L06 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Huntington disease",
+  "objectives": [
+   "P6.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man takes paroxetine for depression, now well controlled. He starts tetrabenazine for Huntington chorea and becomes slow and stiff. What happened?",
+  "correct": "Paroxetine raised his tetrabenazine level",
+  "distractors": [
+   {
+    "text": "Paroxetine lowered his tetrabenazine level",
+    "why": "It inhibits CYP2D6."
+   },
+   {
+    "text": "Tetrabenazine cured his chorea fully",
+    "why": "Slowness is excess effect."
+   },
+   {
+    "text": "His depression has come back",
+    "why": "He is slow and stiff, not sad."
+   },
+   {
+    "text": "He has developed Wilson disease",
+    "why": "The drug pair explains it."
+   }
+  ],
+  "why_correct": "CYP2D6 inhibitors such as paroxetine raise tetrabenazine: lower the dose.",
+  "takeaway": "Paroxetine plus tetrabenazine: less tetrabenazine.",
+  "discriminator": "New slowness: too much drug.",
+  "src": "S28; p. 531",
+  "id": "P6B-016",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "He has developed Wilson disease",
+    "why": "The drug pair explains it.",
+    "correct": false
+   },
+   "B": {
+    "text": "Paroxetine raised his tetrabenazine level",
+    "why": "CYP2D6 inhibitors such as paroxetine raise tetrabenazine: lower the dose.",
+    "correct": true
+   },
+   "C": {
+    "text": "Paroxetine lowered his tetrabenazine level",
+    "why": "It inhibits CYP2D6.",
+    "correct": false
+   },
+   "D": {
+    "text": "His depression has come back",
+    "why": "He is slow and stiff, not sad.",
+    "correct": false
+   },
+   "E": {
+    "text": "Tetrabenazine cured his chorea fully",
+    "why": "Slowness is excess effect.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#huntington-disease-vmat2-inhibitors",
+   "label": "Study this: L06 · Part 7 →"
+  }
+ },
+ {
+  "topic": "MAO-B & COMT inhibitors",
+  "objectives": [
+   "P6.1",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man takes selegiline at bedtime and lies awake until 3 a.m. What is the best change?",
+  "correct": "Take it at breakfast and lunch",
+  "distractors": [
+   {
+    "text": "Take it with a sleeping pill",
+    "why": "Fix the timing first."
+   },
+   {
+    "text": "Take twice the dose at bedtime",
+    "why": "It worsens insomnia."
+   },
+   {
+    "text": "Take it with dextromethorphan",
+    "why": "Contraindicated."
+   },
+   {
+    "text": "Take it only on alternate nights",
+    "why": "It still falls at night."
+   }
+  ],
+  "why_correct": "Selegiline metabolites can worsen insomnia, so give it at breakfast and lunch.",
+  "takeaway": "Selegiline: early in the day.",
+  "discriminator": "Its metabolites stimulate.",
+  "src": "S15; p. 525",
+  "id": "P6B-013",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Take it only on alternate nights",
+    "why": "It still falls at night.",
+    "correct": false
+   },
+   "B": {
+    "text": "Take twice the dose at bedtime",
+    "why": "It worsens insomnia.",
+    "correct": false
+   },
+   "C": {
+    "text": "Take it at breakfast and lunch",
+    "why": "Selegiline metabolites can worsen insomnia, so give it at breakfast and lunch.",
+    "correct": true
+   },
+   "D": {
+    "text": "Take it with dextromethorphan",
+    "why": "Contraindicated.",
+    "correct": false
+   },
+   "E": {
+    "text": "Take it with a sleeping pill",
+    "why": "Fix the timing first.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#mao-b-comt-inhibitors",
+   "label": "Study this: L06 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Dopamine agonists",
+  "objectives": [
+   "P6.1",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 58-year-old with stage 4 kidney disease needs a tablet that stimulates dopamine receptors. Which one does not depend on the kidney?",
+  "correct": "Ropinirole",
+  "distractors": [
+   {
+    "text": "Pramipexole",
+    "why": "It is cleared by the kidney."
+   },
+   {
+    "text": "Amantadine",
+    "why": "It builds up in kidney disease, and is not an agonist."
+   },
+   {
+    "text": "Rasagiline",
+    "why": "It inhibits MAO-B; it is not an agonist."
+   },
+   {
+    "text": "Entacapone",
+    "why": "It inhibits COMT; it is not an agonist."
+   }
+  ],
+  "why_correct": "Ropinirole is cleared by CYP1A2. Pramipexole is cleared by the kidney, so its dose must be adjusted.",
+  "takeaway": "Agonist and bad kidneys: ropinirole.",
+  "discriminator": "Rotigotine is the daily skin patch.",
+  "src": "S12; p. 524",
+  "id": "P6B-008",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Amantadine",
+    "why": "It builds up in kidney disease, and is not an agonist.",
+    "correct": false
+   },
+   "B": {
+    "text": "Ropinirole",
+    "why": "Ropinirole is cleared by CYP1A2. Pramipexole is cleared by the kidney, so its dose must be adjusted.",
+    "correct": true
+   },
+   "C": {
+    "text": "Rasagiline",
+    "why": "It inhibits MAO-B; it is not an agonist.",
+    "correct": false
+   },
+   "D": {
+    "text": "Entacapone",
+    "why": "It inhibits COMT; it is not an agonist.",
+    "correct": false
+   },
+   "E": {
+    "text": "Pramipexole",
+    "why": "It is cleared by the kidney.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#dopamine-receptor-agonists",
+   "label": "Study this: L06 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Levodopa & complications",
+  "objectives": [
+   "P6.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman writhes one hour after each levodopa dose and is stiff before the next one. Which plan makes the first problem worse?",
+  "correct": "Larger doses, further apart",
+  "distractors": [
+   {
+    "text": "Smaller doses, closer together",
+    "why": "This lowers the peak."
+   },
+   {
+    "text": "Adding amantadine to her plan",
+    "why": "It treats dyskinesia."
+   },
+   {
+    "text": "Lowering the levodopa at the peak",
+    "why": "This eases dyskinesia."
+   },
+   {
+    "text": "Changing to another formulation",
+    "why": "It can smooth the level."
+   }
+  ],
+  "why_correct": "Dyskinesia is linked to peak dopaminergic exposure. A bigger dose makes a bigger peak.",
+  "takeaway": "Peak: writhing. Trough: stiffness.",
+  "discriminator": "Spread the dose out.",
+  "src": "S22",
+  "id": "P6B-004",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Lowering the levodopa at the peak",
+    "why": "This eases dyskinesia.",
+    "correct": false
+   },
+   "B": {
+    "text": "Larger doses, further apart",
+    "why": "Dyskinesia is linked to peak dopaminergic exposure. A bigger dose makes a bigger peak.",
+    "correct": true
+   },
+   "C": {
+    "text": "Adding amantadine to her plan",
+    "why": "It treats dyskinesia.",
+    "correct": false
+   },
+   "D": {
+    "text": "Smaller doses, closer together",
+    "why": "This lowers the peak.",
+    "correct": false
+   },
+   "E": {
+    "text": "Changing to another formulation",
+    "why": "It can smooth the level.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#wearing-off-dyskinesia-behavior",
+   "label": "Study this: L06 · Part 6 →"
+  }
+ },
+ {
+  "topic": "ALS",
+  "objectives": [
+   "P6.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A week after an intrathecal dose for SOD1 ALS, a man has a severe headache, a stiff neck and blurred vision. What should you suspect?",
+  "correct": "Aseptic meningitis",
+  "distractors": [
+   {
+    "text": "A migraine that needs a triptan",
+    "why": "The drug explains it."
+   },
+   {
+    "text": "A flu-like reaction to interferon",
+    "why": "He does not take it."
+   },
+   {
+    "text": "Liver failure from riluzole",
+    "why": "That is not this picture."
+   },
+   {
+    "text": "A sulfite reaction to edaravone",
+    "why": "He got an intrathecal drug."
+   }
+  ],
+  "why_correct": "Tofersen can cause raised intracranial pressure, aseptic meningitis, myelitis or radiculitis.",
+  "takeaway": "Tofersen: spine and brain lining.",
+  "discriminator": "Report headache, weakness or numbness.",
+  "src": "S55",
+  "id": "P6B-030",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "A flu-like reaction to interferon",
+    "why": "He does not take it.",
+    "correct": false
+   },
+   "B": {
+    "text": "A sulfite reaction to edaravone",
+    "why": "He got an intrathecal drug.",
+    "correct": false
+   },
+   "C": {
+    "text": "Aseptic meningitis",
+    "why": "Tofersen can cause raised intracranial pressure, aseptic meningitis, myelitis or radiculitis.",
+    "correct": true
+   },
+   "D": {
+    "text": "A migraine that needs a triptan",
+    "why": "The drug explains it.",
+    "correct": false
+   },
+   "E": {
+    "text": "Liver failure from riluzole",
+    "why": "That is not this picture.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#amyotrophic-lateral-sclerosis",
+   "label": "Study this: L06 · Part 11 →"
+  }
+ },
+ {
+  "topic": "Amantadine & antimuscarinics",
+  "objectives": [
+   "P6.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman with Parkinson disease has a purple net-like pattern on her legs and swollen ankles. She takes levodopa, entacapone and amantadine. Which drug did this?",
+  "correct": "Amantadine",
+  "distractors": [
+   {
+    "text": "Levodopa",
+    "why": "Not a taught effect."
+   },
+   {
+    "text": "Carbidopa",
+    "why": "Not a taught effect."
+   },
+   {
+    "text": "Entacapone",
+    "why": "It colors urine."
+   },
+   {
+    "text": "Both enzyme blockers",
+    "why": "Not a taught effect."
+   }
+  ],
+  "why_correct": "Amantadine causes livedo reticularis and edema.",
+  "takeaway": "Purple net: amantadine.",
+  "discriminator": "Agonists cause edema without the net.",
+  "src": "S19",
+  "id": "P6B-014",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Amantadine",
+    "why": "Amantadine causes livedo reticularis and edema.",
+    "correct": true
+   },
+   "B": {
+    "text": "Entacapone",
+    "why": "It colors urine.",
+    "correct": false
+   },
+   "C": {
+    "text": "Levodopa",
+    "why": "Not a taught effect.",
+    "correct": false
+   },
+   "D": {
+    "text": "Carbidopa",
+    "why": "Not a taught effect.",
+    "correct": false
+   },
+   "E": {
+    "text": "Both enzyme blockers",
+    "why": "Not a taught effect.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#amantadine-antimuscarinics",
+   "label": "Study this: L06 · Part 5 →"
+  }
+ },
+ {
+  "topic": "Tics",
+  "objectives": [
+   "P6.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A girl has mild tics that do not bother her at home or school. Her father asks for a pill. What is the best plan?",
+  "correct": "Educate, watch, and offer CBIT if needed",
+  "distractors": [
+   {
+    "text": "Start risperidone at a low dose",
+    "why": "Kept for moderate to severe tics."
+   },
+   {
+    "text": "Start tetrabenazine off label",
+    "why": "Not routine first-line therapy."
+   },
+   {
+    "text": "Start clonidine to prevent worse tics",
+    "why": "Treat impairment, not count."
+   },
+   {
+    "text": "Start pimozide before she is a teenager",
+    "why": "It can disturb cardiac rhythm."
+   }
+  ],
+  "why_correct": "Medication is considered for impairment, pain, injury or social consequences.",
+  "takeaway": "No impairment: no drug.",
+  "discriminator": "First active treatment: CBIT.",
+  "src": "S31; S59",
+  "id": "P6B-020",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Start risperidone at a low dose",
+    "why": "Kept for moderate to severe tics.",
+    "correct": false
+   },
+   "B": {
+    "text": "Start tetrabenazine off label",
+    "why": "Not routine first-line therapy.",
+    "correct": false
+   },
+   "C": {
+    "text": "Start pimozide before she is a teenager",
+    "why": "It can disturb cardiac rhythm.",
+    "correct": false
+   },
+   "D": {
+    "text": "Start clonidine to prevent worse tics",
+    "why": "Treat impairment, not count.",
+    "correct": false
+   },
+   "E": {
+    "text": "Educate, watch, and offer CBIT if needed",
+    "why": "Medication is considered for impairment, pain, injury or social consequences.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#tics-tourette-syndrome",
+   "label": "Study this: L06 · Part 8 →"
+  }
+ },
+ {
+  "topic": "Multiple sclerosis",
+  "objectives": [
+   "P6.2",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man has walked worse each year without relapses: primary progressive multiple sclerosis. Which drug is taught for this form?",
+  "correct": "Ocrelizumab",
+  "distractors": [
+   {
+    "text": "Glatiramer",
+    "why": "For relapsing forms."
+   },
+   {
+    "text": "Interferon beta",
+    "why": "For relapsing forms."
+   },
+   {
+    "text": "Edaravone",
+    "why": "For ALS."
+   },
+   {
+    "text": "Methylprednisolone",
+    "why": "For an acute relapse."
+   }
+  ],
+  "why_correct": "Ocrelizumab is also used for primary progressive disease.",
+  "takeaway": "Primary progressive: ocrelizumab.",
+  "discriminator": "Screen for infection first.",
+  "src": "S47; S48",
+  "id": "P6B-026",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Interferon beta",
+    "why": "For relapsing forms.",
+    "correct": false
+   },
+   "B": {
+    "text": "Methylprednisolone",
+    "why": "For an acute relapse.",
+    "correct": false
+   },
+   "C": {
+    "text": "Glatiramer",
+    "why": "For relapsing forms.",
+    "correct": false
+   },
+   "D": {
+    "text": "Ocrelizumab",
+    "why": "Ocrelizumab is also used for primary progressive disease.",
+    "correct": true
+   },
+   "E": {
+    "text": "Edaravone",
+    "why": "For ALS.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#multiple-sclerosis",
+   "label": "Study this: L06 · Part 10 →"
+  }
+ },
+ {
+  "topic": "Tics",
+  "objectives": [
+   "P6.1",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A boy’s tics halved two weeks after he started aripiprazole in his worst month. His mother wants a higher dose. What should you remember?",
+  "correct": "Tics rise and fall by themselves",
+  "distractors": [
+   {
+    "text": "Tics never improve without a drug",
+    "why": "They naturally fluctuate."
+   },
+   {
+    "text": "Tics must be fully gone to succeed",
+    "why": "The goal is less impairment."
+   },
+   {
+    "text": "Tics improve only with a stimulant",
+    "why": "Not taught."
+   },
+   {
+    "text": "Tics always return at a higher dose",
+    "why": "Not taught."
+   }
+  ],
+  "why_correct": "Tics naturally fluctuate, so apparent medication response can be misleading.",
+  "takeaway": "Judge a tic drug over time.",
+  "discriminator": "Use the lowest effective exposure.",
+  "src": "S31; S35",
+  "id": "P6B-019",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Tics rise and fall by themselves",
+    "why": "Tics naturally fluctuate, so apparent medication response can be misleading.",
+    "correct": true
+   },
+   "B": {
+    "text": "Tics always return at a higher dose",
+    "why": "Not taught.",
+    "correct": false
+   },
+   "C": {
+    "text": "Tics improve only with a stimulant",
+    "why": "Not taught.",
+    "correct": false
+   },
+   "D": {
+    "text": "Tics never improve without a drug",
+    "why": "They naturally fluctuate.",
+    "correct": false
+   },
+   "E": {
+    "text": "Tics must be fully gone to succeed",
+    "why": "The goal is less impairment.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#tics-tourette-syndrome",
+   "label": "Study this: L06 · Part 8 →"
+  }
+ },
+ {
+  "topic": "ALS",
+  "objectives": [
+   "P6.2",
+   "G8"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man starting riluzole says, “So my hand strength will come back.” What is the most honest answer?",
+  "correct": "It only slows the disease",
+  "distractors": [
+   {
+    "text": "It restores strength in most patients",
+    "why": "Its benefit is modest."
+   },
+   {
+    "text": "It cures the disease if started early",
+    "why": "It is not curative."
+   },
+   {
+    "text": "It works only with a gene variant",
+    "why": "That is tofersen."
+   },
+   {
+    "text": "It treats pain rather than the disease",
+    "why": "It slows the disease."
+   }
+  ],
+  "why_correct": "Riluzole’s benefit is modest and disease-slowing, not restorative.",
+  "takeaway": "ALS drugs slow; they do not cure.",
+  "discriminator": "Breathing and feeding care matter as much.",
+  "src": "S50; S51; S59",
+  "id": "P6B-029",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "It restores strength in most patients",
+    "why": "Its benefit is modest.",
+    "correct": false
+   },
+   "B": {
+    "text": "It cures the disease if started early",
+    "why": "It is not curative.",
+    "correct": false
+   },
+   "C": {
+    "text": "It works only with a gene variant",
+    "why": "That is tofersen.",
+    "correct": false
+   },
+   "D": {
+    "text": "It treats pain rather than the disease",
+    "why": "It slows the disease.",
+    "correct": false
+   },
+   "E": {
+    "text": "It only slows the disease",
+    "why": "Riluzole’s benefit is modest and disease-slowing, not restorative.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#amyotrophic-lateral-sclerosis",
+   "label": "Study this: L06 · Part 11 →"
+  }
+ },
+ {
+  "topic": "Drug-induced & other movement",
+  "objectives": [
+   "P6.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman’s hands shake when she holds a cup, as her mother’s did. Wine calms it. She has asthma. Which drug fits best?",
+  "correct": "Primidone",
+  "distractors": [
+   {
+    "text": "Propranolol",
+    "why": "First choice, but not with asthma."
+   },
+   {
+    "text": "Levodopa",
+    "why": "For rest tremor of Parkinson disease."
+   },
+   {
+    "text": "Benztropine",
+    "why": "For parkinsonian tremor."
+   },
+   {
+    "text": "Valbenazine",
+    "why": "For tardive dyskinesia."
+   }
+  ],
+  "why_correct": "This is essential tremor. Propranolol is first; primidone or topiramate are the alternatives.",
+  "takeaway": "Essential tremor plus asthma: primidone.",
+  "discriminator": "Rest tremor is a different disease.",
+  "src": "p. 529",
+  "id": "P6B-021",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Propranolol",
+    "why": "First choice, but not with asthma.",
+    "correct": false
+   },
+   "B": {
+    "text": "Valbenazine",
+    "why": "For tardive dyskinesia.",
+    "correct": false
+   },
+   "C": {
+    "text": "Primidone",
+    "why": "This is essential tremor. Propranolol is first; primidone or topiramate are the alternatives.",
+    "correct": true
+   },
+   "D": {
+    "text": "Benztropine",
+    "why": "For parkinsonian tremor.",
+    "correct": false
+   },
+   "E": {
+    "text": "Levodopa",
+    "why": "For rest tremor of Parkinson disease.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#parkinsonism-the-dopamine-balance",
+   "label": "Study this: L06 · Part 1 →"
+  }
+ },
+ {
+  "topic": "Huntington disease",
+  "objectives": [
+   "P6.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman with Huntington disease has chorea, paranoia and a past suicide attempt. Which choice fits her best?",
+  "correct": "Risperidone",
+  "distractors": [
+   {
+    "text": "Tetrabenazine",
+    "why": "Contraindicated with suicidality."
+   },
+   {
+    "text": "Deutetrabenazine",
+    "why": "Contraindicated with suicidality."
+   },
+   {
+    "text": "Levodopa",
+    "why": "It worsens chorea."
+   },
+   {
+    "text": "Pramipexole",
+    "why": "Dopamine-raising drugs worsen chorea."
+   }
+  ],
+  "why_correct": "A dopamine receptor-blocking medication is an option when psychiatric symptoms also matter.",
+  "takeaway": "Chorea plus psychosis: an antipsychotic.",
+  "discriminator": "Suicidal: no tetrabenazine.",
+  "src": "S28; S29",
+  "id": "P6B-017",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Tetrabenazine",
+    "why": "Contraindicated with suicidality.",
+    "correct": false
+   },
+   "B": {
+    "text": "Pramipexole",
+    "why": "Dopamine-raising drugs worsen chorea.",
+    "correct": false
+   },
+   "C": {
+    "text": "Risperidone",
+    "why": "A dopamine receptor-blocking medication is an option when psychiatric symptoms also matter.",
+    "correct": true
+   },
+   "D": {
+    "text": "Deutetrabenazine",
+    "why": "Contraindicated with suicidality.",
+    "correct": false
+   },
+   "E": {
+    "text": "Levodopa",
+    "why": "It worsens chorea.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#huntington-disease-vmat2-inhibitors",
+   "label": "Study this: L06 · Part 7 →"
+  }
+ },
+ {
+  "topic": "Levodopa & complications",
+  "objectives": [
+   "P6.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man with Parkinson disease is admitted for surgery. His levodopa is held for five days. He becomes rigid, hot and confused. What caused this?",
+  "correct": "Sudden loss of his dopamine drug",
+  "distractors": [
+   {
+    "text": "A sudden excess of dopamine",
+    "why": "He has had none for five days."
+   },
+   {
+    "text": "A first attack of chorea",
+    "why": "He is rigid."
+   },
+   {
+    "text": "An allergy to the anesthetic",
+    "why": "The missing drug explains it."
+   },
+   {
+    "text": "Serotonin syndrome from levodopa",
+    "why": "Levodopa was stopped."
+   }
+  ],
+  "why_correct": "Avoid abrupt discontinuation. A state like neuroleptic malignant syndrome can follow sudden withdrawal of a dopamine drug.",
+  "takeaway": "Never hold levodopa abruptly.",
+  "discriminator": "Rigid and hot: dopamine lost or blocked.",
+  "src": "S11; p. 533",
+  "id": "P6B-005",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Sudden loss of his dopamine drug",
+    "why": "Avoid abrupt discontinuation. A state like neuroleptic malignant syndrome can follow sudden withdrawal of a dopamine drug.",
+    "correct": true
+   },
+   "B": {
+    "text": "Serotonin syndrome from levodopa",
+    "why": "Levodopa was stopped.",
+    "correct": false
+   },
+   "C": {
+    "text": "A first attack of chorea",
+    "why": "He is rigid.",
+    "correct": false
+   },
+   "D": {
+    "text": "A sudden excess of dopamine",
+    "why": "He has had none for five days.",
+    "correct": false
+   },
+   "E": {
+    "text": "An allergy to the anesthetic",
+    "why": "The missing drug explains it.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#levodopa-carbidopa",
+   "label": "Study this: L06 · Part 2 →"
+  }
+ },
+ {
+  "topic": "MAO-B & COMT inhibitors",
+  "objectives": [
+   "P6.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man takes only selegiline for early Parkinson disease. A friend suggests adding entacapone for more effect. What is the problem?",
+  "correct": "Entacapone works only with levodopa",
+  "distractors": [
+   {
+    "text": "Entacapone works only with insulin",
+    "why": "Not taught."
+   },
+   {
+    "text": "Entacapone blocks dopamine receptors",
+    "why": "It inhibits an enzyme."
+   },
+   {
+    "text": "Entacapone always damages the liver",
+    "why": "That is tolcapone."
+   },
+   {
+    "text": "Entacapone needs a skin patch",
+    "why": "It is oral."
+   }
+  ],
+  "why_correct": "COMT inhibitors are used only with levodopa: alone they have nothing to protect.",
+  "takeaway": "No levodopa, no COMT inhibitor.",
+  "discriminator": "MAO-B inhibitors can stand alone early.",
+  "src": "S14; S16; S17",
+  "id": "P6B-011",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Entacapone always damages the liver",
+    "why": "That is tolcapone.",
+    "correct": false
+   },
+   "B": {
+    "text": "Entacapone works only with insulin",
+    "why": "Not taught.",
+    "correct": false
+   },
+   "C": {
+    "text": "Entacapone blocks dopamine receptors",
+    "why": "It inhibits an enzyme.",
+    "correct": false
+   },
+   "D": {
+    "text": "Entacapone works only with levodopa",
+    "why": "COMT inhibitors are used only with levodopa: alone they have nothing to protect.",
+    "correct": true
+   },
+   "E": {
+    "text": "Entacapone needs a skin patch",
+    "why": "It is oral.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#mao-b-comt-inhibitors",
+   "label": "Study this: L06 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Foundations",
+  "objectives": [
+   "P6.1",
+   "G2"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "Why do the drugs for Parkinson disease and for Huntington chorea pull in opposite directions?",
+  "correct": "One needs more dopamine signal, the other less",
+  "distractors": [
+   {
+    "text": "One needs more serotonin, the other less",
+    "why": "Dopamine is the shared transmitter."
+   },
+   {
+    "text": "One is in the brain, the other in muscle",
+    "why": "Both are in the brain."
+   },
+   {
+    "text": "One is treated by surgery, the other is not",
+    "why": "Not the reason."
+   },
+   {
+    "text": "One needs less acetylcholine, the other more GABA",
+    "why": "Not the taught contrast."
+   }
+  ],
+  "why_correct": "Parkinson treatment raises dopamine signaling. Chorea treatment reduces dopamine storage or receptor signaling.",
+  "takeaway": "Too little movement: raise. Too much: lower.",
+  "discriminator": "Levodopa worsens chorea.",
+  "src": "S3; S27; S59",
+  "id": "P6B-002",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "One is treated by surgery, the other is not",
+    "why": "Not the reason.",
+    "correct": false
+   },
+   "B": {
+    "text": "One needs more dopamine signal, the other less",
+    "why": "Parkinson treatment raises dopamine signaling. Chorea treatment reduces dopamine storage or receptor signaling.",
+    "correct": true
+   },
+   "C": {
+    "text": "One needs less acetylcholine, the other more GABA",
+    "why": "Not the taught contrast.",
+    "correct": false
+   },
+   "D": {
+    "text": "One needs more serotonin, the other less",
+    "why": "Dopamine is the shared transmitter.",
+    "correct": false
+   },
+   "E": {
+    "text": "One is in the brain, the other in muscle",
+    "why": "Both are in the brain.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#huntington-disease-vmat2-inhibitors",
+   "label": "Study this: L06 · Part 7 →"
+  }
+ },
+ {
+  "topic": "MAO-B & COMT inhibitors",
+  "objectives": [
+   "P6.1",
+   "G8"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman calls: her urine is orange-brown since a new Parkinson pill. She feels well, and her eyes are white. She takes entacapone. What do you say?",
+  "correct": "This is harmless; keep taking it",
+  "distractors": [
+   {
+    "text": "Stop it now; this is bleeding",
+    "why": "The color is a known harmless effect."
+   },
+   {
+    "text": "Come in today for liver failure",
+    "why": "That worry belongs to tolcapone with symptoms."
+   },
+   {
+    "text": "Drink cranberry juice for a week",
+    "why": "Not a treatment."
+   },
+   {
+    "text": "Double the dose until it clears",
+    "why": "No reason to."
+   }
+  ],
+  "why_correct": "COMT inhibitors turn urine orange-brown, which is harmless.",
+  "takeaway": "Orange urine, well patient: reassure.",
+  "discriminator": "Yellow eyes on tolcapone: stop and test.",
+  "src": "S17",
+  "id": "P6B-012",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "This is harmless; keep taking it",
+    "why": "COMT inhibitors turn urine orange-brown, which is harmless.",
+    "correct": true
+   },
+   "B": {
+    "text": "Double the dose until it clears",
+    "why": "No reason to.",
+    "correct": false
+   },
+   "C": {
+    "text": "Drink cranberry juice for a week",
+    "why": "Not a treatment.",
+    "correct": false
+   },
+   "D": {
+    "text": "Stop it now; this is bleeding",
+    "why": "The color is a known harmless effect.",
+    "correct": false
+   },
+   "E": {
+    "text": "Come in today for liver failure",
+    "why": "That worry belongs to tolcapone with symptoms.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L06/index.html#mao-b-comt-inhibitors",
+   "label": "Study this: L06 · Part 4 →"
+  }
+ }
+]

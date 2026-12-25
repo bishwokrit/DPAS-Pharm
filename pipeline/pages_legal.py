@@ -105,6 +105,17 @@ slides, with their content written out in the guide text.</li>
 <p>Found a wrong fact, a broken page, something hard to use, or content you want removed?</p>
 <p><a class="btn" href="{REPORT_URL}" target="_blank" rel="noopener noreferrer">Report it on GitHub<span class="sr-only"> (opens an outside site)</span></a></p>
 <p class="small muted">Reports there are public and need a free GitHub account, so please don't include personal or health information.</p>
+<h3>No GitHub account?</h3>
+<p>Write it here, then copy it and send it to the classmate who shared the site with you. Nothing you type here is sent or saved by the site.</p>
+<p><label for="rp-t"><strong>What's wrong?</strong></label></p>
+<textarea id="rp-t" class="rp-t" rows="4" placeholder="Which page, what it says, and what it should say"></textarea>
+<p><button type="button" class="btn ghost" id="rp-copy">Copy my report</button> <span id="rp-ok" class="small" role="status"></span></p>
+<script>(function(){{var r=document.referrer,t=document.getElementById("rp-t"),k=document.getElementById("rp-ok");
+document.getElementById("rp-copy").addEventListener("click",function(){{if(!t.value.trim()){{k.textContent="Write a line first.";t.focus();return}}
+var from=r&&r.indexOf(location.origin)===0?"\\nPage: "+r.split("?")[0]:"";
+var no=function(){{t.select();k.textContent="Select the text and copy it yourself."}};
+if(!navigator.clipboard)return no();
+navigator.clipboard.writeText("PA\u2013S Rx report\\n"+t.value.trim()+from).then(function(){{k.textContent="Copied. Paste it into a message."}},no)}})}})()</script>
 """),
 ]
 

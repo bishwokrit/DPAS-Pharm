@@ -122,3 +122,12 @@ All of it stops under reduced motion or the Animations switch.
 - **Home page:** one spacing scale, one heading size per level, and a 5-across grid of all 13 periods plus both exams. A period that is not posted yet links to the schedule, never to `L0x/` (those addresses forward to last semester).
 - **Syllabus:** each week lists its topic and textbook chapters.
 - **Harder quizzes:** every period can have a second set (`P1B`…, 30 questions, 36 minutes). The question count must be a multiple of 5.
+
+## Periods 5–7 and the midterm mock (Dec 2026)
+- **Diagrams:** an `ANAT` entry can set `badge` (what a chosen step says instead of "happens", e.g. "✓ treated") and `normal`.
+- **Reading listed in one week but taught in another:** `"also_read"` on a lecture in `syllabus.json` makes the chapter available to that
+  lecture's checks; the public reading list stays as the syllabus states it.
+- **Midterm practice exam:** `semesters/pharm2/work/exams/MID/bank.py` = 30 new questions that need two periods + 40 drawn from the period quizzes
+  (`PER_PERIOD`). It shows on Prepare, and it is the first card in the week of the midterm.
+- **Report a problem:** the legal page also has a write-and-copy box for people without a GitHub account. Nothing typed there is sent or saved.
+- **3D structures:** 75 more. Still missing (no trusted source reachable): daridorexant, deutetrabenazine, ubrogepant, zavegepant, atogepant.

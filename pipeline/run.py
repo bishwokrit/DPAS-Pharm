@@ -81,7 +81,7 @@ def build(lid):
     if pdf and lec.get("readings"):
         tj = work / "textbook.json"
         if not tj.exists() or tj.stat().st_mtime < pdf.stat().st_mtime:
-            subprocess.run([sys.executable, str(ROOT / "pipeline" / "textbook.py"), str(pdf), json.dumps(lec["readings"]), str(work)], check=True)
+            subprocess.run([sys.executable, str(ROOT / "pipeline" / "textbook.py"), str(pdf), json.dumps(lec["readings"] + lec.get("also_read", [])), str(work)], check=True)
 
     guide_docx = sorted((INPUTS / "study_guide").glob("*.docx"))
     sg = WORK / "study_guide.json"

@@ -1,0 +1,1982 @@
+[
+ {
+  "topic": "Stimulants",
+  "objectives": [
+   "P7.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A student stops daily methamphetamine. He sleeps 16 hours, eats a lot and says life is pointless. What matters most?",
+  "correct": "Ask about suicidal thoughts",
+  "distractors": [
+   {
+    "text": "Give naloxone for withdrawal",
+    "why": "It reverses opioids."
+   },
+   {
+    "text": "Treat him for alcohol withdrawal",
+    "why": "That is shaking and sweating."
+   },
+   {
+    "text": "Restart methamphetamine slowly",
+    "why": "Not a treatment."
+   },
+   {
+    "text": "Reassure him that this is only sleep",
+    "why": "Low mood can be dangerous."
+   }
+  ],
+  "why_correct": "Stimulant withdrawal brings fatigue, sleep change and depressed mood. Screen for suicidal ideation.",
+  "takeaway": "The crash is a mood danger.",
+  "discriminator": "Opioid withdrawal is diarrhea and gooseflesh.",
+  "src": "S40; S55",
+  "id": "P7B-023",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Ask about suicidal thoughts",
+    "why": "Stimulant withdrawal brings fatigue, sleep change and depressed mood. Screen for suicidal ideation.",
+    "correct": true
+   },
+   "B": {
+    "text": "Reassure him that this is only sleep",
+    "why": "Low mood can be dangerous.",
+    "correct": false
+   },
+   "C": {
+    "text": "Give naloxone for withdrawal",
+    "why": "It reverses opioids.",
+    "correct": false
+   },
+   "D": {
+    "text": "Treat him for alcohol withdrawal",
+    "why": "That is shaking and sweating.",
+    "correct": false
+   },
+   "E": {
+    "text": "Restart methamphetamine slowly",
+    "why": "Not a treatment.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#amphetamines-mdma",
+   "label": "Study this: L07 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Overdose & naloxone",
+  "objectives": [
+   "P7.2",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "Four people use the same supply after a party. Who is most likely to die?",
+  "correct": "A man released from jail yesterday",
+  "distractors": [
+   {
+    "text": "A man who uses the same dose daily",
+    "why": "He has kept his tolerance."
+   },
+   {
+    "text": "A man who carries naloxone with friends",
+    "why": "That lowers his risk."
+   },
+   {
+    "text": "A man on a stable methadone dose",
+    "why": "He has tolerance."
+   },
+   {
+    "text": "A man who tests his supply with others",
+    "why": "That lowers his risk."
+   }
+  ],
+  "why_correct": "Reduced tolerance after incarceration, hospitalization or detoxification sharply increases overdose risk.",
+  "takeaway": "Just out: highest risk.",
+  "discriminator": "Lost tolerance, same old dose.",
+  "src": "S20; S32",
+  "id": "P7B-013",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "A man who tests his supply with others",
+    "why": "That lowers his risk.",
+    "correct": false
+   },
+   "B": {
+    "text": "A man released from jail yesterday",
+    "why": "Reduced tolerance after incarceration, hospitalization or detoxification sharply increases overdose risk.",
+    "correct": true
+   },
+   "C": {
+    "text": "A man who uses the same dose daily",
+    "why": "He has kept his tolerance.",
+    "correct": false
+   },
+   "D": {
+    "text": "A man on a stable methadone dose",
+    "why": "He has tolerance.",
+    "correct": false
+   },
+   "E": {
+    "text": "A man who carries naloxone with friends",
+    "why": "That lowers his risk.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#assessment-harm-reduction",
+   "label": "Study this: L07 · Part 12 →"
+  }
+ },
+ {
+  "topic": "Receptors & full agonists",
+  "objectives": [
+   "P7.1",
+   "G8"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man on hydrocodone for years has no nausea, still has small pupils, and still strains at stool. Which pattern of tolerance is this?",
+  "correct": "Expected: pupils and bowel barely adapt",
+  "distractors": [
+   {
+    "text": "Unusual: all opioid effects adapt equally",
+    "why": "They do not."
+   },
+   {
+    "text": "Unusual: the bowel adapts before the pain",
+    "why": "The bowel barely adapts."
+   },
+   {
+    "text": "A sign that he takes a second opioid",
+    "why": "This is the usual pattern."
+   },
+   {
+    "text": "A sign that he has stopped the drug",
+    "why": "Then his pupils would be wide."
+   }
+  ],
+  "why_correct": "Little or no tolerance: miosis and constipation. High tolerance: pain relief, sedation and slowed breathing.",
+  "takeaway": "Pupils and bowel never forget.",
+  "discriminator": "So the laxative never stops.",
+  "src": "S18; p. 590; p. 591",
+  "id": "P7B-005",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Unusual: the bowel adapts before the pain",
+    "why": "The bowel barely adapts.",
+    "correct": false
+   },
+   "B": {
+    "text": "A sign that he takes a second opioid",
+    "why": "This is the usual pattern.",
+    "correct": false
+   },
+   "C": {
+    "text": "Unusual: all opioid effects adapt equally",
+    "why": "They do not.",
+    "correct": false
+   },
+   "D": {
+    "text": "Expected: pupils and bowel barely adapt",
+    "why": "Little or no tolerance: miosis and constipation. High tolerance: pain relief, sedation and slowed breathing.",
+    "correct": true
+   },
+   "E": {
+    "text": "A sign that he has stopped the drug",
+    "why": "Then his pupils would be wide.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#morphine-other-full-agonists",
+   "label": "Study this: L07 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Stimulants",
+  "objectives": [
+   "P7.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman wakes at a friend’s home with no memory after one clear, tasteless drink. She was very sleepy. Which drug fits best?",
+  "correct": "GHB",
+  "distractors": [
+   {
+    "text": "MDMA",
+    "why": "It stimulates."
+   },
+   {
+    "text": "Cocaine",
+    "why": "It stimulates."
+   },
+   {
+    "text": "Psilocybin",
+    "why": "It alters perception."
+   },
+   {
+    "text": "Mescaline",
+    "why": "It alters perception."
+   }
+  ],
+  "why_correct": "GHB causes sleepiness and amnesia and is colorless, so it is used in drug-facilitated assault.",
+  "takeaway": "Clear drink, lost memory: GHB.",
+  "discriminator": "Its medical form treats narcolepsy.",
+  "src": "p. 617",
+  "id": "P7B-024",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Psilocybin",
+    "why": "It alters perception.",
+    "correct": false
+   },
+   "B": {
+    "text": "Cocaine",
+    "why": "It stimulates.",
+    "correct": false
+   },
+   "C": {
+    "text": "Mescaline",
+    "why": "It alters perception.",
+    "correct": false
+   },
+   "D": {
+    "text": "GHB",
+    "why": "GHB causes sleepiness and amnesia and is colorless, so it is used in drug-facilitated assault.",
+    "correct": true
+   },
+   "E": {
+    "text": "MDMA",
+    "why": "It stimulates.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#amphetamines-mdma",
+   "label": "Study this: L07 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Receptors & full agonists",
+  "objectives": [
+   "P7.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman with a head injury and a falling level of alertness has severe pain. Why is morphine dangerous here?",
+  "correct": "Slow breathing raises the pressure in her skull",
+  "distractors": [
+   {
+    "text": "Morphine thins the blood around the brain",
+    "why": "Not taught."
+   },
+   {
+    "text": "Morphine wakes her and hides the injury",
+    "why": "It sedates."
+   },
+   {
+    "text": "Morphine opens her pupils too widely",
+    "why": "It makes them small."
+   },
+   {
+    "text": "Morphine causes a severe loss of sodium",
+    "why": "That is MDMA."
+   }
+  ],
+  "why_correct": "Slowed breathing raises carbon dioxide, which raises the pressure in the skull.",
+  "takeaway": "Head injury: opioids with great care.",
+  "discriminator": "Small pupils also hide a sign.",
+  "src": "S10; p. 596",
+  "id": "P7B-002",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Morphine wakes her and hides the injury",
+    "why": "It sedates.",
+    "correct": false
+   },
+   "B": {
+    "text": "Morphine causes a severe loss of sodium",
+    "why": "That is MDMA.",
+    "correct": false
+   },
+   "C": {
+    "text": "Morphine opens her pupils too widely",
+    "why": "It makes them small.",
+    "correct": false
+   },
+   "D": {
+    "text": "Morphine thins the blood around the brain",
+    "why": "Not taught.",
+    "correct": false
+   },
+   "E": {
+    "text": "Slow breathing raises the pressure in her skull",
+    "why": "Slowed breathing raises carbon dioxide, which raises the pressure in the skull.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#morphine-other-full-agonists",
+   "label": "Study this: L07 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Fentanyl & methadone",
+  "objectives": [
+   "P7.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man stable on methadone for opioid use disorder starts a new antipsychotic and faints twice. His pulse was fast and irregular. Which cause fits best?",
+  "correct": "Two drugs that both lengthen the QT",
+  "distractors": [
+   {
+    "text": "Two drugs that both raise blood sugar",
+    "why": "Not the cause of these faints."
+   },
+   {
+    "text": "One drug that blocked his methadone",
+    "why": "That would bring withdrawal."
+   },
+   {
+    "text": "One drug that lowered his tolerance",
+    "why": "Not how he presents."
+   },
+   {
+    "text": "Two drugs that both lower sodium",
+    "why": "Not the taught link."
+   }
+  ],
+  "why_correct": "Methadone prolongs the QT and can cause torsades. Other cardiac-risk drugs add to it.",
+  "takeaway": "Methadone plus fainting: get a tracing.",
+  "discriminator": "First-generation antipsychotics also lengthen it.",
+  "src": "S14; S28",
+  "id": "P7B-008",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "One drug that blocked his methadone",
+    "why": "That would bring withdrawal.",
+    "correct": false
+   },
+   "B": {
+    "text": "Two drugs that both lower sodium",
+    "why": "Not the taught link.",
+    "correct": false
+   },
+   "C": {
+    "text": "Two drugs that both raise blood sugar",
+    "why": "Not the cause of these faints.",
+    "correct": false
+   },
+   "D": {
+    "text": "One drug that lowered his tolerance",
+    "why": "Not how he presents.",
+    "correct": false
+   },
+   "E": {
+    "text": "Two drugs that both lengthen the QT",
+    "why": "Methadone prolongs the QT and can cause torsades. Other cardiac-risk drugs add to it.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#fentanyl-methadone",
+   "label": "Study this: L07 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Receptors & full agonists",
+  "objectives": [
+   "P7.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man takes long-acting morphine for cancer pain. A clinician adds buprenorphine “for extra relief.” An hour later he sweats, vomits and hurts more. Why?",
+  "correct": "Buprenorphine displaced morphine and activates less",
+  "distractors": [
+   {
+    "text": "Buprenorphine sped up the removal of morphine",
+    "why": "It acts at the receptor."
+   },
+   {
+    "text": "Buprenorphine and morphine caused an overdose",
+    "why": "He is in withdrawal, not sedated."
+   },
+   {
+    "text": "Morphine blocked the effect of buprenorphine",
+    "why": "Buprenorphine binds more tightly."
+   },
+   {
+    "text": "Morphine turned into a toxic metabolite",
+    "why": "That takes kidney failure, not an hour."
+   }
+  ],
+  "why_correct": "Avoid a full agonist together with a partial agonist: pain relief falls and withdrawal can start.",
+  "takeaway": "Never add a partial agonist to a full one.",
+  "discriminator": "High affinity, half the signal.",
+  "src": "S25; S26; p. 596",
+  "id": "P7B-001",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Buprenorphine displaced morphine and activates less",
+    "why": "Avoid a full agonist together with a partial agonist: pain relief falls and withdrawal can start.",
+    "correct": true
+   },
+   "B": {
+    "text": "Buprenorphine sped up the removal of morphine",
+    "why": "It acts at the receptor.",
+    "correct": false
+   },
+   "C": {
+    "text": "Morphine turned into a toxic metabolite",
+    "why": "That takes kidney failure, not an hour.",
+    "correct": false
+   },
+   "D": {
+    "text": "Buprenorphine and morphine caused an overdose",
+    "why": "He is in withdrawal, not sedated.",
+    "correct": false
+   },
+   "E": {
+    "text": "Morphine blocked the effect of buprenorphine",
+    "why": "Buprenorphine binds more tightly.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#withdrawal-opioid-use-disorder-drugs",
+   "label": "Study this: L07 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Opioid use disorder drugs",
+  "objectives": [
+   "P7.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A newborn is irritable, cries in a high pitch and has diarrhea. The mother took methadone through pregnancy. What is the cause?",
+  "correct": "Withdrawal from opioids after birth",
+  "distractors": [
+   {
+    "text": "An overdose of opioids in the milk",
+    "why": "Overdose would slow breathing."
+   },
+   {
+    "text": "An allergy to the mother’s milk",
+    "why": "The exposure explains it."
+   },
+   {
+    "text": "A cannabis effect on the bowel",
+    "why": "Not this drug."
+   },
+   {
+    "text": "A serotonin syndrome at birth",
+    "why": "Methadone withdrawal fits."
+   }
+  ],
+  "why_correct": "Neonatal abstinence syndrome: irritability, shrill crying, diarrhea or seizures.",
+  "takeaway": "Exposed baby, shrill cry: withdrawal.",
+  "discriminator": "The mother’s treatment still matters.",
+  "src": "p. 596",
+  "id": "P7B-019",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Withdrawal from opioids after birth",
+    "why": "Neonatal abstinence syndrome: irritability, shrill crying, diarrhea or seizures.",
+    "correct": true
+   },
+   "B": {
+    "text": "An allergy to the mother’s milk",
+    "why": "The exposure explains it.",
+    "correct": false
+   },
+   "C": {
+    "text": "A cannabis effect on the bowel",
+    "why": "Not this drug.",
+    "correct": false
+   },
+   "D": {
+    "text": "A serotonin syndrome at birth",
+    "why": "Methadone withdrawal fits.",
+    "correct": false
+   },
+   "E": {
+    "text": "An overdose of opioids in the milk",
+    "why": "Overdose would slow breathing.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#morphine-other-full-agonists",
+   "label": "Study this: L07 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Receptors & full agonists",
+  "objectives": [
+   "P7.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A dialysis patient given meperidine for three days starts to twitch and then seizes. What built up?",
+  "correct": "Normeperidine",
+  "distractors": [
+   {
+    "text": "Naloxone",
+    "why": "He was given none."
+   },
+   {
+    "text": "Morphine",
+    "why": "Codeine becomes morphine; meperidine does not."
+   },
+   {
+    "text": "Dynorphin",
+    "why": "A natural opioid peptide."
+   },
+   {
+    "text": "Acetaldehyde",
+    "why": "That comes from alcohol."
+   }
+  ],
+  "why_correct": "Meperidine builds up normeperidine in kidney failure, which can cause seizures.",
+  "takeaway": "Meperidine and kidneys: seizure.",
+  "discriminator": "Morphine’s metabolites sedate or excite.",
+  "src": "S17; p. 584",
+  "id": "P7B-003",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Naloxone",
+    "why": "He was given none.",
+    "correct": false
+   },
+   "B": {
+    "text": "Dynorphin",
+    "why": "A natural opioid peptide.",
+    "correct": false
+   },
+   "C": {
+    "text": "Normeperidine",
+    "why": "Meperidine builds up normeperidine in kidney failure, which can cause seizures.",
+    "correct": true
+   },
+   "D": {
+    "text": "Morphine",
+    "why": "Codeine becomes morphine; meperidine does not.",
+    "correct": false
+   },
+   "E": {
+    "text": "Acetaldehyde",
+    "why": "That comes from alcohol.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#morphine-other-full-agonists",
+   "label": "Study this: L07 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Stimulants",
+  "objectives": [
+   "P7.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman at a rave drank liters of water. She is hot, confused and then seizes. Which lab result best fits?",
+  "correct": "Low sodium",
+  "distractors": [
+   {
+    "text": "Low potassium",
+    "why": "That is a beta-2 agonist."
+   },
+   {
+    "text": "High ammonia",
+    "why": "That is valproate."
+   },
+   {
+    "text": "High calcium",
+    "why": "Not taught here."
+   },
+   {
+    "text": "Low platelets",
+    "why": "That is valproate."
+   }
+  ],
+  "why_correct": "MDMA causes hyponatremia, and excessive water intake makes it worse.",
+  "takeaway": "MDMA plus water: low sodium.",
+  "discriminator": "Heat and exertion add to it.",
+  "src": "S41; S42",
+  "id": "P7B-021",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Low potassium",
+    "why": "That is a beta-2 agonist.",
+    "correct": false
+   },
+   "B": {
+    "text": "Low sodium",
+    "why": "MDMA causes hyponatremia, and excessive water intake makes it worse.",
+    "correct": true
+   },
+   "C": {
+    "text": "High ammonia",
+    "why": "That is valproate.",
+    "correct": false
+   },
+   "D": {
+    "text": "High calcium",
+    "why": "Not taught here.",
+    "correct": false
+   },
+   "E": {
+    "text": "Low platelets",
+    "why": "That is valproate.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#amphetamines-mdma",
+   "label": "Study this: L07 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Cannabinoids",
+  "objectives": [
+   "P7.1",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A child on valproate for Lennox-Gastaut syndrome starts cannabidiol. Which test do you follow most closely?",
+  "correct": "Liver tests",
+  "distractors": [
+   {
+    "text": "Heart tracing",
+    "why": "That is methadone."
+   },
+   {
+    "text": "Serum sodium",
+    "why": "That is oxcarbazepine or MDMA."
+   },
+   {
+    "text": "Eye pressure",
+    "why": "That is topiramate."
+   },
+   {
+    "text": "Blood counts",
+    "why": "Not the taught monitor for this pair."
+   }
+  ],
+  "why_correct": "Cannabidiol can injure the liver, more so with valproate.",
+  "takeaway": "Cannabidiol plus valproate: liver.",
+  "discriminator": "Cannabidiol plus clobazam: sleepiness.",
+  "src": "S47; S48",
+  "id": "P7B-025",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Serum sodium",
+    "why": "That is oxcarbazepine or MDMA.",
+    "correct": false
+   },
+   "B": {
+    "text": "Blood counts",
+    "why": "Not the taught monitor for this pair.",
+    "correct": false
+   },
+   "C": {
+    "text": "Eye pressure",
+    "why": "That is topiramate.",
+    "correct": false
+   },
+   "D": {
+    "text": "Liver tests",
+    "why": "Cannabidiol can injure the liver, more so with valproate.",
+    "correct": true
+   },
+   "E": {
+    "text": "Heart tracing",
+    "why": "That is methadone.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#thc-cannabidiol",
+   "label": "Study this: L07 · Part 10 →"
+  }
+ },
+ {
+  "topic": "Tramadol & tapentadol",
+  "objectives": [
+   "P7.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A clinician picks tapentadol for a man on venlafaxine “because it is safer than an opioid.” Which reply is right?",
+  "correct": "It is an opioid, and it adds serotonin risk",
+  "distractors": [
+   {
+    "text": "It is not an opioid, so it is a good choice",
+    "why": "It is a mu agonist."
+   },
+   {
+    "text": "It is safer, but only under age twelve",
+    "why": "Not taught."
+   },
+   {
+    "text": "It is an antagonist and will block his pain",
+    "why": "It is an agonist."
+   },
+   {
+    "text": "It is safe if he stops eating cheese",
+    "why": "That is about MAO inhibitors."
+   }
+  ],
+  "why_correct": "Atypical opioids are not safer substitutes, and serotonergic drugs interact.",
+  "takeaway": "Atypical is not safe.",
+  "discriminator": "Slow breathing, seizure and serotonin.",
+  "src": "S15; S16",
+  "id": "P7B-011",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "It is an opioid, and it adds serotonin risk",
+    "why": "Atypical opioids are not safer substitutes, and serotonergic drugs interact.",
+    "correct": true
+   },
+   "B": {
+    "text": "It is an antagonist and will block his pain",
+    "why": "It is an agonist.",
+    "correct": false
+   },
+   "C": {
+    "text": "It is safe if he stops eating cheese",
+    "why": "That is about MAO inhibitors.",
+    "correct": false
+   },
+   "D": {
+    "text": "It is safer, but only under age twelve",
+    "why": "Not taught.",
+    "correct": false
+   },
+   "E": {
+    "text": "It is not an opioid, so it is a good choice",
+    "why": "It is a mu agonist.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#tramadol-tapentadol",
+   "label": "Study this: L07 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Fentanyl & methadone",
+  "objectives": [
+   "P7.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "During induction of anesthesia, fentanyl is pushed quickly. The mask suddenly cannot move air, and the chest feels like wood. What is this?",
+  "correct": "Chest-wall rigidity from fentanyl",
+  "distractors": [
+   {
+    "text": "Bronchospasm from histamine release",
+    "why": "The chest wall itself is stiff."
+   },
+   {
+    "text": "Acute dystonia from an antipsychotic",
+    "why": "He was given none."
+   },
+   {
+    "text": "Withdrawal from an unknown opioid",
+    "why": "Not this picture."
+   },
+   {
+    "text": "Serotonin syndrome from fentanyl",
+    "why": "No clonus, and it came at once."
+   }
+  ],
+  "why_correct": "Rapid high exposure to fentanyl can cause chest-wall rigidity.",
+  "takeaway": "Fast fentanyl: stiff chest.",
+  "discriminator": "Slow breathing is a second danger.",
+  "src": "S12",
+  "id": "P7B-007",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Chest-wall rigidity from fentanyl",
+    "why": "Rapid high exposure to fentanyl can cause chest-wall rigidity.",
+    "correct": true
+   },
+   "B": {
+    "text": "Serotonin syndrome from fentanyl",
+    "why": "No clonus, and it came at once.",
+    "correct": false
+   },
+   "C": {
+    "text": "Acute dystonia from an antipsychotic",
+    "why": "He was given none.",
+    "correct": false
+   },
+   "D": {
+    "text": "Withdrawal from an unknown opioid",
+    "why": "Not this picture.",
+    "correct": false
+   },
+   "E": {
+    "text": "Bronchospasm from histamine release",
+    "why": "The chest wall itself is stiff.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#fentanyl-methadone",
+   "label": "Study this: L07 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Psychedelics, dissociatives & inhalants",
+  "objectives": [
+   "P7.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man fights four officers, feels no pain from a broken wrist, and his eyes jerk up and down. What is the best first treatment?",
+  "correct": "Sedation with close monitoring",
+  "distractors": [
+   {
+    "text": "A quiet room and calm talk alone",
+    "why": "That fits a psychedelic trip."
+   },
+   {
+    "text": "Repeated doses of nasal naloxone",
+    "why": "He is not breathing slowly."
+   },
+   {
+    "text": "A slow taper of the same drug",
+    "why": "Not a treatment."
+   },
+   {
+    "text": "Water and a cool walk outside",
+    "why": "He could be injured further."
+   }
+  ],
+  "why_correct": "This is phencyclidine. Severe agitation may require sedation and medical monitoring. Look for injuries.",
+  "takeaway": "Violent with nystagmus: PCP.",
+  "discriminator": "Panic in a colorful world: psilocybin.",
+  "src": "S51; S52",
+  "id": "P7B-027",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "A quiet room and calm talk alone",
+    "why": "That fits a psychedelic trip.",
+    "correct": false
+   },
+   "B": {
+    "text": "Sedation with close monitoring",
+    "why": "This is phencyclidine. Severe agitation may require sedation and medical monitoring. Look for injuries.",
+    "correct": true
+   },
+   "C": {
+    "text": "Water and a cool walk outside",
+    "why": "He could be injured further.",
+    "correct": false
+   },
+   "D": {
+    "text": "Repeated doses of nasal naloxone",
+    "why": "He is not breathing slowly.",
+    "correct": false
+   },
+   "E": {
+    "text": "A slow taper of the same drug",
+    "why": "Not a treatment.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#psychedelics-dissociatives-inhalants",
+   "label": "Study this: L07 · Part 11 →"
+  }
+ },
+ {
+  "topic": "Fentanyl & methadone",
+  "objectives": [
+   "P7.1",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A clinic gives methadone once a day for opioid use disorder. A pain service gives the same drug every 8 hours. Why the difference?",
+  "correct": "Pain relief fades before the drug leaves",
+  "distractors": [
+   {
+    "text": "Methadone for pain is a different molecule",
+    "why": "It is the same drug."
+   },
+   {
+    "text": "Methadone never relieves pain for long",
+    "why": "It does, for hours."
+   },
+   {
+    "text": "The kidney clears it faster in pain",
+    "why": "It is cleared by liver enzymes."
+   },
+   {
+    "text": "Withdrawal returns every eight hours",
+    "why": "Once a day holds withdrawal."
+   }
+  ],
+  "why_correct": "For pain it is dosed about every 8 hours; for opioid use disorder once daily. The long half-life still accumulates.",
+  "takeaway": "Relief is short, the drug is long.",
+  "discriminator": "That gap is why it accumulates.",
+  "src": "S13; S14; p. 597; p. 616",
+  "id": "P7B-009",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Withdrawal returns every eight hours",
+    "why": "Once a day holds withdrawal.",
+    "correct": false
+   },
+   "B": {
+    "text": "Methadone for pain is a different molecule",
+    "why": "It is the same drug.",
+    "correct": false
+   },
+   "C": {
+    "text": "Pain relief fades before the drug leaves",
+    "why": "For pain it is dosed about every 8 hours; for opioid use disorder once daily. The long half-life still accumulates.",
+    "correct": true
+   },
+   "D": {
+    "text": "The kidney clears it faster in pain",
+    "why": "It is cleared by liver enzymes.",
+    "correct": false
+   },
+   "E": {
+    "text": "Methadone never relieves pain for long",
+    "why": "It does, for hours.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#fentanyl-methadone",
+   "label": "Study this: L07 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Assessment & harm reduction",
+  "objectives": [
+   "P7.2",
+   "G8"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A clinic will give buprenorphine only to patients with three clean urine tests. Why does this policy cause harm?",
+  "correct": "Medication is first-line care, not a reward",
+  "distractors": [
+   {
+    "text": "Urine tests cannot detect any opioid",
+    "why": "Not the point, and not taught."
+   },
+   {
+    "text": "Buprenorphine works only in active users",
+    "why": "Not true."
+   },
+   {
+    "text": "Clean patients never need any medicine",
+    "why": "Relapse risk remains high."
+   },
+   {
+    "text": "Buprenorphine must be given with alcohol",
+    "why": "Alcohol makes it dangerous."
+   }
+  ],
+  "why_correct": "Medication treatment is first-line care, not a reward for abstinence. It reduces mortality.",
+  "takeaway": "Treat first. Abstinence can follow.",
+  "discriminator": "Add naloxone and safer-use supplies.",
+  "src": "S32; S57",
+  "id": "P7B-030",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Buprenorphine must be given with alcohol",
+    "why": "Alcohol makes it dangerous.",
+    "correct": false
+   },
+   "B": {
+    "text": "Buprenorphine works only in active users",
+    "why": "Not true.",
+    "correct": false
+   },
+   "C": {
+    "text": "Medication is first-line care, not a reward",
+    "why": "Medication treatment is first-line care, not a reward for abstinence. It reduces mortality.",
+    "correct": true
+   },
+   "D": {
+    "text": "Clean patients never need any medicine",
+    "why": "Relapse risk remains high.",
+    "correct": false
+   },
+   "E": {
+    "text": "Urine tests cannot detect any opioid",
+    "why": "Not the point, and not taught.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#assessment-harm-reduction",
+   "label": "Study this: L07 · Part 12 →"
+  }
+ },
+ {
+  "topic": "Opioid use disorder drugs",
+  "objectives": [
+   "P7.2",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman takes prescribed clonazepam and has opioid use disorder. A colleague refuses to start buprenorphine “until she is off benzodiazepines.” What is the best response?",
+  "correct": "Start it, and manage the combined risk",
+  "distractors": [
+   {
+    "text": "Agree, and wait for a full year",
+    "why": "Withholding it leaves her in danger."
+   },
+   {
+    "text": "Start it, and stop clonazepam today",
+    "why": "Sudden stopping can cause seizures."
+   },
+   {
+    "text": "Give monthly naltrexone tomorrow",
+    "why": "She is not opioid-free."
+   },
+   {
+    "text": "Give flumazenil and then start it",
+    "why": "It can cause seizures."
+   }
+  ],
+  "why_correct": "Do not withhold buprenorphine solely because benzodiazepines are used; manage risk.",
+  "takeaway": "Untreated disorder is the bigger risk.",
+  "discriminator": "Warn about sedation; give naloxone.",
+  "src": "S26; S32",
+  "id": "P7B-016",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Give flumazenil and then start it",
+    "why": "It can cause seizures.",
+    "correct": false
+   },
+   "B": {
+    "text": "Give monthly naltrexone tomorrow",
+    "why": "She is not opioid-free.",
+    "correct": false
+   },
+   "C": {
+    "text": "Start it, and stop clonazepam today",
+    "why": "Sudden stopping can cause seizures.",
+    "correct": false
+   },
+   "D": {
+    "text": "Agree, and wait for a full year",
+    "why": "Withholding it leaves her in danger.",
+    "correct": false
+   },
+   "E": {
+    "text": "Start it, and manage the combined risk",
+    "why": "Do not withhold buprenorphine solely because benzodiazepines are used; manage risk.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#assessment-harm-reduction",
+   "label": "Study this: L07 · Part 12 →"
+  }
+ },
+ {
+  "topic": "Overdose & naloxone",
+  "objectives": [
+   "P7.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man gets three naloxone doses with good breathing support. His pupils are normal and he does not wake. An empty bottle of a sleep drug is nearby. What next?",
+  "correct": "Support breathing; suspect a sedative",
+  "distractors": [
+   {
+    "text": "Keep giving naloxone every two minutes",
+    "why": "It does not reverse other sedatives."
+   },
+   {
+    "text": "Give naltrexone, since it lasts longer",
+    "why": "Not for rescue."
+   },
+   {
+    "text": "Give buprenorphine to wake him up",
+    "why": "It can add sedation."
+   },
+   {
+    "text": "Send him home when his color improves",
+    "why": "He is still unconscious."
+   }
+  ],
+  "why_correct": "Naloxone gives no reversal of nonopioid sedatives.",
+  "takeaway": "No response: think of another sedative.",
+  "discriminator": "Air treats every sedative.",
+  "src": "S20; S22",
+  "id": "P7B-012",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Give naltrexone, since it lasts longer",
+    "why": "Not for rescue.",
+    "correct": false
+   },
+   "B": {
+    "text": "Keep giving naloxone every two minutes",
+    "why": "It does not reverse other sedatives.",
+    "correct": false
+   },
+   "C": {
+    "text": "Support breathing; suspect a sedative",
+    "why": "Naloxone gives no reversal of nonopioid sedatives.",
+    "correct": true
+   },
+   "D": {
+    "text": "Send him home when his color improves",
+    "why": "He is still unconscious.",
+    "correct": false
+   },
+   "E": {
+    "text": "Give buprenorphine to wake him up",
+    "why": "It can add sedation.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#overdose-naloxone",
+   "label": "Study this: L07 · Part 5 →"
+  }
+ },
+ {
+  "topic": "Fentanyl & methadone",
+  "objectives": [
+   "P7.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A patient on oral morphine 90 mg a day moves to a fentanyl patch. Six hours later he still hurts and asks for a second patch. What do you say?",
+  "correct": "The patch may take 24 to 48 hours to peak",
+  "distractors": [
+   {
+    "text": "The patch has failed, so add a second",
+    "why": "Stacking patches risks an overdose."
+   },
+   {
+    "text": "The patch works faster with a heating pad",
+    "why": "Heat increases absorption dangerously."
+   },
+   {
+    "text": "The patch works only in new patients",
+    "why": "It is for opioid-tolerant patients."
+   },
+   {
+    "text": "The patch must be cut and taped again",
+    "why": "Not taught, and unsafe."
+   }
+  ],
+  "why_correct": "A patch may take 24–48 hours to peak, so relief is late and overdose is late too.",
+  "takeaway": "Slow patch: do not stack.",
+  "discriminator": "He qualifies: at least 60 mg a day.",
+  "src": "S11; S12; p. 594",
+  "id": "P7B-006",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "The patch works only in new patients",
+    "why": "It is for opioid-tolerant patients.",
+    "correct": false
+   },
+   "B": {
+    "text": "The patch has failed, so add a second",
+    "why": "Stacking patches risks an overdose.",
+    "correct": false
+   },
+   "C": {
+    "text": "The patch must be cut and taped again",
+    "why": "Not taught, and unsafe.",
+    "correct": false
+   },
+   "D": {
+    "text": "The patch may take 24 to 48 hours to peak",
+    "why": "A patch may take 24–48 hours to peak, so relief is late and overdose is late too.",
+    "correct": true
+   },
+   "E": {
+    "text": "The patch works faster with a heating pad",
+    "why": "Heat increases absorption dangerously.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#fentanyl-methadone",
+   "label": "Study this: L07 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Reward & relapse",
+  "objectives": [
+   "P7.1",
+   "G2"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man clean for eight months walks past the building where he used cocaine. His heart races and he craves it. What best explains this?",
+  "correct": "A learned cue has triggered craving",
+  "distractors": [
+   {
+    "text": "Cocaine has remained in his fat for months",
+    "why": "Not taught."
+   },
+   {
+    "text": "Physical withdrawal has just begun",
+    "why": "It ended months ago."
+   },
+   {
+    "text": "His tolerance has suddenly increased",
+    "why": "Tolerance is lost."
+   },
+   {
+    "text": "His dopamine receptors have been blocked",
+    "why": "He takes no blocker."
+   }
+  ],
+  "why_correct": "Reward strengthens learned associations. Cue-driven craving can persist after withdrawal ends.",
+  "takeaway": "Place, person, stress: relapse triggers.",
+  "discriminator": "Plan for cues, not only for symptoms.",
+  "src": "S35; p. 610",
+  "id": "P7B-020",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "A learned cue has triggered craving",
+    "why": "Reward strengthens learned associations. Cue-driven craving can persist after withdrawal ends.",
+    "correct": true
+   },
+   "B": {
+    "text": "His dopamine receptors have been blocked",
+    "why": "He takes no blocker.",
+    "correct": false
+   },
+   "C": {
+    "text": "Physical withdrawal has just begun",
+    "why": "It ended months ago.",
+    "correct": false
+   },
+   "D": {
+    "text": "Cocaine has remained in his fat for months",
+    "why": "Not taught.",
+    "correct": false
+   },
+   "E": {
+    "text": "His tolerance has suddenly increased",
+    "why": "Tolerance is lost.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#reward-craving-addiction",
+   "label": "Study this: L07 · Part 7 →"
+  }
+ },
+ {
+  "topic": "Receptors & full agonists",
+  "objectives": [
+   "P7.1",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "Two sisters take the same codeine dose. One gets no relief. The other is hard to wake. Which difference explains both?",
+  "correct": "How fast each one makes morphine",
+  "distractors": [
+   {
+    "text": "How fast each one empties the stomach",
+    "why": "Not the taught difference."
+   },
+   {
+    "text": "How many GABA receptors each has",
+    "why": "Not the opioid target."
+   },
+   {
+    "text": "How much naloxone each one makes",
+    "why": "The body makes none."
+   },
+   {
+    "text": "How well each kidney clears codeine",
+    "why": "Not the taught difference."
+   }
+  ],
+  "why_correct": "Codeine is turned into morphine by CYP2D6. Poor metabolizers get no relief; ultra-rapid metabolizers can stop breathing.",
+  "takeaway": "Codeine: only as good as CYP2D6.",
+  "discriminator": "Tramadol also varies with metabolism.",
+  "src": "p. 585",
+  "id": "P7B-004",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "How many GABA receptors each has",
+    "why": "Not the opioid target.",
+    "correct": false
+   },
+   "B": {
+    "text": "How fast each one makes morphine",
+    "why": "Codeine is turned into morphine by CYP2D6. Poor metabolizers get no relief; ultra-rapid metabolizers can stop breathing.",
+    "correct": true
+   },
+   "C": {
+    "text": "How well each kidney clears codeine",
+    "why": "Not the taught difference.",
+    "correct": false
+   },
+   "D": {
+    "text": "How fast each one empties the stomach",
+    "why": "Not the taught difference.",
+    "correct": false
+   },
+   "E": {
+    "text": "How much naloxone each one makes",
+    "why": "The body makes none.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#morphine-other-full-agonists",
+   "label": "Study this: L07 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Psychedelics, dissociatives & inhalants",
+  "objectives": [
+   "P7.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 20-year-old took mushrooms. She sees the walls breathe and is terrified. Her temperature and breathing are normal. What is the best care?",
+  "correct": "A quiet room and reassurance",
+  "distractors": [
+   {
+    "text": "Naloxone every two to three minutes",
+    "why": "Not an opioid."
+   },
+   {
+    "text": "Sodium bicarbonate by vein",
+    "why": "That is for cocaine’s heart effect."
+   },
+   {
+    "text": "Physical restraint in a bright room",
+    "why": "It increases panic."
+   },
+   {
+    "text": "A second dose to even out the trip",
+    "why": "Not a treatment."
+   }
+  ],
+  "why_correct": "Psychedelics are managed with supportive care in a low-stimulation environment.",
+  "takeaway": "Bad trip: lower the lights.",
+  "discriminator": "Symptoms that persist need evaluation.",
+  "src": "S50",
+  "id": "P7B-028",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "A second dose to even out the trip",
+    "why": "Not a treatment.",
+    "correct": false
+   },
+   "B": {
+    "text": "Naloxone every two to three minutes",
+    "why": "Not an opioid.",
+    "correct": false
+   },
+   "C": {
+    "text": "Physical restraint in a bright room",
+    "why": "It increases panic.",
+    "correct": false
+   },
+   "D": {
+    "text": "A quiet room and reassurance",
+    "why": "Psychedelics are managed with supportive care in a low-stimulation environment.",
+    "correct": true
+   },
+   "E": {
+    "text": "Sodium bicarbonate by vein",
+    "why": "That is for cocaine’s heart effect.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#psychedelics-dissociatives-inhalants",
+   "label": "Study this: L07 · Part 11 →"
+  }
+ },
+ {
+  "topic": "Stimulants",
+  "objectives": [
+   "P7.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man with agitation from cocaine has been given lorazepam. His heart tracing now shows dangerously slowed conduction. What should be added?",
+  "correct": "Sodium bicarbonate",
+  "distractors": [
+   {
+    "text": "More nasal naloxone",
+    "why": "It reverses opioids."
+   },
+   {
+    "text": "Oral methylphenidate",
+    "why": "Another stimulant."
+   },
+   {
+    "text": "Oral potassium",
+    "why": "Not the taught treatment."
+   },
+   {
+    "text": "Intravenous flumazenil",
+    "why": "It would reverse lorazepam: seizure."
+   }
+  ],
+  "why_correct": "Cocaine blocks sodium channels in the heart. Sodium bicarbonate treats that cardiotoxicity.",
+  "takeaway": "Slow conduction on cocaine: bicarbonate.",
+  "discriminator": "Lorazepam treated the agitation.",
+  "src": "S37; S38",
+  "id": "P7B-022",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Oral methylphenidate",
+    "why": "Another stimulant.",
+    "correct": false
+   },
+   "B": {
+    "text": "Intravenous flumazenil",
+    "why": "It would reverse lorazepam: seizure.",
+    "correct": false
+   },
+   "C": {
+    "text": "Oral potassium",
+    "why": "Not the taught treatment.",
+    "correct": false
+   },
+   "D": {
+    "text": "More nasal naloxone",
+    "why": "It reverses opioids.",
+    "correct": false
+   },
+   "E": {
+    "text": "Sodium bicarbonate",
+    "why": "Cocaine blocks sodium channels in the heart. Sodium bicarbonate treats that cardiotoxicity.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#cocaine",
+   "label": "Study this: L07 · Part 8 →"
+  }
+ },
+ {
+  "topic": "Cannabinoids",
+  "objectives": [
+   "P7.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man with AIDS keeps losing weight and has no appetite. He asks for “any cannabinoid.” Which one fits, and why?",
+  "correct": "Dronabinol, since it activates the receptor",
+  "distractors": [
+   {
+    "text": "Cannabidiol, since it activates the receptor",
+    "why": "It does not."
+   },
+   {
+    "text": "Cannabidiol, since it raises appetite",
+    "why": "It reduces appetite."
+   },
+   {
+    "text": "Nabilone, since it lowers appetite",
+    "why": "Not its effect."
+   },
+   {
+    "text": "Phencyclidine, since it blocks NMDA",
+    "why": "It has no therapeutic use."
+   }
+  ],
+  "why_correct": "Dronabinol is used for AIDS-related anorexia. Cannabidiol lowers appetite.",
+  "takeaway": "Appetite: dronabinol.",
+  "discriminator": "Warn about dizziness and driving.",
+  "src": "S45; S46; S48",
+  "id": "P7B-026",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Nabilone, since it lowers appetite",
+    "why": "Not its effect.",
+    "correct": false
+   },
+   "B": {
+    "text": "Dronabinol, since it activates the receptor",
+    "why": "Dronabinol is used for AIDS-related anorexia. Cannabidiol lowers appetite.",
+    "correct": true
+   },
+   "C": {
+    "text": "Cannabidiol, since it activates the receptor",
+    "why": "It does not.",
+    "correct": false
+   },
+   "D": {
+    "text": "Phencyclidine, since it blocks NMDA",
+    "why": "It has no therapeutic use.",
+    "correct": false
+   },
+   "E": {
+    "text": "Cannabidiol, since it raises appetite",
+    "why": "It reduces appetite.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#thc-cannabidiol",
+   "label": "Study this: L07 · Part 10 →"
+  }
+ },
+ {
+  "topic": "Tramadol & tapentadol",
+  "objectives": [
+   "P7.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman overdoses on tramadol. Naloxone wakes her a little, but she then has a convulsion. What is the best explanation?",
+  "correct": "Tramadol acts at more than mu receptors",
+  "distractors": [
+   {
+    "text": "Naloxone made tramadol a full agonist",
+    "why": "It only blocks receptors."
+   },
+   {
+    "text": "She took a benzodiazepine by mistake",
+    "why": "That prevents seizures."
+   },
+   {
+    "text": "Her opioid tolerance was very high",
+    "why": "That does not cause seizures."
+   },
+   {
+    "text": "Naloxone does not enter the brain",
+    "why": "It does."
+   }
+  ],
+  "why_correct": "Tramadol also affects monoamine reuptake. It causes seizures that naloxone does not address.",
+  "takeaway": "Tramadol: half opioid, half antidepressant.",
+  "discriminator": "Naloxone only weakly reverses its relief.",
+  "src": "S15; S16; p. 600",
+  "id": "P7B-010",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Naloxone does not enter the brain",
+    "why": "It does.",
+    "correct": false
+   },
+   "B": {
+    "text": "Her opioid tolerance was very high",
+    "why": "That does not cause seizures.",
+    "correct": false
+   },
+   "C": {
+    "text": "Tramadol acts at more than mu receptors",
+    "why": "Tramadol also affects monoamine reuptake. It causes seizures that naloxone does not address.",
+    "correct": true
+   },
+   "D": {
+    "text": "She took a benzodiazepine by mistake",
+    "why": "That prevents seizures.",
+    "correct": false
+   },
+   "E": {
+    "text": "Naloxone made tramadol a full agonist",
+    "why": "It only blocks receptors.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#tramadol-tapentadol",
+   "label": "Study this: L07 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Overdose & naloxone",
+  "objectives": [
+   "P7.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman with cancer takes high-dose morphine. Laxatives have failed for two weeks. Which drug can help without bringing back her pain?",
+  "correct": "Methylnaltrexone",
+  "distractors": [
+   {
+    "text": "Naloxone by vein",
+    "why": "It would reverse her pain relief."
+   },
+   {
+    "text": "Oral naltrexone",
+    "why": "It enters the brain."
+   },
+   {
+    "text": "Loperamide",
+    "why": "It worsens constipation."
+   },
+   {
+    "text": "Diphenoxylate",
+    "why": "It worsens constipation."
+   }
+  ],
+  "why_correct": "Methylnaltrexone, naloxegol and naldemedine block opioid receptors in the gut only.",
+  "takeaway": "Gut-only blocker: relief stays.",
+  "discriminator": "It does not cause withdrawal.",
+  "src": "S18; p. 602; p. 603",
+  "id": "P7B-015",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Naloxone by vein",
+    "why": "It would reverse her pain relief.",
+    "correct": false
+   },
+   "B": {
+    "text": "Diphenoxylate",
+    "why": "It worsens constipation.",
+    "correct": false
+   },
+   "C": {
+    "text": "Loperamide",
+    "why": "It worsens constipation.",
+    "correct": false
+   },
+   "D": {
+    "text": "Oral naltrexone",
+    "why": "It enters the brain.",
+    "correct": false
+   },
+   "E": {
+    "text": "Methylnaltrexone",
+    "why": "Methylnaltrexone, naloxegol and naldemedine block opioid receptors in the gut only.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#morphine-other-full-agonists",
+   "label": "Study this: L07 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Assessment & harm reduction",
+  "objectives": [
+   "P7.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A confused man is brought in with an unknown pill. The team argues about which drug it was. What should be done first?",
+  "correct": "Check breathing, temperature and glucose",
+  "distractors": [
+   {
+    "text": "Send the pill away and wait for a result",
+    "why": "Stabilize first."
+   },
+   {
+    "text": "Ask about housing and treatment access",
+    "why": "Important, but later."
+   },
+   {
+    "text": "Give buprenorphine in case it was heroin",
+    "why": "Wrong use and timing."
+   },
+   {
+    "text": "Offer a sterile equipment kit",
+    "why": "Important, but later."
+   }
+  ],
+  "why_correct": "Stabilize airway, breathing, circulation, temperature, glucose and seizures before naming the drug.",
+  "takeaway": "Stabilize first, name it later.",
+  "discriminator": "Unknown products may hold several drugs.",
+  "src": "S55",
+  "id": "P7B-029",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Give buprenorphine in case it was heroin",
+    "why": "Wrong use and timing.",
+    "correct": false
+   },
+   "B": {
+    "text": "Send the pill away and wait for a result",
+    "why": "Stabilize first.",
+    "correct": false
+   },
+   "C": {
+    "text": "Ask about housing and treatment access",
+    "why": "Important, but later.",
+    "correct": false
+   },
+   "D": {
+    "text": "Offer a sterile equipment kit",
+    "why": "Important, but later.",
+    "correct": false
+   },
+   "E": {
+    "text": "Check breathing, temperature and glucose",
+    "why": "Stabilize airway, breathing, circulation, temperature, glucose and seizures before naming the drug.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#assessment-harm-reduction",
+   "label": "Study this: L07 · Part 12 →"
+  }
+ },
+ {
+  "topic": "Opioid use disorder drugs",
+  "objectives": [
+   "P7.2",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man last used heroin 3 hours ago. He feels well and wants buprenorphine now. What should happen?",
+  "correct": "Wait until he is clearly in withdrawal",
+  "distractors": [
+   {
+    "text": "Give the full daily dose right now",
+    "why": "It would precipitate withdrawal."
+   },
+   {
+    "text": "Give monthly naltrexone right now",
+    "why": "It would cause severe withdrawal."
+   },
+   {
+    "text": "Give naloxone, then the full dose",
+    "why": "It would cause withdrawal."
+   },
+   {
+    "text": "Send him home and offer nothing",
+    "why": "Treatment is first-line care."
+   }
+  ],
+  "why_correct": "Heroin withdrawal starts within 6–10 hours. Buprenorphine given too early precipitates withdrawal.",
+  "takeaway": "Feels fine: too early.",
+  "discriminator": "Yawning, gooseflesh, big pupils: ready.",
+  "src": "S23; S26; p. 595",
+  "id": "P7B-017",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Send him home and offer nothing",
+    "why": "Treatment is first-line care.",
+    "correct": false
+   },
+   "B": {
+    "text": "Wait until he is clearly in withdrawal",
+    "why": "Heroin withdrawal starts within 6–10 hours. Buprenorphine given too early precipitates withdrawal.",
+    "correct": true
+   },
+   "C": {
+    "text": "Give the full daily dose right now",
+    "why": "It would precipitate withdrawal.",
+    "correct": false
+   },
+   "D": {
+    "text": "Give monthly naltrexone right now",
+    "why": "It would cause severe withdrawal.",
+    "correct": false
+   },
+   "E": {
+    "text": "Give naloxone, then the full dose",
+    "why": "It would cause withdrawal.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#withdrawal-opioid-use-disorder-drugs",
+   "label": "Study this: L07 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Overdose & naloxone",
+  "objectives": [
+   "P7.2",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman overdosed on a long-acting opioid. Which antagonist lasts long enough to need fewer repeat doses?",
+  "correct": "Nalmefene",
+  "distractors": [
+   {
+    "text": "Naloxone",
+    "why": "It lasts only 1 to 2 hours."
+   },
+   {
+    "text": "Methylnaltrexone",
+    "why": "It does not enter the brain."
+   },
+   {
+    "text": "Flumazenil",
+    "why": "It reverses benzodiazepines."
+   },
+   {
+    "text": "Naloxegol",
+    "why": "It acts in the gut only."
+   }
+  ],
+  "why_correct": "Nalmefene is an overdose antagonist with a half-life of 8–10 hours.",
+  "takeaway": "Longer antagonist: nalmefene.",
+  "discriminator": "Longer also means longer withdrawal.",
+  "src": "p. 601",
+  "id": "P7B-014",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Naloxone",
+    "why": "It lasts only 1 to 2 hours.",
+    "correct": false
+   },
+   "B": {
+    "text": "Naloxegol",
+    "why": "It acts in the gut only.",
+    "correct": false
+   },
+   "C": {
+    "text": "Methylnaltrexone",
+    "why": "It does not enter the brain.",
+    "correct": false
+   },
+   "D": {
+    "text": "Nalmefene",
+    "why": "Nalmefene is an overdose antagonist with a half-life of 8–10 hours.",
+    "correct": true
+   },
+   "E": {
+    "text": "Flumazenil",
+    "why": "It reverses benzodiazepines.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#overdose-naloxone",
+   "label": "Study this: L07 · Part 5 →"
+  }
+ },
+ {
+  "topic": "Opioid use disorder drugs",
+  "objectives": [
+   "P7.2",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman used high-dose fentanyl for years. Buprenorphine failed twice, and she did well on methadone before. She can visit a program daily. Which drug fits best?",
+  "correct": "Methadone",
+  "distractors": [
+   {
+    "text": "Naltrexone",
+    "why": "It needs full withdrawal and offers no agonist."
+   },
+   {
+    "text": "Buprenorphine",
+    "why": "It has failed twice."
+   },
+   {
+    "text": "Clonidine",
+    "why": "It eases symptoms, not craving."
+   },
+   {
+    "text": "Tramadol",
+    "why": "Not a treatment for this disorder."
+   }
+  ],
+  "why_correct": "Methadone is useful with high tolerance or prior treatment response.",
+  "takeaway": "High tolerance, prior success: methadone.",
+  "discriminator": "Check the QT and go slowly.",
+  "src": "S27; S28; S31",
+  "id": "P7B-018",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Buprenorphine",
+    "why": "It has failed twice.",
+    "correct": false
+   },
+   "B": {
+    "text": "Naltrexone",
+    "why": "It needs full withdrawal and offers no agonist.",
+    "correct": false
+   },
+   "C": {
+    "text": "Methadone",
+    "why": "Methadone is useful with high tolerance or prior treatment response.",
+    "correct": true
+   },
+   "D": {
+    "text": "Tramadol",
+    "why": "Not a treatment for this disorder.",
+    "correct": false
+   },
+   "E": {
+    "text": "Clonidine",
+    "why": "It eases symptoms, not craving.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L07/index.html#withdrawal-opioid-use-disorder-drugs",
+   "label": "Study this: L07 · Part 6 →"
+  }
+ }
+]

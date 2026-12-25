@@ -34,6 +34,20 @@ S = {
  "Thalidomide": ("O=C1CCC(N2C(=O)c3ccccc3C2=O)C(=O)N1", "C13H10N2O4"),
  "Isoniazid": ("NNC(=O)c1ccncc1", "C6H7N3O"),
  "Digoxin": ("C[C@@H]1O[C@H](C[C@H](O)[C@@H]1O[C@H]1C[C@H](O)[C@H](O[C@H]2C[C@H](O)[C@H](O)[C@@H](C)O2)[C@@H](C)O1)O[C@H]1CC[C@@]2(C)[C@H](CC[C@@H]3[C@@H]2C[C@@H](O)[C@]2(C)[C@H](CC[C@]32O)C2=CC(=O)OC2)C1", "C41H64O14"),
+ "Meperidine": ("CCOC(=O)C1(CCN(C)CC1)c1ccccc1", "C15H21NO2"),
+ "Fentanyl": ("CCC(=O)N(C1CCN(CCc2ccccc2)CC1)c1ccccc1", "C22H28N2O"),
+ "Cocaine": ("COC(=O)[C@H]1[C@@H](OC(=O)c2ccccc2)C[C@@H]2CC[C@H]1N2C", "C17H21NO4"),
+ "Amphetamine": ("CC(N)Cc1ccccc1", "C9H13N"),
+ "Methamphetamine": ("CN[C@@H](C)Cc1ccccc1", "C10H15N"),
+ "MDMA": ("CNC(C)Cc1ccc2OCOc2c1", "C11H15NO2"),
+ "Cannabidiol": ("CCCCCc1cc(O)c([C@@H]2C=C(C)CC[C@H]2C(C)=C)c(O)c1", "C21H30O2"),
+ "Psilocybin": ("CN(C)CCc1c[nH]c2cccc(OP(=O)(O)O)c12", "C12H17N2O4P"),
+ "Mescaline": ("COc1cc(CCN)cc(OC)c1OC", "C11H17NO3"),
+ "Phencyclidine": ("C1CCN(CC1)C1(CCCCC1)c1ccccc1", "C17H25N"),
+ "Benztropine": ("CN1[C@@H]2CC[C@H]1C[C@@H](C2)OC(c1ccccc1)c1ccccc1", "C21H25NO"),
+ "Perampanel": ("O=c1c(-c2ccccc2C#N)cc(-c2ccccn2)cn1-c1ccccc1", "C23H15N3O"),
+ "Suvorexant": ("C[C@@H]1CCN(CCN1C(=O)c1cc(C)ccc1-n1nccn1)c1nc2cc(Cl)ccc2o1", "C23H23ClN6O2"),
+ "Brivaracetam": ("CCC[C@@H]1CN([C@@H](CC)C(N)=O)C(=O)C1", "C11H20N2O2"),
 }
 
 
