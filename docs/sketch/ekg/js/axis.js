@@ -7,11 +7,11 @@ import { realIndex, realSource } from './sources.js';
 import { REAL_CATS } from './content.js';
 import { fitCanvas, drawTrace } from './trace.js';
 import * as store from './store.js';
+import { el, loadTorso, buildTorso, STEPS } from './electrodes.js';
 
 let arrowId = 0; // each drawing gets its own arrowhead
 
 const d2r = Math.PI / 180;
-const NS = 'http://www.w3.org/2000/svg';
 const LIMB = ['I', 'II', 'III', 'aVR', 'aVL', 'aVF'];
 const PREC = ['V1', 'V2', 'V3', 'V4', 'V5', 'V6'];
 const ANGLE = { I: 0, II: 60, III: 120, aVR: -150, aVL: -30, aVF: 90 };
@@ -89,42 +89,6 @@ export function makeBeat(morph, targetAxis = null, gain = 1) {
   return b;
 }
 
-function el(tag, attrs = {}, parent) {
-  const e = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-  if (parent) parent.appendChild(e);
-  return e;
-}
-
-// ---- torso with electrodes ----
-const ELEC = { RA: [56, 96], LA: [244, 96], RL: [92, 318], LL: [208, 318],
-  V1: [139, 146], V2: [161, 146], V3: [183, 158], V4: [204, 170], V5: [230, 170], V6: [254, 170] };
-const NEG = { I: ['RA'], II: ['RA'], III: ['LA'], aVR: ['LA', 'LL'], aVL: ['RA', 'LL'], aVF: ['RA', 'LA'] };
-const POS = { I: 'LA', II: 'LL', III: 'LL', aVR: 'RA', aVL: 'LA', aVF: 'LL' };
-function buildTorso(svg) {
-  svg.setAttribute('viewBox', '0 0 300 350');
-  const g = el('g', {}, svg);
-  el('path', { class: 'torso-body', d: 'M128 16 Q129 48 110 58 Q66 68 44 84 Q28 96 30 128 L44 340 L256 340 L270 128 Q272 96 256 84 Q234 68 190 58 Q171 48 172 16' }, g);
-  el('path', { class: 'torso-line', d: 'M122 66 Q92 70 62 82 M178 66 Q208 70 238 82' }, g); // clavicles
-  el('path', { class: 'torso-line', d: 'M150 70 L150 196' }, g); // sternum
-  for (const y of [90, 112, 134, 158, 182]) el('path', { class: 'torso-rib', d: `M146 ${y} Q110 ${y + 4} 70 ${y + 18} M154 ${y} Q190 ${y + 4} 230 ${y + 18}` }, g);
-  for (const [y, t] of [[104, '2nd ICS'], [149, '4th ICS'], [173, '5th ICS']]) {
-    el('line', { class: 'torso-icsl', x1: 66, y1: y - 3, x2: 136, y2: y - 3 }, g);
-    el('text', { class: 'torso-ics', x: 76, y: y - 6 }, g).textContent = t;
-  }
-  el('path', { class: 'torso-heart', d: 'M128 132 C118 150 124 186 156 204 C184 214 214 196 222 174 C228 152 206 136 186 136 C170 126 140 124 128 132Z' }, g);
-  el('line', { class: 'torso-mcl', x1: 204, y1: 76, x2: 204, y2: 250 }, g);
-  const hl = el('g', { class: 'torso-hl' }, svg);
-  const dots = {};
-  for (const [k, [x, y]] of Object.entries(ELEC)) {
-    const d = el('g', { class: 'elec', 'data-e': k, transform: `translate(${x} ${y})` }, svg);
-    el('circle', { r: k.startsWith('V') ? 7 : 9 }, d);
-    el('text', { y: k.startsWith('V') ? -11 : -13, 'text-anchor': 'middle' }, d).textContent = k;
-    dots[k] = d;
-  }
-  return { hl, dots };
-}
-
 // ---- frontal (hexaxial) and horizontal wheels ----
 const R = 112, C = 150;
 const toXY = (deg, r = R) => [C + r * Math.cos(deg * d2r), C + r * Math.sin(deg * d2r)];
@@ -132,32 +96,38 @@ function arcPath(a0, a1, r) {
   const [x0, y0] = toXY(a0, r), [x1, y1] = toXY(a1, r);
   return `M${C} ${C} L${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}Z`;
 }
-function buildWheel(svg, plane) {
-  svg.setAttribute('viewBox', '0 0 300 300');
-  const w = {};
+const FIT = 0.62; // mm on the scan to units on the wheel
+function backdrop(svg, plane, T) {
+  if (plane === 'frontal') { // the scanned chest, centred on the heart
+    const [x, y, w, h] = T.chest.box, k = 0.86, id = `wc${++arrowId}`; el('circle', { cx: C, cy: C, r: R }, el('clipPath', { id }, el('defs', {}, svg)));
+    el('image', { class: 'wh-chest', href: 'assets/chest.webp', x: C + (x - 24) * k, y: C + (y + 1237) * k, width: w * k, height: h * k, 'clip-path': `url(#${id})` }, svg); return;
+  }
+  const s = T.slice, g = el('g', { transform: `translate(${C - s.ctr[0] * FIT} ${C - s.ctr[1] * FIT}) scale(${FIT})` }, svg);
+  for (const k of ['skin', 'lung', 'heart', 'blood', 'aorta', 'cart', 'bone']) el('path', { class: `sl-${k}`, d: s[k], 'fill-rule': 'evenodd' }, g);
+}
+function buildWheel(svg, plane, T) {
+  const cut = plane !== 'frontal' && T, ends = {};
+  svg.setAttribute('viewBox', T ? (cut ? '-4 4 316 244' : '-22 0 344 300') : '0 0 300 300');
+  const w = {}; if (T) backdrop(svg, plane, T);
+  if (cut) for (const [k, [x, y]] of Object.entries(T.sites)) { const dx = (x - T.slice.ctr[0]) * FIT, dy = (-y - T.slice.ctr[1]) * FIT; ends[k] = [C + dx, C + dy]; }
   if (plane === 'frontal') {
     el('path', { class: 'sec sec-normal', d: arcPath(-30, 90, R) }, svg);
     el('path', { class: 'sec sec-lad', d: arcPath(-90, -30, R) }, svg);
     el('path', { class: 'sec sec-rad', d: arcPath(90, 180, R) }, svg);
     el('path', { class: 'sec sec-ext', d: arcPath(-180, -90, R) }, svg);
   }
-  el('circle', { class: 'wheel-ring', cx: C, cy: C, r: R }, svg);
-  for (let a = 0; a < 360; a += 30) { const [x0, y0] = toXY(a, R - 4), [x1, y1] = toXY(a, R + 4); el('line', { class: 'wheel-tick', x1: x0, y1: y0, x2: x1, y2: y1 }, svg); }
+  if (!cut) el('circle', { class: 'wheel-ring', cx: C, cy: C, r: R }, svg);
+  if (!cut) for (let a = 0; a < 360; a += 30) { const [x0, y0] = toXY(a, R - 4), [x1, y1] = toXY(a, R + 4); el('line', { class: 'wheel-tick', x1: x0, y1: y0, x2: x1, y2: y1 }, svg); }
   w.axes = {};
   const set = plane === 'frontal' ? ANGLE : HANGLE;
   for (const [L, a] of Object.entries(set)) {
     const g = el('g', { class: 'lead-axis', 'data-l': L }, svg);
-    const [x1, y1] = toXY(a, R), [x0, y0] = plane === 'frontal' ? toXY(a + 180, R) : [C, C];
+    const [x1, y1] = ends[L] || toXY(a, R), [x0, y0] = plane === 'frontal' ? toXY(a + 180, R) : [C, C];
     el('line', { x1: x0, y1: y0, x2: x1, y2: y1 }, g);
-    const [tx, ty] = toXY(a, R + 18);
-    el('text', { x: tx, y: ty + 4, 'text-anchor': 'middle' }, g).textContent = plane === 'frontal' ? `${L} ${a > 0 ? '+' : ''}${a}°` : L;
+    const out = Math.hypot(x1 - C, y1 - C), side = ends[L] ? 0 : Math.cos(a * d2r), [tx, ty] = ends[L] ? [C + (x1 - C) * (1 + 13 / out), C + (y1 - C) * (1 + 13 / out)] : toXY(a, R + 10);
+    el('text', { x: tx, y: ty + (ends[L] ? 4 : 4 + 8 * Math.sin(a * d2r) * (Math.abs(side) < 0.9)), 'text-anchor': side > 0.3 ? 'start' : side < -0.3 ? 'end' : 'middle' }, g).textContent = plane === 'frontal' ? `${L} ${a > 0 ? '+' : ''}${a}°` : L;
     el('circle', { cx: x1, cy: y1, r: 3.2 }, g);
     w.axes[L] = g;
-  }
-  if (plane === 'frontal') {
-    for (const [t, x, y] of [['Patient\'s left \u2192', 296, 296], ['\u2190 Patient\'s right', 4, 296], ['\u2191 Top = head (superior)', 4, 12]]) el('text', { class: 'wheel-dir', x, y, 'text-anchor': x > 150 ? 'end' : 'start' }, svg).textContent = t;
-  } else {
-    for (const [t, x, y] of [['Patient\'s left \u2192', 296, 12], ['\u2190 Patient\'s right', 4, 12], ['\u2193 Bottom = chest (anterior)', 4, 296]]) el('text', { class: 'wheel-dir', x, y, 'text-anchor': x > 150 ? 'end' : 'start' }, svg).textContent = t;
   }
   w.loop = el('path', { class: 'vloop' }, svg);
   w.trail = el('path', { class: 'vtrail' }, svg);
@@ -186,14 +156,18 @@ export class AxisPage {
           <h1>How each lead sees the heart</h1>
           <p class="lead">Every lead is a camera looking at the same electrical arrow (the heart vector) from its own angle. A wave is upright when the arrow points toward the lead's positive pole, downward when it points away, and small or biphasic when it runs across the lead. Pick a lead, then watch the arrow's "shadow" on that lead's line become the wave.</p>
         </div>
-        <div class="axis-views">
-          <div class="holo av"><div class="holo-bar"><span class="title">Electrodes</span></div><svg class="torso" id="torso" role="img" aria-label="Chest with electrode positions"></svg></div>
-          <div class="holo av"><div class="holo-bar"><span class="title">Limb leads \u00b7 frontal</span><span class="sp"></span><span class="small" id="axread"></span></div><svg class="wheel" id="wf" role="img" aria-label="Hexaxial reference system with the heart vector"></svg></div>
-          <div class="holo av"><div class="holo-bar"><span class="title">Chest leads \u00b7 horizontal</span></div><svg class="wheel" id="wh" role="img" aria-label="Horizontal plane with chest leads and the heart vector"></svg></div>
+        <div class="lead-stage">
+          <div class="holo"><div class="holo-bar"><span class="title">Where the electrodes go</span><span class="sp"></span><button class="chip on" id="marks" aria-pressed="true">Landmarks</button></div><svg class="torso" id="torso" role="group" aria-label="Scanned chest with the ten electrodes. Pick a lead to see which ones it uses."></svg></div>
+          <div class="panel lead-pick">
+            <div class="lchips" id="leadchips">${[...LIMB, ...PREC].map((L) => `<button class="chip" data-l="${L}">${L}</button>`).join('')}</div>
+            <div class="lead-info" id="leadinfo" aria-live="polite"></div>
+            <details class="place"><summary>Place the chest leads in this order</summary><ol class="place-steps">${STEPS.map(([k, t]) => `<li data-s="${k}"><b>${k}</b><span>${t}</span></li>`).join('')}</ol></details>
+            <p class="small muted place-note">Limb electrodes go on the inner wrists and just above the ankles. Colors are the US cable colors. <a href="https://litfl.com/ecg-lead-positioning/" target="_blank" rel="noopener">More on LITFL</a></p>
+          </div>
         </div>
-        <div class="panel lead-pick">
-          <div class="lchips" id="leadchips">${[...LIMB, ...PREC].map((L) => `<button class="chip" data-l="${L}">${L}</button>`).join('')}</div>
-          <div class="lead-info" id="leadinfo"></div>
+        <div class="axis-views">
+          <figure class="holo av"><div class="holo-bar"><span class="title">Limb leads: the view from the front</span><span class="sp"></span><span class="small" id="axread"></span></div><svg class="wheel" id="wf" role="img" aria-label="The six limb leads around the heart, with the heart vector"></svg><figcaption>Patient’s left is on your right</figcaption></figure>
+          <figure class="holo av"><div class="holo-bar"><span class="title">Chest leads: a slice, seen from above</span></div><svg class="wheel" id="wh" role="img" aria-label="Slice of the chest at the fourth rib space with the six chest leads and the heart vector"></svg><figcaption>Front of the chest at the bottom</figcaption></figure>
         </div>
         <div class="axis-play">
           <div class="holo"><div class="holo-bar"><span class="title" id="biglbl" style="text-transform:none">Lead II</span><span class="sp"></span><span class="small muted" id="phase"></span></div><canvas class="axis-big" id="big"></canvas>
@@ -238,10 +212,16 @@ export class AxisPage {
         </div>
       </section>`;
     this.$ = (s) => main.querySelector(s);
-    const torso = buildTorso(this.$('#torso'));
-    this.torso = torso;
-    this.wf = buildWheel(this.$('#wf'), 'frontal');
-    this.wh = buildWheel(this.$('#wh'), 'horizontal');
+    // the page needs the scanned chest first; without it the wheels still work
+    loadTorso().catch(() => null).then((T) => { if (!this.dead && main.contains(this.$('#torso'))) this.start(T); });
+  }
+  start(T) {
+    this.$('.place').open = innerWidth > 1100;
+    if (T) this.torso = buildTorso(this.$('#torso'), T); else { this.$('.lead-stage .holo').hidden = true; this.$('.place').hidden = true; }
+    this.wf = buildWheel(this.$('#wf'), 'frontal', T);
+    this.wh = buildWheel(this.$('#wh'), 'horizontal', T);
+    this.$('#marks').onclick = (e) => { const on = e.target.classList.toggle('on'); e.target.setAttribute('aria-pressed', on); if (this.torso) this.torso.marks.style.display = on ? '' : 'none'; };
+    this.$('#torso').onkeydown = (e) => { const g = e.target.closest('.elec'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); this.$('#torso').onclick(e); } };
     this.lead = 'II'; this.speed = 0.25; this.paused = false; this.morph = 'normal'; this.target = 60;
     this.$('#leadchips').onclick = (e) => { const b = e.target.closest('[data-l]'); if (b) this.pick(b.dataset.l); };
     this.$('#mini12').onclick = (e) => { const b = e.target.closest('[data-l]'); if (b) this.pick(b.dataset.l); };
@@ -262,8 +242,8 @@ export class AxisPage {
     this.onResize = () => this.drawStrips(true); window.addEventListener('resize', this.onResize);
     this.practice = new AxisPractice(this);
   }
-  stop() { this.dead = true; cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); }
-  key(e) { this.practice.key(e); }
+  stop() { this.dead = true; cancelAnimationFrame(this.raf); if (this.onResize) window.removeEventListener('resize', this.onResize); }
+  key(e) { this.practice?.key(e); }
 
   rebuild() {
     this.beat = makeBeat(this.morph, this.morph === 'normal' ? this.target : null);
@@ -292,22 +272,7 @@ export class AxisPage {
     const info = LEAD_INFO[L];
     this.$('#leadinfo').innerHTML = `<b>${L}</b> <span class="tag">${info.wall}</span> <span class="muted small">${info.pos}</span><p>${info.text}</p>`;
     this.$('#biglbl').textContent = `Lead ${L}`;
-    // torso: highlight electrodes and draw the lead's direction
-    const hl = this.torso.hl; hl.innerHTML = '';
-    Object.values(this.torso.dots).forEach((d) => d.classList.remove('pos', 'neg'));
-    const C0 = [(ELEC.RA[0] + ELEC.LA[0] + ELEC.LL[0]) / 3, (ELEC.RA[1] + ELEC.LA[1] + ELEC.LL[1]) / 3];
-    if (L.startsWith('V')) {
-      this.torso.dots[L].classList.add('pos');
-      ['RA', 'LA', 'LL'].forEach((e) => { this.torso.dots[e].classList.add('neg'); el('line', { class: 'hl-ref', x1: ELEC[e][0], y1: ELEC[e][1], x2: C0[0], y2: C0[1] }, hl); });
-      el('line', { class: 'hl-lead', x1: C0[0], y1: C0[1], x2: ELEC[L][0], y2: ELEC[L][1] }, hl);
-      el('text', { class: 'hl-note', x: C0[0] - 40, y: C0[1] + 70 }, hl).textContent = 'Negative pole = average of RA, LA, LL';
-    } else {
-      const p = ELEC[POS[L]], negs = NEG[L].map((e) => ELEC[e]);
-      this.torso.dots[POS[L]].classList.add('pos'); NEG[L].forEach((e) => this.torso.dots[e].classList.add('neg'));
-      let n = negs[0];
-      if (negs.length > 1) { n = [(negs[0][0] + negs[1][0]) / 2, (negs[0][1] + negs[1][1]) / 2]; negs.forEach((q) => el('line', { class: 'hl-ref', x1: q[0], y1: q[1], x2: n[0], y2: n[1] }, hl)); }
-      el('line', { class: 'hl-lead', x1: n[0], y1: n[1], x2: p[0], y2: p[1] }, hl);
-    }
+    this.torso?.show(L); this.$('.place-steps').querySelectorAll('li').forEach((li) => li.classList.toggle('on', li.dataset.s === L));
     this.drawStrips(true);
   }
   frame(now) {

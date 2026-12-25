@@ -24,13 +24,16 @@ import { RapidPage } from './rapid.js';
 import { CasePage } from './cases.js';
 import { SheetsPage } from './sheets.js';
 import { ArtifactPage } from './artifacts.js';
-import { PathPage, unitById, checkOptions, nextUnit } from './path.js';
+import { PathPage, unitById, checkOptions, nextUnit, unitState, roadHTML, stepBar, inUnit } from './path.js';
+import { TOOLS, layout, drawNav, initLayout, openTools } from './layout.js';
+import { TodayPage, mountQotd } from './qotd.js';
 import { REAL_CATS, LITFL, TWELVE_FEATURES, ACTIONS } from './content.js';
 import * as store from './store.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const main = $('#main');
+if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed'); // one page shown inside another
 let current = null; // page object with stop()
 const game = new DailyGame(main);
 
@@ -49,9 +52,10 @@ themeBtn.onclick = () => setTheme(document.documentElement.dataset.theme === 'li
 {
   const sheet = $('#moresheet'), more = $('#morebtn');
   more.onclick = () => {
-    sheet.innerHTML = `<div class="ms-grip"></div>${[...document.querySelectorAll('nav.main-nav a')].map((a) => `<a href="${a.getAttribute('href')}">${a.innerHTML}</a>`).join('')}<a href="#/rapid">Rapid fire</a><a href="#/artifacts">Artifact</a><a href="#/sheets">Cheat sheets</a><a href="#/about/display">Display &amp; accessibility</a><button class="ms-theme" id="mstheme">${document.documentElement.dataset.theme === 'light' ? 'Dark mode' : 'Light mode'}</button><form method="dialog"><button class="btn">Close</button></form>`;
+    sheet.innerHTML = `<div class="ms-grip"></div><a href="#/home">Home</a>${TOOLS.map((t) => `<a href="${t.href}">${esc(t.name)}</a>`).join('')}<a href="#/about/display">Display &amp; accessibility</a><button class="ms-theme" id="msmine">Make it yours</button><button class="ms-theme" id="mstheme">${document.documentElement.dataset.theme === 'light' ? 'Dark mode' : 'Light mode'}</button><form method="dialog"><button class="btn">Close</button></form>`;
     sheet.querySelectorAll('a').forEach((a) => { a.onclick = () => sheet.close(); });
     $('#mstheme').onclick = () => { themeBtn.click(); sheet.close(); };
+    $('#msmine').onclick = () => { sheet.close(); openTools({ mine: true }); };
     sheet.showModal();
   };
   sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
@@ -91,7 +95,7 @@ function route() {
   current?.stop?.(); game.monitor?.stop(); current = null; game.q = null;
   document.body.classList.remove('no-scroll');
   const h = location.hash || '#/home', path = h.split('?')[0];
-  document.querySelectorAll('nav.main-nav a, nav.tabbar a').forEach((a) => a.classList.toggle('active', h.startsWith(a.getAttribute('href'))));
+  store.markSeen(`go:${path}`); drawNav(); stepBar(h);
   if (path.startsWith('#/q/')) { const [, , kind, id, seed] = path.split('/'); game.startWith(async () => [await qShared(kind, id, seed)], { title: 'Shared question', back: '#/daily', backLabel: 'Daily 10', build: async () => [await qShared(kind, id, seed)], onFinish: () => '<p class="lead">A shared strip. The Daily 10 brings back the rhythms you miss.</p>' }); }
   else if (h.startsWith('#/daily')) game.home();
   else if (h.startsWith('#/progress')) progressPage();
@@ -103,9 +107,10 @@ function route() {
   else if (h.startsWith('#/path')) {
     const [, , uid, act] = path.split('/'), u = unitById(uid);
     if (u && act === 'check') game.startWith(() => checkOptions(u).build(), checkOptions(u, `#/path/${u.id}`));
-    else { current = new PathPage(main); if (u) { setTimeout(() => document.getElementById(`u-${u.id}`)?.scrollIntoView({ block: 'start' }), 0); document.querySelectorAll('nav.main-nav a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#/path')); return; } }
+    else { current = new PathPage(main, uid); if (from === 'path' && u) { from = 'path'; return; } }
   }
   else if (h.startsWith('#/practice')) current = new PracticePage(main, path.split('/')[2]);
+  else if (h.startsWith('#/today')) current = new TodayPage(main);
   else if (h.startsWith('#/rapid')) current = new RapidPage(main);
   else if (h.startsWith('#/artifacts')) current = new ArtifactPage(main, path.split('/')[2]);
   else if (h.startsWith('#/sheets')) current = new SheetsPage(main, path.split('/')[2]);
@@ -113,9 +118,11 @@ function route() {
   else if (h.startsWith('#/calipers')) current = new CaliperPage(main, path.split('/')[2]);
   else if (h.startsWith('#/learn')) current = new LearnPage(main, path.split('/')[2]);
   else current = new HomePage();
-  window.scrollTo(0, 0);
+  from = path.split('/')[1]; window.scrollTo(0, 0);
 }
+let from = ''; // moving between units keeps the scroll position
 window.addEventListener('hashchange', route);
+initLayout(() => { if (/^#\/home|^$/.test(location.hash)) route(); });
 
 // offline support and "add to home screen" (not on localhost, where files change constantly)
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -123,40 +130,36 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 // ---------------------------------------------------------------- Home
 class HomePage {
   constructor() {
-    const s = store.get(), due = store.dueItems().length, nx = nextUnit(), today = s.attempts.filter((a) => a.day === store.today()).length;
+    const s = store.get(), due = store.dueItems().length, nx = nextUnit(), today = s.attempts.filter((a) => a.day === store.today()).length, L_ = layout();
     const go = (h, t, d, tag) => `<a class="go-card" href="${h}">${tag ? `<em>${tag}</em>` : ''}<strong>${t}</strong><span>${d}</span></a>`;
+    const st = nx?.st, step = st?.next, begun = nx && (nx.i > 0 || st.seen > 0);
+    const path = L_.first === 'path' && nx, SECT = {
+      road: `<section class="section home-road"><div class="sec-h"><h2>Your path</h2><a href="#/path">See every step</a></div>${roadHTML()}</section>`,
+      qotd: '<section class="section panel" id="qotd"></section>',
+      numbers: `<section class="section"><div class="home-nums"><div><b>${today}</b>answered today</div><div><b>${s.streak.count}</b>day streak</div><a href="#/daily"><b>${due}</b>reviews due</a><div><b>${s.attempts.length ? `${Math.round(100 * s.attempts.filter((a) => a.correct).length / s.attempts.length)}%` : '\u2013'}</b>right overall</div><div><b id="nreal">\u2026</b>real recordings</div></div></section>`,
+      skills: `<section class="section"><h2>Practice tools</h2><div class="go-grid">${go('#/practice', 'Practice', 'One ECG after another, four choices each, for as long as you like.')}${go('#/daily', 'Daily 10', 'Ten mixed questions that bring back what you missed.', due ? `${due} due` : '')}${go('#/twelve', '12-lead trainer', 'Read a real 12-lead one step at a time: rate, rhythm, axis, intervals, ST.')}${go('#/cases', 'Cases', 'Run the patient: rhythm, vitals and your next move.')}</div></section>`,
+      keep: `<section class="section"><h2>Keep it on hand</h2><div class="go-grid two">${go('#/sheets/pocket', 'Pocket sheet', 'One printed page for your first day: numbers, rhythms, first moves.', 'Print')}${go('#/sheets/cram', 'Cram sheet', 'The whole course on one scroll, every rhythm with its strip.')}</div></section>`,
+    };
     main.innerHTML = `
       <section class="home-hero">
         <div>
-          <p class="eyebrow">ECG trainer</p>
-          <h1>Read the strip. <span>See the heart.</span></h1>
-          <p class="lead">Practice on ECG paper with the numbers a real machine prints, then watch the same beat cross a real human heart.</p>
-          <div class="row"><a class="btn primary big" href="#/practice">Practice ECGs</a><a class="btn big" href="#/sheets/cram">Cram sheet</a></div>
-          <div class="hero-stats"><div><b>${today}</b>answered today</div><div><b>${s.streak.count}</b>day streak</div><div><a href="#/daily"><b>${due}</b>reviews due</a></div><div><b id="nreal">…</b>real recordings</div></div>
+          <h1>Read the strip. <span class="ln">See the heart.</span></h1>
+          ${path ? `<a class="upnext" href="${step?.href || `#/path/${nx.u.id}`}"><span class="un-k">${begun ? 'Pick up where you left off' : 'Start here'}</span><strong>${esc(step?.name || nx.u.name)}</strong><span class="un-s">Unit ${nx.i + 1}, ${esc(nx.u.name)} \u00b7 step ${st.steps.indexOf(step) + 1} of ${st.total}</span><span class="un-bar"><i style="width:${Math.round(st.share * 100)}%"></i></span><span class="btn primary big">${begun ? 'Continue' : 'Start'}</span></a>
+          <p class="un-alt">Prefer questions? <a href="#/practice">Practice ECGs</a></p>`
+          : `<p class="lead">${L_.first === 'path' ? 'You have passed every unit. Keep it fresh with a few ECGs a day.' : 'One ECG after another, with the numbers a real machine prints.'}</p><div class="row"><a class="btn primary big" href="#/practice">Practice ECGs</a><a class="btn big" href="${nx ? `#/path/${nx.u.id}` : '#/path'}">Learning path</a></div>`}
         </div>
         <div class="holo hero-heart"><div class="heart-host" id="hheart"></div><div id="hbar"></div></div>
       </section>
-      <section class="section"><h2>Sharpen the skill</h2><div class="go-grid">
-        ${go('#/practice', 'Practice', 'One ECG after another, four choices each, for as long as you like.', 'Start here')}
-        ${go('#/daily', 'Daily 10', 'Ten mixed questions that bring back what you missed.', due ? `${due} due` : '')}
-        ${go('#/twelve', '12-lead trainer', 'Read a real 12-lead one step at a time: rate, rhythm, axis, intervals, ST.')}
-        ${go('#/cases', 'Cases', 'Run the patient: rhythm, vitals and your next move.')}</div></section>
-      <section class="section"><h2>Learn it</h2><div class="go-grid">
-        ${go(nx ? `#/path/${nx.u.id}` : '#/path', 'Learning path', nx ? `Up next, unit ${nx.i + 1}: ${esc(nx.u.name)}` : 'All units passed. Revisit any of them.')}
-        ${go('#/learn', 'Quick explainers', 'One idea in about 20 seconds, on the strip and the heart.')}
-        ${go('#/explore', 'Simulator', 'Every rhythm live, with calipers, slow motion and the 3D heart.')}
-        ${go('#/axis', 'Leads and axis', 'What each lead sees, and how to find the axis.')}</div></section>
-      <section class="section"><h2>Keep it on hand</h2><div class="go-grid two">
-        ${go('#/sheets/pocket', 'Pocket sheet', 'One printed page for your first day: numbers, rhythms, first moves.', 'Print')}
-        ${go('#/sheets/cram', 'Cram sheet', 'The whole course on one scroll, every rhythm with its strip.')}</div>
-        <p class="muted small src-note">Real ECGs come from open research databases on PhysioNet (PTB-XL, MIT-BIH). Simulated strips are measured blind by separate code before they are used. <a href="#/about">Sources and licences</a></p></section>`;
+      ${L_.home.map((k) => SECT[k] || '').join('')}
+      <p class="home-foot muted small"><button class="btn" data-tools>Make this page yours</button><span>Real ECGs come from open research databases on PhysioNet (PTB-XL, MIT-BIH). Simulated strips are measured blind by separate code before they are used. <a href="#/about">Sources and licences</a></span></p>`;
+    main.querySelector('.upnext')?.addEventListener('click', () => inUnit(nx.u.id)); if ($('#qotd')) mountQotd($('#qotd'));
     realIndex().then((idx) => { const n = $('#nreal'); if (n) n.textContent = idx.records.length; });
     this.src = simSource('nsr', 7);
     this.heart = new Heart3D($('#hheart'), saved()); this.heart.setSource(this.src); heartBar($('#hbar'), this.heart, { extra: '<button class="chip" id="hpause" aria-pressed="false">Pause</button>' });
     this.running = true; let paused = prefs.reducedMotion(), at = 1.0, last = null;
     const L = this.src.loop, S = this.src.loopStart, pb = $('#hpause');
     const syncP = () => { pb.textContent = paused ? 'Play' : 'Pause'; pb.setAttribute('aria-pressed', String(paused)); }; pb.onclick = () => { paused = !paused; syncP(); }; syncP();
-    const tick = (ts) => { if (!this.running) return; const dt = last == null ? 0 : Math.min(0.1, (ts - last) / 1000); last = ts; if (!paused) at = (at + dt * 0.4) % L; this.heart.update(S + at); requestAnimationFrame(tick); }; // well under real time, so the eye can follow it
+    const tick = (ts) => { if (!this.running) return; const dt = last == null ? 0 : Math.min(0.1, (ts - last) / 1000); last = ts; if (!paused) at = (at + dt * 0.25) % L; this.heart.update(S + at); requestAnimationFrame(tick); }; // well under real time, so the eye can follow it
     requestAnimationFrame(tick);
   }
   stop() { this.running = false; this.heart?.destroy(); }
@@ -469,7 +472,7 @@ async function aboutPage() {
       <ul>${Object.values(idx.sources).map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a> — ${esc(s.licence)}. ${esc(s.cite)}</li>`).join('')}</ul>
       <p class="muted small">Recordings were filtered (baseline wander and mains hum removed) and resampled to 250 Hz; otherwise unchanged. ${idx.records.length} recordings are included.</p>
       <h2 class="h3">The 3D heart</h2>
-      <p>The heart's surface, vessels and valves come from <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC Attribution-Share Alike 2.1 Japan</a>. The model was cut to the heart, smoothed, simplified and colored; the adapted model (assets/heart3d) is shared under the same licence.</p>
+      <p>The heart's surface, vessels and valves come from <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC Attribution-Share Alike 2.1 Japan</a>. The model was cut to the heart, smoothed, simplified and colored; the adapted model (assets/heart3d) and the chest pictures on the Leads page (assets/chest, assets/torso) are shared under the same licence.</p>
       <p><b>Why it looks like this:</b> it sits between a scan and a diagram on purpose. The shapes come from the scan. The see-through front half and one color per chamber follow teaching research, where in single small studies <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11269326/" target="_blank" rel="noopener">color-coded 3D models beat photo-realistic ones</a> and <a href="https://nschwartz.yourweb.csuchico.edu/2006%20Butcher%20LearningWithDiagrams.pdf" target="_blank" rel="noopener">simpler heart diagrams were learned best</a>. Customize, under any heart, switches to plain hologram or natural colors.</p>
       <p><b>The cut:</b> a true coronal slice (one that splits front from back) misses the left atrium, because that chamber lies at the very back. So the slice is tilted <span id="htilt">35</span> degrees, about the least that opens all four chambers well.</p>
       <h3 class="h3" id="heart-check">How accurate is it?</h3>
@@ -480,7 +483,7 @@ async function aboutPage() {
         <li><b>No wires between the two nodes:</b> many textbooks draw three internodal tracts. Under the microscope that is ordinary atrial muscle (<a href="https://pubmed.ncbi.nlm.nih.gov/33477750/" target="_blank" rel="noopener">Anderson</a>), so the wave crosses the atrial walls instead.</li>
         <li><b>The squeeze:</b> the base drops about 13 mm toward the apex (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4045599/" target="_blank" rel="noopener">normal 13 to 15 mm</a>) and the apex twists about 7 degrees (<a href="https://www.researchgate.net/publication/11801686_Delineation_of_Normal_Human_Left_Ventricular_Twist_Throughout_Systole_by_Tagged_Cine_Magnetic_Resonance_Imaging" target="_blank" rel="noopener">tagged MRI</a>).</li>
       </ul>
-      <p><b>What is simplified:</b> it is one heart, and people vary. The valves do not open and close, and the atrial appendages lack detail. The left ventricle has two papillary muscles; the scan files hold only one, so only one is drawn. The fine Purkinje branches are drawn as a pattern, not traced from tissue. Beats are stretched to fit the QRS width of the strip you are watching. In scar, drug effects and rare circuits, treat the picture as a teaching sketch.</p>
+      <p><b>What is simplified:</b> it is one heart, and people vary. The valves do not open and close, and the atrial appendages lack detail. The papillary muscles, the cords that tie the valves to them (chordae tendineae) and the moderator band are left out so the chambers and the wiring are easy to see; a real heart has all of them. The fine Purkinje branches are drawn as a pattern, not traced from tissue. Beats are stretched to fit the QRS width of the strip you are watching. In scar, drug effects and rare circuits, treat the picture as a teaching sketch.</p>
       <h2 class="h3">Clinical references</h2>
       <p>Teaching text was checked against current guidelines: the AHA Guidelines for CPR and Emergency Cardiovascular Care (adult ALS algorithms); the ACC/AHA/HRS guidelines on bradycardia and conduction delay (2018), SVT (2015), atrial fibrillation (2023) and ventricular arrhythmias (2017); the AHA/ACCF/HRS recommendations for ECG standardization and interpretation (2009); and the Fourth Universal Definition of Myocardial Infarction (2018). Thresholds used: PR 120–200 ms, QRS wide at ≥120 ms, QTc prolonged at ≥450 ms (men) / ≥460 ms (women) and high risk above 500 ms.</p>
       <h2 class="h3">Further reading</h2>

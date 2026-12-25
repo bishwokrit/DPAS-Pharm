@@ -1,4 +1,4 @@
-// Sketch mode (hidden page): the EKG trainer's front door, sketch of the day, a Kahoot game-night builder, head-to-head and
+// Sketch mode (hidden page): the EKG trainer's front door, question of the day, a Kahoot game-night builder, head-to-head and
 // Jeopardy. Everything you do here stays in this browser.
 (function () {
   const CFG = JSON.parse(document.getElementById("sketch-data").textContent);
@@ -8,10 +8,8 @@
   };
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const now = new Date(), today = iso(now);
-  const hash = (s) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const $ = (id) => document.getElementById(id);
   const v = document.documentElement.dataset.v || "";
@@ -75,26 +73,14 @@
     if (done) $("ek-go").textContent = "Daily 10 done";
   })();
 
-  // ---------------------------------------------------------------- sketch of the day
-  (async () => {
-    const host = $("sotd-app");
-    const all = await fetch(`../drugs/dotd.json?v=${v}`).then((r) => r.json()).catch(() => []);
-    const first = all.map((d) => d.taught).sort()[0], early = first > today;  // before the first class: a preview from the first lecture
-    const pool = all.filter((d) => d.taught <= (early ? first : today) && (CFG.facts[d.name] || []).length > 2).sort((a, b) => hash(a.name) - hash(b.name));
-    if (!pool.length) { host.innerHTML = '<p class="sx-muted">Nothing taught yet.</p>'; return; }
-    const d = pool[Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5) % pool.length];
-    const qs = d.qs.slice(0, 3).map((q) => ({ ...q, link: q.link ? { ...q.link, href: "../" + q.link.href } : null }));
-    const facts = CFG.facts[d.name] || d.facts;
-    const paint = () => {
-      const s = store.get("sk:sotd", {}), done = s.date === today;
-      host.innerHTML = `<div class="sx-panel sx-sotd"><div class="sx-sotd-main"><div class="sx-k">${now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}${early ? " · preview of the first lecture" : ""}</div>
-        <h3>${esc(d.name)}</h3><p class="sx-muted">${esc(d.cls === "Not covered in materials" ? "Class: covered in a later period" : d.cls)}</p>
-        <div class="sx-row">${done ? `<span class="sx-done">Done today · ${s.score}/${s.total}</span><button class="btn ghost small" data-q>Again</button>` : `<button class="btn small" data-q>3 questions →</button>`}
-        <a class="btn ghost small" href="../drugs/index.html#${slug(d.name)}">Drug sheet</a></div></div>
-        <ul class="sx-facts">${facts.slice(0, 3).map((f) => `<li>${md(f.text)} <span class="cite">${esc(f.src)}</span></li>`).join("")}</ul></div>`;
-      host.querySelector("[data-q]").onclick = () => window.dpasQuiz?.start(qs, { title: `Sketch of the day · ${d.name}`, onFinish: (r) => { if (!done) store.set("sk:sotd", { date: today, score: r.correct, total: r.total }); paint(); } });
-    };
-    paint();
+  // ---------------------------------------------------------------- question of the day: the trainer's own page, shown in place
+  (function qotd() {
+    const f = $("qotd-frame"); if (!f) return;
+    const fit = () => { const m = f.contentDocument?.querySelector("main"); if (m?.offsetHeight > 100) f.style.height = `${m.offsetHeight}px`; };
+    f.addEventListener("load", () => { const d = f.contentDocument; if (!d) return; fit(); new ResizeObserver(fit).observe(d.querySelector("main")); });
+    // the site's light/dark switch reaches the strip's frame too
+    new MutationObserver(() => { const d = f.contentDocument?.documentElement; if (d) d.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light" || document.documentElement.dataset.theme === "dark" ? "dark" : "light"; }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    f.src = f.dataset.src;
   })();
 
   // ---------------------------------------------------------------- Kahoot game-night builder (fills the official template in the browser)

@@ -46,9 +46,9 @@ void main(){
   vec3 L = normalize(vec3(-.45, .75, .62)), L2 = normalize(vec3(.8, -.15, .35)); float dif = max(dot(n, L), 0.), fill = max(dot(n, L2), 0.);
   float nv = clamp(dot(n, e), 0., 1.), rim = pow(1. - nv, 2.6), sp = pow(max(dot(n, normalize(L + e)), 0.), 46.), sp2 = pow(max(dot(n, normalize(L + e)), 0.), 9.);
   vec3 holo = kind == 0 ? mix(vec3(.105, .36, .56), vec3(.40, .62, .70), fat * .8) : kind == 1 ? vec3(.10, .30, .47) : kind == 2 ? vec3(.46, .42, .56) : kind == 3 ? vec3(.13, .37, .68) : kind == 4 ? vec3(.92, .52, .50) : vec3(.20, .42, .80);
-  if (kind == 0 && isA > .5) holo = mix(holo, vec3(.17, .43, .62), .6);
+  if (kind == 0) holo = mix(holo, vec3(.17, .43, .62), .6 * up);
   vec3 flesh = kind == 0 ? mix(vec3(.52, .13, .11), vec3(.86, .68, .42), fat * .85) : kind == 1 ? vec3(.50, .16, .14) : kind == 2 ? vec3(.80, .42, .36) : kind == 3 ? vec3(.34, .38, .58) : kind == 4 ? vec3(.78, .16, .12) : vec3(.27, .30, .52);
-  if (kind == 0 && isA > .5) flesh = mix(flesh, vec3(.60, .24, .20), .7);
+  if (kind == 0) flesh = mix(flesh, vec3(.60, .24, .20), .7 * up);
   // diagram: the colors every textbook uses. Blue side carries blood to the lungs, red side to the body; atria lighter than ventricles
   vec3 blue = mix(vec3(.13, .33, .74), vec3(.25, .56, .90), up), red = mix(vec3(.72, .17, .24), vec3(.90, .42, .45), up), room = mix(blue, red, left);
   vec3 flat_ = muscle || kind == 8 ? room : kind == 2 ? vec3(.80, .25, .29) : kind == 3 ? vec3(.20, .42, .82) : kind == 4 ? vec3(.95, .45, .42) : vec3(.32, .50, .90);
@@ -60,22 +60,23 @@ void main(){
   vec3 edge = mix(vec3(.22, .72, 1.), mix(vec3(.35, .75, 1.), vec3(1., .55, .58), kind == 2 ? 1. : kind == 3 ? 0. : left), look.x), shine = mix(vec3(.55, .85, 1.), vec3(1., .95, .9), look.z);
   vec3 c; float a = 1.;
   if (kind == 6) { // the cut muscle: flat, with a bright line where it meets a chamber or the outside
-    float d = rim_ * 4., w = fwidth(d) * 1.1; float ln = 1. - smoothstep(.30, .30 + max(w, .22), d); c = base * (1.05 + .14 * dot(n, L)); c = mix(c, mix(vec3(.72, .90, 1.), vec3(1., .84, .78), look.z), ln * .85);
+    float d = rim_ * 4., w = fwidth(d) * 1.1; float ln = 1. - smoothstep(.0, .55 + w, d); c = base * (.92 + .30 * smoothstep(.2, 3.2, d) + .10 * dot(n, L)); c = mix(c, mix(mix(vec3(.60, .82, 1.), vec3(1., .74, .76), left * .7), vec3(1., .84, .78), look.z), ln * .62);
   } else if (hollow && kind > 1) { c = base * .30;                         // looking into a cut vessel
   } else {
     c = base * (mix(.13, .30, look.x) + dif * mix(.95, .62, look.x) + fill * .26) + shine * (sp * mix(.38, .16, look.x) + sp2 * .07) + mix(edge, vec3(.55, .35, .32), look.z) * rim * mix(mix(.75, .42, look.x), .4, look.z);
-    if (kind == 1 && mode == 1) c *= .62 + .38 * smoothstep(-.42, .0, side);  // deeper parts of a chamber fall into shade
+    if (kind == 1 && mode == 1) c *= .55 + .50 * smoothstep(-.46, .02, side);  // deeper parts of a chamber fall into shade
   }
   if (see) { float body = kind == 0 ? .05 : kind == 8 ? .16 : kind == 7 ? .25 : kind > 3 ? .5 : .045; a = clamp((body + rim * (kind == 8 ? .22 : .62) + sp * .22) * glass, 0., 1.); c = mix(c, edge * (.5 + rim), kind == 8 || kind == 4 || kind == 5 ? .1 : .6); }
-  c *= .97 + .03 * sin(gl_FragCoord.y * 1.6);                                // the faintest scan line
+  c *= 1. - .03 * look.y * (1. - sin(gl_FragCoord.y * 1.6));                              // the faintest scan line
   float g = 0., tail = 0.;
   if (muscle) {
     vec4 S = isA > .5 ? aS : vS;                                             // start, recovery, chaos rate, strength
     if (S.z > 0.) { g = chaos(P, S.z) * .9; tail = .16; }
-    else { float w = (noise(P * 11.) - .5) * .006, age = now - S.x - T - w;
-      float on = smoothstep(-.006, .004, age), rec = 1. - smoothstep(S.y - .05, S.y + .03, now - S.x - T * .3);
-      g = on * exp(-max(age, 0.) / .016); tail = on * rec * (.09 + .22 * exp(-max(age, 0.) / .09)); }
-    float spark = .72 + .56 * noise(P * 46. + vec3(0., clock * 2.2, clock * 1.4)); float ed = smoothstep(.1, .8, abs(isA * 2. - 1.)) * S.w; g *= ed * spark; tail *= ed * (.8 + .4 * spark); }
+    else { float w = (noise(P * 5.) - .5) * .005, age = now - S.x - T - w;
+      float on = smoothstep(-.012, .010, age), rec = 1. - smoothstep(S.y - .10, S.y + .05, now - S.x - T * .3);
+      g = on * exp(-max(age, 0.) / .020); tail = on * rec * (.07 + .24 * exp(-max(age, 0.) / .10)); }
+    // the ring between atria and ventricles does not conduct: the glow fades out toward it
+    float spark = .94 + .12 * noise(P * 9. + vec3(0., clock * 1.2, clock * .8)); float ed = (isA > .5 ? smoothstep(.52, .86, up) : smoothstep(.48, .14, up)) * S.w; g *= ed * spark; tail *= ed * (.8 + .4 * spark); }
   if (kind == 6) { c = mix(c, vec3(1., .80, .36), clamp(g * 1.05, 0., .95)); c = mix(c, vec3(.86, .50, .16), clamp(tail * 1.5, 0., .55)); }
   else if (look.x > .5 && !see) { c = mix(c, vec3(1., .78, .34) * (.55 + .6 * dif), clamp(g * .95, 0., .92)); c = mix(c, vec3(.80, .46, .20) * (.45 + .6 * dif), clamp(tail * .95, 0., .30)); } // a clean gold, on the blue side too
   else c = mix(c, c * vec3(1.15, .92, .62), clamp(tail * 1.6, 0., .8)) + gold * g * (.30 + .52 * dif + .5 * sp2 + .4 * rim) + amber * tail * (.30 + .6 * dif);
@@ -84,21 +85,23 @@ void main(){
 // conduction fibers: ribbons that always face the viewer
 const LV = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec3 d; layout(location=2) in vec4 k; // side, seconds, width, stage
-layout(location=3) in float id; uniform mat4 vp; uniform vec2 px; uniform vec3 gp, gn, pin; uniform float sys, wide, kick; out float s, t, st, w; flat out float br;
+layout(location=3) in float id; uniform mat4 vp; uniform vec2 px; uniform vec3 gp, gn, pin; uniform float sys, wide, kick; uniform vec3 cp, cn; uniform float open; out float s, t, st, w, ahead; flat out float br;
 ${BEAT}
 void main(){ vec3 q = beat(p, 1., 0., 0.);
   vec4 a = vp * vec4(q, 1.), b = vp * vec4(q + d * .01, 1.); vec2 u = normalize((b.xy / b.w - a.xy / a.w) / px + 1e-6), m = vec2(-u.y, u.x);
-  gl_Position = a + vec4(m * px * k.x * k.z * wide * a.w, -.006 * a.w, 0.); s = k.x; t = k.y; st = k.w; w = k.z; br = id; }`;
+  gl_Position = a + vec4(m * px * k.x * k.z * wide * a.w, -.006 * a.w, 0.); s = k.x; t = k.y; st = k.w; w = k.z; br = id; ahead = open * smoothstep(.03, .16, dot(p - cp, cn)); }`;
 const LF = `#version 300 es
-precision highp float; in float s, t, st, w; flat in float br; out vec4 o; uniform vec4 head[4]; uniform float rest, dim, block[5]; uniform vec3 gold, amber, stop; uniform vec2 loop;
-void main(){ float x = abs(s), wire = 1. - smoothstep(.30, .38, x), jacket = 1. - smoothstep(.44, .56, x), halo = exp(-s * s * 4.2) * (1. - smoothstep(.75, 1., x)), twig = step(2.5, st) * step(st, 3.5), fine = mix(1., .30, twig) * (st < .5 ? .5 : 1.);
-  if (st > 3.5) { if (abs(br - loop.x) > .5) discard; float d = fract(loop.y - t), k = exp(-d * 3.4); vec3 c = vec3(.55, .30, .06) * wire + mix(amber, vec3(1., .95, .75), k) * wire * k + (gold * .8 * k + amber * .12) * halo; o = vec4(c, max(wire, jacket * .55)); return; }
-  int i = int(st + .5); vec4 H = head[i]; // H: position of the front 0..1+, lit, tail length, cut-off
-  float cut = br > .5 && br < 5. ? block[int(br + .5)] : 0., on = H.y * (1. - cut) * step(t, H.w), d = H.x - t, f = on * smoothstep(-.02, .01, d) * exp(-max(d, 0.) / H.z), al = rest * fine;
-  vec3 cable = mix(vec3(.93, .70, .20), vec3(.95, .25, .28), cut);
-  f *= mix(1., .62, twig) * mix(.35, 1., rest); float k = st > .5 && st < 1.5 ? max(dim, .85) : dim; // the His bundle runs inside the septum, so it is never dimmed
-  vec3 c = cable * wire * al * .82 + (vec3(1., .96, .78) - cable * .4 * al) * wire * f + (gold * .95 + amber * .35) * halo * f * mix(1., .5, twig);
-  o = vec4(c * k, max(max(wire, jacket * .62) * al, wire * f * .8) * k); }`;
+precision highp float; in float s, t, st, w, ahead; flat in float br; out vec4 o; uniform vec4 head[4]; uniform float rest, dim, block[5]; uniform vec3 gold, amber, stop; uniform vec2 loop;
+void main(){ float x = abs(s), wire = 1. - smoothstep(.24, .40, x), jacket = exp(-x * x * 7.) * (1. - smoothstep(.6, 1., x)), halo = exp(-s * s * 4.2) * (1. - smoothstep(.70, 1., x)), twig = step(2.5, st) * step(st, 3.5), fine = mix(1., .24, twig) * (st < .5 ? .5 : 1.);
+  float tube = .74 + .34 * sqrt(max(0., 1. - x * x * 6.5)) - .10 * s;                                          // lit like a round cord
+  if (st > 3.5) { if (abs(br - loop.x) > .5) discard; float d = fract(loop.y - t), k = exp(-d * 3.4) * smoothstep(0., .03, d) , hd = exp(-d * d * 420.); vec3 c = vec3(.55, .30, .06) * wire * tube + mix(amber, vec3(1., .95, .75), k) * wire * k + vec3(1., .97, .85) * hd * wire + (gold * (.8 * k + .5 * hd) + amber * .12) * halo; o = vec4(c, max(wire, jacket * .30)); return; }
+  int i = int(st + .5); vec4 H = head[i]; // H: position of the front 0..1+, lit (fades out), tail length, cut-off
+  float cut = br > .5 && br < 5. ? block[int(br + .5)] : 0., on = H.y * (1. - cut) * (1. - smoothstep(H.w - .04, H.w + .01, t)), d = H.x - t, front = smoothstep(-.05, .03, d), al = rest * fine;
+  float wake = on * front * exp(-max(d, 0.) / H.z) * (.42 + .58 * exp(-max(d, 0.) * 1.6)), comet = on * exp(-d * d * (d > 0. ? 26. : 260.)) * mix(1., .55, twig), f = max(wake, comet);
+  vec3 cable = mix(vec3(.90, .66, .22), vec3(.95, .25, .28), cut);
+  f *= mix(1., .62, twig) * mix(.35, 1., rest); float k = (st > .5 && st < 1.5 ? max(dim, .85) : dim) * mix(1., .42, ahead); // the His bundle runs inside the septum, so it is never dimmed; wires on the removed half are faint
+  vec3 c = cable * tube * wire * al * .84 + (mix(vec3(1., .94, .72), vec3(1., .78, .34), twig) - cable * .4 * al) * wire * f * .9 + vec3(.35, .32, .24) * comet * wire * (1. - .7 * twig) + (gold * .95 + amber * .35) * halo * (f * .85 + comet * .55) * mix(1., .5, twig);
+  o = vec4(c * k, max(max(wire, jacket * .34) * al, wire * f * .8) * k); }`;
 const DF = `#version 300 es
 precision highp float; in vec2 u; out vec4 o; uniform vec3 col; uniform float amt, bead; void main(){ float r = dot(u, u), q = sqrt(r), in_ = 1. - smoothstep(.27, .31, q), ring = 1. - smoothstep(.37, .42, q); // a node: a solid bead with a dark ring, and its glow
   o = vec4(col * amt * (exp(-r * 22.) * 1.5 + exp(-r * 5.) * .5) * smoothstep(1., .5, r) + mix(vec3(.93, .70, .20), vec3(1., .97, .84), clamp(amt, 0., 1.)) * in_ * bead, max(in_, ring * .7) * bead); }`;
@@ -196,7 +199,7 @@ export class Heart3D {
     attr(0, 3, gl.FLOAT, false, 44, 0); attr(1, 3, gl.FLOAT, false, 44, 12); attr(2, 4, gl.FLOAT, false, 44, 24); attr(3, 1, gl.FLOAT, false, 44, 40);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(I), gl.STATIC_DRAW); this.ln = I.length;
     this.qa = gl.createVertexArray(); gl.bindVertexArray(this.qa); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); attr(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
-    this.on = true;
+    this.main = m.lines.filter((l) => l.s < 3); this.on = true;
   }
   target(w, h) { // multisampled scene, its flat copy, and two small layers for the glow
     const gl = this.gl; if (this.tw === w && this.th === h) return; this.tw = w; this.th = h;
@@ -217,7 +220,7 @@ export class Heart3D {
     const none = { aS: [-99, 0.2, 0, 0], vS: [-99, 0.3, 0, 0], aO: six(), vO: six(), slow: [1e-3, 1e-3], head: [0, 1, 2, 3].map(() => [0, 0, 1, 9]), sa: 0, av: 0, stop: 0, sys: 0, kick: 0, cut: [0, 0, 0, 0, 0], loop: [0, 0] };
     if (!this.src) return none;
     const s = none, P = this.last(this.ps, t), Q = this.last(this.qrs, t), c = this.cont.find((k) => t >= k.t0 && t < k.t1), dead = (x, a, b, k = 0.06) => [x, a, k, b];
-    const vChaos = c && (c.type === 'vf' || c.type === 'tdp'), aChaos = c && (c.type === 'af' || c.type === 'flutter');
+    const vChaos = c && (c.type === 'vf' || c.type === 'tdp'), aChaos = c && (c.type === 'af' || c.type === 'flutter'), fade = (x, end, over = 0.16) => (x < 0 ? 0 : x < end ? 1 : Math.max(0, 1 - (x - end) / over) ** 2); // a lit path dims away, it never blinks off
     const nextQ = this.qrs.find((q) => q.t > t), pq = P && P.conducted && P.qrs ? P.qrs : null;
     if (c?.type === 'flutter') s.aS = [-99, 0.2, 0, 0]; else if (aChaos) s.aS = [0, 1, 5.5, 1];
     else if (P) { const f = A_FROM[P.type] || A_FROM.sinus, r = this.reach[P.type] || this.reach.sinus; s.aO = six(f); s.slow[0] = 0.095 / r; s.aS = [P.t, 0.26, 0, 1]; }
@@ -226,13 +229,13 @@ export class Heart3D {
     else if (Q) { const m = V_FROM[Q.morph] ? Q.morph : 'normal'; s.vO = six(V_FROM[m]); s.slow[1] = (Q.dur * 0.95) / this.reach[m]; s.vS = [Q.t, Q.qt - 0.06, 0, 1]; const a = t - Q.t; if (a > 0.03 && a < Q.qt + 0.08) s.sys = Math.sin((Math.PI * (a - 0.03)) / (Q.qt + 0.05)) ** 1.3; }
     // fibers: a front position per stage (0 atrial muscle bundles, 1 AV node and His, 2 bundle branches, 3 Purkinje fibers)
     const pa = P ? t - P.t : 9, viaNode = P && (P.type === 'sinus' || P.type === 'flat' || /^ect/.test(P.type || ''));
-    s.head[0] = !aChaos && viaNode && P.type !== 'ect2' && P.type !== 'ect4' ? dead(pa / (100 * s.slow[0]), pa < 0.4 ? 1 : 0, 9, 0.3) : [0, 0, 1, 9];
+    s.head[0] = !aChaos && viaNode && P.type !== 'ect2' && P.type !== 'ect4' ? dead(pa / (100 * s.slow[0]), fade(pa, 0.2), 9, 0.3) : [0, 0, 1, 9];
     // the wave reaches the AV node partway through the P wave, waits there, and the His bundle fires about 45 ms before the QRS
     const HV = 0.045, his = (q) => (/^wpw/.test(q.morph || '') ? 0.02 : -HV), in_ = this.meta.avt * s.slow[0];
-    if (viaNode && !aChaos) { const end = pq ? Math.max(in_ + 0.03, pq.t - P.t + his(pq)) : 0.16, blocked = !pq; s.head[1] = dead((pa - in_) / (end - in_), pa > in_ && pa < end + 0.25 ? 1 : 0, blocked ? 0.5 : 9, 0.35); if (blocked && pa > 0.12 && pa < 0.55) s.stop = 1 - Math.abs(pa - 0.33) / 0.22; s.av = pa <= in_ ? 0 : pa < end + 0.02 ? 1 : Math.max(0, 1 - (pa - end) / 0.26); } else s.head[1] = [0, 0, 1, 9];
+    if (viaNode && !aChaos) { const end = pq ? Math.max(in_ + 0.03, pq.t - P.t + his(pq)) : 0.16, blocked = !pq; s.head[1] = dead((pa - in_) / (end - in_), pa > in_ ? fade(pa - end, 0.06) || +(pa < end) : 0, blocked ? 0.5 : 9, 0.35); if (blocked && pa > 0.12 && pa < 0.55) s.stop = 1 - Math.abs(pa - 0.33) / 0.22; s.av = pa <= in_ ? 0 : pa < end + 0.02 ? 1 : Math.max(0, 1 - (pa - end) / 0.26); } else s.head[1] = [0, 0, 1, 9];
     const net = (q) => q && !vChaos && ['normal', 'rbbb', 'rbbb_lafb', 'lbbb', 'wpw'].includes(V_FROM[q.morph] ? q.morph : 'normal'), soon = net(nextQ) && nextQ.origin !== 'ventricular' && nextQ.t + his(nextQ) <= t, look = soon ? nextQ : net(Q) ? Q : null, qa = look ? t - look.t : 9, b0 = look ? (qa - his(look)) / HV : 0;
-    s.head[2] = look && b0 >= 0 ? dead(b0, b0 < 9 ? 1 : 0, 9, 0.7) : [0, 0, 1, 9]; s.head[3] = look ? dead((qa - his(look) - HV + 0.004) / 0.034, qa < 0.4 ? 1 : 0, 9, 0.55) : [0, 0, 1, 9];
-    if (aChaos && look) { s.head[1] = dead((qa + 0.09 + HV) / 0.09, qa < 0.2 ? 1 : 0, 9, 0.35); s.av = qa < 0.2 ? 1 - qa / 0.2 : 0; }
+    s.head[2] = look && b0 >= 0 ? dead(b0, fade((b0 - 1) * HV, 0.06) || +(b0 < 1), 9, 0.7) : [0, 0, 1, 9]; s.head[3] = look ? dead((qa - his(look) - HV + 0.004) / 0.034, fade(qa, 0.10), 9, 0.55) : [0, 0, 1, 9];
+    if (aChaos && look) { s.head[1] = dead((qa + 0.09 + HV) / 0.09, fade(qa + 0.2, 0.22), 9, 0.35); s.av = qa < 0.2 ? 1 - qa / 0.2 : 0; }
     const m = Q?.morph || nextQ?.morph; if (m === 'rbbb' || m === 'rbbb_lafb') s.cut[4] = 1; if (m === 'rbbb_lafb') s.cut[1] = 1; if (m === 'lbbb') s.cut[1] = s.cut[2] = s.cut[3] = 1;
     // re-entry: one lap per beat (flutter: one lap per flutter wave)
     const mode = this.src.heart, id = { avnrt: 12, avrt_o: 13, avrt_a: 13, vt: 14 }[mode];
@@ -250,7 +253,7 @@ export class Heart3D {
       else if (Math.abs(this.vy) + Math.abs(this.vp_) > 0.0004) { this.yaw += this.vy; this.pitch = Math.max(-1.25, Math.min(1.25, this.pitch + this.vp_)); const k = Math.exp(-dt * 4); this.vy *= k; this.vp_ *= k; }
       else if (this.sway && now - this.touched > 6000) { this.sw = (this.sw || 0) + dt; const g = Math.min(1, (now - this.touched - 6000) / 4000), yaw = this.home[0] + (this.opt.view === 'cut' ? 0.24 : 0.42) * Math.sin(this.sw * 0.28), k = (1 - Math.exp(-dt * 1.2)) * g; const off = ((yaw - this.yaw + 9.4248) % 6.2832 + 6.2832) % 6.2832 - 3.1416; this.yaw += off * k; this.pitch += (this.home[1] - this.pitch) * k; }
     }
-    const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.max(2, Math.round(cv.clientWidth * dpr)), h = Math.max(2, Math.round(cv.clientHeight * dpr)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } this.target(w, h);
+    const dpr = Math.max(1.5, Math.min(2, window.devicePixelRatio || 1)), w = Math.max(2, Math.round(cv.clientWidth * dpr)), h = Math.max(2, Math.round(cv.clientHeight * dpr)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } this.target(w, h);
     const O = this.opt, cut = O.view === 'cut', whole = O.view === 'whole', S = this.state(this.at), cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
     // scan axes (x left, y back, z up) to view axes (x right, y up, z to the viewer), then yaw and pitch
     const X = [cy, 0, -sy], Y = [-sy, 0, -cy], Z = [0, 1, 0], pit = ([a, b, c]) => [a, cp * b - sp * c, sp * b + cp * c], c0 = pit(X), c1 = pit(Y), c2 = pit(Z);
@@ -271,7 +274,7 @@ export class Heart3D {
     // light: added on top, brighter when you look inside
     gl.depthMask(false);
     const l = this.line; gl.useProgram(l.p); gl.bindVertexArray(this.la); gl.uniformMatrix4fv(l.u.vp, false, M); gl.uniform2fv(l.u.px, px); gl.uniform1f(l.u.wide, Math.min(w, h) * 0.0118 * this.zoom); gl.uniform3fv(l.u.gp, this.meta.plane.p); gl.uniform3fv(l.u.gn, this.meta.plane.n); gl.uniform3fv(l.u.pin, this.meta.marks.ivc); gl.uniform1f(l.u.sys, calm ? 0 : S.sys); gl.uniform1f(l.u.kick, calm ? 0 : S.kick);
-    gl.uniform4fv(l.u.head, S.head.flat()); gl.uniform1f(l.u.rest, whole ? 0.12 : 1); gl.uniform1fv(l.u.block, S.cut); gl.uniform2fv(l.u.loop, S.loop); gl.uniform3fv(l.u.gold, gold); gl.uniform3fv(l.u.amber, amber); gl.uniform3fv(l.u.stop, [1, 0.2, 0.25]);
+    gl.uniform4fv(l.u.head, S.head.flat()); gl.uniform1f(l.u.rest, whole ? 0.12 : 1); gl.uniform3fv(l.u.cp, this.meta.cut.p); gl.uniform3fv(l.u.cn, this.meta.cut.n); gl.uniform1f(l.u.open, cut ? 1 : 0); gl.uniform1fv(l.u.block, S.cut); gl.uniform2fv(l.u.loop, S.loop); gl.uniform3fv(l.u.gold, gold); gl.uniform3fv(l.u.amber, amber); gl.uniform3fv(l.u.stop, [1, 0.2, 0.25]);
     const wires = (k) => { gl.uniform1f(l.u.dim, k); gl.drawElements(gl.TRIANGLES, this.ln, gl.UNSIGNED_SHORT, 0); };
     if (whole) { gl.disable(gl.DEPTH_TEST); wires(1); } else { gl.depthFunc(gl.GREATER); wires(0.34); gl.depthFunc(gl.LEQUAL); wires(1); } // behind a wall they show, but fainter
     // the front half, or the whole shell, as one thin layer of glass: nearest surface only, so it never clouds what is inside
@@ -279,7 +282,8 @@ export class Heart3D {
     gl.disable(gl.DEPTH_TEST);
     const o = this.dot; gl.useProgram(o.p); gl.bindVertexArray(this.qa); gl.uniform2fv(o.u.px, px);
     const spot = (p, col, amt, size) => { if (amt < 0.01) return; const c = [0, 1, 2, 3].map((i) => M[i] * p[0] + M[4 + i] * p[1] + M[8 + i] * p[2] + M[12 + i]); gl.uniform4fv(o.u.c, c); gl.uniform3fv(o.u.col, col); gl.uniform1f(o.u.amt, amt); gl.uniform1f(o.u.size, h * size); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
-const see = whole ? 0 : 1, bs = whole ? 1 : 1.25;
+    const see = whole ? 0 : 1, bs = whole ? 1 : 1.25; gl.uniform1f(o.u.bead, 0);
+    for (const n of this.main) { const H = S.head[n.s], k = (H[0] - n.a) / (n.b - n.a), id = BRANCH[n.n] || 0; if (H[1] < 0.05 || k < 0 || k > 1 || H[0] > H[3] || S.cut[id]) continue; const x = k * (n.p.length - 1), i = Math.min(n.p.length - 2, Math.floor(x)), e = Math.min(1, k * 12, (1 - k) * 12); spot(n.p[i].map((v, j) => v + (n.p[i + 1][j] - v) * (x - i)), gold, H[1] * e * (n.s ? 1.15 : 0.7), 0.034 * bs); }
     gl.uniform1f(o.u.bead, see); spot(this.meta.marks.sa, gold, 0.10 + S.sa * 1.3, 0.040 * bs); spot(this.meta.marks.av, S.stop > 0 ? [1, 0.2, 0.25] : gold, 0.10 + 0.95 * Math.max(S.av, S.stop), 0.037 * bs); this.place(M, S, R);
     // resolve, blur the gold, put it together
     gl.disable(gl.BLEND); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.scene); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.flat.f); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST);

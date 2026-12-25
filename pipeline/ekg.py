@@ -18,6 +18,7 @@ HOST_CSS = """/* the site's own top bar above the trainer's section bar */
 .host .host-brand { display: flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 650; }
 .host-links { display: flex; gap: 26px; } .host-links a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: 0 2px 0 var(--accent); }
 .host-back { justify-self: end; }
+.embed .host { display: none; } #stepbar { top: 50px; }
 .top-in { padding-top: 6px; padding-bottom: 6px; } .top .brand small { display: none; } .top .logo { width: 26px; height: 26px; border-radius: 8px; }
 @media (min-width: 1500px) { .host-in, .top-in, main, .foot-in { max-width: 1600px; } }
 @media (max-width: 760px) { .host-in { display: flex; justify-content: space-between; } .host-links { display: none; } }

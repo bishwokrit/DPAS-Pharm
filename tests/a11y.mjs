@@ -14,8 +14,8 @@ const exe = ["/opt/pw-browsers/chromium"].find((x) => fs.existsSync(x));
 const b = await chromium.launch(exe ? { executablePath: exe } : {});
 const A = "pharm-1/";  // the archived semester has the full set of pages; hard-coded checks run there
 const found = new Map();
-// each page in each theme is independent, so two themes run side by side
-await Promise.all(["light", "dark"].map(async (scheme) => { for (const u of pages) {
+// each page in each theme is independent, so both themes run side by side, each split in two halves
+await Promise.all(["light", "dark"].flatMap((s) => [[s, 0], [s, 1]]).map(async ([scheme, half]) => { for (const u of pages.filter((_, i) => i % 2 === half)) {
   const p = await b.newPage({ colorScheme: scheme, reducedMotion: "reduce" });
   await p.addInitScript(() => { localStorage.setItem("tip:welcome", "true"); localStorage.setItem("p2:sketch", "true"); localStorage.setItem("prefs", JSON.stringify({ motion: "off" })); });
   await p.goto(base + u); await p.waitForTimeout(600);

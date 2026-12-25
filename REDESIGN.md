@@ -136,7 +136,7 @@ All of it stops under reduced motion or the Animations switch.
 - **Layouts sized for Pharm 2:** the last block group in `site.css` ("layouts sized for Pharmacology 2's own counts"). Grade calculator: even score
   boxes, projected grade and chart centered. Outcomes, period cards, Anki, Prepare and lecture summaries fill their rows at 13 periods and 5 practice cards.
 - **Prepare order:** current period, then earlier ones (newest first), then the ones still to come.
-- **Sketch mode:** EKG trainer first, with sub-tabs (Learn, Practice, 12-lead, Drugs & the EKG, Cheat sheets), then sketch of the day, then
+- **Sketch mode:** EKG trainer first, with sub-tabs (Learn, Practice, 12-lead, Drugs & the EKG, Cheat sheets), then question of the day, then
   head-to-head, Kahoot and Jeopardy. Sketchy, recall drill and memory hooks are gone. Lecture pickers fill whole rows for any number of lectures.
 - **EKG trainer** (`docs/sketch/ekg/`, built by `pipeline/ekg.py` from `site_src/ekg/`): every strip is ECG paper in both themes, the heart is a
   rendered hologram, and it shares the site's light/dark setting, lock, backup and "delete my data". While Sketch mode is on, 15 drug sheets link to the
@@ -157,3 +157,15 @@ All of it stops under reduced motion or the Animations switch.
 - **EKG trainer:** a real 3D heart (WebGL, built from an open anatomy scan by `tools/heart/bake_mesh.py` in `pa-ekg`). Wall thickness, activation order and timing
   are measured from the model and checked against published ranges by `tools/heart/check.mjs`, part of `npm run check`; the About page shows the table.
   Also: Practice (endless multiple choice), a machine printout header that can be turned off, calipers on any tracing, a cram sheet and a pocket sheet.
+
+## EKG trainer: cut-open heart, electrodes, make it yours (Dec 25, 2026)
+- **Heart:** halfway between a scan and a diagram (owner's decision). Opens cut through all four chambers: the back half drawn like a diagram, the front half
+  faint glass, conduction bright on top, names that light up as the impulse passes. A true coronal slice misses the left atrium, so the cut is tilted 35 degrees.
+  Toolbar: Cut open / Glass / Whole, and Customize (labels, colors, front half, angle, vessels). Papillary muscles and chordae
+  are left out (owner's decision, cleaner chambers), and the moderator band went with them; only the valve leaflets stay.
+- **Heart, blended look (owner's decision):** colors and cut edges flow into each other, no speckle, soft light on the walls. The impulse is one gold light that
+  glides SA node, atria, AV node (pause), His, bundle branches, Purkinje fibers, then washes through the muscle. Only the look changed; the timing did not.
+- **Patient header** on every ECG is one on/off switch; every patient is John or Jane Doe.
+- **Clean path by default:** home = next step, the path, question of the day. "All tools" pins tools to the menu, switches presets (Clean path, Practice first,
+  Everything) and turns home sections on or off.
+- **Artifact** lessons live inside the path units; the old links still work. **Question of the day** replaces sketch of the day (the trainer's page in a frame).

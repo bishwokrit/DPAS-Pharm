@@ -1,4 +1,4 @@
-"""Sketch mode (hidden): the EKG trainer first, then a drug a day, then the games (head-to-head, Kahoot decks built from
+"""Sketch mode (hidden): the EKG trainer first, then an ECG question a day, then the games (head-to-head, Kahoot decks built from
 each lecture's questions, Jeopardy). The tab only appears after Ctrl+Alt+S and the password.
 The trainer itself lives in docs/sketch/ekg/ (pipeline/ekg.py); this page is its front door."""
 import hashlib, html, json, re
@@ -116,18 +116,18 @@ def build_kahoots():
 # own explainers, cases and cheat sheets, never from anywhere else.
 EKG = [
     ("learn", "Learn", [
-        ("path", "Learning path", "Ten steps from the P wave to the 12-lead. A 10-question check opens the next one."),
+        ("path", "Learning path", "Ten units from the P wave to the 12-lead: watch, try it, then a short check."),
         ("learn", "Quick explainers", "One idea in about 20 seconds: the strip and the heart move together."),
-        ("axis", "Leads & axis", "How each lead sees the heart, and how to find the axis."),
+        ("axis", "Leads & electrodes", "Where the ten stickers go on a real chest, and what each lead sees."),
         ("explore", "Simulator", "47 rhythms and real recordings. Slow them down, freeze them, step through a beat."),
-        ("artifacts", "Artifact", "Is it the heart, or the wires? Tremor, loose leads, CPR and more."),
+        ("calipers", "Caliper drill", "Measure PR, QRS and QT until it is quick."),
         ("sheets/normals", "Normal values", "The intervals to know and how to measure them, on one page.")]),
     ("practice", "Practice", [
         ("practice", "Endless practice", "An ECG, the numbers a machine prints, four choices. Then the next one."),
         ("daily", "Daily 10", "Ten questions a day. What you miss comes back until it sticks."),
         ("cases", "Case runs", "Six patients. Read the rhythm, choose the treatment, see what happens next."),
         ("rapid", "Rapid fire", "Name the rhythm fast. Good for the five minutes before class."),
-        ("artifacts", "Artifact or arrhythmia?", "Tell a shaking patient from a dangerous rhythm."),
+        ("artifacts/quiz", "Artifact or arrhythmia?", "Tell a shaking patient from a dangerous rhythm."),
         ("progress", "My progress", "Accuracy, streak and what is due. Saved in this browser only.")]),
     ("twelve", "12-lead", [
         ("twelve", "Read a real 12-lead", "Rate, rhythm, axis, intervals, hypertrophy, ST. Every step is graded on its own."),
@@ -172,7 +172,7 @@ def ekg_section(drug_names):
     return f"""<section class="section sx-sec" id="ekg"><div class="wrap">
 <div class="ek-hero"><div class="ek-text"><p class="kicker">EKG trainer</p><h2>See every beat from the inside out.</h2>
 <p>Read ECG after ECG with the numbers a real machine prints. Then watch the same beat cross a real human heart you can turn and look inside.</p>
-<div class="btns"><a class="btn" href="ekg/index.html#/practice">Practice ECGs</a><a class="btn ghost" href="ekg/index.html#/daily" id="ek-go">Today’s Daily 10</a><a class="btn ghost" href="ekg/index.html#/explore">Simulator</a></div>
+<div class="btns"><a class="btn" href="ekg/index.html#/practice">Practice ECGs</a><a class="btn ghost" href="ekg/index.html#/daily" id="ek-go">Today’s Daily 10</a><a class="btn ghost" href="ekg/index.html#/path">Learning path</a></div>
 <p class="small muted" id="ek-stat"></p></div>
 <a class="ek-pic" href="ekg/index.html#/home" aria-label="Open the EKG trainer"><img src="ekg/assets/heart3d.webp" alt="A 3D human heart with a gold impulse running down the bundle branches" width="900" height="900" loading="lazy"></a></div>
 <p class="small muted ek-credit">Heart model adapted from BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC Attribution-Share Alike 2.1 Japan</a>.</p>
@@ -199,16 +199,17 @@ def sketch_page(page, SITE_NAME):
     built = {l["id"] for l in syl["lectures"] if (DOCS / l["id"] / "kb.json").exists()}
     cfg = {"units": syl["units"], "exams": syl.get("exams", []),
            "lectures": [{"id": l["id"], "unit": l["unit"], "date": l["date"], "title": json.loads((DOCS / l["id"] / "kb.json").read_text())["title"]} for l in syl["lectures"] if l["id"] in built],
-           "quizzes": [p.parent.name for p in sorted((DOCS / "exams").glob("*/quiz.json"))],
-           "facts": {d["name"]: [{"text": f["text"], "src": f["src"]} for f in d["facts"]][:3] for d in DR.DRUGS}}
+           "quizzes": [p.parent.name for p in sorted((DOCS / "exams").glob("*/quiz.json"))]}
     cfg_json = json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/")
     sec = lambda i, kick, h, inner="": f'<section class="section sx-sec" id="{i}"><div class="wrap"><p class="kicker">{kick}</p><h2>{h}</h2>{inner}<div id="{i}-app"></div></div></section>'
-    nav = ('<a href="#ekg">EKG trainer</a>' if has_ekg else "") + '<a href="#sotd">Sketch of the day</a><a href="#h2h">Head-to-head</a><a href="#kahoot">Kahoot</a><a href="#jeo">Jeopardy</a>'
+    # the trainer's own daily question, in a frame so its styles and scripts stay apart from the site's
+    QOTD = '<section class="section sx-sec" id="qotd"><div class="wrap"><p class="kicker">One strip, one try</p><h2>Question of the day</h2><iframe id="qotd-frame" class="qotd-frame" title="ECG question of the day" data-src="ekg/index.html?embed#/today"></iframe></div></section>'
+    nav = ('<a href="#ekg">EKG trainer</a><a href="#qotd">Question of the day</a>' if has_ekg else "") + '<a href="#h2h">Head-to-head</a><a href="#kahoot">Kahoot</a><a href="#jeo">Jeopardy</a>'
     body = f"""<header class="hero wrap sx-hero"><div><p class="eyebrow">Sketch</p><h1>Sketch mode</h1>
-<p class="lede">EKGs from the inside out, one drug a day, and games for study night.</p></div>
+<p class="lede">EKGs from the inside out, one question a day, and games for study night.</p></div>
 <button class="btn ghost small" id="sx-lock" type="button">Lock Sketch mode</button></header>
 {ekg_section({d["name"] for d in DR.DRUGS}) if has_ekg else ""}
-{sec("sotd", "Sketch of the day", "One drug, three questions")}
+{QOTD if has_ekg else ""}
 {sec("h2h", "Games · Head-to-head", "2–4 players, one screen, your rules")}
 <section class="section sx-sec" id="kahoot"><div class="wrap"><p class="kicker">Games · Kahoot</p><h2>A deck for every lecture</h2>
 <p class="sx-how">In Kahoot: <b>Create</b> → <b>Kahoot</b> → <b>Add question</b> → <b>Import spreadsheet</b>, then drop in a deck. Each deck holds that lecture's practice-exam and self-test questions, then quick-fire flashcard rounds.</p>

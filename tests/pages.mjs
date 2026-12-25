@@ -29,7 +29,7 @@ for (const u of pages) {
     if (!fs.existsSync(target)) { errs.push(`broken link: ${h.slice(base.length)}`); continue; }
     if (hash?.startsWith("/") && target.endsWith("sketch/ekg/index.html")) {  // a page inside the EKG trainer: its section and its id must exist there
       const [sec, id] = hash.slice(1).split("?")[0].split("/");
-      if (sec !== "home" && !EKG.includes(`'#/${sec}`) || id && !EKG.includes(`id: '${id}'`) && !EKG.includes(`'#/${sec}/${id}'`)) errs.push(`missing EKG trainer page: ${h.slice(base.length)}`);
+      if (sec !== "home" && !EKG.includes(`'#/${sec}`) || id && !EKG.includes(`id: '${id}'`) && !EKG.includes(`'#/${sec}/${id}'`) && !EKG.includes(`"#/${sec}/${id}"`)) errs.push(`missing EKG trainer page: ${h.slice(base.length)}`);
       continue;
     }
     if (hash && /drugs\/index\.html$/.test(target)) {  // the drug index opens a drug sheet from its name (drugs.js)
