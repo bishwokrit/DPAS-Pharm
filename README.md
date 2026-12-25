@@ -1,5 +1,7 @@
 # PA Pharmacology Study System
 
+Used by about 40 PA students.
+
 Turns each lecture's slides + textbook reading + syllabus into:
 1. a study deck (.pptx) organized by drug class,
 2. a NotebookLM source + copy-paste instructions,
@@ -148,3 +150,8 @@ In `outputs/<ID>/notebooklm/`: upload the `_source` file(s) to a new notebook, t
 ## One-time install (only if running on your own computer)
 
 Needs Python 3, Node.js, and: `pip install python-pptx pypdf python-docx` and `npm install` in this folder.
+
+## License
+
+The code and original material in this repo are released under the [MIT License](LICENSE). Course materials and other
+third-party content belong to their owners and are not covered by it.
