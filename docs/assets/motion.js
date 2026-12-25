@@ -31,7 +31,7 @@
   if (lines.length) {
     gsap.fromTo(lines, { opacity: 0, y: 34, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.15, ease: "expo.out", stagger: 0.12, delay: 0.05, clearProps: "filter" });
     const hero = document.querySelector(".first-screen .hero, .hero");
-    if (hero && !matchMedia("(max-width: 760px)").matches) gsap.to(hero, { y: -36, opacity: 0.55, ease: "none", scrollTrigger: { trigger: hero, start: "top top+=60", end: "bottom top", scrub: true } });
+    if (hero && !hero.classList.contains("home-hero") && !matchMedia("(max-width: 760px)").matches) gsap.to(hero, { y: -36, opacity: 0.55, ease: "none", scrollTrigger: { trigger: hero, start: "top top+=60", end: "bottom top", scrub: true } });
   }
 
   // ---- scroll reveals: whatever enters together rises together, in a short stagger

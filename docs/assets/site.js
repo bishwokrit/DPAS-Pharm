@@ -65,6 +65,22 @@
     });
   }
 
+  // the semester grid (weekly course): done, up next, or this week, decided today
+  {
+    const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const all = [...document.querySelectorAll(".pd[data-class]")], next = all.find((t) => t.dataset.class >= today);
+    all.forEach((t) => {
+      const st = t === next ? "now" : t.dataset.class < today ? "done" : "later", b = t.querySelector(".pd-badge");
+      t.classList.add(st); if (st !== "later") { b.hidden = false; b.textContent = st === "done" ? "Done" : t.dataset.class === today ? "Today" : "Up next"; }
+    });
+  }
+
+  // semester menu: closes on a click elsewhere or Esc
+  document.querySelectorAll(".sem-dd").forEach((m) => {
+    addEventListener("pointerdown", (e) => { if (m.open && !m.contains(e.target)) m.open = false; });
+    m.addEventListener("keydown", (e) => { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } });
+  });
+
   // ---- settings (gear in the top bar): theme, accent, text size, motion, and hiding clutter. Saved in this browser.
   const root = document.documentElement;
   const applyTheme = (t) => { if (t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); };
@@ -298,7 +314,7 @@
   }
 
   // home teaser: the pitch of that same closest lecture (switches by itself, no rebuild needed)
-  const td = document.getElementById("teaser-data"), tp = document.documentElement.matches(".exam-day, .final-mode, .sem-done") ? null : document.getElementById("home-teaser");  // exam day keeps its own line
+  const td = document.getElementById("teaser-data"), tp = document.documentElement.matches(".exam-day, .final-mode, .sem-done, .sem-open") ? null : document.getElementById("home-teaser");  // exam day keeps its own line
   if (td && tp) {
     const list = JSON.parse(td.textContent);
     const pick = list.length ? list[closest(list.map((x) => x.date))] : null;
@@ -372,8 +388,9 @@
       const ex = D.exams.find((e) => e.kind !== "quiz" && ahead(e.date, e.time));  // a weekly quiz shows as the next deadline instead
       const due = D.due.find((d) => ahead(d.date, d.label) && !["exam", "final"].includes(d.kind));
       const out = [];
-      if (ex) { const l = T.left(ex.date, ex.time); out.push(card(ex.unit ? `cram/u${ex.unit}/index.html` : document.getElementById("exam-week") && document.documentElement.matches(".cram-time") ? "#exam-week" : D.finalPrep === false ? "review/index.html?scope=all" : "cram/final/index.html", l.n, l.unit, "Next exam", ex.label, `${fmt(ex.date)} · ${ex.time}`, "var(--bad)")); }
+      if (D.first && days(D.first.date) >= 0) { const n = days(D.first.date); out.push(card(`${D.first.id}/index.html`, n || "✓", n === 1 ? "day" : n ? "days" : "today", "First class", D.first.title, fmt(D.first.date), "var(--accent)")); }
       if (due) { const l = T.left(due.date, due.label), tm = due.label.split(" · ")[1]; out.push(card("syllabus/index.html#schedule", l.n, l.unit, "Next deadline", due.label.split(" · ")[0], `${fmt(due.date)} · ${/\d:\d{2}/.test(tm || "") ? tm : T.timeOf(due.label)}`, "var(--warn)")); }
+      if (ex) { const l = T.left(ex.date, ex.time); out.push(card(ex.unit ? `cram/u${ex.unit}/index.html` : document.getElementById("exam-week") && document.documentElement.matches(".cram-time") ? "#exam-week" : D.finalPrep === false ? "review/index.html?scope=all" : "cram/final/index.html", l.n, l.unit, "Next exam", ex.label, `${fmt(ex.date)} · ${ex.time}`, "var(--bad)")); }
       const done = dl[ymd(now)];
       out.push(card("review/index.html", done ? "✓" : "10", done ? "done" : "questions", "Today", done ? `Daily 10: ${done.score}/${done.of}` : "Daily 10", streak ? `${streak}-day streak — keep it going` : "A quick, weighted daily set", "var(--good)"));
       hu.innerHTML = out.join("");
@@ -388,7 +405,7 @@
     const ps = document.getElementById("pr-sub");
     if (ps) {
       const fe = D.exams.find((e) => e.unit === 0), dd = (e) => { const n = days(e.date); return n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`; };
-      ps.innerHTML = unitEx ? `This period's practice. All earlier periods and the final live in <a href="review/index.html?scope=all">Insight</a>.`
+      ps.innerHTML = unitEx ? `Practice for the period you are on. Everything from earlier periods lives in <a href="review/index.html?scope=all">Insight</a>.`
         : fe && day(fe.date) >= now ? `<strong>Final prep</strong> · comprehensive final ${fmt(fe.date)} (${dd(fe)}).` : "";
     }
     hu.querySelectorAll(".appear").forEach((el, i) => { el.style.setProperty("--d", `${0.45 + i * 0.08}s`); requestAnimationFrame(() => el.classList.add("in")); });

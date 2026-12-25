@@ -157,6 +157,29 @@ DONE_HEADLINE = ["Job finished?", "Yes, job finished.",
                  "Your transcript gets to say how you finished, and you finished. Go sleep. You\u2019ve earned every hour of it."]
 
 
+# Before the first class: the opener, the closer's mirror image ("Job finished?" / "Yes, job finished."). It switches itself off on day one.
+OPEN_HEADLINE = {"early": ["Break finished?", "Not yet. Enjoy it."], "soon": ["Break finished?", "Yes, break finished."],
+                 "text": "Welcome to Pharm 2. Thirteen periods, one class a week, one quiz a week, and you already know how this works: "
+                         "small and steady beats one heroic night. The first periods are ready whenever you are."}
+
+
+def _opener(syl):
+    """Hero takeover until the first class (local midnight): headline, fine print, the semester as a track, two buttons. Add ?opener to preview it."""
+    first = min(l["date"] for l in syl["lectures"])
+    stops = sorted([[l["date"], str(l["unit"])] for l in syl["lectures"]] + [[e["date"], "M" if e.get("mid") else "F"] for e in syl.get("exams", []) if e.get("kind") != "quiz"])
+    lid = next(l["id"] for l in syl["lectures"] if l["date"] == first)
+    return f"""<div class="fx-track op-track" id="open-track" role="img" hidden></div>
+<div class="op-acts" id="open-acts" hidden><a class="btn" href="{lid}/index.html">Get a head start</a><a class="btn ghost" href="syllabus/index.html#schedule">See the semester</a></div>
+<script>(function(){{var D={json.dumps(first)},S={json.dumps(stops)},H={json.dumps(OPEN_HEADLINE, ensure_ascii=False)};var d=new Date(D+"T00:00"),n=new Date();if(n>=d&&!/[?&]opener\\b/.test(location.search))return;
+var R=document.documentElement,left=Math.ceil((d-n)/864e5),h=left>3?H.early:H.soon;R.classList.add("sem-open");
+var T=document.querySelector(".home-hero .hero-title");T.innerHTML='<span class="line">'+h[0]+'</span><span class="line accent-text">'+h[1]+'</span>';T.insertAdjacentHTML("afterend",'<p class="sd-fine">(class starts '+d.toLocaleDateString("en-US",{{weekday:"long",month:"long",day:"numeric"}})+')</p>');
+document.getElementById("home-teaser").textContent=H.text;
+var G=document.getElementById("open-track"),L=S.length-1,f=function(x){{return new Date(x+"T00:00").toLocaleDateString("en-US",{{month:"short",day:"numeric"}})}};G.hidden=false;G.setAttribute("aria-label","The semester ahead: "+(L-1)+" periods, a midterm on "+f(S.find(function(s){{return s[1]=="M"}})[0])+" and a final on "+f(S[L][0]));
+G.innerHTML='<div class="fx-rail">'+S.map(function(s,i){{var k=s[1],e=i==0?f(s[0]):k=="M"?"Midterm "+f(s[0]):k=="F"?"Final "+f(s[0]):"";return '<span class="fx-pip'+(i==0?' op-start':k=="M"||k=="F"?' op-big':'')+'" style="--x:'+(i/L*100)+'%"><b>'+k+'</b>'+(e?'<em>'+e+'</em>':'')+'</span>'}}).join("")+'</div>';
+document.getElementById("open-acts").hidden=false}})();</script>
+"""
+
+
 def _class_avg():
     """Mean of the class averages across the unit exams, for the semester-complete hero (None if none are posted)."""
     p = WORK / "class_stats.json"
@@ -210,7 +233,8 @@ def home_page(syl, built, exams_built):
         return archive_home(syl, built, exams_built)
     sched = json.loads((WORK / "schedule.json").read_text())
     teasers = [{"date": l["date"], "text": built[l["id"]]["teaser"]} for l in syl["lectures"] if l["id"] in built and built[l["id"]].get("teaser")]
-    upnext = json.dumps({"exams": syl.get("exams", []), "due": sched["due"], **({} if FINAL_PREP else {"finalPrep": False})}).replace("</", "<\\/")
+    first = min(syl["lectures"], key=lambda l: l["date"])
+    upnext = json.dumps({"exams": syl.get("exams", []), "due": sched["due"], "first": {"date": first["date"], "title": first["title"], "id": first["id"]}, **({} if FINAL_PREP else {"finalPrep": False})}).replace("</", "<\\/")
     hero = f"""<section class="first-screen">
 <header class="hero home-hero wrap">
 <p class="eyebrow appear">{html.escape(_SEM_LABEL)}</p>
@@ -226,7 +250,7 @@ var L=document.getElementById("home-teaser");if(L)L.textContent="Exam "+e.unit+"
 var X=document.getElementById("exam-day");X.hidden=false;var mins=Math.max(0,Math.round((s-n)/6e4));
 X.innerHTML='<a class="xd-go" href="cram/u'+e.unit+'/index.html#plan"><span class="xd-k">'+(n<s?(mins>=60?Math.floor(mins/60)+" h "+(mins%60)+" min":mins+" min")+" until the exam":"Exam in progress \u2014 good luck")+'</span><strong>Start the 2-hour cram plan \u2192</strong><small>Quiz \u00b7 must-knows \u00b7 cram sheet \u00b7 tell-them-apart \u00b7 traps</small></a>';
 document.documentElement.classList.add("exam-day")}})();</script>
-<div class="fx-track" id="final-track" role="img" hidden></div>
+{_opener(syl)}<div class="fx-track" id="final-track" role="img" hidden></div>
 <div class="fd" id="final-doom" hidden></div>
 <script>(function(){{var F={json.dumps(next((e for e in syl.get("exams", []) if e.get("unit") == 0), None))},FH={json.dumps(FINAL_HEADLINE, ensure_ascii=False)};if(!F)return;var p=F.date.split("-").map(Number),m=/(\\d+):(\\d+)\\s*([ap]m)?[^\\d]*(\\d+):(\\d+)\\s*([ap]m)/i.exec(F.time||"");if(!m)return;
 var H=function(h,mi,ap){{return +h%12+(/p/i.test(ap)?12:0)}};var s=new Date(Date.UTC(p[0],p[1]-1,p[2],H(m[1],m[2],m[3]||m[6])+5,+m[2])),f=new Date(Date.UTC(p[0],p[1]-1,p[2],H(m[4],m[5],m[6])+5,+m[5])),n=new Date();
@@ -255,7 +279,6 @@ X.innerHTML='<div class="sd-burst" aria-hidden="true">'+sp+'</div>'+(AV?'<div cl
 </header>
 <div class="wrap"><div class="up3" id="home-up"></div>
 <script type="application/json" id="home-data">{upnext}</script></div>
-<a class="scroll-cue" href="#now" aria-label="Scroll to this week's lecture"><span></span></a>
 </section>"""
     if not FINAL_PREP:  # final week and semester-complete screens belong to a semester whose final prep is switched on
         hero = re.sub(r'<div class="fx-track" id="final-track".*?(?=</header>)', "", hero, flags=re.S)
@@ -268,36 +291,25 @@ X.innerHTML='<div class="sd-burst" aria-hidden="true">'+sp+'</div>'+(AV?'<div cl
         groups += (f'<div class="bento bento-2" data-unit="{u}" hidden>{"".join(tiles)}</div>'
                    f'<p class="pr-more" data-unit="{u}" hidden><a href="practice/index.html">{(f"{more} more for Unit {u}, " if more > 0 else "") + ("Anki decks and final prep" if FINAL_PREP else "Anki decks and all practice")} →</a></p>')
     groups += (f'<div class="bento bento-2" data-unit="final" hidden>{final_tile("")}</div>')
-    practice = (f'<section class="section" id="practice"><div class="wrap"><p class="kicker appear">Prepare</p><h2 class="appear">Test yourself. Then test yourself again.</h2>'
-                f'<p class="pr-sub appear" id="pr-sub"></p><div class="dotd appear" id="dotd" hidden></div>{groups}</div></section>')
-    # course roadmap: one compact row per unit; the current unit opens with its lecture cards
-    today = date.today().isoformat()
+    practice = (f'<section class="section" id="practice"><div class="wrap"><p class="kicker">Prepare</p><h2>Test yourself</h2>'
+                f'<p class="pr-sub" id="pr-sub"></p>{groups}<div class="dotd" id="dotd" hidden></div></div></section>')
     exam_of = {str(e["unit"]): e for e in syl.get("exams", []) if e.get("unit") is not None}
-    current = next((u for u in syl["units"] if exam_of.get(u, {}).get("date", "9999") >= today), None)
-    rows = []
-    for k, (u, name) in enumerate(syl["units"].items()):
-        lecs = [l for l in syl["lectures"] if str(l["unit"]) == u]
-        one = UNIT != "Unit"  # one lecture per period: "Period 3 · Jan 21", no session numbers
+    # the course as one even grid, in date order: every period, the midterm and the final. site.js marks done / up next / current.
+    tiles = []
+    for l in syl["lectures"]:
+        u, b = str(l["unit"]), built.get(l["id"])
         ex = exam_of.get(u)
-        state = "done" if ex and ex["date"] < today else ("now" if u == current else "later")
-        badge = {"done": "Done", "now": "Current unit", "later": ""}[state]
-        cards = []
-        for l in lecs:
-            d = date.fromisoformat(l["date"]).strftime("%a, %b %-d")
-            if l["id"] in built:
-                b = built[l["id"]]
-                links = "".join(f'<a href="{href}">{label}</a>' for label, href in b["links"])
-                cards.append(f'<div class="card lec" data-progress="lecture" data-lid="{l["id"]}" data-objs="{b["objs"]}" data-cards="{b["cards"]}" data-qs="{b["qs"]}">'
-                             f'<div class="small muted">{f"{UNIT} {u}" if one else f"Session {l['session']}"} · {d}</div><h3 style="margin:2px 0"><a class="stretch" href="{l["id"]}/index.html" style="color:inherit">{html.escape(b["title"])}</a></h3>'
-                             f'<div class="meta">{b["meta"]}</div><div class="progress"></div><div class="links">{links}</div></div>')
-            else:
-                cards.append(f'<div class="card lec soon"><div class="small muted">{d if one else f"Session {l['session']} · {d}"}</div><h3 style="margin:2px 0">{html.escape(name) if one else f"Session {l['session']}"}</h3><div class="meta">Available after the lecture</div></div>')
-        sessions = " · ".join(date.fromisoformat(l["date"]).strftime("%b %-d") for l in lecs)
-        rows.append(f'<details class="unit-row {state} appear" data-exam="{ex["date"] if ex else ""}" style="--d:{.05 * k:.2f}s"{" open" if state == "now" else ""}>'
-                    f'<summary><span class="unit-num">{u}</span><span class="unit-name"><strong>{html.escape(name)}</strong><span class="small muted">{"Class" if one else "Sessions"} {sessions}</span></span>'
-                    f'<span class="unit-badge"{"" if badge else " hidden"}>{badge}</span><span class="unit-exam small">{(assess(syl, u)[0] + " " + date.fromisoformat(ex["date"]).strftime("%a, %b %-d")) if ex else ""}</span><span class="unit-chev" aria-hidden="true"></span></summary>'
-                    f'<div class="grid unit-cards">{"".join(cards)}</div></details>')
-    study = f'<section class="section" id="study"><div class="wrap"><p class="kicker appear">Study</p><h2 class="appear">Your course, one unit at a time.</h2><div class="roadmap">{"".join(rows)}</div></div></section>'
+        foot = f'{assess(syl, u)[0]} {date.fromisoformat(ex["date"]).strftime("%b %-d")}' if ex else "On the final"
+        tiles.append((l["date"], f'<a class="pd{"" if b else " wait"}" href="{l["id"] + "/index.html" if b else "syllabus/index.html#schedule"}" data-class="{l["date"]}" data-exam="{ex["date"] if ex else ""}">'
+                      f'<span class="pd-top"><span class="pd-n">{u}</span><span class="pd-badge" hidden></span></span><strong>{html.escape(syl["units"][u])}</strong>'
+                      f'<span class="pd-d">{date.fromisoformat(l["date"]).strftime("%a, %b %-d")}</span><span class="pd-f">{foot}<em>{"Ready" if b else "Not posted yet"}</em></span></a>'))
+    for e in syl.get("exams", []):
+        if e.get("kind") != "quiz":
+            name, _, cover = e["label"].partition(" (")
+            tiles.append((e["date"], f'<a class="pd pd-exam" href="syllabus/index.html#schedule" data-class="{e["date"]}" data-exam="{e["date"]}"><span class="pd-top"><span class="pd-n">{icon("exam")}</span><span class="pd-badge" hidden></span></span>'
+                          f'<strong>{html.escape(name)}</strong><span class="pd-d">{date.fromisoformat(e["date"]).strftime("%a, %b %-d")}</span><span class="pd-f">{html.escape(cover.rstrip(")"))}</span></a>'))
+    study = (f'<section class="section" id="study"><div class="wrap"><p class="kicker">The semester</p><h2>Every period, start to finish</h2>'
+             f'<div class="pd-grid">{"".join(t for _, t in sorted(tiles, key=lambda x: x[0]))}</div></div></section>')
     final_panel = (f'''<section class="section fh" id="final-home" hidden><div class="wrap"><p class="kicker">Final prep</p><h2>Everything for the final, in one place</h2>
 <div class="bento bento-2">
 <a class="tile appear" href="cram/final/morning/index.html"><span class="tile-ic">{icon("check")}</span><div><div class="tile-k">Exam morning · about 15 min</div><h3>Morning sweep</h3><p>Every lecture's high-yield points in one pass, start to finish, so the whole semester is fresh walking in.</p></div><span class="tile-go">Sweep →</span></a>
@@ -357,7 +369,6 @@ def now_section(syl, built, sched):
 <h2>{html.escape(b['title'])}</h2>
 <p class="muted">{f"{UNIT} {b['unit']}" + (f" · Session {b['session']}" if UNIT == "Unit" else "")} · {d.strftime('%A, %B %-d')}{f" · Katzung Ch. {b['readings']}" if b['readings'] else ""}</p></div>
 <div class="now-acts"><a class="btn" href="{lid}/index.html">Open study guide</a><a class="btn ghost" href="{lid}/index.html?quiz=1">Focus quiz</a><a class="btn ghost" href="{lid}/index.html?sk=listen">Listen</a></div></div>
-<div class="topic-chips">{chips}</div>
 <div class="now-grid">
   <div class="card now-hy"><h3>High-yield from this lecture</h3><ul>{hy}</ul></div>
   {fig}
@@ -373,6 +384,7 @@ def now_section(syl, built, sched):
     </div>
   </div>
 </div>
+<nav class="card now-toc" aria-label="Parts of this lecture"><h3>In this lecture</h3><div class="topic-chips" style="--r3:{-(-len(b["parts"]) // 3)};--r2:{-(-len(b["parts"]) // 2)}">{chips}</div></nav>
 </article>""")
     return f'<section class="section now-sec" id="now"><div class="wrap">{"".join(panels)}</div></section>'
 
@@ -427,9 +439,13 @@ def syllabus_page(syl, sched, built):
                     lines.append(f'<div class="wk-due k-{it["kind"]}" data-kind="{it["kind"]}"><i></i><div><strong>{html.escape(title)}</strong>'
                                  + (f'<span>{html.escape(detail)}</span>' if detail else "") + f'{note}</div></div>')
             rows.append(f'<div class="wk-day" data-date="{d}"><div class="wk-d"><small>{dd.strftime("%a")}</small>{dd.strftime("%-d")}</div><div class="wk-items">{"".join(lines)}</div></div>')
+        cls = next((it for it in its if it["kind"] == "class"), None)
+        lec = next((l for l in syl["lectures"] if cls and l["id"] == cls.get("lec")), None)
+        topic = "" if not WEEKLY or not cls else (f'<span class="wk-topic"><b>{html.escape(cls["label"])}</b>'
+                 + (f'<span>{html.escape(sched["readings"].get(str(lec["unit"]), ""))}</span>' if lec else "") + "</span>")
         span = f'{monday.strftime("%b %-d")} – {friday.strftime("%b %-d") if friday.month != monday.month else friday.strftime("%-d")}'
         wk_html.append(f'<details class="wk sch-week" data-week="{monday.isoformat()}" data-end="{date.fromordinal(monday.toordinal() + 6).isoformat()}">'
-                       f'<summary><span class="wk-when"><b>{span}</b><span>{f"{len(due)} due" if due else "No class" if all(it["label"].startswith("No class") for it in its) else "Classes only"}</span></span><span class="wk-tags">{chips_}</span><span class="wk-chev" aria-hidden="true"></span></summary>'
+                       f'<summary><span class="wk-when"><b>{span}</b><span>{f"{len(due)} due" if due else "No class" if all(it["label"].startswith("No class") for it in its) else "Classes only"}</span></span>{topic}<span class="wk-tags">{chips_}</span><span class="wk-chev" aria-hidden="true"></span></summary>'
                        f'<div class="wk-body">{"".join(rows)}</div></details>')
     kinds = {it["kind"] for it in items} | {"all"}
     chips = "".join(f'<button class="sch-chip{" on" if k == "all" else ""}" data-filter="{k}">{lbl}</button>'
@@ -473,7 +489,7 @@ def syllabus_page(syl, sched, built):
         "Grade concerns go to the course first. AI use: follow each assignment's instructions.", "Class cancellations are announced through official email."])
     body = f"""<header class="hero wrap syl-hero"><p class="eyebrow appear">{"Syllabus · v5 · October 9, 2026" if UNIT == "Unit" else "Syllabus"}</p>
 <h1 class="appear" style="--d:.05s">{html.escape(COURSE.rsplit(" ", 2)[0])}<br><span class="accent-text">{html.escape(" ".join(COURSE.rsplit(" ", 2)[1:]))}</span></h1>
-<p class="lede appear" style="--d:.12s">{html.escape(_SEM_LABEL)} · schedule, grading, a grade calculator and class stats in one place.</p>
+<p class="lede appear" style="--d:.12s">{html.escape(_SEM_LABEL if UNIT == "Unit" else SEM.get("term", ""))} · schedule, grading, a grade calculator and class stats in one place.</p>
 <div class="fact-pills appear" style="--d:.2s">{"".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in facts)}</div>
 <div class="btns noprint appear" style="--d:.28s"><a class="btn" href="#calc">Grade calculator</a><a class="btn ghost" href="#class">Class stats</a><a class="btn ghost" href="#schedule">Schedule</a></div></header>
 {"" if SEM["status"] == "archive" else '<section class="section" id="next"><div class="wrap"><p class="kicker">Coming up</p><h2>What' + "'" + 's due next</h2><div class="upnext" id="upnext"></div></div></section>'}

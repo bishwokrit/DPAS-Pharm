@@ -128,11 +128,13 @@ SEARCH_ICON = ('<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="tru
 
 
 def sem_switch(up):
-    """Pill switch between semesters (top bar). Each semester has its own pages and its own saved progress."""
+    """Semester menu (top bar, between search and settings). Each semester has its own pages and its own saved progress."""
     base = up + TO_SITE_ROOT
-    items = "".join(f'<a href="{base}{s["path"]}index.html" title="{html.escape(s["name"])}{" (archive)" if s["status"] == "archive" else ""}"'
-                    f'{" aria-current=true" if s["id"] == SEM["id"] else ""}>{html.escape(s.get("short", s["name"]))}</a>' for s in SEMESTERS)
-    return f'<nav class="sem-sw" aria-label="Semester">{items}</nav>'
+    items = "".join(f'<a href="{base}{s["path"]}index.html"{" aria-current=true" if s["id"] == SEM["id"] else ""}><b>{html.escape(s["name"])}</b>'
+                    f'<small>{html.escape(s.get("term", ""))}{" · archive" if s["status"] == "archive" else " · current"}</small></a>' for s in reversed(SEMESTERS))
+    here = html.escape(SEM.get("short", SEM["name"]))
+    return (f'<details class="sem-dd"><summary title="Switch semester"><span class="vh">Semester: </span>{here}<i aria-hidden="true"></i></summary>'
+            f'<nav class="sem-menu" aria-label="Semester">{items}</nav></details>')
 
 
 def archive_banner(up):
@@ -162,8 +164,8 @@ def nav_html(up, active="", nav_links="", subtitle=""):
   <a class="brand" href="{up}index.html"><img class="brand-logo" src="{up}assets/logo-mark.svg" alt="" width="46" height="30"><span class="brand-name">{SITE_NAME}<span class="brand-sub">{COURSE}</span></span></a>
   <div class="nav-main">{links}</div>
   <div class="nav-tools">
-    {sem_switch(up)}
     <button class="search-btn" aria-label="Search" title="Search everything">{SEARCH_ICON}<span>Search</span><kbd class="kbd-k">Ctrl K</kbd></button>
+    {sem_switch(up)}
     <button class="set-btn" aria-label="Settings" title="Settings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.4h-4l-.4 2.6A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button>
   </div>
 </div></nav>{sub}

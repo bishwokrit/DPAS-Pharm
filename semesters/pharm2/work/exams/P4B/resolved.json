@@ -1,0 +1,1982 @@
+[
+ {
+  "topic": "Bipolar disorder",
+  "objectives": [
+   "P4.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 24-year-old has two months of low mood. Last year she had a week of two-hour nights, fast talk and wild spending. Her brother takes lithium. What should you do?",
+  "correct": "Hold the SSRI; assess for bipolar disorder",
+  "distractors": [
+   {
+    "text": "Start an SSRI and recheck in eight weeks",
+    "why": "This could trigger mania long before then."
+   },
+   {
+    "text": "Start venlafaxine for a faster response",
+    "why": "Any antidepressant alone carries the risk."
+   },
+   {
+    "text": "Start an SSRI and trazodone for her sleep",
+    "why": "This is two antidepressants and no mood stabilizer."
+   },
+   {
+    "text": "Start methylphenidate for her low energy",
+    "why": "A stimulant can worsen mood instability."
+   }
+  ],
+  "why_correct": "Her past week sounds like mania. In bipolar I disorder, an antidepressant alone can tip her back into it.",
+  "takeaway": "Every depressed patient: ask about the opposite.",
+  "discriminator": "Family history plus a past high changes the diagnosis.",
+  "src": "S6; S25; S27",
+  "id": "P4B-011",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Start methylphenidate for her low energy",
+    "why": "A stimulant can worsen mood instability.",
+    "correct": false
+   },
+   "B": {
+    "text": "Start an SSRI and trazodone for her sleep",
+    "why": "This is two antidepressants and no mood stabilizer.",
+    "correct": false
+   },
+   "C": {
+    "text": "Hold the SSRI; assess for bipolar disorder",
+    "why": "Her past week sounds like mania. In bipolar I disorder, an antidepressant alone can tip her back into it.",
+    "correct": true
+   },
+   "D": {
+    "text": "Start venlafaxine for a faster response",
+    "why": "Any antidepressant alone carries the risk.",
+    "correct": false
+   },
+   "E": {
+    "text": "Start an SSRI and recheck in eight weeks",
+    "why": "This could trigger mania long before then.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#targets-the-first-visit",
+   "label": "Study this: L04 · Part 1 →"
+  }
+ },
+ {
+  "topic": "Antidepressants",
+  "objectives": [
+   "P4.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 26-year-old with depression sleeps three hours a night and has a BMI of 17. She smokes and had bulimia in college. Which drug fits best?",
+  "correct": "Mirtazapine",
+  "distractors": [
+   {
+    "text": "Bupropion",
+    "why": "Past bulimia is a contraindication, even though she smokes."
+   },
+   {
+    "text": "Phenelzine",
+    "why": "It is reserved for resistant or atypical depression."
+   },
+   {
+    "text": "Venlafaxine",
+    "why": "It can cause activation and does not help appetite."
+   },
+   {
+    "text": "Amitriptyline",
+    "why": "It sedates, but overdose can kill."
+   }
+  ],
+  "why_correct": "Mirtazapine’s sedation and appetite gain become benefits here. Bupropion tempts because of the smoking, but bulimia, current or past, rules it out.",
+  "takeaway": "Poor sleep + low weight: mirtazapine.",
+  "discriminator": "One attractive feature does not beat a contraindication.",
+  "src": "S16; S17; S18",
+  "id": "P4B-003",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Venlafaxine",
+    "why": "It can cause activation and does not help appetite.",
+    "correct": false
+   },
+   "B": {
+    "text": "Mirtazapine",
+    "why": "Mirtazapine’s sedation and appetite gain become benefits here. Bupropion tempts because of the smoking, but bulimia, current or past, rules it out.",
+    "correct": true
+   },
+   "C": {
+    "text": "Amitriptyline",
+    "why": "It sedates, but overdose can kill.",
+    "correct": false
+   },
+   "D": {
+    "text": "Phenelzine",
+    "why": "It is reserved for resistant or atypical depression.",
+    "correct": false
+   },
+   "E": {
+    "text": "Bupropion",
+    "why": "Past bulimia is a contraindication, even though she smokes.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#bupropion-mirtazapine-serotonin-modulators",
+   "label": "Study this: L04 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Antidepressant safety",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 22-year-old swallowed a bottle of amitriptyline. She is drowsy and has had a seizure. Her ECG shows slowed conduction. Which drug treats the heart problem?",
+  "correct": "Sodium bicarbonate",
+  "distractors": [
+   {
+    "text": "Flumazenil",
+    "why": "It can cause seizures and arrhythmias in this setting."
+   },
+   {
+    "text": "Physostigmine",
+    "why": "It does not fix a blocked sodium channel."
+   },
+   {
+    "text": "Propranolol",
+    "why": "Slowing a failing conduction system is dangerous."
+   },
+   {
+    "text": "Haloperidol",
+    "why": "It adds its own cardiac risk."
+   }
+  ],
+  "why_correct": "The tricyclic blocks cardiac sodium channels. Sodium bicarbonate, airway support and cardiac monitoring are the core treatment.",
+  "takeaway": "Tricyclic overdose + slow conduction: bicarbonate.",
+  "discriminator": "The heart’s sodium channel is the killer, not the sedation.",
+  "src": "S12; p. 575; p. 576",
+  "id": "P4B-009",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Flumazenil",
+    "why": "It can cause seizures and arrhythmias in this setting.",
+    "correct": false
+   },
+   "B": {
+    "text": "Propranolol",
+    "why": "Slowing a failing conduction system is dangerous.",
+    "correct": false
+   },
+   "C": {
+    "text": "Haloperidol",
+    "why": "It adds its own cardiac risk.",
+    "correct": false
+   },
+   "D": {
+    "text": "Sodium bicarbonate",
+    "why": "The tricyclic blocks cardiac sodium channels. Sodium bicarbonate, airway support and cardiac monitoring are the core treatment.",
+    "correct": true
+   },
+   "E": {
+    "text": "Physostigmine",
+    "why": "It does not fix a blocked sodium channel.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#tricyclics-mao-inhibitors",
+   "label": "Study this: L04 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Antidepressants",
+  "objectives": [
+   "P4.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A patient has depression and painful diabetic neuropathy. Duloxetine sounds ideal. Which part of her history argues most against it?",
+  "correct": "Cirrhosis",
+  "distractors": [
+   {
+    "text": "Tobacco use",
+    "why": "It is not the main concern with duloxetine."
+   },
+   {
+    "text": "Obesity",
+    "why": "It is not a reason to avoid duloxetine."
+   },
+   {
+    "text": "Past sexual effects on sertraline",
+    "why": "Worth discussing, but not a safety barrier."
+   },
+   {
+    "text": "Hypothyroidism on treatment",
+    "why": "It does not block the choice."
+   }
+  ],
+  "why_correct": "Duloxetine treats both depression and pain, but liver and kidney disease must be considered before using it.",
+  "takeaway": "Duloxetine: ask about liver and kidneys.",
+  "discriminator": "Two good reasons for a drug do not cancel one organ problem.",
+  "src": "S9; S10",
+  "id": "P4B-002",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Obesity",
+    "why": "It is not a reason to avoid duloxetine.",
+    "correct": false
+   },
+   "B": {
+    "text": "Tobacco use",
+    "why": "It is not the main concern with duloxetine.",
+    "correct": false
+   },
+   "C": {
+    "text": "Past sexual effects on sertraline",
+    "why": "Worth discussing, but not a safety barrier.",
+    "correct": false
+   },
+   "D": {
+    "text": "Cirrhosis",
+    "why": "Duloxetine treats both depression and pain, but liver and kidney disease must be considered before using it.",
+    "correct": true
+   },
+   "E": {
+    "text": "Hypothyroidism on treatment",
+    "why": "It does not block the choice.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#ssris-snris",
+   "label": "Study this: L04 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Antidepressant safety",
+  "objectives": [
+   "P4.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman on tranylcypromine takes a cold tablet. An hour later she has a pounding headache and a pressure of 232/126. She has no clonus. What is happening?",
+  "correct": "Hypertensive crisis from norepinephrine",
+  "distractors": [
+   {
+    "text": "Serotonin syndrome from the cold tablet",
+    "why": "No clonus or hyperreflexia, and the pressure dominates."
+   },
+   {
+    "text": "Neuroleptic malignant syndrome",
+    "why": "She takes no dopamine blocker and is not rigid."
+   },
+   {
+    "text": "MAO inhibitor withdrawal",
+    "why": "She has not stopped the drug."
+   },
+   {
+    "text": "Anticholinergic toxicity",
+    "why": "This picture is a sympathetic surge."
+   }
+  ],
+  "why_correct": "A decongestant adds to norepinephrine that the blocked enzyme cannot clear. Pressure surges within the hour.",
+  "takeaway": "MAO inhibitor + decongestant = pressure crisis.",
+  "discriminator": "Headache and pressure = norepinephrine. Clonus and fever = serotonin.",
+  "src": "S14; p. 577",
+  "id": "P4B-008",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Neuroleptic malignant syndrome",
+    "why": "She takes no dopamine blocker and is not rigid.",
+    "correct": false
+   },
+   "B": {
+    "text": "MAO inhibitor withdrawal",
+    "why": "She has not stopped the drug.",
+    "correct": false
+   },
+   "C": {
+    "text": "Anticholinergic toxicity",
+    "why": "This picture is a sympathetic surge.",
+    "correct": false
+   },
+   "D": {
+    "text": "Serotonin syndrome from the cold tablet",
+    "why": "No clonus or hyperreflexia, and the pressure dominates.",
+    "correct": false
+   },
+   "E": {
+    "text": "Hypertensive crisis from norepinephrine",
+    "why": "A decongestant adds to norepinephrine that the blocked enzyme cannot clear. Pressure surges within the hour.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#tricyclics-mao-inhibitors",
+   "label": "Study this: L04 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Bipolar disorder",
+  "objectives": [
+   "P4.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 52-year-old man has mixed mood episodes and rapid cycling. His creatinine clearance is 26 mL/min. His liver tests and platelets are normal. Which drug is the better choice?",
+  "correct": "Valproate",
+  "distractors": [
+   {
+    "text": "Lithium",
+    "why": "It leaves almost entirely through the kidneys."
+   },
+   {
+    "text": "Fluoxetine",
+    "why": "An antidepressant alone is unsafe in bipolar disorder."
+   },
+   {
+    "text": "Lamotrigine",
+    "why": "Its strength is depression and maintenance."
+   },
+   {
+    "text": "Bupropion",
+    "why": "An antidepressant alone is unsafe in bipolar disorder."
+   }
+  ],
+  "why_correct": "Valproate is a first-line mania drug that may do better than lithium in mixed and rapid-cycling illness. His kidneys also argue against lithium.",
+  "takeaway": "Mixed or rapid cycling + bad kidneys: valproate.",
+  "discriminator": "The pattern and the kidney point the same way.",
+  "src": "S27; S28; S31; p. 554",
+  "id": "P4B-014",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Bupropion",
+    "why": "An antidepressant alone is unsafe in bipolar disorder.",
+    "correct": false
+   },
+   "B": {
+    "text": "Lithium",
+    "why": "It leaves almost entirely through the kidneys.",
+    "correct": false
+   },
+   "C": {
+    "text": "Fluoxetine",
+    "why": "An antidepressant alone is unsafe in bipolar disorder.",
+    "correct": false
+   },
+   "D": {
+    "text": "Lamotrigine",
+    "why": "Its strength is depression and maintenance.",
+    "correct": false
+   },
+   "E": {
+    "text": "Valproate",
+    "why": "Valproate is a first-line mania drug that may do better than lithium in mixed and rapid-cycling illness. His kidneys also argue against lithium.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Clozapine",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "Three weeks into clozapine, a man has chest pain, breathlessness and a pulse of 128. His neutrophil count is normal. What must be ruled out now?",
+  "correct": "Myocarditis",
+  "distractors": [
+   {
+    "text": "Severe neutropenia",
+    "why": "His count is normal."
+   },
+   {
+    "text": "Bowel obstruction",
+    "why": "He has no bowel complaint."
+   },
+   {
+    "text": "Tardive dyskinesia",
+    "why": "It takes months to years and does not cause this."
+   },
+   {
+    "text": "Lithium toxicity",
+    "why": "He does not take lithium."
+   }
+  ],
+  "why_correct": "Chest pain, dyspnea and tachycardia on clozapine mean myocarditis or cardiomyopathy until excluded. A normal count does not clear the heart.",
+  "takeaway": "Clozapine has five dangers; one normal test clears only one.",
+  "discriminator": "The complaint tells you which organ to check.",
+  "src": "S47; S48",
+  "id": "P4B-023",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Myocarditis",
+    "why": "Chest pain, dyspnea and tachycardia on clozapine mean myocarditis or cardiomyopathy until excluded. A normal count does not clear the heart.",
+    "correct": true
+   },
+   "B": {
+    "text": "Tardive dyskinesia",
+    "why": "It takes months to years and does not cause this.",
+    "correct": false
+   },
+   "C": {
+    "text": "Bowel obstruction",
+    "why": "He has no bowel complaint.",
+    "correct": false
+   },
+   "D": {
+    "text": "Lithium toxicity",
+    "why": "He does not take lithium.",
+    "correct": false
+   },
+   "E": {
+    "text": "Severe neutropenia",
+    "why": "His count is normal.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#clozapine",
+   "label": "Study this: L04 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Movement & NMS",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man with asthma cannot stop pacing two weeks after starting aripiprazole. A colleague suggests propranolol. What is the better first step?",
+  "correct": "Lower the aripiprazole dose",
+  "distractors": [
+   {
+    "text": "Start propranolol at a low dose",
+    "why": "It treats akathisia, but it is contraindicated in asthma."
+   },
+   {
+    "text": "Raise the aripiprazole dose",
+    "why": "This worsens akathisia."
+   },
+   {
+    "text": "Add haloperidol for his agitation",
+    "why": "More dopamine blockade makes it worse."
+   },
+   {
+    "text": "Start valbenazine for his pacing",
+    "why": "That treats tardive dyskinesia."
+   }
+  ],
+  "why_correct": "This is akathisia. A beta blocker is a usual option, but asthma removes propranolol, so change the dose instead.",
+  "takeaway": "Akathisia + asthma: adjust the antipsychotic.",
+  "discriminator": "Period 2 rule, Period 4 patient.",
+  "src": "S40; S42; L02 S41",
+  "id": "P4B-020",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Start propranolol at a low dose",
+    "why": "It treats akathisia, but it is contraindicated in asthma.",
+    "correct": false
+   },
+   "B": {
+    "text": "Add haloperidol for his agitation",
+    "why": "More dopamine blockade makes it worse.",
+    "correct": false
+   },
+   "C": {
+    "text": "Start valbenazine for his pacing",
+    "why": "That treats tardive dyskinesia.",
+    "correct": false
+   },
+   "D": {
+    "text": "Lower the aripiprazole dose",
+    "why": "This is akathisia. A beta blocker is a usual option, but asthma removes propranolol, so change the dose instead.",
+    "correct": true
+   },
+   "E": {
+    "text": "Raise the aripiprazole dose",
+    "why": "This worsens akathisia.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#movement-syndromes-nms",
+   "label": "Study this: L04 · Part 8 →"
+  }
+ },
+ {
+  "topic": "Antidepressants",
+  "objectives": [
+   "P4.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 74-year-old needs a tricyclic for nerve pain. He has constipation and an enlarged prostate. Which one is the most sensible?",
+  "correct": "Nortriptyline",
+  "distractors": [
+   {
+    "text": "Amitriptyline",
+    "why": "A tertiary amine with a heavier anticholinergic load."
+   },
+   {
+    "text": "Imipramine",
+    "why": "A tertiary amine with a heavier anticholinergic load."
+   },
+   {
+    "text": "Clomipramine",
+    "why": "A tertiary amine with a heavier anticholinergic load."
+   },
+   {
+    "text": "Doxylamine",
+    "why": "It is a sedating antihistamine, not a tricyclic."
+   }
+  ],
+  "why_correct": "Nortriptyline and desipramine carry less anticholinergic burden than the tertiary amines. He still needs a cardiac check and bladder follow-up.",
+  "takeaway": "Older adult + tricyclic: nortriptyline or desipramine.",
+  "discriminator": "Same class, different burden.",
+  "src": "S11; S12",
+  "id": "P4B-004",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Nortriptyline",
+    "why": "Nortriptyline and desipramine carry less anticholinergic burden than the tertiary amines. He still needs a cardiac check and bladder follow-up.",
+    "correct": true
+   },
+   "B": {
+    "text": "Amitriptyline",
+    "why": "A tertiary amine with a heavier anticholinergic load.",
+    "correct": false
+   },
+   "C": {
+    "text": "Clomipramine",
+    "why": "A tertiary amine with a heavier anticholinergic load.",
+    "correct": false
+   },
+   "D": {
+    "text": "Doxylamine",
+    "why": "It is a sedating antihistamine, not a tricyclic.",
+    "correct": false
+   },
+   "E": {
+    "text": "Imipramine",
+    "why": "A tertiary amine with a heavier anticholinergic load.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#tricyclics-mao-inhibitors",
+   "label": "Study this: L04 · Part 3 →"
+  }
+ },
+ {
+  "topic": "Antidepressant safety",
+  "objectives": [
+   "P4.2",
+   "G4"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "Four patients want to start phenelzine today. Which one safely can?",
+  "correct": "Stopped venlafaxine three weeks ago",
+  "distractors": [
+   {
+    "text": "Stopped fluoxetine two weeks ago",
+    "why": "Fluoxetine needs 4 to 5 weeks."
+   },
+   {
+    "text": "Stopped sertraline five days ago",
+    "why": "It needs 2 weeks."
+   },
+   {
+    "text": "Takes trazodone only at night",
+    "why": "It is serotonergic at any time of day."
+   },
+   {
+    "text": "Takes pseudoephedrine for allergies",
+    "why": "A sympathomimetic can cause a hypertensive crisis."
+   }
+  ],
+  "why_correct": "Most serotonergic antidepressants need a 2-week washout before an MAO inhibitor. Fluoxetine needs longer because it lingers.",
+  "takeaway": "Washout: 2 weeks for most, 4 to 5 for fluoxetine.",
+  "discriminator": "Check time off the old drug and everything still being taken.",
+  "src": "S14; p. 577",
+  "id": "P4B-007",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Takes trazodone only at night",
+    "why": "It is serotonergic at any time of day.",
+    "correct": false
+   },
+   "B": {
+    "text": "Stopped venlafaxine three weeks ago",
+    "why": "Most serotonergic antidepressants need a 2-week washout before an MAO inhibitor. Fluoxetine needs longer because it lingers.",
+    "correct": true
+   },
+   "C": {
+    "text": "Stopped fluoxetine two weeks ago",
+    "why": "Fluoxetine needs 4 to 5 weeks.",
+    "correct": false
+   },
+   "D": {
+    "text": "Takes pseudoephedrine for allergies",
+    "why": "A sympathomimetic can cause a hypertensive crisis.",
+    "correct": false
+   },
+   "E": {
+    "text": "Stopped sertraline five days ago",
+    "why": "It needs 2 weeks.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#tricyclics-mao-inhibitors",
+   "label": "Study this: L04 · Part 3 →"
+  }
+ },
+ {
+  "topic": "ADHD drugs",
+  "objectives": [
+   "P4.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "An 8-year-old with ADHD has motor tics and takes two hours to fall asleep. His pulse and pressure are normal. Which drug addresses all three problems?",
+  "correct": "Extended-release guanfacine",
+  "distractors": [
+   {
+    "text": "Mixed amphetamine salts",
+    "why": "They worsen sleep, and tics may change."
+   },
+   {
+    "text": "Methylphenidate patch",
+    "why": "It can worsen sleep, and tics may change."
+   },
+   {
+    "text": "Atomoxetine",
+    "why": "It can cause insomnia and does not target tics."
+   },
+   {
+    "text": "Viloxazine",
+    "why": "It can cause insomnia and raises the pulse."
+   }
+  ],
+  "why_correct": "Alpha-2 agonists are most useful when hyperarousal, tics or sleep are part of the picture. Watch for sleepiness, slow pulse and low pressure.",
+  "takeaway": "ADHD + tics + poor sleep: alpha-2 agonist.",
+  "discriminator": "Let the companions of ADHD pick the drug.",
+  "src": "S51; S57; S58; S59",
+  "id": "P4B-026",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Atomoxetine",
+    "why": "It can cause insomnia and does not target tics.",
+    "correct": false
+   },
+   "B": {
+    "text": "Viloxazine",
+    "why": "It can cause insomnia and raises the pulse.",
+    "correct": false
+   },
+   "C": {
+    "text": "Mixed amphetamine salts",
+    "why": "They worsen sleep, and tics may change.",
+    "correct": false
+   },
+   "D": {
+    "text": "Extended-release guanfacine",
+    "why": "Alpha-2 agonists are most useful when hyperarousal, tics or sleep are part of the picture. Watch for sleepiness, slow pulse and low pressure.",
+    "correct": true
+   },
+   "E": {
+    "text": "Methylphenidate patch",
+    "why": "It can worsen sleep, and tics may change.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#adhd-nonstimulants",
+   "label": "Study this: L04 · Part 11 →"
+  }
+ },
+ {
+  "topic": "Bipolar disorder",
+  "objectives": [
+   "P4.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman with bipolar disorder takes her contraceptive pill perfectly but becomes pregnant four months after starting a mood stabilizer. Which drug most likely caused the failure?",
+  "correct": "Carbamazepine",
+  "distractors": [
+   {
+    "text": "Lithium",
+    "why": "It is not metabolized and does not induce enzymes."
+   },
+   {
+    "text": "Valproate",
+    "why": "It has major reproductive risks, but it is not the inducer here."
+   },
+   {
+    "text": "Olanzapine",
+    "why": "It does not speed hormone clearance."
+   },
+   {
+    "text": "Quetiapine",
+    "why": "It does not speed hormone clearance."
+   }
+  ],
+  "why_correct": "Carbamazepine induces liver enzymes, so the hormones are cleared faster and the pill fails.",
+  "takeaway": "Carbamazepine: check the contraceptive.",
+  "discriminator": "Dangerous in pregnancy and causes pregnancy are different problems.",
+  "src": "S31",
+  "id": "P4B-015",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Carbamazepine",
+    "why": "Carbamazepine induces liver enzymes, so the hormones are cleared faster and the pill fails.",
+    "correct": true
+   },
+   "B": {
+    "text": "Valproate",
+    "why": "It has major reproductive risks, but it is not the inducer here.",
+    "correct": false
+   },
+   "C": {
+    "text": "Olanzapine",
+    "why": "It does not speed hormone clearance.",
+    "correct": false
+   },
+   "D": {
+    "text": "Lithium",
+    "why": "It is not metabolized and does not induce enzymes.",
+    "correct": false
+   },
+   "E": {
+    "text": "Quetiapine",
+    "why": "It does not speed hormone clearance.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Antidepressant safety",
+  "objectives": [
+   "P4.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man on amitriptyline took several diphenhydramine tablets. He is confused, hot and flushed, with dry skin, silent bowels and normal muscle tone. What is the diagnosis?",
+  "correct": "Anticholinergic toxicity",
+  "distractors": [
+   {
+    "text": "Serotonin syndrome",
+    "why": "He would be sweaty, with diarrhea and clonus."
+   },
+   {
+    "text": "Neuroleptic malignant syndrome",
+    "why": "He would be rigid and sweaty."
+   },
+   {
+    "text": "Discontinuation syndrome",
+    "why": "He took more drug, not less."
+   },
+   {
+    "text": "Malignant hyperthermia",
+    "why": "Muscle rigidity is missing."
+   }
+  ],
+  "why_correct": "Two antimuscarinic drugs were stacked. Dry skin, a silent gut and normal tone separate this from the other hot, confused states.",
+  "takeaway": "Hot and dry = anticholinergic. Hot and wet = look at the muscles.",
+  "discriminator": "Feel the skin, listen to the belly, test the reflexes.",
+  "src": "S12; S22; S23",
+  "id": "P4B-010",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Discontinuation syndrome",
+    "why": "He took more drug, not less.",
+    "correct": false
+   },
+   "B": {
+    "text": "Serotonin syndrome",
+    "why": "He would be sweaty, with diarrhea and clonus.",
+    "correct": false
+   },
+   "C": {
+    "text": "Anticholinergic toxicity",
+    "why": "Two antimuscarinic drugs were stacked. Dry skin, a silent gut and normal tone separate this from the other hot, confused states.",
+    "correct": true
+   },
+   "D": {
+    "text": "Neuroleptic malignant syndrome",
+    "why": "He would be rigid and sweaty.",
+    "correct": false
+   },
+   "E": {
+    "text": "Malignant hyperthermia",
+    "why": "Muscle rigidity is missing.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#serotonin-syndrome-discontinuation-mood-switching",
+   "label": "Study this: L04 · Part 5 →"
+  }
+ },
+ {
+  "topic": "Antipsychotics",
+  "objectives": [
+   "P4.1",
+   "G5"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "An 80-year-old with psychosis falls when he stands and is constipated. Which drug would be the worst match for these problems?",
+  "correct": "Chlorpromazine",
+  "distractors": [
+   {
+    "text": "Haloperidol",
+    "why": "Its burden is movement more than pressure or bowels."
+   },
+   {
+    "text": "Fluphenazine",
+    "why": "High potency, so movement effects lead."
+   },
+   {
+    "text": "Aripiprazole",
+    "why": "It has less orthostatic and anticholinergic effect."
+   },
+   {
+    "text": "Ziprasidone",
+    "why": "It has a milder profile here, though the QT matters."
+   }
+  ],
+  "why_correct": "Low-potency first-generation drugs bring more sedation, orthostasis and anticholinergic effects, which are the very problems he has.",
+  "takeaway": "Low potency = dry, drowsy, dizzy.",
+  "discriminator": "High potency stiffens; low potency drops and dries.",
+  "src": "S36",
+  "id": "P4B-018",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Ziprasidone",
+    "why": "It has a milder profile here, though the QT matters.",
+    "correct": false
+   },
+   "B": {
+    "text": "Chlorpromazine",
+    "why": "Low-potency first-generation drugs bring more sedation, orthostasis and anticholinergic effects, which are the very problems he has.",
+    "correct": true
+   },
+   "C": {
+    "text": "Fluphenazine",
+    "why": "High potency, so movement effects lead.",
+    "correct": false
+   },
+   "D": {
+    "text": "Haloperidol",
+    "why": "Its burden is movement more than pressure or bowels.",
+    "correct": false
+   },
+   "E": {
+    "text": "Aripiprazole",
+    "why": "It has less orthostatic and anticholinergic effect.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#antipsychotics",
+   "label": "Study this: L04 · Part 7 →"
+  }
+ },
+ {
+  "topic": "ADHD drugs",
+  "objectives": [
+   "P4.1",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "Two weeks after her amphetamine dose was raised, a college student hears voices and believes she is being followed. What is the best first step?",
+  "correct": "Stop the amphetamine and assess for psychosis",
+  "distractors": [
+   {
+    "text": "Add haloperidol and keep the dose",
+    "why": "This treats the effect while feeding the cause."
+   },
+   {
+    "text": "Switch to a transdermal amphetamine",
+    "why": "The route does not change the risk."
+   },
+   {
+    "text": "Raise the dose; her attention is failing",
+    "why": "This makes it worse."
+   },
+   {
+    "text": "Add atomoxetine and keep the dose",
+    "why": "It adds more sympathetic drive."
+   }
+  ],
+  "why_correct": "Amphetamines can cause psychosis or mania. The timing after a dose increase points to the drug.",
+  "takeaway": "New psychosis on a stimulant: stop the stimulant.",
+  "discriminator": "New symptom, recent dose change: suspect the drug first.",
+  "src": "S53",
+  "id": "P4B-028",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Add haloperidol and keep the dose",
+    "why": "This treats the effect while feeding the cause.",
+    "correct": false
+   },
+   "B": {
+    "text": "Switch to a transdermal amphetamine",
+    "why": "The route does not change the risk.",
+    "correct": false
+   },
+   "C": {
+    "text": "Stop the amphetamine and assess for psychosis",
+    "why": "Amphetamines can cause psychosis or mania. The timing after a dose increase points to the drug.",
+    "correct": true
+   },
+   "D": {
+    "text": "Raise the dose; her attention is failing",
+    "why": "This makes it worse.",
+    "correct": false
+   },
+   "E": {
+    "text": "Add atomoxetine and keep the dose",
+    "why": "It adds more sympathetic drive.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#adhd-stimulants",
+   "label": "Study this: L04 · Part 10 →"
+  }
+ },
+ {
+  "topic": "Antidepressants",
+  "objectives": [
+   "P4.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man recently started a drug at night for sleep. He comes in with a painful erection that has lasted five hours. Which drug is responsible?",
+  "correct": "Trazodone",
+  "distractors": [
+   {
+    "text": "Mirtazapine",
+    "why": "It brings sedation and weight gain."
+   },
+   {
+    "text": "Quetiapine",
+    "why": "This is not its known signature."
+   },
+   {
+    "text": "Ramelteon",
+    "why": "It does not cause this."
+   },
+   {
+    "text": "Temazepam",
+    "why": "Its risks are sedation, falls and dependence."
+   }
+  ],
+  "why_correct": "Priapism is a trazodone emergency. The drug must be stopped, and he needs urgent care.",
+  "takeaway": "Trazodone: warn about erections lasting hours.",
+  "discriminator": "Orthostasis and priapism are the trazodone pair.",
+  "src": "S19; S20",
+  "id": "P4B-005",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Ramelteon",
+    "why": "It does not cause this.",
+    "correct": false
+   },
+   "B": {
+    "text": "Quetiapine",
+    "why": "This is not its known signature.",
+    "correct": false
+   },
+   "C": {
+    "text": "Temazepam",
+    "why": "Its risks are sedation, falls and dependence.",
+    "correct": false
+   },
+   "D": {
+    "text": "Mirtazapine",
+    "why": "It brings sedation and weight gain.",
+    "correct": false
+   },
+   "E": {
+    "text": "Trazodone",
+    "why": "Priapism is a trazodone emergency. The drug must be stopped, and he needs urgent care.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#bupropion-mirtazapine-serotonin-modulators",
+   "label": "Study this: L04 · Part 4 →"
+  }
+ },
+ {
+  "topic": "Antipsychotics",
+  "objectives": [
+   "P4.1",
+   "G2"
+  ],
+  "sg": [],
+  "kind": "mechanism",
+  "stem": "After a haloperidol increase, a man’s voices are gone, but he is flatter, slower to think and less motivated. Blockade of which pathway explains the change?",
+  "correct": "Mesocortical",
+  "distractors": [
+   {
+    "text": "Mesolimbic",
+    "why": "This is where the voices were quieted."
+   },
+   {
+    "text": "Nigrostriatal",
+    "why": "This would cause movement problems."
+   },
+   {
+    "text": "Tuberoinfundibular",
+    "why": "This would raise prolactin."
+   },
+   {
+    "text": "Corticospinal",
+    "why": "It is not one of the four dopamine pathways."
+   }
+  ],
+  "why_correct": "Too much blockade in the mesocortical pathway can worsen negative and cognitive symptoms while the mesolimbic benefit holds.",
+  "takeaway": "Mesolimbic: benefit. Mesocortical: flat and foggy.",
+  "discriminator": "Better voices with worse thinking = two different pathways.",
+  "src": "S33",
+  "id": "P4B-019",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Mesocortical",
+    "why": "Too much blockade in the mesocortical pathway can worsen negative and cognitive symptoms while the mesolimbic benefit holds.",
+    "correct": true
+   },
+   "B": {
+    "text": "Corticospinal",
+    "why": "It is not one of the four dopamine pathways.",
+    "correct": false
+   },
+   "C": {
+    "text": "Mesolimbic",
+    "why": "This is where the voices were quieted.",
+    "correct": false
+   },
+   "D": {
+    "text": "Tuberoinfundibular",
+    "why": "This would raise prolactin.",
+    "correct": false
+   },
+   "E": {
+    "text": "Nigrostriatal",
+    "why": "This would cause movement problems.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#antipsychotics",
+   "label": "Study this: L04 · Part 7 →"
+  }
+ },
+ {
+  "topic": "Bipolar disorder",
+  "objectives": [
+   "P4.2",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman on lithium drinks constantly and passes 6 liters of dilute urine a day. Her level is in range. Which drug helps without pushing lithium up?",
+  "correct": "Amiloride",
+  "distractors": [
+   {
+    "text": "Hydrochlorothiazide",
+    "why": "It treats other forms of this problem but raises lithium."
+   },
+   {
+    "text": "Ibuprofen",
+    "why": "It raises lithium."
+   },
+   {
+    "text": "Lisinopril",
+    "why": "It raises lithium."
+   },
+   {
+    "text": "Tolvaptan",
+    "why": "It blocks antidiuretic hormone and makes it worse."
+   }
+  ],
+  "why_correct": "Lithium can cause nephrogenic diabetes insipidus. Amiloride helps, while a thiazide would raise lithium toward toxicity.",
+  "takeaway": "Lithium + huge urine volumes: amiloride.",
+  "discriminator": "The usual thiazide answer is a trap when lithium is on board.",
+  "src": "S30; p. 553",
+  "id": "P4B-013",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Hydrochlorothiazide",
+    "why": "It treats other forms of this problem but raises lithium.",
+    "correct": false
+   },
+   "B": {
+    "text": "Tolvaptan",
+    "why": "It blocks antidiuretic hormone and makes it worse.",
+    "correct": false
+   },
+   "C": {
+    "text": "Ibuprofen",
+    "why": "It raises lithium.",
+    "correct": false
+   },
+   "D": {
+    "text": "Amiloride",
+    "why": "Lithium can cause nephrogenic diabetes insipidus. Amiloride helps, while a thiazide would raise lithium toward toxicity.",
+    "correct": true
+   },
+   "E": {
+    "text": "Lisinopril",
+    "why": "It raises lithium.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Antipsychotics",
+  "objectives": [
+   "P4.1",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman with schizophrenia has type 2 diabetes and obesity. She once leaked breast milk on risperidone. Which antipsychotic fits best?",
+  "correct": "Aripiprazole",
+  "distractors": [
+   {
+    "text": "Olanzapine",
+    "why": "It has among the worst metabolic effects."
+   },
+   {
+    "text": "Paliperidone",
+    "why": "It is closely related to risperidone and raises prolactin."
+   },
+   {
+    "text": "Haloperidol",
+    "why": "It raises prolactin and causes movement effects."
+   },
+   {
+    "text": "Clozapine",
+    "why": "It is for resistant illness and is hard on metabolism."
+   }
+  ],
+  "why_correct": "A partial agonist gives low prolactin and a lighter metabolic load. Warn her about restlessness.",
+  "takeaway": "Diabetes + high prolactin: partial agonist.",
+  "discriminator": "Trade the metabolic burden for akathisia risk.",
+  "src": "S38; S39; S40; p. 546",
+  "id": "P4B-017",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Haloperidol",
+    "why": "It raises prolactin and causes movement effects.",
+    "correct": false
+   },
+   "B": {
+    "text": "Paliperidone",
+    "why": "It is closely related to risperidone and raises prolactin.",
+    "correct": false
+   },
+   "C": {
+    "text": "Aripiprazole",
+    "why": "A partial agonist gives low prolactin and a lighter metabolic load. Warn her about restlessness.",
+    "correct": true
+   },
+   "D": {
+    "text": "Clozapine",
+    "why": "It is for resistant illness and is hard on metabolism.",
+    "correct": false
+   },
+   "E": {
+    "text": "Olanzapine",
+    "why": "It has among the worst metabolic effects.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#antipsychotics",
+   "label": "Study this: L04 · Part 7 →"
+  }
+ },
+ {
+  "topic": "ADHD drugs",
+  "objectives": [
+   "P4.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "An adult on paroxetine starts atomoxetine at the usual dose. Within days he has a pounding heart, nausea and high blood pressure. Why?",
+  "correct": "Paroxetine blocked atomoxetine’s metabolism",
+  "distractors": [
+   {
+    "text": "Atomoxetine blocked paroxetine’s metabolism",
+    "why": "The direction is reversed."
+   },
+   {
+    "text": "Paroxetine sped up atomoxetine’s metabolism",
+    "why": "This would weaken the effect."
+   },
+   {
+    "text": "Atomoxetine released stored dopamine",
+    "why": "It blocks norepinephrine reuptake."
+   },
+   {
+    "text": "Paroxetine turned atomoxetine into amphetamine",
+    "why": "No such conversion exists."
+   }
+  ],
+  "why_correct": "Atomoxetine is cleared by 2D6, and paroxetine is a strong 2D6 inhibitor. The usual dose behaves like an overdose.",
+  "takeaway": "Atomoxetine + paroxetine or fluoxetine: dose with care.",
+  "discriminator": "Ask which drug is the enzyme blocker and which is the victim.",
+  "src": "S55; p. 576",
+  "id": "P4B-027",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "Paroxetine blocked atomoxetine’s metabolism",
+    "why": "Atomoxetine is cleared by 2D6, and paroxetine is a strong 2D6 inhibitor. The usual dose behaves like an overdose.",
+    "correct": true
+   },
+   "B": {
+    "text": "Paroxetine turned atomoxetine into amphetamine",
+    "why": "No such conversion exists.",
+    "correct": false
+   },
+   "C": {
+    "text": "Atomoxetine blocked paroxetine’s metabolism",
+    "why": "The direction is reversed.",
+    "correct": false
+   },
+   "D": {
+    "text": "Atomoxetine released stored dopamine",
+    "why": "It blocks norepinephrine reuptake.",
+    "correct": false
+   },
+   "E": {
+    "text": "Paroxetine sped up atomoxetine’s metabolism",
+    "why": "This would weaken the effect.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#adhd-nonstimulants",
+   "label": "Study this: L04 · Part 11 →"
+  }
+ },
+ {
+  "topic": "Monitoring",
+  "objectives": [
+   "P4.1",
+   "G8"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "Three months into sertraline, a woman feels fully well after her first depression. She wants to stop today. What do you advise?",
+  "correct": "Continue 6 to 12 months, then taper",
+  "distractors": [
+   {
+    "text": "Stop today, since she has recovered",
+    "why": "Early stopping invites relapse and withdrawal symptoms."
+   },
+   {
+    "text": "Continue for life after one episode",
+    "why": "One episode does not require this."
+   },
+   {
+    "text": "Taper over the next week and stop",
+    "why": "It is too soon to stop at all."
+   },
+   {
+    "text": "Switch to phenelzine for prevention",
+    "why": "There is no reason to add that risk."
+   }
+  ],
+  "why_correct": "After a response, treatment continues for at least 6 to 12 months to prevent relapse. When it ends, it should be tapered.",
+  "takeaway": "Feeling well is when relapse prevention starts.",
+  "discriminator": "Response, then continuation, then taper.",
+  "src": "S24; p. 571",
+  "id": "P4B-030",
+  "answer": "D",
+  "options": {
+   "A": {
+    "text": "Taper over the next week and stop",
+    "why": "It is too soon to stop at all.",
+    "correct": false
+   },
+   "B": {
+    "text": "Switch to phenelzine for prevention",
+    "why": "There is no reason to add that risk.",
+    "correct": false
+   },
+   "C": {
+    "text": "Continue for life after one episode",
+    "why": "One episode does not require this.",
+    "correct": false
+   },
+   "D": {
+    "text": "Continue 6 to 12 months, then taper",
+    "why": "After a response, treatment continues for at least 6 to 12 months to prevent relapse. When it ends, it should be tapered.",
+    "correct": true
+   },
+   "E": {
+    "text": "Stop today, since she has recovered",
+    "why": "Early stopping invites relapse and withdrawal symptoms.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#serotonin-syndrome-discontinuation-mood-switching",
+   "label": "Study this: L04 · Part 5 →"
+  }
+ },
+ {
+  "topic": "Antidepressant safety",
+  "objectives": [
+   "P4.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A 70-year-old on sertraline adds daily naproxen for arthritis. Two weeks later his stools are black. How did sertraline contribute?",
+  "correct": "It added its own bleeding risk",
+  "distractors": [
+   {
+    "text": "It raised naproxen to toxic levels",
+    "why": "This is an additive effect, not a level change."
+   },
+   {
+    "text": "It caused a serotonin syndrome",
+    "why": "There is no clonus, fever or agitation."
+   },
+   {
+    "text": "It lowered his sodium",
+    "why": "Low sodium causes confusion, not black stools."
+   },
+   {
+    "text": "It blocked stomach muscarinic receptors",
+    "why": "Sertraline does not work that way."
+   }
+  ],
+  "why_correct": "SSRIs raise bleeding risk by themselves. An NSAID adds stomach injury, and together they can cause a bleed.",
+  "takeaway": "SSRI + NSAID: think bleeding.",
+  "discriminator": "Two drugs, two mechanisms, one bleeding stomach.",
+  "src": "S6; S8",
+  "id": "P4B-006",
+  "answer": "A",
+  "options": {
+   "A": {
+    "text": "It added its own bleeding risk",
+    "why": "SSRIs raise bleeding risk by themselves. An NSAID adds stomach injury, and together they can cause a bleed.",
+    "correct": true
+   },
+   "B": {
+    "text": "It raised naproxen to toxic levels",
+    "why": "This is an additive effect, not a level change.",
+    "correct": false
+   },
+   "C": {
+    "text": "It blocked stomach muscarinic receptors",
+    "why": "Sertraline does not work that way.",
+    "correct": false
+   },
+   "D": {
+    "text": "It lowered his sodium",
+    "why": "Low sodium causes confusion, not black stools.",
+    "correct": false
+   },
+   "E": {
+    "text": "It caused a serotonin syndrome",
+    "why": "There is no clonus, fever or agitation.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#targets-the-first-visit",
+   "label": "Study this: L04 · Part 1 →"
+  }
+ },
+ {
+  "topic": "Bipolar disorder",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man on lithium for years has vomited for two days and took ibuprofen for aches. He has a coarse tremor and is unsteady. His level is 1.8 mEq/L. How do you read this?",
+  "correct": "Toxicity; hold lithium and assess urgently",
+  "distractors": [
+   {
+    "text": "Not toxic; the level is under 2 mEq/L",
+    "why": "In long-term use, levels can look modest."
+   },
+   {
+    "text": "Viral illness; continue the usual dose",
+    "why": "Dehydration makes the next dose more dangerous."
+   },
+   {
+    "text": "Mild tremor; add propranolol and go home",
+    "why": "A coarse tremor with ataxia is not the benign type."
+   },
+   {
+    "text": "Low sodium; restrict his fluids today",
+    "why": "He is dehydrated, and that raises lithium."
+   }
+  ],
+  "why_correct": "Vomiting and an NSAID both cut lithium clearance. A coarse tremor plus ataxia means the brain is already affected.",
+  "takeaway": "Treat the patient, not the number.",
+  "discriminator": "Coarse tremor + unsteady = toxic until proven otherwise.",
+  "src": "S28; S30; p. 554",
+  "id": "P4B-012",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Viral illness; continue the usual dose",
+    "why": "Dehydration makes the next dose more dangerous.",
+    "correct": false
+   },
+   "B": {
+    "text": "Toxicity; hold lithium and assess urgently",
+    "why": "Vomiting and an NSAID both cut lithium clearance. A coarse tremor plus ataxia means the brain is already affected.",
+    "correct": true
+   },
+   "C": {
+    "text": "Not toxic; the level is under 2 mEq/L",
+    "why": "In long-term use, levels can look modest.",
+    "correct": false
+   },
+   "D": {
+    "text": "Mild tremor; add propranolol and go home",
+    "why": "A coarse tremor with ataxia is not the benign type.",
+    "correct": false
+   },
+   "E": {
+    "text": "Low sodium; restrict his fluids today",
+    "why": "He is dehydrated, and that raises lithium.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Antidepressants",
+  "objectives": [
+   "P4.1",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A depressed 58-year-old takes nortriptyline for nerve pain. His QT interval is long and his blood pressure is poorly controlled. Which antidepressant is the safest addition?",
+  "correct": "Sertraline",
+  "distractors": [
+   {
+    "text": "Citalopram",
+    "why": "It prolongs repolarization, and his QT is already long."
+   },
+   {
+    "text": "Paroxetine",
+    "why": "It blocks 2D6 and can raise nortriptyline to toxic levels."
+   },
+   {
+    "text": "Fluoxetine",
+    "why": "It is also a strong 2D6 blocker."
+   },
+   {
+    "text": "Venlafaxine",
+    "why": "It can raise his blood pressure further."
+   }
+  ],
+  "why_correct": "Each other choice collides with one of his problems. Any SSRI with a tricyclic still needs watching for serotonin effects.",
+  "takeaway": "Match each option against each finding.",
+  "discriminator": "QT rules out citalopram; the tricyclic rules out 2D6 blockers; pressure rules out venlafaxine.",
+  "src": "S8; S10; p. 576",
+  "id": "P4B-001",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Venlafaxine",
+    "why": "It can raise his blood pressure further.",
+    "correct": false
+   },
+   "B": {
+    "text": "Fluoxetine",
+    "why": "It is also a strong 2D6 blocker.",
+    "correct": false
+   },
+   "C": {
+    "text": "Sertraline",
+    "why": "Each other choice collides with one of his problems. Any SSRI with a tricyclic still needs watching for serotonin effects.",
+    "correct": true
+   },
+   "D": {
+    "text": "Citalopram",
+    "why": "It prolongs repolarization, and his QT is already long.",
+    "correct": false
+   },
+   "E": {
+    "text": "Paroxetine",
+    "why": "It blocks 2D6 and can raise nortriptyline to toxic levels.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#ssris-snris",
+   "label": "Study this: L04 · Part 2 →"
+  }
+ },
+ {
+  "topic": "Monitoring",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "Four patients come for routine labs. Which patient has the right tests ordered?",
+  "correct": "On valproate: liver tests and platelets",
+  "distractors": [
+   {
+    "text": "On olanzapine: thyroid tests and calcium",
+    "why": "Olanzapine needs glucose, lipids and weight."
+   },
+   {
+    "text": "On lithium: platelets and lipids",
+    "why": "Lithium needs a level, kidney, thyroid and calcium."
+   },
+   {
+    "text": "On venlafaxine: neutrophil count",
+    "why": "Venlafaxine needs blood pressure checks."
+   },
+   {
+    "text": "On clozapine: calcium and thyroid tests",
+    "why": "Clozapine needs neutrophils, cardiac and metabolic checks."
+   }
+  ],
+  "why_correct": "Each drug threatens its own organs. Valproate injures the liver and lowers platelets.",
+  "takeaway": "Name the drug, then name the organ.",
+  "discriminator": "Lithium owns thyroid and calcium; clozapine owns neutrophils.",
+  "src": "S10; S30; S31; S38; S48; S61",
+  "id": "P4B-029",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "On olanzapine: thyroid tests and calcium",
+    "why": "Olanzapine needs glucose, lipids and weight.",
+    "correct": false
+   },
+   "B": {
+    "text": "On valproate: liver tests and platelets",
+    "why": "Each drug threatens its own organs. Valproate injures the liver and lowers platelets.",
+    "correct": true
+   },
+   "C": {
+    "text": "On venlafaxine: neutrophil count",
+    "why": "Venlafaxine needs blood pressure checks.",
+    "correct": false
+   },
+   "D": {
+    "text": "On lithium: platelets and lipids",
+    "why": "Lithium needs a level, kidney, thyroid and calcium.",
+    "correct": false
+   },
+   "E": {
+    "text": "On clozapine: calcium and thyroid tests",
+    "why": "Clozapine needs neutrophils, cardiac and metabolic checks.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Movement & NMS",
+  "objectives": [
+   "P4.2",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "Six hours after a haloperidol injection, a young man’s neck is twisted and his eyes are rolled up. He is awake with no fever. Which drug should be given?",
+  "correct": "Benztropine",
+  "distractors": [
+   {
+    "text": "Valbenazine",
+    "why": "It treats tardive dyskinesia."
+   },
+   {
+    "text": "Propranolol",
+    "why": "It is an akathisia option."
+   },
+   {
+    "text": "Lithium",
+    "why": "It has no role here."
+   },
+   {
+    "text": "Risperidone",
+    "why": "It adds dopamine blockade."
+   }
+  ],
+  "why_correct": "Hours after a high-potency drug, a sustained muscle contraction is acute dystonia. An antimuscarinic relieves it.",
+  "takeaway": "Dystonia in hours: antimuscarinic.",
+  "discriminator": "Hours = dystonia. Weeks = restless or stiff. Years = tardive.",
+  "src": "S36; S42",
+  "id": "P4B-021",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Propranolol",
+    "why": "It is an akathisia option.",
+    "correct": false
+   },
+   "B": {
+    "text": "Risperidone",
+    "why": "It adds dopamine blockade.",
+    "correct": false
+   },
+   "C": {
+    "text": "Lithium",
+    "why": "It has no role here.",
+    "correct": false
+   },
+   "D": {
+    "text": "Valbenazine",
+    "why": "It treats tardive dyskinesia.",
+    "correct": false
+   },
+   "E": {
+    "text": "Benztropine",
+    "why": "Hours after a high-potency drug, a sustained muscle contraction is acute dystonia. An antimuscarinic relieves it.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#movement-syndromes-nms",
+   "label": "Study this: L04 · Part 8 →"
+  }
+ },
+ {
+  "topic": "Clozapine",
+  "objectives": [
+   "P4.2",
+   "G6"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A patient on clozapine needs a second mood drug. Which one adds the most danger to his bone marrow?",
+  "correct": "Carbamazepine",
+  "distractors": [
+   {
+    "text": "Lithium",
+    "why": "It does not suppress the marrow."
+   },
+   {
+    "text": "Lamotrigine",
+    "why": "Its main fear is a skin reaction."
+   },
+   {
+    "text": "Sertraline",
+    "why": "It is not marrow-suppressive."
+   },
+   {
+    "text": "Aripiprazole",
+    "why": "It is not known for marrow suppression."
+   }
+  ],
+  "why_correct": "Clozapine can cause severe neutropenia. Carbamazepine carries blood risks of its own, so the two should not be stacked.",
+  "takeaway": "Clozapine: no other marrow-suppressing drug.",
+  "discriminator": "Look for shared toxicity, not only shared use.",
+  "src": "S31; S47",
+  "id": "P4B-024",
+  "answer": "C",
+  "options": {
+   "A": {
+    "text": "Aripiprazole",
+    "why": "It is not known for marrow suppression.",
+    "correct": false
+   },
+   "B": {
+    "text": "Sertraline",
+    "why": "It is not marrow-suppressive.",
+    "correct": false
+   },
+   "C": {
+    "text": "Carbamazepine",
+    "why": "Clozapine can cause severe neutropenia. Carbamazepine carries blood risks of its own, so the two should not be stacked.",
+    "correct": true
+   },
+   "D": {
+    "text": "Lamotrigine",
+    "why": "Its main fear is a skin reaction.",
+    "correct": false
+   },
+   "E": {
+    "text": "Lithium",
+    "why": "It does not suppress the marrow.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#clozapine",
+   "label": "Study this: L04 · Part 9 →"
+  }
+ },
+ {
+  "topic": "Bipolar disorder",
+  "objectives": [
+   "P4.1",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "Three weeks after lamotrigine was raised faster than advised, a woman has a fever and a spreading rash with sore lips. What do you do?",
+  "correct": "Stop lamotrigine and get her seen now",
+  "distractors": [
+   {
+    "text": "Halve the dose until the rash fades",
+    "why": "A suspected drug rash means stop."
+   },
+   {
+    "text": "Continue and add an antihistamine",
+    "why": "This can be life-threatening."
+   },
+   {
+    "text": "Switch to carbamazepine the same day",
+    "why": "It also causes serious skin reactions."
+   },
+   {
+    "text": "Continue, but slow the titration",
+    "why": "It is too late for slow titration."
+   }
+  ],
+  "why_correct": "Lamotrigine can cause serious skin reactions, and fast titration raises the risk. Fever and sore lips are warning signs.",
+  "takeaway": "Lamotrigine + rash: stop.",
+  "discriminator": "Slow titration prevents it; stopping treats it.",
+  "src": "S31",
+  "id": "P4B-016",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "Halve the dose until the rash fades",
+    "why": "A suspected drug rash means stop.",
+    "correct": false
+   },
+   "B": {
+    "text": "Switch to carbamazepine the same day",
+    "why": "It also causes serious skin reactions.",
+    "correct": false
+   },
+   "C": {
+    "text": "Continue, but slow the titration",
+    "why": "It is too late for slow titration.",
+    "correct": false
+   },
+   "D": {
+    "text": "Continue and add an antihistamine",
+    "why": "This can be life-threatening.",
+    "correct": false
+   },
+   "E": {
+    "text": "Stop lamotrigine and get her seen now",
+    "why": "Lamotrigine can cause serious skin reactions, and fast titration raises the risk. Fever and sore lips are warning signs.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#lithium-other-mood-stabilizers",
+   "label": "Study this: L04 · Part 6 →"
+  }
+ },
+ {
+  "topic": "Movement & NMS",
+  "objectives": [
+   "P4.2",
+   "G7"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A man stable on sertraline for two years had haloperidol doubled five days ago. He is now 40.1°C, confused and stiff as a pipe, with weak reflexes and a very high creatine kinase. What is the first step?",
+  "correct": "Stop haloperidol and start cooling and support",
+  "distractors": [
+   {
+    "text": "Stop sertraline and give another haloperidol dose",
+    "why": "The unchanged SSRI is not the trigger, and haloperidol is."
+   },
+   {
+    "text": "Give acetaminophen and continue both drugs",
+    "why": "The heat comes from muscle, and the trigger remains."
+   },
+   {
+    "text": "Give benztropine and continue haloperidol",
+    "why": "It does not treat this, and it can add heat."
+   },
+   {
+    "text": "Add clozapine and lower the haloperidol",
+    "why": "This adds more dopamine blockade."
+   }
+  ],
+  "why_correct": "Rigidity, weak reflexes, slow onset and a recent dopamine-blocker increase make this neuroleptic malignant syndrome.",
+  "takeaway": "Rigid + hot + high creatine kinase: stop the dopamine blocker.",
+  "discriminator": "Ask what changed five days ago.",
+  "src": "S22; S43; S44",
+  "id": "P4B-022",
+  "answer": "B",
+  "options": {
+   "A": {
+    "text": "Add clozapine and lower the haloperidol",
+    "why": "This adds more dopamine blockade.",
+    "correct": false
+   },
+   "B": {
+    "text": "Stop haloperidol and start cooling and support",
+    "why": "Rigidity, weak reflexes, slow onset and a recent dopamine-blocker increase make this neuroleptic malignant syndrome.",
+    "correct": true
+   },
+   "C": {
+    "text": "Give acetaminophen and continue both drugs",
+    "why": "The heat comes from muscle, and the trigger remains.",
+    "correct": false
+   },
+   "D": {
+    "text": "Stop sertraline and give another haloperidol dose",
+    "why": "The unchanged SSRI is not the trigger, and haloperidol is.",
+    "correct": false
+   },
+   "E": {
+    "text": "Give benztropine and continue haloperidol",
+    "why": "It does not treat this, and it can add heat.",
+    "correct": false
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#movement-syndromes-nms",
+   "label": "Study this: L04 · Part 8 →"
+  }
+ },
+ {
+  "topic": "Clozapine",
+  "objectives": [
+   "P4.2",
+   "G3"
+  ],
+  "sg": [],
+  "kind": "vignette",
+  "stem": "A woman with schizophrenia still hears voices after full trials of risperidone and olanzapine, taken reliably. What should happen before the first dose of the next logical drug?",
+  "correct": "A baseline absolute neutrophil count",
+  "distractors": [
+   {
+    "text": "A two-week washout of all medication",
+    "why": "This risks relapse and is not required."
+   },
+   {
+    "text": "A baseline serum lithium level",
+    "why": "The next drug is not lithium."
+   },
+   {
+    "text": "A genetic test for enzyme 2D6",
+    "why": "It is not the required test."
+   },
+   {
+    "text": "A trial of high-dose haloperidol",
+    "why": "Two failures already point to clozapine."
+   }
+  ],
+  "why_correct": "Two adequate failures mean treatment-resistant illness, so clozapine is next. It cannot start without neutrophil monitoring.",
+  "takeaway": "Two failed drugs: clozapine, with a count first.",
+  "discriminator": "Name the drug, then name its gate.",
+  "src": "S46; S47; S48; p. 547",
+  "id": "P4B-025",
+  "answer": "E",
+  "options": {
+   "A": {
+    "text": "A trial of high-dose haloperidol",
+    "why": "Two failures already point to clozapine.",
+    "correct": false
+   },
+   "B": {
+    "text": "A genetic test for enzyme 2D6",
+    "why": "It is not the required test.",
+    "correct": false
+   },
+   "C": {
+    "text": "A baseline serum lithium level",
+    "why": "The next drug is not lithium.",
+    "correct": false
+   },
+   "D": {
+    "text": "A two-week washout of all medication",
+    "why": "This risks relapse and is not required.",
+    "correct": false
+   },
+   "E": {
+    "text": "A baseline absolute neutrophil count",
+    "why": "Two adequate failures mean treatment-resistant illness, so clozapine is next. It cannot start without neutrophil monitoring.",
+    "correct": true
+   }
+  },
+  "link": {
+   "href": "../../L04/index.html#clozapine",
+   "label": "Study this: L04 · Part 9 →"
+  }
+ }
+]

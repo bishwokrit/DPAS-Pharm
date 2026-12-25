@@ -115,3 +115,10 @@ All of it stops under reduced motion or the Animations switch.
 ## Rules of the road
 - Diagram facts come only from the slide the figure cites. Never infer a downstream effect: list it in `work/scenes.py`.
 - `./run.sh site` (current semester; the Pharm 1 archive stays frozen), then `./run.sh check` before every commit.
+
+## Spring opener and home page rework (Dec 2026)
+- **Opener:** until the first class (Jan 7) the home page greets students with "Break finished?" and a semester track. It switches itself off; preview it later with `?opener` (`_opener` in `pipeline/pages_course.py`).
+- **Semester menu:** a small dropdown between search and settings replaces the slider (`sem_switch`). The Pharm 1 archive was left untouched, so its pages still show the old slider.
+- **Home page:** one spacing scale, one heading size per level, and a 5-across grid of all 13 periods plus both exams. A period that is not posted yet links to the schedule, never to `L0x/` (those addresses forward to last semester).
+- **Syllabus:** each week lists its topic and textbook chapters.
+- **Harder quizzes:** every period can have a second set (`P1B`…, 30 questions, 36 minutes). The question count must be a multiple of 5.
