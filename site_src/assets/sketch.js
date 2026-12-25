@@ -72,7 +72,7 @@
     const day = Math.floor((now - now.getTimezoneOffset() * 60000) / 864e5), due = Object.values(s.srs || {}).filter((x) => x.due <= day).length;
     const live = s.streak && s.streak.last >= day - 1 ? s.streak.count : 0, done = (s.sessions || []).some((x) => x.day === day);
     $("ek-stat").textContent = [live ? `${live}-day streak` : "", due ? `${due} due for review` : "", `${s.attempts.length} question${s.attempts.length === 1 ? "" : "s"} answered`].filter(Boolean).join(" · ");
-    if (done) $("ek-go").textContent = "Daily 10 done · practice more";
+    if (done) $("ek-go").textContent = "Daily 10 done";
   })();
 
   // ---------------------------------------------------------------- sketch of the day

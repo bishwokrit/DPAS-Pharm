@@ -15,10 +15,10 @@ const content = JSON.parse(fs.readFileSync(contentPath, "utf8"));
 const STYLE = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "templates", "deck_style.json"), "utf8"));
 const T = STYLE.themes[themeName];
 if (!T) throw new Error(`Unknown theme "${themeName}" — use light or dark`);
-const F = STYLE.fonts;
+const F = { ...STYLE.fonts, bodyPt: 16 }; // three or four sections to a slide instead of two
 
 const W = 13.333, H = 7.5, MX = 0.6;
-const TOP = 1.45, BOTTOM = 6.85; // content band
+const TOP = 1.3, BOTTOM = 6.95; // content band
 // Must match TEMPLATES in content.py
 const TEMPLATES = {
   drug_class: [
@@ -100,7 +100,7 @@ function factLine(f) {
   return (f.tb ? "TB  " : "") + (f.sg ? "SG  " : "") + (typeof f === "string" ? f : f.text || "") + "  " + (f.src || "");
 }
 function bulletsHeight(facts, widthIn, pt) {
-  return facts.reduce((h, f) => h + lines(factLine(f), widthIn - 0.3, pt) * lineH(pt) + 0.12, 0);
+  return facts.reduce((h, f) => h + lines(factLine(f), widthIn - 0.3, pt, (String(f.text).match(/\*\*/g) || []).length > 1) * lineH(pt) + 0.12, 0);
 }
 const plain = (f) => (typeof f === "string" ? f : f.text || "").replace(/\*\*/g, "");
 
@@ -130,7 +130,7 @@ function factRuns(f, pt, last) {
   if (f.sg) runs.push(sgTag(pt), { text: " ", options: { fontSize: pt } });
   runs.push(...richRuns(f.text, { fontSize: pt, color: T.text }));
   if (f.src) runs.push(citeRun(f.src, pt));
-  runs[0].options = { ...runs[0].options, bullet: { indent: 18 }, paraSpaceAfter: 8 };
+  runs[0].options = { ...runs[0].options, bullet: { indent: 18 }, paraSpaceAfter: 7 };
   if (!last) runs[runs.length - 1].options.breakLine = true;
   return runs;
 }
@@ -159,7 +159,7 @@ function base(kicker, title, objectives) {
   if (kick) s.addText(kick, { x: MX, y: 0.32, w: titleW, h: 0.3, fontSize: kickPt, bold: true, color: T.accent, charSpacing: 1, margin: 0, isTextBox: true, objectName: "Kicker" });
   // one line from 30pt down to 20pt; otherwise two lines at up to 22pt (box holds both)
   const titlePt = fitPt(title, titleW, 30, 20, true) || fitPt(title, titleW, 22, 16, true, 2) || 16;
-  s.addText(title, { x: MX, y: 0.62, w: titleW, h: 0.78, fontSize: titlePt, bold: true, color: T.text, fontFace: F.head, margin: 0, valign: "top", isTextBox: true, objectName: "Title" });
+  s.addText(title, { x: MX, y: 0.62, w: titleW, h: 0.66, fontSize: titlePt, bold: true, color: T.text, fontFace: F.head, margin: 0, valign: "top", isTextBox: true, objectName: "Title" });
   if (objectives && objectives.length) {
     const chip = "Objectives: " + objectives.join(" · ");
     s.addText(chip, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.15, x: W - MX - 3.0, y: 0.4, w: 3.0, h: 0.42, fontSize: fitPt(chip, 2.8, 12, 8, true) || 8, bold: true, color: T.chipText, fill: { color: T.chip }, align: "center", valign: "middle", margin: 2, objectName: "Objective chip" });
@@ -171,12 +171,12 @@ function base(kicker, title, objectives) {
 
 async function card(s, { x, y, w, h, label, iconName, color, facts, pt = F.bodyPt }) {
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: T.card }, line: { color: T.card }, objectName: `${label} card` });
-  s.addShape(pres.shapes.OVAL, { x: x + 0.25, y: y + 0.2, w: 0.48, h: 0.48, fill: { color }, line: { color }, objectName: `${label} icon circle` });
-  s.addImage({ data: await icon(iconName, "FFFFFF"), x: x + 0.36, y: y + 0.31, w: 0.26, h: 0.26, objectName: `${label} icon` });
-  s.addText(label, { x: x + 0.88, y: y + 0.2, w: w - 1.1, h: 0.48, fontSize: 18, bold: true, color, valign: "middle", margin: 0, isTextBox: true, objectName: `${label} heading` });
+  s.addShape(pres.shapes.OVAL, { x: x + 0.25, y: y + 0.17, w: 0.42, h: 0.42, fill: { color }, line: { color }, objectName: `${label} icon circle` });
+  s.addImage({ data: await icon(iconName, "FFFFFF"), x: x + 0.35, y: y + 0.27, w: 0.22, h: 0.22, objectName: `${label} icon` });
+  s.addText(label, { x: x + 0.8, y: y + 0.17, w: w - 1.0, h: 0.42, fontSize: 17, bold: true, color, valign: "middle", margin: 0, isTextBox: true, objectName: `${label} heading` });
   const empty = facts.length === 1 && facts[0]._empty;
   s.addText(empty ? [{ text: facts[0].text, options: { fontSize: pt, italic: true, color: T.muted } }] : factsToRuns(facts, pt),
-    { x: x + 0.25, y: y + 0.82, w: w - 0.5, h: h - 0.95, valign: "top", margin: 0, isTextBox: true, objectName: `${label} body` });
+    { x: x + 0.25, y: y + 0.7, w: w - 0.5, h: h - 0.78, valign: "top", margin: 0, isTextBox: true, objectName: `${label} body` });
 }
 
 // Split a list into chunks that fit a given height.
@@ -209,7 +209,7 @@ async function titleSlide() {
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: MX, y: ly, w: W - 2 * MX, h: 2.3, rectRadius: 0.12, fill: { color: T.card }, line: { color: T.card }, objectName: "Legend card" });
   s.addText("How to read this deck", { x: MX + 0.3, y: ly + 0.2, w: 6, h: 0.4, fontSize: 16, bold: true, color: T.text, margin: 0, isTextBox: true });
   const legend = [
-    [{ text: " TB ", options: { bold: true, color: T.tbText, highlight: T.tb, fontSize: 14 } }, { text: "  = textbook only (not on the lecture slides)", options: { fontSize: 14, color: T.text } }],
+    [{ text: " TB ", options: { bold: true, color: T.tbText, highlight: T.tb, fontSize: 14 } }, { text: "  = textbook only. More textbook detail sits in the notes under a slide", options: { fontSize: 14, color: T.text } }],
     [{ text: " SG ", options: { bold: true, color: T.sgText, highlight: T.sg, fontSize: 14 } }, { text: "  = course study guide only (not on the lecture slides)", options: { fontSize: 14, color: T.text } }],
     [{ text: "Bold", options: { bold: true, fontSize: 14, color: T.text } }, { text: " = emphasized on the lecture slides", options: { fontSize: 14, color: T.text } }],
     [{ text: "S12", options: { fontSize: 14, color: T.muted } }, { text: " = lecture slide 12   ·   ", options: { fontSize: 14, color: T.text } }, { text: "p. 245", options: { fontSize: 14, color: T.muted } }, { text: " = textbook page 245   ·   ", options: { fontSize: 14, color: T.text } }, { text: "SG U1-R3", options: { fontSize: 14, color: T.muted } }, { text: " = study guide item", options: { fontSize: 14, color: T.text } }],
@@ -217,6 +217,7 @@ async function titleSlide() {
   if (textbookPending) legend.push([{ text: "Textbook not added yet — this deck is built from the slides only.", options: { fontSize: 14, italic: true, color: T.warn } }]);
   const runs = legend.flatMap((row, i) => { row[row.length - 1].options.breakLine = i < legend.length - 1; row[0].options.paraSpaceAfter = 4; return row; });
   s.addText(runs, { x: MX + 0.3, y: ly + 0.6, w: W - 2 * MX - 0.6, h: 1.6, valign: "top", margin: 0, isTextBox: true, objectName: "Legend" });
+  if ((content.about || []).length) s.addNotes("About this lecture:\n" + content.about.map((f) => `• ${plain(f)} (${f.src})`).join("\n"));
 }
 
 function objectiveCoverage() {
@@ -263,52 +264,54 @@ async function roadmapSlide() {
   });
 }
 
-async function aboutSlides() {
-  const facts = content.about || [];
-  if (!facts.length) return;
-  const full = W - 2 * MX;
-  const pages = paginate(facts, (arr) => cardH(arr, full) <= BOTTOM - TOP);
-  for (const [pi, page] of pages.entries()) {
-    const s = base("Start here", "About this lecture" + (pi ? " (cont.)" : ""));
-    await card(s, { x: MX, y: TOP, w: full, h: Math.max(cardH(page, full), 2.2), label: "Scope, readings & sources", iconName: "FaInfoCircle", color: T.accent, facts: page });
-  }
-}
-
-async function dividerSlide(c, idx) {
-  const s = pres.addSlide();
+// Each part opens on what to know cold: its high-yield points. The details follow, and are not repeated afterwards.
+async function openerSlide(c, idx) {
+  const s = pres.addSlide(), full = W - 2 * MX, hy = c.high_yield || [];
   slideNo++;
   s.background = { color: T.accentDark };
-  s.addText(`${unitName(c)} ${idx + 1} of ${content.classes.length}`, { x: MX, y: 1.6, w: 8, h: 0.4, fontSize: 16, bold: true, color: T.onAccentMuted, margin: 0, isTextBox: true });
-  s.addText(c.name, { x: MX, y: 2.05, w: W - 2 * MX, h: 1.3, fontSize: fitPt(c.name, W - 2 * MX, 44, 32, true) || fitPt(c.name, W - 2 * MX, 36, 24, true, 2) || 24, bold: true, color: "FFFFFF", fontFace: F.head, margin: 0, valign: "top", isTextBox: true, objectName: "Title" });
-  s.addText("Covers objectives: " + ((c.objectives || []).join(" · ") || "—"), { x: MX, y: 3.4, w: 10, h: 0.4, fontSize: 18, color: T.onAccentMuted, margin: 0, isTextBox: true });
-  // the 8-step template as an icon row: same order in every class
-  const SECTIONS = sectionsFor(c);
-  const step = (W - 2 * MX) / SECTIONS.length;
-  for (const [i, [, label, ic]] of SECTIONS.entries()) {
-    const x = MX + i * step;
-    s.addShape(pres.shapes.OVAL, { x: x + step / 2 - 0.35, y: 4.7, w: 0.7, h: 0.7, fill: { color: T.section[SECTIONS[i][0]] }, line: { color: "FFFFFF", width: 1.5 } });
-    s.addImage({ data: await icon(ic, "FFFFFF"), x: x + step / 2 - 0.18, y: 4.87, w: 0.36, h: 0.36 });
-    s.addText(label.replace(/ \(.*\)| \/ .*| \+ .*/, ""), { x: x + 0.05, y: 5.5, w: step - 0.1, h: 0.7, fontSize: SECTIONS.length > 8 ? 10 : 12, color: "FFFFFF", align: "center", valign: "top", margin: 0, isTextBox: true });
-  }
+  s.addText(`${unitName(c)} ${idx + 1} of ${content.classes.length}`, { x: MX, y: 0.7, w: 8, h: 0.4, fontSize: 16, bold: true, color: T.onAccentMuted, margin: 0, isTextBox: true });
+  const one = fitPt(c.name, full, 40, 28, true), pt = one || fitPt(c.name, full, 34, 22, true, 2) || 22;
+  s.addText(c.name, { x: MX, y: 1.1, w: full, h: one ? 0.8 : 1.3, fontSize: pt, bold: true, color: "FFFFFF", fontFace: F.head, margin: 0, valign: "top", isTextBox: true, objectName: "Title" });
+  const y = one ? 2.35 : 2.75, room = 6.75 - y - 0.5;
+  s.addText("KNOW THIS COLD", { x: MX, y, w: 6, h: 0.35, fontSize: 13, bold: true, charSpacing: 2, color: T.onAccentMuted, margin: 0, isTextBox: true });
+  let fpt = 22; while (fpt > 14 && bulletsHeight(hy, full, fpt) + hy.length * 0.08 > room) fpt--;
+  const runs = hy.flatMap((f, i) => {
+    const out = [...richRuns(f.text, { fontSize: fpt, color: "FFFFFF" }), { text: `  ${f.src || ""}`, options: { fontSize: Math.max(10, fpt - 8), color: T.onAccentMuted } }];
+    out[0].options = { ...out[0].options, bullet: { indent: 20 }, paraSpaceAfter: 12 };
+    if (i < hy.length - 1) out[out.length - 1].options.breakLine = true;
+    return out;
+  });
+  if (runs.length) s.addText(runs, { x: MX, y: y + 0.45, w: full, h: room, valign: "top", margin: 0, isTextBox: true, objectName: "Know this cold" });
   s.addText(String(slideNo), { x: W - MX - 1, y: 7.02, w: 1, h: 0.3, fontSize: 10, color: T.onAccentMuted, align: "right", margin: 0, isTextBox: true });
 }
 
-const CARD_HEAD = 0.95;
-const cardH = (facts, w) => CARD_HEAD + bulletsHeight(facts, w - 0.5, F.bodyPt) + 0.2;
+// Textbook-only extras live in the notes under the slide, so the slide shows what the lecture taught. Safety facts stay on it.
+const SAFETY = /boxed|death|fatal|contraindicat|never|avoid|emergenc|life-threat|do not|stop /i;
+const inNotes = (f) => f.tb && !SAFETY.test(f.text);
+const notesText = (facts) => "Also in the textbook:\n" + facts.map((f) => `• ${plain(f)} (${f.src})`).join("\n");
+
+const CARD_HEAD = 0.78;
+const cardH = (facts, w) => CARD_HEAD + bulletsHeight(facts, w - 0.5, F.bodyPt) + (facts.some((f) => (String(f.text).match(/\*\*/g) || []).length > 3) ? 0.28 : 0.12); // bold letters inside words wrap a little early
 
 async function sectionSlides(c) {
   // Each slide takes as many of the next cards as fit, in reading order: either two half-width columns (down the left, then
   // the right) or full-width cards stacked. A section with no facts gets no card.
-  const band = BOTTOM - TOP, gap = 0.3;
+  const band = BOTTOM - TOP, gap = 0.2;
   const full = W - 2 * MX, half = (full - gap) / 2;
-  const secs = sectionsFor(c).filter(([key]) => (c.sections[key] || []).length).map(([key, label, ic]) => ({ label, ic, facts: c.sections[key], color: T.section[key] }));
-  const flow = (from) => { // two columns
-    const cols = [[], []]; let col = 0, used = 0, n = 0;
+  const all = sectionsFor(c).filter(([key]) => (c.sections[key] || []).length).map(([key, label, ic]) => ({ label, ic, facts: c.sections[key].filter((f) => !inNotes(f)), extra: c.sections[key].filter(inNotes), color: T.section[key] }));
+  for (const [mn, label, ic, color] of [[false, "Why it happens", "FaLightbulb", T.why], [true, "Memory aid", "FaBrain", T.mnemonic]]) {
+    const facts = (c.hooks || []).filter((x) => (x.kind === "mnemonic") === mn);
+    if (facts.length) all.push({ label, ic, facts, extra: [], color, hook: true });
+  }
+  const secs = all.filter((x) => x.facts.length);
+  let noted = 0; // extras of every section up to the last one on this slide, each once
+  const addExtras = (s, last) => { const to = last === secs.length - 1 ? all.length : all.indexOf(secs[last]) + 1, ex = all.slice(noted, to).flatMap((x) => x.extra); noted = Math.max(noted, to); if (ex.length) s.addNotes(notesText(ex)); };
+  const flow = (from) => { // two columns: each card goes under the shorter one, so a slide fills evenly
+    const cols = [[], []], used = [0, 0]; let n = 0;
     for (const x of secs.slice(from)) {
-      const h = cardH(x.facts, half);
-      if (h > band) break;
-      if (used + h > band) { if (col) break; col = 1; used = 0; }
-      cols[col].push(x); used += h + gap; n++;
+      const h = cardH(x.facts, half), short = used[1] < used[0] ? 1 : 0, col = [short, 1 - short].find((k) => used[k] + h <= band);
+      if (col === undefined) break;
+      cols[col].push(x); used[col] += h + gap; n++;
     }
     return { cols, n, w: half };
   };
@@ -322,17 +325,20 @@ async function sectionSlides(c) {
     return { cols: [list, []], n: list.length, w: full };
   };
   for (let i = 0; i < secs.length;) {
+    if (i && (c.comparisons || []).length && secs.slice(i).every((x) => x.hook)) return secs.slice(i); // only the "why" cards are left: they go under the table
     const a = flow(i), b = stack(i), pick = a.cols[1].length && a.n >= b.n ? a : b;
     if (!pick.n) { // one very long section: its own full-width slides
       const x = secs[i++], pages = paginate(x.facts, (arr) => cardH(arr, full) <= band);
       for (const [pi, page] of pages.entries()) {
-        const s = base(c.name, x.label + (pi ? " (cont.)" : ""), c.objectives);
+        const s = base(c.name, x.label + (pi ? " (cont.)" : ""));
+        if (!pi) addExtras(s, i - 1);
         await card(s, { x: MX, y: TOP, w: full, h: Math.max(cardH(page, full), 2.2), label: x.label + ` (${pi + 1}/${pages.length})`, iconName: x.ic, color: x.color, facts: page });
       }
       continue;
     }
-    const all = pick.cols.flat();
-    const s = base(c.name, all.length < 3 ? all.map((x) => x.label).join(" · ") : `${all[0].label} → ${all[all.length - 1].label}`, c.objectives);
+    const shown = secs.slice(i, i + pick.n);
+    const s = base(c.name, shown.length < 3 ? shown.map((x) => x.label.replace(/ \(.*\)| \/ .*| \+ .*/, "")).join(" · ") : `${shown[0].label.replace(/ \(.*\)| \/ .*| \+ .*/, "")} to ${shown[shown.length - 1].label.toLowerCase().replace(/ \(.*\)| \/ .*/, "")}`);
+    addExtras(s, i + pick.n - 1);
     for (const [ci, list] of pick.cols.entries()) {
       let y = TOP;
       for (const x of list) {
@@ -343,6 +349,7 @@ async function sectionSlides(c) {
     }
     i += pick.n;
   }
+  return [];
 }
 
 async function figureSlides(c) {
@@ -350,7 +357,7 @@ async function figureSlides(c) {
     const file = path.join(figDir, fig.image);
     if (!fs.existsSync(file)) throw new Error(`figure not found: ${file}`);
     const meta = await sharp(file).metadata();
-    const s = base(c.name, fig.title || "Figure", c.objectives);
+    const s = base(c.name, fig.title || "Figure");
     const capH = lines(fig.caption + " " + (fig.src || ""), W - 2 * MX, 16) * lineH(16) + 0.1;
     const boxW = W - 2 * MX, boxH = BOTTOM - TOP - capH - 0.2;
     const scale = Math.min(boxW / meta.width, boxH / meta.height);
@@ -364,7 +371,7 @@ async function figureSlides(c) {
 async function conflictSlides(c) {
   if (!(c.conflicts || []).length) return;
   for (const cf of c.conflicts) {
-    const s = base(c.name, "⚠ Sources disagree: " + cf.topic, c.objectives);
+    const s = base(c.name, "⚠ Sources disagree: " + cf.topic);
     const colW = (W - 2 * MX - 0.4) / 2;
     const ch = Math.max(2.2, cardH([{ text: cf.slides.text, src: cf.slides.src }], colW), cardH([{ text: cf.textbook.text, src: cf.textbook.src, tb: true }], colW));
     await card(s, { x: MX, y: TOP, w: colW, h: ch, label: "Lecture slides say", iconName: "FaChalkboardTeacher", color: T.accent, facts: [{ text: cf.slides.text, src: cf.slides.src }] });
@@ -372,9 +379,9 @@ async function conflictSlides(c) {
   }
 }
 
-const TPT = 16;
-async function compareAndRememberSlides(c) {
-  const full = W - 2 * MX, band = BOTTOM - TOP, CAP = 0.45, HEAD = 0.42, GAP = 0.2;
+const TPT = 15;
+async function compareSlides(c, whys) {
+  const full = W - 2 * MX, band = BOTTOM - TOP, CAP = 0.35, HEAD = 0.42, GAP = 0.2;
   const plan = (c.comparisons || []).map((tbl) => {
     const nCol = tbl.columns.length;
     const firstW = Math.min(2.6, full / nCol), restW = (full - firstW) / (nCol - 1);
@@ -398,45 +405,33 @@ async function compareAndRememberSlides(c) {
     const cap = [];
     if (tbl.tb) cap.push(tbTag(14), { text: "  ", options: {} });
     cap.push({ text: "Focus: what tells these apart.  Sources: " + (tbl.src || ""), options: { fontSize: 11, color: T.muted } });
-    s.addText(cap, { x: MX, y: Math.min(y + t.height(rows) + 0.15, BOTTOM - 0.3), w: full, h: 0.3, margin: 0, isTextBox: true, objectName: "Table sources" });
+    s.addText(cap, { x: MX, y: Math.min(y + t.height(rows) + 0.07, BOTTOM - 0.25), w: full, h: 0.25, margin: 0, isTextBox: true, objectName: "Table sources" });
   };
   // short tables, memory hooks and the high-yield card stack on shared slides, in that order
   const blocks = [];
   for (const t of plan) {
-    if (t.pages.length > 1) { blocks.push({ own: async () => { for (const [pi, rows] of t.pages.entries()) draw(base(c.name, "Compare: " + t.tbl.title + (pi ? " (cont.)" : ""), c.objectives), t, rows, TOP); } }); continue; }
-    blocks.push({ kind: "Compare", title: "Compare: " + t.tbl.title, h: HEAD + t.height(t.tbl.rows) + CAP, draw: async (s, y, alone) => {
-      if (!alone) s.addText(t.tbl.title, { x: MX, y, w: full, h: 0.36, fontSize: 16, bold: true, color: T.text, margin: 0, isTextBox: true });
-      draw(s, t, t.tbl.rows, alone ? y : y + HEAD);
+    if (t.pages.length > 1) { blocks.push({ own: async () => { for (const [pi, rows] of t.pages.entries()) draw(base(c.name, "Compare: " + t.tbl.title + (pi ? " (cont.)" : "")), t, rows, TOP); } }); continue; }
+    blocks.push({ head: HEAD, title: "Compare: " + t.tbl.title, h: HEAD + t.height(t.tbl.rows) + CAP, draw: async (s, y, alone) => {
+      if (y > TOP) s.addText(t.tbl.title, { x: MX, y, w: full, h: 0.36, fontSize: 16, bold: true, color: T.text, margin: 0, isTextBox: true });
+      draw(s, t, t.tbl.rows, y > TOP ? y + HEAD : y);
     } });
   }
-  const hooks = c.hooks || [], hy = c.high_yield || [];
-  const colW = (full - 0.4) / 2;
-  for (let k = 0; k < hooks.length; k += 2) {
-    const pair = hooks.slice(k, k + 2), w = pair.length === 1 ? full : colW;
-    const h = Math.max(...pair.map((x) => cardH([x], w)));
-    blocks.push({ kind: "Remember", title: "Remember this", h, draw: async (s, y) => {
-      for (const [ci, x] of pair.entries()) {
-        const mn = x.kind === "mnemonic";
-        await card(s, { x: MX + ci * (colW + 0.4), y, w, h, label: mn ? "Mnemonic (memory aid)" : "Why it happens", iconName: mn ? "FaBrain" : "FaLightbulb", color: mn ? T.mnemonic : T.why, facts: [{ text: x.text, src: x.src, tb: x.tb }] });
-      }
-    } });
-  }
-  for (const page of paginate(hy, (arr) => cardH(arr, full) <= band)) {
-    const h = cardH(page, full);
-    blocks.push({ kind: "Remember", title: "High-yield summary", h, draw: async (s, y) => card(s, { x: MX, y, w: full, h, label: "If you remember nothing else", iconName: "FaStar", color: T.highYield, facts: page }) });
+  if (whys.length) { // side by side when there are two
+    const w = whys.length > 1 ? (full - 0.3) / 2 : full, h = Math.max(...whys.map((x) => cardH(x.facts, w)));
+    blocks.push({ title: whys.map((x) => x.label).join(" · "), h, draw: async (s, y) => { for (const [i, x] of whys.entries()) await card(s, { x: MX + i * (w + 0.3), y, w, h, label: x.label, iconName: x.ic, color: x.color, facts: x.facts }); } });
   }
   let cur = [];
   const flush = async () => {
     if (!cur.length) return;
-    const alone = cur.length === 1, kinds = [...new Set(cur.map((b) => b.kind))];
-    const s = base(c.name, alone ? cur[0].title : kinds.length > 1 ? "Compare and remember" : kinds[0] === "Compare" ? "Compare" : "Remember this", c.objectives);
+    const alone = cur.length === 1;
+    const s = base(c.name, cur[0].title);
     let y = TOP;
-    for (const b of cur) { await b.draw(s, y, alone); y += b.h + GAP; }
+    for (const b of cur) { await b.draw(s, y, alone); y += b.h - (y === TOP ? b.head || 0 : 0) + GAP; }
     cur = [];
   };
   for (const b of blocks) {
     if (b.own) { await flush(); await b.own(); continue; }
-    if (cur.length && cur.reduce((h, x) => h + x.h + GAP, 0) + b.h > band) await flush();
+    if (cur.length && cur.reduce((h, x) => h + x.h + GAP, 0) - (cur[0].head || 0) + b.h > band) await flush();
     cur.push(b);
   }
   await flush();
@@ -450,60 +445,48 @@ function deckQuestions(c) {
   return qs.filter((q) => q.from_slides || q === extra);
 }
 
-async function questionSlides(c) {
-  for (const q of deckQuestions(c)) {
-    const kind = q.kind === "vignette" ? "Clinical vignette" : "Mechanism";
-    const full = W - 2 * MX;
-    // --- question ---
-    let pt = F.bodyPt;
-    const qHeight = (p) => lines(q.stem, full - 0.5, p) * lineH(p) + 0.4 + Object.values(q.options).reduce((h, o) => h + Math.max(0.5, lines(o.text, full - 1.2, p) * lineH(p) + 0.14) + 0.1, 0);
-    if (qHeight(pt) > BOTTOM - TOP) pt = 16;
-    const origin = q.from_slides ? ` · lecture quick check ${q.from_slides}` : "";
-    let s = base(`${kind}${origin}`, `Question ${q.number}`, c.objectives);
-    const stemH = lines(q.stem, full - 0.5, pt) * lineH(pt) + 0.4;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: MX, y: TOP, w: full, h: stemH, rectRadius: 0.1, fill: { color: T.card }, line: { color: T.card }, objectName: "Question stem card" });
-    s.addText(richRuns(q.stem, { fontSize: pt, color: T.text }), { x: MX + 0.25, y: TOP, w: full - 0.5, h: stemH, valign: "middle", margin: 0, isTextBox: true, objectName: "Question stem" });
-    let y = TOP + stemH + 0.2;
-    for (const [L, o] of Object.entries(q.options)) {
-      const oh = Math.max(0.5, lines(o.text, full - 1.2, pt) * lineH(pt) + 0.14);
-      s.addShape(pres.shapes.OVAL, { x: MX, y: y + oh / 2 - 0.22, w: 0.44, h: 0.44, fill: { color: T.bg }, line: { color: T.accent, width: 1.5 } });
-      s.addText(L, { x: MX, y: y + oh / 2 - 0.22, w: 0.44, h: 0.44, fontSize: 14, bold: true, color: T.accent, align: "center", valign: "middle", margin: 0, isTextBox: true });
-      s.addText(o.text, { x: MX + 0.7, y, w: full - 0.9, h: oh, fontSize: pt, color: T.text, valign: "middle", margin: 0, isTextBox: true, objectName: `Option ${L}` });
-      y += oh + 0.1;
-    }
-    s.addNotes(`Answer on the next slide. Source: ${q.src || ""}`);
-    // --- answer + explanation ---
-    const ans = q.options[q.answer];
-    const wrong = Object.entries(q.options).filter(([, o]) => !o.correct);
-    const apt = 16;
-    const ansH = Math.max(0.6, lines(`${q.answer}. ${ans.text}`, full - 1.0, 16, true) * lineH(16) + 0.2);
-    const whyH = lines(ans.why + "  " + (q.src || ""), full - 0.5, apt) * lineH(apt) + 0.25;
-    const wrongH = (arr) => arr.reduce((h, [L, o]) => h + lines(`**${L}. ${o.text} — **${o.why}`, full - 0.5, apt) * lineH(apt) + 0.07, 0) + 0.5;
-    const roomFirst = BOTTOM - TOP - ansH - whyH - 0.3;
-    const wrongPages = paginate(wrong, (arr) => wrongH(arr) <= roomFirst);
-    const later = wrongPages.length > 1 ? paginate(wrongPages.slice(1).flat(), (arr) => wrongH(arr) <= BOTTOM - TOP) : [];
-    const allPages = [wrongPages[0] || [], ...later];
-    for (const [pi, pageWrong] of allPages.entries()) {
-      s = base(`${kind} · answer`, `Answer ${q.number}: ${q.answer}` + (pi ? " (cont.)" : ""), c.objectives);
-      let yy = TOP;
-      if (pi === 0) {
-        s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: MX, y: yy, w: full, h: ansH, rectRadius: 0.1, fill: { color: T.correctBg }, line: { color: T.correct, width: 1.5 }, objectName: "Correct answer" });
-        s.addImage({ data: await icon("FaCheckCircle", T.correct), x: MX + 0.2, y: yy + ansH / 2 - 0.18, w: 0.36, h: 0.36 });
-        s.addText([{ text: `${q.answer}. `, options: { bold: true } }, ...richRuns(ans.text, { fontSize: 16, color: T.text, bold: true })], { x: MX + 0.75, y: yy, w: full - 1.0, h: ansH, fontSize: 16, color: T.text, valign: "middle", margin: 0, isTextBox: true });
-        yy += ansH + 0.15;
-        s.addText([...richRuns(ans.why, { fontSize: apt, color: T.text }), citeRun(q.src || "", apt)], { x: MX + 0.25, y: yy, w: full - 0.5, h: whyH, valign: "top", margin: 0, isTextBox: true, objectName: "Why correct" });
-        yy += whyH + 0.15;
+async function questionSlides() {
+  const qs = content.classes.flatMap(deckQuestions), gap = 0.4, full = W - 2 * MX, half = (full - gap) / 2, band = BOTTOM - TOP;
+  const height = (q, w, p) => lines(q.stem, w - 0.5, p) * lineH(p) + 0.3 + Object.values(q.options).reduce((h, o) => h + Math.max(0.44, lines(o.text, w - 0.65, p) * lineH(p) + 0.1) + 0.06, 0.45);
+  const why = (q) => `Q${q.number}. Answer: ${q.answer}. ${plain(q.options[q.answer])}\n${plain(q.options[q.answer].why)}\nWhy not the others:\n` + Object.entries(q.options).filter(([, o]) => !o.correct).map(([L, o]) => `${L}. ${plain(o)}: ${plain(o.why)}`).join("\n") + `\nSource: ${q.src || ""}`;
+  for (let i = 0; i < qs.length;) {
+    const two = qs[i + 1] && Math.max(height(qs[i], half, 15), height(qs[i + 1], half, 15)) <= band, page = two ? [qs[i], qs[i + 1]] : [qs[i]], w = two ? half : full;
+    i += page.length;
+    let pt = 17; while (pt > 14 && Math.max(...page.map((q) => height(q, w, pt))) > band) pt--;
+    const s = base("Check yourself", page.length > 1 ? `Questions ${page[0].number} and ${page[1].number}` : `Question ${page[0].number}`);
+    for (const [ci, q] of page.entries()) {
+      const x = MX + ci * (half + gap), stemH = lines(q.stem, w - 0.5, pt) * lineH(pt) + 0.3; let y = TOP;
+      s.addText(`Q${q.number}`, { x, y, w: 2, h: 0.35, fontSize: 14, bold: true, color: T.accent, margin: 0, isTextBox: true }); y += 0.4;
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: stemH, rectRadius: 0.1, fill: { color: T.card }, line: { color: T.card }, objectName: `Question ${q.number} card` });
+      s.addText(richRuns(q.stem, { fontSize: pt, color: T.text }), { x: x + 0.25, y, w: w - 0.5, h: stemH, valign: "middle", margin: 0, isTextBox: true, objectName: `Question ${q.number} stem` });
+      y += stemH + 0.12;
+      for (const [L, o] of Object.entries(q.options)) {
+        const oh = Math.max(0.44, lines(o.text, w - 0.65, pt) * lineH(pt) + 0.1);
+        s.addText(L, { x, y, w: 0.4, h: oh, fontSize: pt, bold: true, color: T.accent, align: "center", valign: "middle", margin: 0, isTextBox: true });
+        s.addText(o.text, { x: x + 0.5, y, w: w - 0.55, h: oh, fontSize: pt, color: T.text, valign: "middle", margin: 0, isTextBox: true, objectName: `Q${q.number} option ${L}` });
+        y += oh + 0.06;
       }
-      const h = wrongH(pageWrong);
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: MX, y: yy, w: full, h: Math.min(h, BOTTOM - yy), rectRadius: 0.1, fill: { color: T.card }, line: { color: T.card }, objectName: "Why others wrong card" });
-      const runs = [{ text: "Why the other choices are wrong", options: { bold: true, fontSize: apt, color: T.wrong, breakLine: true, paraSpaceAfter: 4 } }];
-      pageWrong.forEach(([L, o], i) => {
-        runs.push({ text: `${L}. ${o.text} — `, options: { bold: true, fontSize: apt, color: T.text } });
-        runs.push(...richRuns(o.why, { fontSize: apt, color: T.text }));
-        runs[runs.length - 1].options.paraSpaceAfter = 4;
-        if (i < pageWrong.length - 1) runs[runs.length - 1].options.breakLine = true;
-      });
-      s.addText(runs, { x: MX + 0.25, y: yy + 0.12, w: full - 0.5, h: Math.min(h, BOTTOM - yy) - 0.2, valign: "top", margin: 0, isTextBox: true, objectName: "Why others wrong" });
+      asked.push(q);
+    }
+    s.addNotes(page.map(why).join("\n\n"));
+  }
+}
+
+// The answer key closes the deck; why each other choice is wrong is in the notes under its question.
+const asked = [];
+async function answerSlides() {
+  const full = W - 2 * MX, pt = 15, ansT = (q) => `${q.answer}. ${plain(q.options[q.answer])}`, whyT = (q) => plain(q.options[q.answer].why) + "  " + (q.src || "");
+  const h = (q) => lines(ansT(q), full - 1.3, 16, true) * lineH(16) + lines(whyT(q), full - 1.3, pt) * lineH(pt) + 0.32;
+  for (const [pi, page] of paginate(asked, (arr) => arr.reduce((a, q) => a + h(q) + 0.12, 0) <= BOTTOM - TOP).entries()) {
+    const s = base("Check yourself", "Answers" + (pi ? " (cont.)" : ""));
+    let y = TOP;
+    for (const q of page) {
+      const qh = h(q);
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: MX, y, w: full, h: qh, rectRadius: 0.1, fill: { color: T.card }, line: { color: T.card }, objectName: `Answer ${q.number} card` });
+      s.addText(`Q${q.number}`, { x: MX + 0.2, y, w: 0.8, h: qh, fontSize: 16, bold: true, color: T.accent, valign: "middle", margin: 0, isTextBox: true });
+      s.addText([{ text: ansT(q), options: { fontSize: 16, bold: true, color: T.text, breakLine: true } }, ...richRuns(q.options[q.answer].why, { fontSize: pt, color: T.text }), citeRun(q.src || "", pt)],
+        { x: MX + 1.05, y: y + 0.08, w: full - 1.3, h: qh - 0.16, valign: "middle", margin: 0, isTextBox: true, objectName: `Answer ${q.number}` });
+      y += qh + 0.12;
     }
   }
 }
@@ -527,16 +510,16 @@ async function fixParagraphs(file) {
 (async () => {
   await titleSlide();
   await objectivesSlides();
-  await aboutSlides();
   await roadmapSlide();
   for (const [i, c] of content.classes.entries()) {
-    await dividerSlide(c, i);
-    await sectionSlides(c);
+    await openerSlide(c, i);
+    const whys = await sectionSlides(c);
     await figureSlides(c);
     await conflictSlides(c);
-    await compareAndRememberSlides(c);
-    await questionSlides(c);
+    await compareSlides(c, whys);
   }
+  await questionSlides();
+  await answerSlides();
   await pres.writeFile({ fileName: outPath });
   await fixParagraphs(outPath);
   await applyTheme(outPath, { name: `Study deck ${themeName}`, colors: T.officeTheme });

@@ -142,3 +142,18 @@ All of it stops under reduced motion or the Animations switch.
   rendered hologram, and it shares the site's light/dark setting, lock, backup and "delete my data". While Sketch mode is on, 15 drug sheets link to the
   matching EKG page (`EKG` in `drugs.js`). `tests/pages.mjs` checks every link into the trainer.
 - Ideas for later: drug effects drawn live on the strip, a QTc calculator, a potassium slider.
+
+## Feedback round (Dec 25, 2026)
+- **Home, Prepare, Syllabus:** section titles sit in a bar with their note on the right (`.bar-head`), so no title leaves an empty half. Weeks run in two
+  columns, the grade is one bar with a letter ruler under it, and the syllabus opens on a ring of the semester.
+- **Insight:** a forecast ("what you will still know" on quiz day, with a plan and without), parts ranked by what one session adds, a daily goal, and
+  charts of your own memory, speed and time of day. The model is at the top of `review.js` (`fadeAt`, `levelAt`, `gain`). A tip names a winner only when a
+  two-proportion test backs it. It stays an estimate and says so. Practice and "Timed quiz" use the real quiz length (20) in Pharm 2.
+- **Anki builder:** `tidy()` in `anki.js` splits long passages, turns lists into one blank each and joins cards with the same front; "Deck check" lists what is
+  left. Drug cards ask one question per field (`DRUG_Q` in `pages_anki.py`) and use this semester's facts only. The first visit starts on the next lecture.
+- **Lean decks:** `build_deck.js`. About a third fewer slides; the limit is now 1.4x the lecture for current semesters.
+- **Speed:** cards appear through an IntersectionObserver in `motion.js` (ScrollTrigger measured every tile and froze Drugs), and drug tiles off screen are not
+  drawn (`content-visibility`). Check with a 3x slower CPU: no step should stall longer than about 0.2 s.
+- **EKG trainer:** a real 3D heart (WebGL, built from an open anatomy scan by `tools/heart/bake_mesh.py` in `pa-ekg`). Wall thickness, activation order and timing
+  are measured from the model and checked against published ranges by `tools/heart/check.mjs`, part of `npm run check`; the About page shows the table.
+  Also: Practice (endless multiple choice), a machine printout header that can be turned off, calipers on any tracing, a cram sheet and a pocket sheet.

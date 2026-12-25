@@ -107,26 +107,31 @@ def review_page(syl, built, exams):
                       "exams": [{"id": e["id"], "title": e["title"], "unit": int(e.get("unit") or 0)} for e in exams],
                       "units": syl["units"], "assess": "quiz" if any(e.get("kind") == "quiz" for e in syl.get("exams", [])) else "exam",
                       "upcoming": [{"label": e["label"], "date": e["date"], "time": e["time"], "unit": e["unit"]} for e in syl.get("exams", [])]}).replace("</", "<\\/")
-    body = f"""<header class="hero wrap rv-hero"><p class="eyebrow">Insight</p><h1>Read the levels. Skip the guesswork.</h1>
-<p class="lede">Practice that adapts to you. Every answer is a reading, and your next session is dosed to match: this unit, or everything so far for the final.</p>
-<div class="rv-count" id="rv-count" hidden></div>
-<div class="rv-scope seg" id="rv-scope" role="group" aria-label="What to review"></div><p class="rv-scope-sub" id="rv-scope-sub"></p></header>
-<div class="wrap"><nav class="jumpbar"><a href="#practice">Start</a><a href="#progress">Progress</a><a href="#coverage">Coverage</a><a href="#patterns">Patterns</a><a href="#saved">Saved</a><a href="#fading">Fading</a></nav></div>
-<section class="section rv-sec" id="practice"><div class="wrap"><p class="kicker">1 · Start</p><h2>Start a session</h2>
+    sci = [("Testing beats rereading", "61% vs 40%", "remembered a week later by students who tested themselves, against students who only reread.", "Every session here is questions, not reading.", "Roediger & Karpicke, 2006", "https://pubmed.ncbi.nlm.nih.gov/16507066/"),
+           ("Gaps make it stick", "20–40%", "of the time left is about the best gap when the test is a week out. For a test a year away it is 5–10%.", "That is why parts come back days later, not minutes later.", "Cepeda et al., 2008", "https://pubmed.ncbi.nlm.nih.gov/19076480/"),
+           ("Mix the topics", "61% vs 38%", "on a surprise test a month later, mixed practice against one topic at a time. These were math classes.", "Best next 10 shuffles three parts together.", "Rohrer et al., 2020", "https://ies.ed.gov/ncee/wwc/Study/89950"),
+           ("Forgetting is a curve", "90%", "is the recall level schedulers use to time a review. Each well-spaced review makes the curve flatter.", "The level chart above uses the same kind of curve.", "How FSRS, Anki’s scheduler, works", "https://expertium.github.io/Algorithm.html")]
+    sci = "".join(f'<li><h3>{h}</h3><strong>{n}</strong><p>{t}</p><p class="here">{w}</p><a href="{u}" target="_blank" rel="noopener">{src}</a></li>' for h, n, t, w, src, u in sci)
+    head = lambda k, h, note="", right="": f'<div class="bar-head"><div><p class="kicker">{k}</p><h2>{h}</h2></div><div class="bar-note">{f"<p class=muted>{note}</p>" if note else ""}{right}</div></div>'
+    body = f"""<header class="hero wrap in-hero"><div class="in-l"><p class="eyebrow">Insight</p><h1>Read the levels. Skip the guesswork.</h1>
+<div class="in-now" id="in-now"></div>
+<div class="rv-scope seg" id="rv-scope" role="group" aria-label="What to review"></div><p class="rv-scope-sub" id="rv-scope-sub"></p></div>
+<div class="in-card"><div class="in-top"><h2>What you will still know</h2><div class="rv-count" id="rv-count" hidden></div></div>
+<div class="in-fc" id="in-fc"></div><div class="in-key" id="in-key"></div><p class="in-note" id="in-note"></p></div></header>
+<section class="section barred rv-sec" id="practice"><div class="wrap">{head("Next", "What to study next", "Ranked by what one short session adds by the date above. The black tick is where a part lands if you leave it alone.")}
+<div class="nx-grid"><ol class="nx" id="next"></ol><div class="nx-side"><div class="goal" id="goal"></div><div class="refill" id="refill"></div></div></div>
 <div class="rv-acts" id="act"></div></div></section>
-<section class="section rv-sec" id="progress"><div class="wrap"><p class="kicker">2 · Progress</p><h2>How you're doing</h2>
-<div class="rv-stats" id="stats"></div><div id="streak"></div><div id="units"></div>
-<h3 class="rv-h3" id="coverage">Coverage map</h3><p class="rv-intro">Every part of every lecture, shaded by how much of it you've answered and how well. Tap a part to practice it.</p><div id="cover"></div>
-<h3 class="rv-h3">Weakest topics</h3><div id="topics"></div></div></section>
-<section class="section rv-sec" id="patterns"><div class="wrap"><p class="kicker">3 · Patterns</p><h2>How you miss, not just what</h2>
-<p class="rv-intro">The mix-ups you repeat, the question styles that trip you, and whether misses come from rushing or from gaps.</p><div id="pat"></div></div></section>
-<section class="section rv-sec" id="saved"><div class="wrap"><p class="kicker">4 · Saved</p><h2>Your collections</h2>
+<section class="section barred rv-sec" id="progress"><div class="wrap">{head("Progress", "How you&#x27;re doing", "Every answer on the site counts: self-tests, quizzes, flash sessions.", '<button type="button" class="btn ghost small" id="csv" hidden>Download my data</button>')}
+<div class="rv-stats" id="stats"></div><div id="streak"></div><div id="units"></div></div></section>
+<section class="section barred rv-sec" id="coverage"><div class="wrap">{head("Coverage", "The map", "Every part of every lecture, shaded by how much of it you have answered and how well. Pick a part to practice it.")}<div id="cover"></div></div></section>
+<section class="section barred rv-sec" id="patterns"><div class="wrap">{head("Patterns", "How you remember, and how you miss", "Drawn from your own answers. Each chart opens once there is enough to be worth reading.")}
+<div class="mem-grid" id="mem"></div><div id="pat"></div><h3 class="rv-h3">Weakest topics</h3><div id="topics"></div></div></section>
+<section class="section barred rv-sec" id="saved"><div class="wrap">{head("Saved", "Your collections")}
 <div class="seg rv-tabs" id="rv-tabs"></div><div class="rv-panel" id="rv-panel"></div></div></section>
-<section class="section rv-sec" id="fading"><div class="wrap"><p class="kicker">5 · Fading</p><h2>Catch it before it's gone</h2>
-<p class="rv-intro">Memory decays like a drug level: fast at first, then slower each time you top it up. Each topic's level drops with time since you last practiced it and rises with every correct answer.</p><div id="fade"></div></div></section>
+<section class="section barred rv-sec" id="science"><div class="wrap">{head("Science", "Why this works", "Four findings this page is built on.")}<ul class="sci">{sci}</ul></div></section>
 <script type="application/json" id="review-data">{cfg}</script>
 <script src="../assets/review.js"></script>"""
-    return page(f"Insight · {SITE_NAME}", body, depth=1, active="review")
+    return page(f"Insight · {SITE_NAME}", body, depth=1, active="review", subtitle="Insight", nav_links='<a href="#practice">Next</a><a href="#progress">Progress</a><a href="#coverage">Map</a><a href="#patterns">Patterns</a><a href="#saved">Saved</a><a href="#science">Science</a>')
 
 
 # ---------------------------------------------------------------- cumulative drug index

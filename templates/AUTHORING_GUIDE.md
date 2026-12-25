@@ -87,8 +87,9 @@ PA-student depth: no more, no less. PA students are short on time, so the guide 
 - Teach what a PA needs to prescribe safely and answer exam/PANCE questions. Leave out chemistry, molecular-biology and
   drug-industry detail with no prescribing decision attached.
 - Textbook additions only where they sharpen what the slides teach or are likely to be tested; merge repeats.
-- Gates (`pipeline/standards.py`): textbook-only bullets ≤30% of all bullets, bullets ≤40 words, deck ≤2.25× the lecture's
-  slides. The deck shows every lecture quick check plus one new question per part; all questions stay on the site.
+- Gates (`pipeline/standards.py`): textbook-only bullets ≤30% of all bullets, bullets ≤40 words, deck ≤1.4× the lecture's
+  slides (≤2.25× in the Pharm 1 archive). Each part opens on its high-yield points, textbook-only detail goes in the notes under a slide,
+  and every lecture quick check plus one new question per part closes the deck; all questions stay on the site.
 
 ## Assigned reading (gated)
 The syllabus makes the assigned pages testable, so every section heading on those pages must be taught.

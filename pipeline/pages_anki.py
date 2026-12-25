@@ -14,11 +14,14 @@ import re
 import sys
 
 from build_site import DOCS, ROOT, SITE_NAME, page, slug
-from sem import wording, WORK, INPUTS, OUTPUTS, SHARED  # this semester's folders
+from sem import ARCHIVE, wording, lectures_in, WORK, INPUTS, OUTPUTS, SHARED  # this semester's folders
 
 SECTION = {"definitions": ("Definition", 2), "clinical": ("Clinical pearl", 2), "traps": ("Exam trap", 2),
            "how": ("How it works", 3), "examples": ("Example", 3)}
 NOT = "Not covered in materials"
+# one question per drug and field, so a front has one right answer (never "guess the drug from its side effects")
+DRUG_Q = {"moa": ("How does {} work?", 2), "ind": ("What is {} used for?", 2), "ae": ("{}: key adverse effects?", 2), "contra": ("When do you avoid {} or use extra care?", 2),
+          "ix": ("{}: key interactions?", 2), "pt": ("{}: what matters in practice?", 2), "extra": ("{}: dosing and other details?", 3)}
 
 
 def _plain(t):
@@ -92,10 +95,13 @@ def anki_data(built, exams):
     import drugs as DR
     drug_names = sorted({n for d in DR.DRUGS for n in [d["name"], *d["aliases"]] if len(n) > 3}, key=len, reverse=True)
     syl = json.loads((WORK / "syllabus.json").read_text())
-    items, lectures = [], []
+    items, lectures, seen = [], [], set()
     uid = lambda *p: hashlib.sha1("|".join(map(str, p)).encode()).hexdigest()[:12]
 
     def add(**it):
+        if it["id"] in seen:  # the same line taught in two parts is one card (Anki drops a second note with the same id)
+            return
+        seen.add(it["id"])
         it.setdefault("tb", False)
         items.append(it)
 
@@ -153,7 +159,29 @@ def anki_data(built, exams):
                     options={k: _md(v) for k, v in q["options"].items()}, answer=q["answer"], why=_md(q.get("why", "")), part=0, cloze=None, exam=ex, raw=q["id"], **base)
     # drugs: class + each cited fact, filed under the lectures that mention them
     kbs = {lid: json.loads((DOCS / lid / "kb.json").read_text()) for lid in built}
-    for d in DR.DRUGS:
+    pages = {lid: {str(x["page"]) for x in json.loads((WORK / lid / "textbook.json").read_text())} for lid in built if (WORK / lid / "textbook.json").exists()}
+    for d in ([] if ARCHIVE else DR.DRUGS):  # this semester's facts only, each filed under the lecture that taught it
+        home = f"L{int(d.get('period') or d['unit']):02d}"
+        where = {}
+        for f in d["facts"]:
+            here = sorted(lectures_in(f["src"]) & set(built))
+            if f.get("tb") and home in pages and set(re.findall(r"p\. ?(\d+)", f["src"])) & pages[home]:  # a page this semester assigned
+                here = [home]
+            if here:
+                where.setdefault((here[0], f.get("sec") or "extra", bool(f.get("tb"))), []).append(f)
+        lids = sorted({k[0] for k in where})
+        if not lids:
+            continue
+        add(id=uid("drug", d["name"], "cls"), kind="pair", label="Drug class", depth=1, src=d.get("cls_src", ""), front=f"{d['name']}: drug class?", back=d["cls"], rev=False,
+            text=_md(f"**{d['name']}**: {d['cls']}"), cloze=None, lid=lids[0], lids=lids, unit=int(lids[0][1:]), part=0, drug=d["name"]) if d["cls"] != NOT else None
+        for (lid, sec, tb), fs in where.items():
+            q, depth = DRUG_Q.get(sec, DRUG_Q["extra"])
+            texts, back = [_plain(f["text"]).rstrip(".;") for f in fs], ""
+            back = ". ".join(t[0].upper() + t[1:] for t in texts) + "."
+            add(id=uid("drug", d["name"], lid, sec, tb), kind="fact", label="Drug fact", depth=3 if tb else depth, tb=tb, src="; ".join(dict.fromkeys(f["src"] for f in fs)),
+                front=q.format(d["name"]), back=back, text=_md(f"**{d['name']}**: {back}"), cloze=None, points=texts if len(texts) > 1 else None,
+                lid=lid, lids=[lid], unit=int(lid[1:]), part=0, drug=d["name"])
+    for d in (DR.DRUGS if ARCHIVE else []):
         pat = re.compile(r"\b(" + "|".join(re.escape(n) for n in [d["name"], *d["aliases"]]) + r")\b", re.I)
         lids = [lid for lid, kb in kbs.items() if any(pat.search(ch["text"]) for ch in kb["chunks"])]
         if not lids:
@@ -180,6 +208,12 @@ def anki_page(built, exams):
     body = f"""<header class="hero wrap ak-hero"><p class="eyebrow appear"><a href="../practice/index.html">Prepare</a> · Anki</p><h1 class="appear" style="--d:.05s">Your deck, built from the course.</h1>
 <p class="lede appear" style="--d:.12s">Pick the lectures, how deep to go and the kinds of cards you like. Every card cites its slide or textbook page, and the deck downloads ready to import into Anki.</p></header>
 <section class="section ak-sec"><div class="wrap ak-wrap"><div id="ak-app" class="ak-app"><p class="muted">Loading {len(data["items"]):,} card-ready items…</p></div></div></section>
+<section class="section ak-know"><div class="wrap"><div class="bar-head"><div><p class="kicker">Before you start</p><h2>What makes a card work</h2></div><div class="bar-note"><p class="muted">From the research and the people who use Anki most.</p></div></div>
+<div class="ak-kg"><div><h3>Good cards</h3><ul><li><b>Learn it first.</b> A card keeps what you understand. It does not teach it.</li><li><b>One fact each.</b> If you can half know it, split it.</li><li><b>A short answer you can grade.</b> Right or wrong, no debate.</li><li><b>Blanks inside a real sentence</b> are quick to make and work well.</li></ul></div>
+<div><h3>Bad cards</h3><ul><li><b>Lists to recite.</b> Tidy cards asks for one item at a time.</li><li><b>Yes or no questions.</b> You will guess.</li><li><b>Twins.</b> Two drugs with the same front blur together, so they join into one card.</li><li><b>Leeches.</b> Anki flags a card after 8 lapses. Rewrite it or delete it.</li></ul></div>
+<div><h3>What Anki is good for</h3><ul><li>A review of 11 studies linked it to better scores on basic-science and licensing exams.</li><li>For single course exams the results were mixed, and most studies could not prove cause.</li><li>Best for names, classes, doses, adverse effects and interactions.</li></ul></div>
+<div><h3>Where it falls short</h3><ul><li><b>Reviews pile up.</b> In one first-year survey, 82% called it overwhelming. Keep the daily number small.</li><li><b>You can memorize the card, not the idea.</b></li><li><b>It does not train clinical reasoning.</b> Pair it with the case quizzes.</li></ul></div></div>
+<p class="muted small ak-ks">Sources: <a href="https://www.supermemo.com/en/blog/twenty-rules-of-formulating-knowledge" target="_blank" rel="noopener">Twenty rules of formulating knowledge</a> · <a href="https://andymatuschak.org/prompts/" target="_blank" rel="noopener">How to write good prompts</a> · <a href="https://docs.ankiweb.net/leeches.html" target="_blank" rel="noopener">Anki manual: leeches</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13197492/" target="_blank" rel="noopener">Review of 11 studies</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12662189/" target="_blank" rel="noopener">First-year survey</a></p></div></section>
 <div id="ak-print" class="ak-print" aria-hidden="true"></div>
 <script src="../assets/vendor/sql-wasm.js"></script><script src="../assets/anki.js"></script>"""
     (out / "index.html").write_text(page(f"Anki · Prepare · {SITE_NAME}", body, depth=1, active="practice"))

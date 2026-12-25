@@ -5,7 +5,9 @@ import { simSource, realSource, realIndex, byId, RHYTHMS, headerMeasurements } f
 import { mountCompare } from './compare.js';
 import { REAL_CATS, CONFUSERS, PAIR_HINTS, SCENARIOS, ACTIONS, CONCEPTS, LITFL, TWELVE_FEATURES } from './content.js';
 import { Monitor, drawStatic } from './monitor.js';
-import { Heart, Ladder } from './heart.js';
+import { Heart3D } from './heart3d.js';
+import { attachCalipers, caliperButton, monitorScale } from './caliper-tool.js';
+import { printoutHTML } from './printout.js';
 import * as store from './store.js';
 
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -71,14 +73,14 @@ function identifyFrom(src, key) {
     options: optionsFor(key, { exclude: excl }).map((k) => ({ key: k, label: nameOf(k) })) };
 }
 
-function qScenario(rid, si) {
+export function qScenario(rid, si) {
   const cands = SCENARIOS.map((s, i) => [s, i]).filter(([s]) => s.r.includes(rid));
   const [sc, i] = si != null ? [SCENARIOS[si], si] : pick(cands);
   const rhythm = si != null ? pick(sc.r) : rid;
   let src = simSource(rhythm);
   // the strip must match the story (e.g. "wide escape complexes" needs wide QRS complexes)
   for (let k = 0; sc.needWide && k < 40 && src.events.some((e) => e.kind === 'QRS' && e.dur < 0.12); k++) src = simSource(rhythm);
-  src.key = rhythm;
+  src.key = rhythm; src.anon = true;
   return { type: 'scenario', item: `tx:${rhythm}:${i}`, src, answer: sc.a, scenario: sc,
     prompt: `${sc.stem} The monitor shows this rhythm. What is the best next step?`,
     options: shuffle([sc.a, ...sc.d]).map((k) => ({ key: k, label: ACTIONS[k] })) };
@@ -91,7 +93,7 @@ function qGrid(key) {
     options: tiles.map((t) => ({ key: t.key, label: nameOf(t.key) })) };
 }
 
-function qMeasure(kind, tries = 0) {
+export function qMeasure(kind, tries = 0) {
   const pools = { pr: ['nsr', 'avb1', 'sinus_brady', 'hyperk'], qrs: ['nsr', 'aivr', 'paced_v', 'idioventricular', 'sinus_brady', 'mobitz2'], rate: ['nsr', 'sinus_brady', 'sinus_tach', 'junctional', 'avb3', 'aflutter_41', 'accel_junctional'] };
   const id = pick(pools[kind]); const src = simSource(id); src.key = id;
   const q = src.events.filter((e) => e.kind === 'QRS' && e.t > 1 && e.t < 7);
@@ -116,7 +118,7 @@ function qMeasure(kind, tries = 0) {
     opts.sort((a, b) => a[0] - b[0]);
   }
   const answer = opts.find(([a, b]) => truth >= a && truth <= b)[2];
-  const prompt = { pr: 'Freeze the trace and use the calipers. What is the PR interval?', qrs: 'Measure one QRS complex. How wide is it?', rate: 'What is the ventricular rate?' }[kind];
+  const prompt = { pr: 'Open the calipers and measure. What is the PR interval?', qrs: 'Measure one QRS complex. How wide is it?', rate: 'What is the ventricular rate?' }[kind];
   return { type: 'measure', item: `ms:${kind}`, src, answer, truth, unit, kind, prompt,
     options: opts.map((o) => ({ key: o[2], label: o[2] })) };
 }
@@ -234,7 +236,7 @@ export class DailyGame {
           <div class="stat"><span class="num">${s.xp}</span><span>XP</span></div>
           <div class="stat"><span class="num">${due}</span><span>reviews due today</span></div>
         </div>
-        <div class="row"><button class="btn primary big" id="start">${doneToday ? 'Do another 10' : 'Start today\'s 10'}</button>${due ? `<button class="btn big" id="review">Review now (${Math.min(10, due)})</button>` : ''}<a class="btn big" href="#/rapid">Rapid fire</a><a class="btn big" href="#/calipers">Calipers</a></div>
+        <div class="row"><button class="btn primary big" id="start">${doneToday ? 'Do another 10' : 'Start today\'s 10'}</button>${due ? `<button class="btn big" id="review">Review now (${Math.min(10, due)})</button>` : ''}<a class="btn big" href="#/practice">Endless practice</a><a class="btn big" href="#/rapid">Rapid fire</a></div>
         <p class="muted small">Keys: 1–4 choose an answer · Enter = next · F = freeze</p>
       </section>`;
     this.root.querySelector('#start').onclick = () => this.start();
@@ -259,18 +261,19 @@ export class DailyGame {
   }
 
   show() {
-    this.monitor?.stop(); this.heartTick = null;
+    this.monitor?.stop(); this.heart?.destroy(); this.heart = null; this.heartTick = null;
     const q = this.q = this.qs[this.i]; this.answered = false; this.t0 = performance.now();
     const dots = this.qs.map((_, j) => `<span class="dot ${j < this.i ? 'done' : j === this.i ? 'cur' : ''}"></span>`).join('');
     const opts = q.options.map((o, j) => `<button class="opt" data-k="${esc(o.key)}"><span class="kbd">${j + 1}</span>${esc(o.label)}</button>`).join('');
     let display = '';
     if (q.type === 'identify' || q.type === 'scenario' || q.type === 'measure' || q.type === 'twelve') {
-      display = `<div class="monitor-wrap ${q.type === 'twelve' ? 'tall' : ''}"><canvas class="monitor" id="qmon"></canvas></div>
+      display = `<div class="monitor-wrap ${q.type === 'twelve' ? 'tall' : ''}">${printoutHTML(q.src, { level: store.get().settings.printout === 'off' ? 'off' : 'numbers', hide: q.type === 'measure' ? [q.kind === 'rate' ? 'hr' : q.kind] : [] })}<canvas class="monitor" id="qmon"></canvas></div>
         <div class="toolbar small">
           ${q.type !== 'twelve' ? `<label>Lead <select id="qlead">${q.src.leadNames.map((l) => `<option ${l === 'II' || l === 'MLII' ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
           <button class="btn" id="qfreeze">Freeze</button>` : ''}
           ${q.src.twelve && q.type !== 'twelve' ? '<button class="btn" id="q12">12-lead</button>' : ''}
           <label>Gain <select id="qgain"><option value="0.5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option><option value="4">×4</option></select></label>
+          <button class="btn" id="qcal">Calipers</button>
         </div>`;
     } else if (q.type === 'grid') {
       display = `<div class="grid4">${q.tiles.map((t, j) => `<button class="tile" data-k="${esc(t.key)}"><span class="kbd">${j + 1}</span><canvas></canvas></button>`).join('')}</div>`;
@@ -288,17 +291,19 @@ export class DailyGame {
           ${(q.type === 'identify' || q.type === 'twelve') && q.src ? '<button class="btn" id="qlink" title="Copy a link to this exact strip">Copy link</button>' : ''}
           <button class="btn primary" id="next">${this.i + 1 < this.qs.length ? 'Next' : 'Finish'} →</button>
         </div>
-        <div class="heart-reveal" hidden><div class="heart-host"></div><p class="narration"></p><canvas class="ladder"></canvas></div>
+        <div class="heart-reveal" hidden><div class="heart-host h3-dark"></div></div>
       </section>`;
     if (q.src && q.type !== 'grid' && q.type !== 'concept') {
       const m = this.monitor = new Monitor(this.root.querySelector('#qmon'), { onTick: (t, mon) => this.heartTick?.(t, mon) });
       m.setSource(q.src);
       if (q.type === 'twelve') m.mode = 'twelve';
       if (q.src.leadNames.includes('MLII')) m.lead1 = 'MLII';
+      m.hideHR = q.type === 'measure' && q.kind === 'rate';
       m.start();
+      const cal = attachCalipers(m.c, monitorScale(m), { onOpen: () => { if (m.mode === 'sweep' && !m.frozen) m.freeze(true); setCal(true); }, onClose: () => setCal(false) }), setCal = caliperButton(this.root.querySelector('#qcal'), cal); m.onFreeze = (on) => { const b = this.root.querySelector('#qfreeze'); if (b) b.textContent = on ? 'Unfreeze' : 'Freeze'; if (!on && m.mode === 'sweep') cal.close(); };
       const sel = this.root.querySelector('#qlead'); if (sel) sel.onchange = () => { m.lead1 = sel.value; m.draw(); };
-      const fr = this.root.querySelector('#qfreeze'); if (fr) fr.onclick = () => { m.freeze(); fr.textContent = m.frozen ? 'Unfreeze' : 'Freeze'; };
-      const b12 = this.root.querySelector('#q12'); if (b12) b12.onclick = () => { m.mode = m.mode === 'twelve' ? 'sweep' : 'twelve'; b12.textContent = m.mode === 'twelve' ? 'Monitor' : '12-lead'; m.draw(); };
+      const fr = this.root.querySelector('#qfreeze'); if (fr) fr.onclick = () => m.freeze();
+      const b12 = this.root.querySelector('#q12'); if (b12) b12.onclick = () => { m.mode = m.mode === 'twelve' ? 'sweep' : 'twelve'; b12.textContent = m.mode === 'twelve' ? 'Monitor' : '12-lead'; m.draw(); cal.paint(); };
       this.root.querySelector('#qgain').onchange = (e) => { m.gain = +e.target.value; m.draw(); };
     }
     if (q.type === 'grid') {
@@ -316,11 +321,8 @@ export class DailyGame {
   revealHeart() {
     const box = this.root.querySelector('.heart-reveal'); box.hidden = false;
     const src = this.q.type === 'grid' ? this.q.tiles.find((t) => t.key === this.q.answer) : this.q.src;
-    const heart = new Heart(box.querySelector('.heart-host')); heart.setSource(src);
-    const ladder = new Ladder(box.querySelector('.ladder')); ladder.setSource(src);
-    const nar = box.querySelector('.narration');
-    let lastN = '';
-    this.heartTick = (t, mon) => { heart.update(t); ladder.draw(mon.t); const n = heart.narrate(t); if (n !== lastN) { nar.textContent = n; lastN = n; } };
+    const heart = this.heart = new Heart3D(box.querySelector('.heart-host'), { inside: true }); heart.setSource(src);
+    this.heartTick = (t) => heart.update(t);
     if (this.q.type === 'grid') { // grid has no live monitor: start one for the answer strip
       const wrap = document.createElement('div'); wrap.className = 'monitor-wrap'; wrap.innerHTML = '<canvas class="monitor"></canvas>';
       box.prepend(wrap); const m = this.monitor = new Monitor(wrap.querySelector('canvas'), { onTick: (t, mon) => this.heartTick(t, mon) }); m.setSource(src); m.start();

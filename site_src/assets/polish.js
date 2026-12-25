@@ -51,16 +51,25 @@
     let pill = seg.querySelector(":scope > .seg-glide");
     if (!on) { pill?.remove(); seg.classList.remove("has-glide"); return; }
     if (!pill) { pill = Object.assign(document.createElement("span"), { className: "seg-glide" }); pill.setAttribute("aria-hidden", "true"); seg.prepend(pill); instant = true; }
+    seg.classList.add("has-glide"); // anchors the group first, so the offsets below are measured from it
     if (instant || calm()) pill.style.transition = "none";
     pill.style.width = on.offsetWidth + "px"; pill.style.height = on.offsetHeight + "px"; pill.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
-    seg.classList.add("has-glide"); if (instant || calm()) { void pill.offsetWidth; pill.style.transition = ""; }
+    if (instant || calm()) { void pill.offsetWidth; pill.style.transition = ""; }
   };
   const glideAll = () => document.querySelectorAll(".seg").forEach((s) => s.offsetParent && glide(s));
   let qd = 0;
-  new MutationObserver(() => { if (!qd) qd = requestAnimationFrame(() => { qd = 0; glideAll(); }); })
+  new MutationObserver((rs) => { if (!qd && rs.some((r) => r.target.closest?.(".seg") || r.target.querySelector?.(".seg"))) qd = requestAnimationFrame(() => { qd = 0; glideAll(); }); })
     .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "aria-pressed", "hidden", "open"] });
   addEventListener("resize", () => document.querySelectorAll(".seg").forEach((s) => s.offsetParent && glide(s, true)));
   glideAll();
+
+  // ---- no freeze between pages: a page starts loading when you point at its link, so it is ready by the click
+  const warmed = new Set(), warm = (e) => {
+    const a = e.target.closest?.("a[href]"); if (!a || a.target || a.hasAttribute("download") || navigator.connection?.saveData) return;
+    const u = new URL(a.href, location.href); if (u.origin !== location.origin || u.pathname === location.pathname || !/(\/|\.html)$/.test(u.pathname) || warmed.has(u.pathname)) return;
+    warmed.add(u.pathname); document.head.append(Object.assign(document.createElement("link"), { rel: "prefetch", href: u.pathname + u.search }));
+  };
+  for (const t of ["pointerover", "focusin", "touchstart"]) document.addEventListener(t, warm, { passive: true });
 
   // ---- magnetic primary buttons and gentle 3D tilt on cards (mouse and trackpad only)
   if (fine) {

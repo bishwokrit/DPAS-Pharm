@@ -219,7 +219,7 @@
       if (w.dataset.end < iso) w.classList.add("past");
       if (w.dataset.week <= iso && iso <= w.dataset.end) { w.classList.add("this-week"); w.open = true; }
     });
-    if (!list.querySelector(".wk[open]")) (weeks.find((w) => w.dataset.week > iso) || weeks[0])?.setAttribute("open", "");
+    if (!list.classList.contains("two") && !list.querySelector(".wk[open]")) (weeks.find((w) => w.dataset.week > iso) || weeks[0])?.setAttribute("open", "");
     list.querySelectorAll(".wk-day").forEach((d) => { if (d.dataset.date < iso) d.classList.add("past"); if (d.dataset.date === iso) d.classList.add("today"); });
     document.querySelectorAll(".sch-chip[data-filter]").forEach((b) => b.addEventListener("click", () => {
       document.querySelectorAll(".sch-chip[data-filter]").forEach((x) => x.classList.toggle("on", x === b));

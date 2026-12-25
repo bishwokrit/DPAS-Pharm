@@ -4,7 +4,7 @@
 import { hashQuery, setHash, copyLink } from './share.js';
 import { simSource } from './sources.js';
 import { Monitor } from './monitor.js';
-import { Heart } from './heart.js';
+import { Heart3D } from './heart3d.js';
 import { SegmentBar, beatAt, segments } from './strip.js';
 import * as store from './store.js';
 
@@ -321,7 +321,7 @@ export class LearnPage {
           </div>
         </div>
       </section>`;
-    this.heart = new Heart(main.querySelector('#xheart'), { labels: false });
+    this.heart = new Heart3D(main.querySelector('#xheart'), { inside: true });
     this.seg = new SegmentBar(main.querySelector('#xseg'));
     this.mon = new Monitor(main.querySelector('#xmon'), { onTick: (t) => this.tick(t) });
     this.paused = false;
@@ -392,5 +392,5 @@ export class LearnPage {
       else { this.go(0); } // loop the explainer
     }
   }
-  stop() { this.mon.stop(); }
+  stop() { this.mon.stop(); this.heart?.destroy(); }
 }

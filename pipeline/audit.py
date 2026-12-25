@@ -131,6 +131,10 @@ def text_of_pptx(path):
     return norm(" ".join(chunks))
 
 
+def notes_of_pptx(path):
+    return norm(" ".join(s.notes_slide.notes_text_frame.text for s in Presentation(path).slides if s.has_notes_slide))
+
+
 def question_checks(c):
     qs = [q for cl in c["classes"] for q in cl.get("questions", [])]
     issues = []
@@ -218,7 +222,10 @@ def main(lec, work_dir, out_dir, deck_path, nlm_dir, threshold, guide_ids=()):
     # did every fact reach the deck and the NotebookLM pack?
     deck_text = text_of_pptx(deck_path)
     nlm_text = norm(" ".join(p.read_text() for p in Path(nlm_dir).glob("*_source*.md")))
-    not_in_deck = [i for i in items if i["fact"] and norm(i["text"]) not in deck_text]
+    # what the lecture taught must be on a slide; textbook extras and the scope lines may sit in the notes under one
+    notes = notes_of_pptx(deck_path)
+    extra = lambda i: not re.search(r"\bS\d", i["src"]) or i["where"] == "About this lecture"
+    not_in_deck = [i for i in items if i["fact"] and norm(i["text"]) not in deck_text and not (extra(i) and norm(i["text"]) in notes)]
     not_in_nlm = [i for i in items if i["fact"] and norm(i["text"]) not in nlm_text]
 
     q_issues, q_stats = question_checks(c)

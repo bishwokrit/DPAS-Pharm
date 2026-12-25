@@ -21,7 +21,7 @@ for (const u of pages) {
   p.on("response", (r) => { if (r.status() >= 400 && r.url().startsWith(base) && !r.url().endsWith("favicon.ico")) errs.push(`missing file: ${r.url().slice(base.length)}`); });
   await p.goto(base + u); await p.waitForTimeout(700);
   // every in-site link must point at a real file, and every #anchor at a real id
-  const links = await p.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.href).filter((h) => h.startsWith(location.origin)));
+  const links = await p.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => new URL(a.getAttribute("href"), location.href).href).filter((h) => h.startsWith(location.origin)));
   for (const h of new Set(links)) {
     const [file, hash] = h.slice(base.length).split("#");
     const f = path.join(root, decodeURIComponent((file || u).split("?")[0]) || u);

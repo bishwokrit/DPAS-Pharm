@@ -24,6 +24,10 @@
     const qs = d.qs.map((q) => ({ ...q, link: q.link ? { ...q.link, href: root + q.link.href } : null }));
     const cls = d.cls === "Not covered in materials" ? "Drug class: covered in a later unit" : d.cls;
 
+    const key = (t) => t.replace(/\W+/g, "").toLowerCase().slice(0, 40), seen = new Set();
+    // three quick facts for the card: the lecture's first, textbook ones only to fill up
+    const glance = [...d.facts.filter((f) => !f.tb), ...(d.lectures || []), ...d.facts.filter((f) => f.tb)].filter((f) => f.text.length < 190 && !seen.has(key(f.text)) && seen.add(key(f.text))).slice(0, 3);
+
     function paint() {
       const s = store.get("dotd", {}), done = s.last === today, streak = s.last === today || s.last === yesterday ? s.streak || 0 : 0;
       el.innerHTML = `<div class="dotd-sky"></div><div class="dotd-body">
@@ -32,7 +36,8 @@
         ${done ? `<p class="dotd-meta"><strong>Done today · ${s.score}/${s.total}</strong>${streak > 1 ? ` · ${streak}-day streak` : ""}. A new drug tomorrow.</p>
           <button class="btn ghost small" data-go>Go again</button>`
         : `<p class="dotd-meta">5 minutes · a quick read, then ${qs.length} questions${streak ? ` · keep your ${streak}-day streak` : ""}</p>
-          <button class="btn small" data-go>Start</button>`}</div>`;
+          <button class="btn small" data-go>Start</button>`}</div>
+        ${glance.length ? `<div class="dotd-glance"><div class="tile-k">At a glance</div><ul>${glance.map((f) => `<li>${f.tb ? '<span class="tag tb">TB</span>' : ""}${md(f.text)} <span class="cite">${esc(f.src)}</span></li>`).join("")}</ul></div>` : ""}`;
       el.hidden = false;
       el.querySelector("[data-go]").onclick = () => study(done);
       window.dpasMolData?.(root).then((M) => { if (M[d.name] && !el.querySelector(".mol3d-wrap")) window.dpasMol3d(el.querySelector(".dotd-sky"), window, M[d.name], { size: 220, recede: false }); });

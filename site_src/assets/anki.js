@@ -14,7 +14,7 @@
 
   // ---- what each source is, in the order a student thinks about them
   const SRC = [
-    ["hy", "High-yield", "The points the lecture stressed", 1], ["cram", "Cram sheet", "Prompt → answer pairs", 1], ["drug", "Drugs", "Class and every cited fact", 1],
+    ["hy", "High-yield", "The points the lecture stressed", 1], ["cram", "Cram sheet", "Prompt → answer pairs", 1], ["drug", "Drugs", "One card per drug and question", 1],
     ["def", "Definitions", "Key terms, both directions", 2], ["pearl", "Clinical pearls", "What it means for the patient", 2], ["trap", "Exam traps", "Where students slip", 2],
     ["hook", "Memory hooks", "The why behind a fact", 2], ["selftest", "Self-test questions", "Lecture vignettes", 2], ["exam", "Practice-exam questions", "Board-style, with explanations", 2],
     ["how", "How it works", "Mechanisms and processes", 3], ["example", "Examples", "Drugs and cases named in lecture", 3], ["table", "Comparison tables", "One card per cell", 3],
@@ -42,7 +42,7 @@
 
   const DEF = { lids: null, parts: {}, depth: 2, src: null, tb: true, types: ["cloze", "basic", "mcq"], every: false, clozeMode: "separate",
     extra: { source: true, where: true, explain: true }, tags: { unit: true, lecture: true, part: true, kind: true }, deck: "PA–S Rx::" + (document.documentElement.dataset.course || "Clinical Pharmacology I"),
-    split: "lecture", order: "course", q: "", missed: false, format: "apkg" };
+    split: "lecture", order: "course", q: "", missed: false, format: "apkg", tidy: true, by: "" };
   let S = { ...DEF, ...store.get("ak:cfg", {}) };
   const save = () => store.set("ak:cfg", { ...S, q: "" });
   const srcForDepth = (d) => Object.fromEntries(SRC.map(([k, , , lv]) => [k, lv <= d]));
@@ -50,7 +50,8 @@
 
   fetch(`data.json?v=${v}`).then((r) => r.json()).then((data) => {
     D = data;
-    if (!S.lids) S.lids = D.lectures.map((l) => l.id);
+    const known = S.known || [];  // lectures added since the last visit join the deck by themselves
+    S.lids = S.lids ? [...S.lids, ...D.lectures.map((l) => l.id).filter((id) => known.length && !known.includes(id))] : [nextLec().id]; S.known = D.lectures.map((l) => l.id);
     if (!S.src) S.src = srcForDepth(S.depth);
     D.lectures.forEach((l) => { if (!S.parts[l.id]) S.parts[l.id] = l.parts.map((p) => p.n); });
     draw();
@@ -104,13 +105,13 @@
       return out;
     }
     const fullText = it.kind === "table" ? `${it.table}` : it.kind === "flow" ? "" : it.text;
-    const back = it.kind === "flow" ? `<ol>${it.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : esc(it.back || "");
+    const back = it.kind === "flow" ? `<ol>${it.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : it.points ? `<ul>${it.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : esc(it.back || "");
     const can = { cloze: !!it.cloze, reversed: !!(it.rev && it.front), typein: !!(it.front && it.back && it.back.length <= 45 && it.kind !== "flow"), basic: !!(it.front && it.back) };
     const make = {
       cloze: () => ({ ...base, model: "cloze", f: { Text: renum(it.cloze), Extra: "" } }),
       reversed: () => ({ ...base, model: "reversed", f: { Front: esc(it.front), Back: back, Extra: "" } }),
       typein: () => ({ ...base, model: "typein", f: { Front: esc(it.front), Back: esc(it.back), Extra: S.extra.explain && fullText && strip(fullText) !== `${it.front}: ${it.back}` ? fullText : "" } }),
-      basic: () => ({ ...base, model: "basic", f: { Front: esc(it.front), Back: back, Extra: S.extra.explain && fullText && it.kind !== "pair" ? fullText : "" } }),
+      basic: () => ({ ...base, model: "basic", f: { Front: esc(it.front), Back: back, Extra: S.extra.explain && fullText && it.kind !== "pair" && !it.drug ? fullText : "" } }),
     };
     for (const k of ["cloze", "reversed", "typein", "basic"]) {
       if (T.has(k) && can[k]) { out.push(make[k]()); if (!S.every) break; }
@@ -121,8 +122,61 @@
   function build() {
     let items = chosen();
     if (S.order === "shuffle") items = items.map((x) => [hash(x.id + "s" + Date.now() % 997), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-    const notes = items.flatMap(notesFor);
-    return { items, notes, cards: notes.reduce((a, n) => a + cardsIn(n), 0), skipped: items.filter((it) => !notesFor(it).length).length };
+    let skipped = 0, notes = items.flatMap((it) => { const n = notesFor(it); if (!n.length) skipped++; return n; });
+    const raw = notes.length; if (S.tidy) notes = tidy(notes);
+    return { items, notes, raw, cards: notes.reduce((a, n) => a + cardsIn(n), 0), skipped };
+  }
+
+  // ---------------------------------------------------------------- what makes a good card: one fact, a short answer, one right answer
+  const words = (h) => strip(h).split(/\s+/).filter(Boolean).length, blanks = (t) => [...t.matchAll(/\{\{c(\d+)::(.+?)\}\}/g)], plainC = (t) => t.replace(/\{\{c\d+::(.+?)\}\}/g, "$1");
+  const listOf = (h) => { const x = strip(h).replace(/\.$/, ""); if (/<ol|<li|<ul/.test(h) || /[.:?]\s/.test(x)) return null; const parts = x.split(/;\s+|,\s+(?:and\s+)?|\s+\+\s+/).map((y) => y.trim()).filter(Boolean); return parts.length >= 4 && parts.length <= 6 && parts.every((y) => y.split(/\s+/).length <= 6 && !/[()]/.test(y)) ? parts : null; };
+  function tidy(notes) {
+    const out = [], seen = new Map();
+    for (const n of notes) {
+      if (n.model === "cloze") {
+        // a long passage becomes one card per sentence that has something to recall; the full passage stays on the back
+        const t = n.f.Text, S0 = words(plainC(t)) > 28 ? t.split(/(?<=[.;!?])\s+(?=[A-Z0-9{])/) : [t], keep = S0.filter((x) => /\{\{c\d+::/.test(x) && (x.match(/\{\{/g) || []).length === (x.match(/\}\}/g) || []).length);
+        const pieces = S0.length > 1 && keep.length && blanks(keep.join(" ")).length === blanks(t).length && keep.every((x) => words(plainC(x)) >= 4) ? keep : [t];
+        pieces.forEach((x, i) => { const map = {}; let k = 0; const y = x.replace(/\{\{c(\d+)::/g, (m, c) => `{{c${(map[c] ||= ++k)}::`); out.push({ ...n, id: pieces.length > 1 ? `${n.id}.${i}` : n.id, f: { Text: y, Extra: pieces.length > 1 ? plainC(t) : n.f.Extra } }); });
+        continue;
+      }
+      if (n.model === "mcq") { const k = strip(n.f.Question).toLowerCase(); if (seen.has(k)) continue; seen.set(k, n); out.push(n); continue; }  // the same question can sit in a self-test and a quiz
+      if (n.model === "basic") {
+        const L = listOf(n.f.Back);   // a list to recite becomes one card per item, with the others showing
+        if (L) { out.push({ ...n, model: "cloze", id: `${n.id}.l`, f: { Text: `<b>${n.f.Front}</b><br>${L.map((x, i) => `{{c${i + 1}::${esc(x)}}}`).join(", ")}`, Extra: n.f.Extra } }); continue; }
+      }
+      if (n.model === "basic" || n.model === "typein") {
+        // one question with two right answers is unfair: those cards join into one that asks for both
+        const k = strip(n.f.Front).toLowerCase(), p = seen.get(k);
+        if (p) { if (strip(p.f.Back).toLowerCase() !== strip(n.f.Back).toLowerCase() && !strip(p.f.Back).split("; ").includes(strip(n.f.Back))) { p.f.Back += `; ${n.f.Back}`; p.model = "basic"; } continue; }
+        const c = { ...n, f: { ...n.f } }; seen.set(k, c); out.push(c); continue;
+      }
+      out.push(n);
+    }
+    return out;
+  }
+  const RULES = [
+    ["long", "Long answer", "More than 18 words to recall. Grade yourself on the main point.", (n) => (n.model === "basic" || n.model === "reversed") && words(n.f.Back) > 18],
+    ["wordy", "Wordy front", "More than 45 words to read each time.", (n) => (n.model === "cloze" ? words(plainC(n.f.Text)) : n.model === "mcq" ? 0 : words(n.f.Front)) > 45],
+    ["many", "Many blanks", "Five or more blanks in one passage.", (n) => n.model === "cloze" && !n.id.endsWith(".l") && new Set(blanks(n.f.Text).map((m) => m[1])).size > 4],
+    ["big", "Big blank", "A hidden phrase of more than 12 words.", (n) => n.model === "cloze" && blanks(n.f.Text).some((m) => words(m[2]) > 12)],
+    ["yes", "Yes or no", "Too easy to guess.", (n) => n.model !== "mcq" && /^(yes|no)\b/i.test(strip(n.f.Back || ""))],
+  ];
+  const grade = (notes) => { const bad = Object.fromEntries(RULES.map(([k]) => [k, []])); let ok = 0; notes.forEach((n, i) => { let hit = false; RULES.forEach(([k, , , f]) => { if (f(n)) { bad[k].push(i); hit = true; } }); if (!hit) ok++; }); return { ok, bad, pct: notes.length ? Math.round((100 * ok) / notes.length) : 0 }; };
+  // reviews come back about 1, 3, 7, 16 and 35 days after a card is learned; two days are kept free before the date
+  function load(cards) {
+    const today = new Date(); today.setHours(0, 0, 0, 0); const by = S.by && new Date(S.by + "T00:00") > today ? new Date(S.by + "T00:00") : quizDay(today), days = Math.max(1, Math.round((by - today) / 864e5)), learn = Math.max(1, days - 2), per = Math.ceil(cards / learn);
+    let peak = 0; for (let d = 0; d < days; d++) { let r = d < learn ? per : 0; for (const g of [1, 3, 7, 16, 35]) if (d - g >= 0 && d - g < learn) r += per; peak = Math.max(peak, r); }
+    return { days, per, peak, min: Math.round((peak * 10 + per * 15) / 60), by };
+  }
+  // one lecture: a week after its class, when its quiz is; otherwise three weeks from now
+  function quizDay(today) { const l = S.lids.length === 1 && lecOf(S.lids[0]), q = l && l.date && new Date(+new Date(l.date + "T00:00") + 7 * 864e5); return q && q > today ? new Date(q.getFullYear(), q.getMonth(), q.getDate()) : new Date(+today + 21 * 864e5); }
+  const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const nextLec = () => D.lectures.find((l) => l.date && l.date >= isoDay(new Date())) || D.lectures[D.lectures.length - 1];
+  const PRESETS = [["week", "This week's quiz", "One lecture, standard depth"], ["sharp", "Small and sharp", "Every lecture, essentials only"], ["full", "Full course", "Standard depth, all lectures"]];
+  function preset(k) {
+    Object.assign(S, { q: "", missed: false, tidy: true, every: false, clozeMode: "separate", types: k === "sharp" ? ["cloze", "basic"] : ["cloze", "basic", "mcq"], depth: k === "sharp" ? 1 : 2, lids: k === "week" ? [nextLec().id] : D.lectures.map((l) => l.id) });
+    S.src = srcForDepth(S.depth); D.lectures.forEach((l) => (S.parts[l.id] = l.parts.map((p) => p.n))); preview = 0;
   }
 
   // ---------------------------------------------------------------- page
@@ -132,7 +186,9 @@
     const countSrc = (k) => D.items.filter((it) => SRC_OF[it.label] === k && (it.lids ? it.lids.some((l) => lids.has(l)) : lids.has(it.lid))).length;
     const byType = B.notes.reduce((a, n) => ((a[n.model] = (a[n.model] || 0) + 1), a), {});
     const TN = { cloze: "Cloze", basic: "Basic", reversed: "Reversed", typein: "Type-in", mcq: "Multiple choice" };
+    const G = grade(B.notes), W = load(B.cards), issues = RULES.filter(([k]) => G.bad[k].length);
     app.innerHTML = `<div class="ak-main">
+      <div class="ak-pres">${PRESETS.map(([k, t, x]) => `<button data-preset="${k}"><strong>${t}</strong><span>${k === "week" ? esc(nextLec().title.replace(/^.*—\s*/, "")) : x}</span></button>`).join("")}</div>
       <section class="ak-step"><div class="ak-sh"><span class="ak-n">1</span><div><h2 class="ak-h">What to cover</h2><p>Whole lectures or single parts. Everything stays cited.</p></div>
         <div class="ak-quick"><button data-all>All</button><button data-none>None</button></div></div>
         <div class="ak-units${units.length === D.lectures.length ? " flat" : ""}">${units.map((u) => `<div class="ak-unit">${units.length === D.lectures.length ? "" : `<div class="ak-uh">Unit ${u} · ${esc(D.units[u] || "")}</div>`}${D.lectures.filter((l) => l.unit === u).map((l) => {
@@ -151,6 +207,7 @@
 
       <section class="ak-step"><div class="ak-sh"><span class="ak-n">3</span><div><h2 class="ak-h">Card styles</h2><p>Each fact becomes the best style you allow, in this order.</p></div></div>
         <div class="ak-types">${TYPES.map(([k, t, s, ex]) => `<button class="ak-type${S.types.includes(k) ? " on" : ""}" data-type="${k}">${chk(S.types.includes(k))}<span><strong>${t}</strong><small>${s}</small><em class="ak-ex">${ex}</em></span></button>`).join("")}</div>
+        <div class="ak-row"><button class="ak-tog${S.tidy ? " on" : ""}" data-tidy>${chk(S.tidy)}Tidy cards: one fact each (recommended)</button></div>
         <div class="ak-row"><button class="ak-tog${S.every ? " on" : ""}" data-every>${chk(S.every)}Make every allowed style for each fact (more cards)</button>
         <div class="seg ak-seg" data-k="clozeMode"><button data-v="separate" class="${S.clozeMode === "separate" ? "on" : ""}">Cloze: one card per blank</button><button data-v="together" class="${S.clozeMode === "together" ? "on" : ""}">All blanks on one card</button></div></div></section>
 
@@ -165,6 +222,10 @@
     <div class="ak-side" role="group" aria-label="Your deck"><div class="ak-sum">
       <div class="ak-big"><strong>${B.notes.length.toLocaleString()}</strong><span>notes</span><strong>${B.cards.toLocaleString()}</strong><span>cards</span></div>
       <div class="ak-mix">${Object.entries(byType).map(([k, n]) => `<span class="ak-pill t-${k}">${TN[k]} ${n}</span>`).join("") || '<span class="muted small">Nothing selected yet.</span>'}</div>
+      ${B.notes.length ? `<div class="ak-check"><div class="ak-ct"><strong>Deck check</strong><span>${G.pct}% clean cards</span></div><div class="ak-cb"><i style="width:${G.pct}%"></i></div>
+        ${issues.length ? `<div class="ak-is">${issues.map(([k, t, x]) => `<button data-issue="${G.bad[k][0]}" title="${x}">${t} <b>${G.bad[k].length}</b></button>`).join("")}</div>` : "<p>One fact a card, short answers, no trick duplicates.</p>"}
+        <label class="ak-by"><span>Ready by</span><input type="date" id="ak-by" value="${isoDay(W.by)}" min="${isoDay(new Date(Date.now() + 864e5))}"></label>
+        <p class="ak-load"><b>${W.per} new a day</b>, about <b>${W.min} minutes</b> on the busiest day.</p>${W.min > 45 ? `<p class="ak-warn">That is a lot. Fewer cards you finish beat more cards you skip: try Essentials, or one lecture.</p>` : ""}</div>` : ""}
       ${B.skipped ? `<p class="ak-note">${B.skipped} item${B.skipped === 1 ? "" : "s"} only fit a style you've turned off.${S.types.includes("cloze") ? "" : " Turning on Cloze includes most of them."}</p>` : ""}
       <div class="ak-fmts">${FORMATS.map(([k, t, s]) => `<button class="${S.format === k ? "on" : ""}" data-fmt="${k}"><strong>${t}</strong><small>${s}</small></button>`).join("")}</div>
       <button class="btn ak-go" data-go ${B.notes.length ? "" : "disabled"}>${S.format === "print" ? "Open printable sheet" : `Download ${B.cards.toLocaleString()} cards`}</button>
@@ -204,6 +265,7 @@
     on("[data-src]", (b) => (S.src[b.dataset.src] = !S.src[b.dataset.src]));
     on("[data-tb]", () => (S.tb = !S.tb));
     on("[data-type]", (b) => { const k = b.dataset.type; S.types = S.types.includes(k) ? S.types.filter((x) => x !== k) : [...S.types, k]; preview = 0; });
+    on("[data-tidy]", () => (S.tidy = !S.tidy)); on("[data-preset]", (b) => preset(b.dataset.preset)); on("[data-issue]", (b) => { preview = +b.dataset.issue; const n = build().notes[preview]; if (n) flipped.add(n.id + n.model); });
     on("[data-every]", () => (S.every = !S.every));
     on("[data-extra]", (b) => (S.extra[b.dataset.extra] = !S.extra[b.dataset.extra]));
     on("[data-tag]", (b) => (S.tags[b.dataset.tag] = !S.tags[b.dataset.tag]));
@@ -213,6 +275,7 @@
     on("[data-flip]", (b) => (flipped.has(b.dataset.flip) ? flipped.delete(b.dataset.flip) : flipped.add(b.dataset.flip)));
     const q = app.querySelector("#ak-q"); let qt = 0;
     q.addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => { S.q = q.value; preview = 0; draw(); const g = app.querySelector("#ak-q"); g.focus(); g.setSelectionRange(g.value.length, g.value.length); }, 220); });
+    app.querySelector("#ak-by")?.addEventListener("change", (e) => { S.by = e.target.value; save(); draw(); });
     const dk = app.querySelector("#ak-deck"); dk.addEventListener("change", () => { S.deck = dk.value; save(); draw(); });
     app.querySelector("[data-go]")?.addEventListener("click", (e) => { e.stopPropagation(); exportDeck(build()); });
     app.querySelector("[data-go2]")?.addEventListener("click", (e) => { e.stopPropagation(); exportDeck(build()); });
@@ -275,7 +338,7 @@
 .choices{list-style:none;padding:0;margin:14px 0 0}.choices li{padding:9px 13px;border-radius:12px;background:rgba(127,127,127,.1);margin:7px 0}.choices li b{color:#86868b;margin-right:6px}
 .ans{font-weight:700;color:#248a3d}.nightMode .ans{color:#30d158}
 input#typeans{font-size:18px;padding:8px 10px;border-radius:10px;border:1px solid rgba(128,128,128,.4);width:100%;box-sizing:border-box;margin-top:14px}
-ol{padding-left:22px}`;
+ol,.back ul{padding-left:22px}.back li{margin:4px 0}`;
   const tail = `{{#Extra}}<div class="extra">{{Extra}}</div>{{/Extra}}{{#Source}}<div class="src">{{Source}}</div>{{/Source}}`;
   const fld = (names) => names.map((name, ord) => ({ font: "Arial", media: [], name, ord, rtl: false, size: 20, sticky: false }));
   const tmpl = (name, ord, qfmt, afmt) => ({ afmt, bafmt: "", bqfmt: "", did: null, name, ord, qfmt });

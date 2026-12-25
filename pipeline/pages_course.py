@@ -132,6 +132,31 @@ LINES = [
 ]
 
 
+_HEAD = re.compile(r'<section class="section((?: [\w-]+)*)"([^>]*)><div class="wrap">(<p class="kicker">.*?</h2>(?:\s*<p class="muted">.*?</p>)?(?:\s*<div class="sch-chips noprint">.*?</div>)?)', re.S)
+
+
+def split_heads(body, skip=()):
+    """Every section's heading becomes a left column beside its content (CSS stacks them again on small screens)."""
+    def rep(m):
+        if any(f'id="{i}"' in m.group(2) for i in skip):
+            return m.group(0)
+        return f'<section class="section split{m.group(1)}"{m.group(2)}><div class="wrap"><div class="sec-head">{m.group(3)}</div>'
+    return _HEAD.sub(rep, body)
+
+
+def _cols(rows):  # two columns read top to bottom; opening a week moves only its own column
+    h = (len(rows) + 1) // 2
+    return "".join(f'<div class="wk-colm">{"".join(x)}</div>' for x in (rows[:h], rows[h:]))
+
+
+def bar_heads(body):
+    """The other layout: the heading sits on one line across the page, its note and filters at the right, and the content takes the full width."""
+    def rep(m):
+        h, rest = re.match(r'(<p class="kicker">.*?</h2>)(.*)', m.group(3), re.S).groups()
+        return f'<section class="section barred{m.group(1)}"{m.group(2)}><div class="wrap"><div class="bar-head"><div>{h}</div>{f'<div class="bar-note">{rest}</div>' if rest.strip() else ""}</div>'
+    return _HEAD.sub(rep, body)
+
+
 def practice_page(syl, built, exams_built):
     """Every unit's practice in one place: the current unit first (set in the browser), then earlier units, then the final."""
     upnext = json.dumps({"exams": syl.get("exams", [])}).replace("</", "<\\/")
@@ -146,7 +171,10 @@ def practice_page(syl, built, exams_built):
           "exams": [{"slug": e["id"], "unit": e.get("unit")} for e in exams_built]}
     qp_json = json.dumps(qp, ensure_ascii=False).replace("</", "<\\/")
     units = [u for u in syl["units"] if any(str(b["unit"]) == u for b in built.values()) or any(str(e.get("unit")) == u for e in exams_built)]
-    secs = "".join(f'<section class="section pr-unit" data-unit="{u}"><div class="wrap"><p class="kicker">Unit {u}<span class="pr-now" hidden> · current</span></p><h2>{html.escape(syl["units"][u])}</h2>'
+    def quiz_line(u):
+        kind_, ex = assess(syl, u)
+        return f'{kind_} {date.fromisoformat(ex["date"]).strftime("%a, %b %-d")}' if ex else "On the final"
+    secs = "".join(f'<section class="section pr-unit" data-unit="{u}"><div class="wrap"><p class="kicker">Unit {u}<span class="pr-now" hidden> · current</span></p><h2>{html.escape(syl["units"][u])}</h2><p class="muted">{quiz_line(u)}</p>'
                    f'<div class="bento">{"".join(unit_tiles(u, syl, built, exams_built, up="../", full=True))}</div></div></section>' for u in units)
     ic = lambda n: f'<span class="tile-ic">{icon(n)}</span>'
     tools = (f'<a class="tile appear" href="../anki/index.html">{ic("card")}<div><div class="tile-k">Deck builder</div><h3>Anki cards</h3>'
@@ -156,12 +184,12 @@ def practice_page(syl, built, exams_built):
              f'<a class="tile appear" style="--d:.06s" href="../review/index.html">{ic("review")}<div><div class="tile-k">5 minutes a day</div><h3>Daily 10</h3>'
              '<p>Ten questions weighted toward what you missed, with a streak. Lives in Insight with your scores.</p></div><span class="tile-go">Start →</span></a>')
     final_prep = f"""<a class="tile appear" href="../cram/final/index.html"><span class="tile-ic">{icon("timer")}</span><div><div class="tile-k">Countdown · plan · predicted final</div><h3>Final prep</h3><p>What the final will likely look like, a day-by-day plan, a predicted 50-question final and a pass-level study guide.</p></div><span class="tile-go">Open →</span></a>""" if FINAL_PREP else ""
-    body = f"""<header class="hero wrap"><p class="eyebrow appear">Prepare</p><h1 class="appear" style="--d:.05s">Pull it out of memory. That's how it sticks.</h1>
+    body = f"""<header class="hero wrap duo"><div class="duo-l"><p class="eyebrow appear">Prepare</p><h1 class="appear" style="--d:.05s">Pull it out of memory. That's how it sticks.</h1>
 <p class="lede appear pr-quote" id="pr-quote" style="--d:.12s" tabindex="0"><span class="pr-t">{html.escape(LINES[0]["t"])}</span><span class="pr-by">{html.escape(LINES[0].get("by", ""))}</span></p>
 <script type="application/json" id="pr-lines">{json.dumps(LINES, ensure_ascii=False)}</script>
-<nav class="jumpbar appear" style="--d:.18s"><a href="#today">Today</a><a href="#quiz">Quiz prep</a><a href="#tools">Tools</a><a href="#pr-units">By unit</a><a href="#final">{"Everything so far" if WEEKLY and not FINAL_PREP else "Final prep"}</a></nav></header>
+<nav class="jumpbar appear" style="--d:.18s"><a href="#quiz">Quiz prep</a><a href="#tools">Tools</a><a href="#pr-units">By unit</a><a href="#final">{"Everything so far" if WEEKLY and not FINAL_PREP else "Final prep"}</a></nav></div>
+<div class="duo-r" id="today"><div class="dotd appear" id="dotd" hidden></div></div></header>
 {exam_week(syl, built, up="../")}
-<section class="section" id="today"><div class="wrap"><p class="kicker">Today</p><h2>Drug of the day</h2><div class="dotd appear" id="dotd" hidden></div></div></section>
 <section class="section" id="quiz"><div class="wrap"><p class="kicker">Quiz prep</p><h2>Rehearse the in-class quiz</h2><div id="qp-app"></div></div></section>
 <script type="application/json" id="qp-data">{qp_json}</script>
 <section class="section" id="tools"><div class="wrap"><p class="kicker">Tools</p><h2>Cards and quick sets</h2><div class="bento bento-2">{tools}</div></div></section>
@@ -169,7 +197,7 @@ def practice_page(syl, built, exams_built):
 <section class="section" id="final"><div class="wrap"><p class="kicker">Cumulative</p><h2>{"Keep it all fresh" if WEEKLY and not FINAL_PREP else "Final prep"}</h2><div class="bento bento-2">{final_prep}{final_tile("../")}{final_exam_tile("../") if FINAL_PREP else midterm_tile("../")}</div></div></section>
 <script type="application/json" id="practice-data">{upnext}</script>
 <script src="../assets/mol3d.js"></script><script src="../assets/dotd.js"></script><script src="../assets/quizprep.js"></script>"""
-    return page(f"Prepare · {SITE_NAME}", body, depth=1, active="practice")
+    return page(f"Prepare · {SITE_NAME}", split_heads(body), depth=1, active="practice")
 
 
 # Final week on the home page: headline (two lines) and the line under it. Shown only from three weeks before the final until it ends.
@@ -194,15 +222,14 @@ def _opener(syl):
     first = min(l["date"] for l in syl["lectures"])
     stops = sorted([[l["date"], str(l["unit"])] for l in syl["lectures"]] + [[e["date"], "M" if e.get("mid") else "F"] for e in syl.get("exams", []) if e.get("kind") != "quiz"])
     lid = next(l["id"] for l in syl["lectures"] if l["date"] == first)
-    return f"""<div class="fx-track op-track" id="open-track" role="img" hidden></div>
-<div class="op-acts" id="open-acts" hidden><a class="btn" href="{lid}/index.html">Get a head start</a><a class="btn ghost" href="syllabus/index.html#schedule">See the semester</a></div>
+    return f"""<div class="op-acts" id="open-acts" hidden><a class="btn" href="{lid}/index.html">Get a head start</a><a class="btn ghost" href="syllabus/index.html#schedule">See the semester</a></div>
 <script>(function(){{var D={json.dumps(first)},S={json.dumps(stops)},H={json.dumps(OPEN_HEADLINE, ensure_ascii=False)};var d=new Date(D+"T00:00"),n=new Date();if(n>=d&&!/[?&]opener\\b/.test(location.search))return;
 var R=document.documentElement,left=Math.ceil((d-n)/864e5),h=left>3?H.early:H.soon;R.classList.add("sem-open");
 var T=document.querySelector(".home-hero .hero-title");T.innerHTML='<span class="line">'+h[0]+'</span><span class="line accent-text">'+h[1]+'</span>';T.insertAdjacentHTML("afterend",'<p class="sd-fine">(class starts '+d.toLocaleDateString("en-US",{{weekday:"long",month:"long",day:"numeric"}})+')</p>');
 document.getElementById("home-teaser").textContent=H.text;
-var G=document.getElementById("open-track"),L=S.length-1,f=function(x){{return new Date(x+"T00:00").toLocaleDateString("en-US",{{month:"short",day:"numeric"}})}};G.hidden=false;G.setAttribute("aria-label","The semester ahead: "+(L-1)+" periods, a midterm on "+f(S.find(function(s){{return s[1]=="M"}})[0])+" and a final on "+f(S[L][0]));
-G.innerHTML='<div class="fx-rail">'+S.map(function(s,i){{var k=s[1],e=i==0?f(s[0]):k=="M"?"Midterm "+f(s[0]):k=="F"?"Final "+f(s[0]):"";return '<span class="fx-pip'+(i==0?' op-start':k=="M"||k=="F"?' op-big':'')+'" style="--x:'+(i/L*100)+'%"><b>'+k+'</b>'+(e?'<em>'+e+'</em>':'')+'</span>'}}).join("")+'</div>';
-document.getElementById("open-acts").hidden=false}})();</script>
+var G=document.createElement("div"),L=S.length-1,f=function(x){{return new Date(x+"T00:00").toLocaleDateString("en-US",{{month:"short",day:"numeric"}})}};G.className="fx-track op-track";G.setAttribute("role","img");G.setAttribute("aria-label","The semester ahead: "+(L-1)+" periods, a midterm on "+f(S.find(function(s){{return s[1]=="M"}})[0])+" and a final on "+f(S[L][0]));
+G.innerHTML='<div class="fx-rail">'+S.map(function(s,i){{var k=s[1],e=f(s[0]);return '<span class="fx-pip'+(i==0?' op-start':k=="M"||k=="F"?' op-big':'')+'" style="--x:'+(i/L*100)+'%"><b>'+k+'</b><em>'+(k=="M"?"<i>Midterm</i>":k=="F"?"<i>Final</i>":"")+e+'</em></span>'}}).join("")+'</div>';
+document.getElementById("open-acts").hidden=false;document.addEventListener("DOMContentLoaded",function(){{document.querySelector(".first-screen").appendChild(G)}})}})();</script>
 """
 
 
@@ -394,24 +421,23 @@ def now_section(syl, built, sched):
                    + "".join(f'<button type="button" role="tab" aria-label="{html.escape(re.sub(r"[*_]", "", f["title"]))}"{" aria-selected=\"true\"" if not i else ""}></button>' for i, f in enumerate(figs))
                    + '</div></div>')
         panels.append(f"""<article class="now-panel" data-date="{b['date']}" hidden>
-<div class="now-head"><div><p class="kicker" data-now-kicker>Current lecture</p>
-<h2>{html.escape(b['title'])}</h2>
-<p class="muted">{f"{UNIT} {b['unit']}" + (f" · Session {b['session']}" if UNIT == "Unit" else "")} · {d.strftime('%A, %B %-d')}{f" · Katzung Ch. {b['readings']}" if b['readings'] else ""}</p></div>
-<div class="now-acts"><a class="btn" href="{lid}/index.html">Open study guide</a><a class="btn ghost" href="{lid}/index.html?quiz=1">Focus quiz</a><a class="btn ghost" href="{lid}/index.html?sk=listen">Listen</a></div></div>
 <div class="now-grid">
-  <div class="card now-hy"><h3>High-yield from this lecture</h3><ul>{hy}</ul></div>
+  <div class="card now-lead"><div class="now-head"><p class="kicker" data-now-kicker>Current lecture</p>
+<h2>{html.escape(b['title'])}</h2>
+<p class="muted">{f"{UNIT} {b['unit']}" + (f" · Session {b['session']}" if UNIT == "Unit" else "")} · {d.strftime('%A, %B %-d')}{f" · Katzung Ch. {b['readings']}" if b['readings'] else ""}</p>
+<div class="now-acts"><a class="btn" href="{lid}/index.html">Open study guide</a><a class="btn ghost" href="{lid}/index.html?quiz=1">Focus quiz</a><a class="btn ghost" href="{lid}/index.html?sk=listen">Listen</a></div></div>
+  <div class="now-hy"><h3>High-yield from this lecture</h3><ul>{hy}</ul></div></div>
   {fig}
   <div class="card now-side" data-progress="lecture" data-lid="{lid}" data-objs="{b['objs']}" data-cards="{b['cards']}" data-qs="{b['qs']}">
     <h3>Your progress</h3>
     <div class="pmeters">{"".join(f'<div class="pm" data-pm="{k}"><div class="pm-h"><span>{t}</span><b data-n>0 / {n}</b></div><div class="pm-bar"><i></i></div></div>' for k, t, n in (("objs", "Objectives checked off", len(b['objs'].split(','))), ("cards", "Flashcards you know", b['cards']), ("qs", "Self-test answered right", b['qs'])))}</div>
     <a class="btn small now-next" data-next href="{lid}/index.html?quiz=1">Start the self-test →</a>
-    <h3>Take it with you</h3>
-    <div class="takeaway">
+  </div>
+</div>
+<div class="takeaway now-take" role="group" aria-label="Take it with you">
       <a class="tk" href="{b['pdf']}"><span class="tk-ic" data-ic="book"></span><span class="tk-t"><strong>Study guide</strong><small>PDF{f" · {b['pdf_pages']} pages" if b.get('pdf_pages') else ""} · print or annotate</small></span><span class="tk-go" aria-hidden="true">›</span></a>
       <a class="tk" href="{b['deck']}" download><span class="tk-ic" data-ic="card"></span><span class="tk-t"><strong>Slide deck</strong><small>PowerPoint{f" · {b['deck_slides']} slides" if b.get('deck_slides') else ""} · study offline</small></span><span class="tk-go" aria-hidden="true">›</span></a>
       <a class="tk" href="{lid}/index.html#cram"><span class="tk-ic" data-ic="check"></span><span class="tk-t"><strong>Cram sheet</strong><small>{b['cards']} rows · {"hide the answers, quiz yourself" if WEEKLY else "the last look before the exam"}</small></span><span class="tk-go" aria-hidden="true">›</span></a>
-    </div>
-  </div>
 </div>
 <nav class="card now-toc" aria-label="Parts of this lecture"><h3>In this lecture</h3><div class="topic-chips" style="--r3:{-(-len(b["parts"]) // 3)};--r2:{-(-len(b["parts"]) // 2)}">{chips}</div></nav>
 </article>""")
@@ -520,23 +546,61 @@ def syllabus_page(syl, sched, built):
         "Program policies (attendance, grading, progression): PA Studies Student Program Guide.", "Religious observances: notify the course in the first week.",
         "Accommodations: contact your disability services office first, then share your letter with the course.",
         "Grade concerns go to the course first. AI use: follow each assignment's instructions.", "Class cancellations are announced through official email."])
-    body = f"""<header class="hero wrap syl-hero"><p class="eyebrow appear">{"Syllabus · v5 · October 9, 2026" if UNIT == "Unit" else "Syllabus"}</p>
-<h1 class="appear" style="--d:.05s">{html.escape(COURSE.rsplit(" ", 2)[0])}<br><span class="accent-text">{html.escape(" ".join(COURSE.rsplit(" ", 2)[1:]))}</span></h1>
-<p class="lede appear" style="--d:.12s">{html.escape(_SEM_LABEL if UNIT == "Unit" else SEM.get("term", ""))} · schedule, grading{", a grade calculator and class stats" if has_stats else " and a grade calculator"} in one place.</p>
-<div class="fact-pills appear" style="--d:.2s">{"".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in facts)}</div>
-<div class="btns noprint appear" style="--d:.28s"><a class="btn" href="#calc">Grade calculator</a>{'<a class="btn ghost" href="#class">Class stats</a>' if has_stats else ""}<a class="btn ghost" href="#schedule">Schedule</a></div></header>
-{"" if SEM["status"] == "archive" else '<section class="section" id="next"><div class="wrap"><p class="kicker">Coming up</p><h2>What' + "'" + 's due next</h2><div class="upnext" id="upnext"></div></div></section>'}
-<section class="section" id="schedule"><div class="wrap"><p class="kicker">Schedule</p><h2>Week by week</h2><p class="muted">From the course syllabus; subject to revision. Any material covered in lecture or assigned as reading is testable.</p>
-<div class="sch-chips noprint">{chips}</div>
-<div class="wk-list" id="sch-list">{"".join(wk_html)}</div>
-{f'<p class="small muted">{foot}.</p>' if foot else ""}</div></section>
-<section class="section" id="grading"><div class="wrap"><p class="kicker">Grading</p><h2>{"Where your 1,000 points come from" if by_pts else "Where your grade comes from"}</h2>
-<p class="muted">{"Each 1% of the grade is 10 points. Hover a slice or a row." if by_pts else "Hover a slice or a row."}</p>{draft}
-<div class="grade-split"><div class="donut-wrap"><svg class="donut" viewBox="0 0 200 200" id="donut" aria-label="Grade weights"></svg>
+    import math
+    def arc(i, n, r0, r1, gap=1.6):
+        a0, a1 = (math.radians(i * 360 / n + gap / 2 - 90), math.radians((i + 1) * 360 / n - gap / 2 - 90))
+        pt = lambda r, a: f"{200 + r * math.cos(a):.1f} {200 + r * math.sin(a):.1f}"
+        return f"M{pt(r1, a0)}A{r1} {r1} 0 0 1 {pt(r1, a1)}L{pt(r0, a1)}A{r0} {r0} 0 0 0 {pt(r0, a0)}Z"
+    ring = ""
+    if WEEKLY:
+        segs = []
+        for i, (monday, its) in enumerate(weeks.items()):
+            c_, due_ = next((x for x in its if x["kind"] == "class"), None), [x for x in its if x["kind"] != "class"]
+            big = next((x for x in due_ if x["kind"] in ("exam", "final")), None)
+            kind_ = "final" if big and big["kind"] == "final" else "exam" if big else "off" if c_ and c_["label"].startswith("No class") else "class"
+            head_ = big["label"].split(" (")[0].split(" · ")[0] if big else c_["label"] if c_ else due_[0]["label"].split(" · ")[0]
+            sub_ = " · ".join([when(its[0]["date"])] + [tag(x) for x in due_ if x is not big])
+            am = math.radians((i + .5) * 360 / len(weeks) - 90)
+            segs.append(f'<a href="#schedule" class="rg k-{kind_}" data-week="{monday.isoformat()}" data-date="{its[0]["date"]}" data-h="{html.escape(head_)}" data-s="{html.escape(sub_)}" aria-label="Week {i + 1}: {html.escape(head_)}, {html.escape(sub_)}"><path d="{arc(i, len(weeks), 134, 178)}"/>'
+                        f'<text x="{200 + 156 * math.cos(am):.1f}" y="{200 + 156 * math.sin(am):.1f}">{"M" if kind_ == "exam" else "F" if kind_ == "final" else "–" if kind_ == "off" else re.search(r"\d+", c_["label"]).group(0) if c_ and re.search(r"\d+", c_["label"]) else ""}</text>'
+                        + (f'<circle cx="{200 + 192 * math.cos(am):.1f}" cy="{200 + 192 * math.sin(am):.1f}" r="4.5"/>' if any(x["kind"] == "quiz" for x in due_) else "") + "</a>")
+        ring = f"""<div class="duo-r appear" style="--d:.2s"><div class="ring" id="sem-ring"><svg viewBox="0 0 400 400" role="group" aria-label="The semester, week by week">{"".join(segs)}</svg>
+<div class="ring-c" id="ring-c" aria-live="off"><span></span><strong></strong><em></em></div></div>
+<div class="ring-k"><span class="k-class">Period</span><span class="k-quiz">Quiz that week</span><span class="k-exam">Midterm and final</span></div></div>
+<script>(function(){{var R=document.getElementById("sem-ring"),C=document.getElementById("ring-c"),A=[].slice.call(R.querySelectorAll("a")),n=new Date(),t=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+var nx=A.filter(function(a){{return a.dataset.date>=t}})[0];A.forEach(function(a){{if(a.dataset.date<t)a.classList.add("past")}});if(nx)nx.classList.add("next");
+function set(a,b,c){{C.children[0].textContent=a;C.children[1].textContent=b;C.children[2].textContent=c}}
+function home(){{if(!nx)return set("Semester","Complete","");var d=Math.round((new Date(nx.dataset.date+"T00:00")-new Date(t+"T00:00"))/864e5);set(d?"Up next in":"Up next",d?d+(d>1?" days":" day"):"Today",nx.dataset.h.replace(/^(Period \\d+).*/,"$1")+" \u00b7 "+nx.dataset.s.split(" \u00b7 ")[0])}}
+A.forEach(function(a,i){{var s=function(){{set("Week "+(i+1),a.dataset.h.replace(/^Period (\\d+): /,""),a.dataset.s)}};a.addEventListener("pointerenter",s);a.addEventListener("focus",s);a.addEventListener("pointerleave",home);a.addEventListener("blur",home);
+a.addEventListener("click",function(e){{var w=document.querySelector('.sch-week[data-week="'+a.dataset.week+'"]');if(!w)return;e.preventDefault();w.open=true;w.scrollIntoView({{block:"center",behavior:"smooth"}})}})}});home()}})();</script>"""
+    if WEEKLY:  # one bar for the whole grade, one ruler for the letters, then the rules
+        def seg(it):
+            n = it["count"]; each = f"{it['weight'] / n:.1f}".rstrip("0").rstrip(".")
+            return (f'<div class="gb-seg" style="--c:var(--c-{it["key"]});--w:{it["weight"]}"><div class="gb-fill" aria-hidden="true">{"<i></i>" * n}</div><strong>{it["weight"]}<small>%</small></strong>'
+                    f'<b>{html.escape(it["label"])}</b><span>{f"{n} quizzes, {it['points_each']:g} questions each. One quiz moves your grade {each}%." if n > 1 else f"{it['points_each']:g} questions" if it["key"] in ("exam", "final") else f"{it['points_each']:g} points"}</span></div>')
+        lo_ = 60; bands = [(L, p / 10, (sc[i - 1][1] / 10 if i else 100), st) for i, (L, p, st) in enumerate(sc)][::-1]
+        ruler = "".join(f'<div class="gr-b s-{L}" style="--w:{hi - max(lo, lo_):g}"><b>{L}</b><span>{band(len(sc) - 1 - i)[0]}</span><em>{html.escape(st)}</em></div>' for i, (L, lo, hi, st) in enumerate(bands))
+        grade_body = (f'<div class="gb" role="group" aria-label="Grade weights">{"".join(seg(it) for it in g["items"])}</div><div class="gr" role="group" aria-label="Grading scale">{ruler}</div>'
+                      f'<ul class="gr-rules">{"".join(f"<li>{html.escape(r)}</li>" for r in g["rules"])}</ul>')
+    else:
+        grade_body = f"""<div class="grade-split"><div class="donut-wrap"><svg class="donut" viewBox="0 0 200 200" id="donut" aria-label="Grade weights"></svg>
 <div class="donut-center" id="donut-center">{"<strong>1,000</strong><span>points</span>" if by_pts else "<strong>100%</strong><span>of the grade</span>"}</div></div>
 <ul class="legend" id="legend">{legend}{bonus_row}</ul></div>
 <div class="grid two grade-cards" style="margin-top:26px"><div class="card"><h3>Grading scale</h3><div class="scale">{scale}</div>{'<p class="small muted scale-note">Out of 1,000 points. Grades are not rounded — 749.9 is an F.</p>' if by_pts else ""}</div>
-<div class="card"><h3>Rules that matter</h3><ul>{"".join(f"<li>{html.escape(r)}</li>" for r in g["rules"])}{f"<li><strong>Bonus:</strong> {html.escape(bonus['rule'])}</li>" if bonus else ""}</ul></div></div></div></section>
+<div class="card"><h3>Rules that matter</h3><ul>{"".join(f"<li>{html.escape(r)}</li>" for r in g["rules"])}{f"<li><strong>Bonus:</strong> {html.escape(bonus['rule'])}</li>" if bonus else ""}</ul></div></div>"""
+    body = f"""<header class="hero wrap syl-hero{" duo" if ring else ""}">{'<div class="duo-l">' if ring else ""}<p class="eyebrow appear">{"Syllabus · v5 · October 9, 2026" if UNIT == "Unit" else "Syllabus"}</p>
+<h1 class="appear" style="--d:.05s">{html.escape(COURSE.rsplit(" ", 2)[0])}<br><span class="accent-text">{html.escape(" ".join(COURSE.rsplit(" ", 2)[1:]))}</span></h1>
+<p class="lede appear" style="--d:.12s">{html.escape(_SEM_LABEL if UNIT == "Unit" else SEM.get("term", ""))} · schedule, grading{", a grade calculator and class stats" if has_stats else " and a grade calculator"} in one place.</p>
+<div class="fact-pills appear" style="--d:.2s">{"".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in facts)}</div>
+<div class="btns noprint appear" style="--d:.28s"><a class="btn" href="#calc">Grade calculator</a>{'<a class="btn ghost" href="#class">Class stats</a>' if has_stats else ""}<a class="btn ghost" href="#schedule">Schedule</a></div>{"</div>" + ring if ring else ""}</header>
+{"" if SEM["status"] == "archive" else '<section class="section" id="next"><div class="wrap"><p class="kicker">Coming up</p><h2>What' + "'" + 's due next</h2><div class="upnext" id="upnext"></div></div></section>'}
+<section class="section" id="schedule"><div class="wrap"><p class="kicker">Schedule</p><h2>Week by week</h2><p class="muted">From the course syllabus; subject to revision. Any material covered in lecture or assigned as reading is testable.</p>
+<div class="sch-chips noprint">{chips}</div>
+<div class="wk-list{" two" if WEEKLY else ""}" id="sch-list">{_cols(wk_html) if WEEKLY else "".join(wk_html)}</div>
+{f'<p class="small muted">{foot}.</p>' if foot else ""}</div></section>
+<section class="section" id="grading"><div class="wrap"><p class="kicker">Grading</p><h2>{"Where your 1,000 points come from" if by_pts else "Where your grade comes from"}</h2>
+{'<p class="muted">Each 1% of the grade is 10 points. Hover a slice or a row.</p>' + draft if by_pts else f'<p class="muted">{html.escape(g["draft"])}</p>' if g.get("draft") else ""}
+{grade_body}</div></section>
 <section class="section" id="calc"><div class="wrap"><p class="kicker">Grade calculator</p><h2>Where your grade stands</h2>
 <p class="muted">Enter scores as you get them. Saved only in this browser.</p>
 <div id="calcapp"></div>
@@ -544,7 +608,7 @@ def syllabus_page(syl, sched, built):
 <section class="section" id="final"><div class="wrap"><p class="kicker">The final</p><h2>What you need on the final</h2>
 <div id="finalapp"></div></div></section>
 {class_sec}
-<section class="section" id="units"><div class="wrap"><p class="kicker">Units</p><h2>Readings &amp; objectives</h2><div class="grid two rd-cards">{"".join(units)}</div></div></section>
+<section class="section" id="units"><div class="wrap"><p class="kicker">{UNIT}s</p><h2>Readings &amp; objectives</h2><div class="grid two rd-cards">{"".join(units)}</div></div></section>
 <section class="section" id="outcomes"><div class="wrap"><p class="kicker">Outcomes</p><h2>Course goal &amp; outcomes</h2>
 <div class="oc-split"><div class="card oc-goal"><h3>The goal</h3><p>{html.escape(syl.get("goal") or "By the end of this course, students will integrate foundational pharmacologic principles with therapeutic reasoning to select, evaluate, and communicate safe, effective, evidence-based pharmacotherapy for common conditions encountered in clinical practice.")}</p>
 <h3>Textbook</h3><p>Katzung's Basic and Clinical Pharmacology, 16th ed. (Vanderah, 2025). Required. <a href="https://accessmedicine.mhmedical.com/book.aspx?bookid=3382" target="_blank" rel="noopener">AccessMedicine</a></p>
@@ -553,6 +617,6 @@ def syllabus_page(syl, sched, built):
 {f'<h3 style="margin-top:28px">Policies (summary)</h3><ul class="small">{"".join(f"<li>{html.escape(x)}</li>" for x in policies)}</ul>' if policies else ""}</div></section>
 <script src="../assets/grades.js"></script>{'<script src="../assets/classstats.js"></script>' if has_stats else ""}"""
     nav = ("" if SEM["status"] == "archive" else '<a href="#next">Coming up</a>') + '<a href="#schedule">Schedule</a><a href="#grading">Grading</a><a href="#calc">Calculator</a>' + ('<a href="#class">Class stats</a>' if has_stats else "") + '<a href="#units">Units</a><a href="#outcomes">Outcomes</a>'
-    return page(f"Syllabus · {SITE_NAME}", body, depth=1, nav_links=nav, active="syllabus", subtitle="Syllabus")
+    return page(f"Syllabus · {SITE_NAME}", bar_heads(body) if WEEKLY else body, depth=1, nav_links=nav, active="syllabus", subtitle="Syllabus")
 
 

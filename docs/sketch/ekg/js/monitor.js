@@ -2,7 +2,7 @@
 // A pen writes the trace left to right; the previous pass stays on the sheet in faded ink until the
 // pen reaches it. The sheet starts with a 1 mV calibration pulse,
 // 25 mm/s, 10 mm/mV at gain x1, heart rate from the real R–R intervals, lead selection,
-// freeze + calipers, slow motion, and a 12-lead view.
+// freeze, slow motion, and a 12-lead view.
 import { monitorHR, measure } from './measure.js';
 import { headerMeasurements } from './sources.js';
 import { PAPER } from './trace.js';
@@ -31,20 +31,25 @@ export function waveMarks(src) {
   return (src._marks = list);
 }
 
+// What a living patient adds to a strip: the baseline rides on each breath, and skeletal muscle leaves a faint fuzz. Added to the
+// picture only: a fixed function of time (it does not shimmer), far below any wave worth reading, and never part of a measurement.
+const LEADS12 = ['I', 'II', 'III', 'aVR', 'aVL', 'aVF', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6'];
+export function bodyNoise(lead, t) {
+  const k = LEADS12.indexOf(lead) + 1, g = 0.7 + ((k * 7) % 5) * 0.12, n = Math.floor(t * 250), h = (j) => { const x = Math.sin(j * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x) - 0.5; };
+  return g * (0.022 * Math.sin(1.55 * t + k * 0.4) + 0.009 * Math.sin(0.61 * t + k) + 0.011 * (h(n) + h(n - 1)));
+}
+
 export class Monitor {
   constructor(canvas, { onFreeze, onTick } = {}) {
     this.c = canvas; this.ctx = canvas.getContext('2d');
     this.src = null; this.t = 0; this.speed = 1; this.gain = 1; this.grid = true;
     this.lead1 = 'II'; this.lead2 = 'V1'; this.frozen = false; this.mode = 'sweep';
     this.marks = false; // P / QRS / T overlay (off by default, so strips can be read unaided)
-    this.calipers = []; this.onFreeze = onFreeze; this.onTick = onTick;
+    this.onFreeze = onFreeze; this.onTick = onTick;
     this.beep = false; this.audio = null; this.lastBeat = -1;
     this.last = null; this.running = false;
     this.resize();
     new ResizeObserver(() => { this.resize(); if (this.frozen || !this.running) this.draw(); }).observe(canvas);
-    canvas.addEventListener('pointerdown', (e) => this.caliperDown(e));
-    canvas.addEventListener('pointermove', (e) => this.caliperMove(e));
-    window.addEventListener('pointerup', () => { this.drag = null; });
   }
 
   resize() {
@@ -57,11 +62,11 @@ export class Monitor {
     this.waveW = this.w - this.panelW() - this.gut;
     this.mm = Math.max(2.4, Math.min(8, this.waveW / (6 * SPEED)));
   }
-  panelW() { return this.w > 640 ? 150 : 96; }
+  panelW() { return this.bare ? 0 : this.w > 640 ? 150 : 96; }
 
   setSource(src, { keepTime = false } = {}) {
     this.src = src; if (!keepTime) this.t = 0;
-    this.calipers = []; this.lastBeat = -1;
+    this.lastBeat = -1;
     if (!src.leadNames.includes(this.lead1)) this.lead1 = src.leadNames.includes('II') ? 'II' : src.leadNames[0];
     if (!src.leadNames.includes(this.lead2)) this.lead2 = src.leadNames.includes('V1') ? 'V1' : src.leadNames[1] || src.leadNames[0];
     this.draw();
@@ -70,9 +75,9 @@ export class Monitor {
   stop() { this.running = false; }
   seek(local) { // jump so that the recording is at time `local` (seconds), staying in the current loop
     if (!this.src) return; const L = this.src.loop || this.src.duration;
-    this.t = Math.floor(this.t / L) * L + (local - (this.src.loopStart || 0)); this.lastBeat = -1; this.calipers = []; this.draw();
+    this.t = Math.floor(this.t / L) * L + (local - (this.src.loopStart || 0)); this.lastBeat = -1; this.draw();
   }
-  freeze(on = !this.frozen) { this.frozen = on; this.calipers = []; this.onFreeze?.(on); this.draw(); }
+  freeze(on = !this.frozen) { this.frozen = on; this.onFreeze?.(on); this.draw(); }
 
   frame(ts) {
     if (!this.running) return;
@@ -90,8 +95,8 @@ export class Monitor {
   }
   sample(lead, t, raw = false) { // value in mV at time t (the recording loops unless raw)
     const s = this.src, arr = s.leads[lead]; if (!arr) return 0;
-    const i = Math.floor((raw ? t : this.localTime(t)) * s.fs);
-    return arr[Math.min(arr.length - 1, Math.max(0, i))];
+    const i = Math.floor((raw ? t : this.localTime(t)) * s.fs), v = arr[Math.min(arr.length - 1, Math.max(0, i))];
+    return s.kind === 'sim' && !raw && !s.clean ? v + bodyNoise(lead, t) : v;
   }
   beatTimesAround(t) {
     const s = this.src, L = s.loop || s.duration, k = Math.floor(t / L), out = [];
@@ -131,13 +136,13 @@ export class Monitor {
     const G = this.gut, chH = (this.h - 46) / 2;
     this.chans = [{ lead: this.lead1, y0: 26, h: chH }, { lead: this.lead2, y0: 26 + chH, h: chH }];
     if (this.grid) this.drawGrid(0, 26, this.waveW + G, this.h - 46);
+    if (this.grid) for (let x = G, i = 0; x < G + this.waveW; x += 3 * SPEED * this.mm, i++) { ctx.strokeStyle = PAPER.label; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x + 0.5, 20); ctx.lineTo(x + 0.5, 28); ctx.stroke(); } // 3-second marks, as on strip paper
     for (const ch of this.chans) this.calPulse(ch);
     ctx.save(); ctx.translate(G, 0); // from here x = 0 is the start of the writing area
     for (const ch of this.chans) this.drawSweep(ch);
     this.drawPanel();
     ctx.restore();
     this.drawTopBar();
-    if (this.frozen) { ctx.save(); ctx.translate(G, 0); this.drawCalipers(); ctx.restore(); }
   }
 
   // 1 mV square pulse, 5 mm wide, at the current gain
@@ -228,14 +233,14 @@ export class Monitor {
     return best;
   }
 
-  drawPanel() { // margin beside the strip: heart rate, and vital signs when a case supplies them
+  drawPanel() { if (this.bare) return; // margin beside the strip: heart rate, and vital signs when a case supplies them
     const ctx = this.ctx, x0 = this.waveW, w = this.panelW(), top = 26, big = w > 120, L = x0 + 16, bottom = this.h - 20;
     ctx.fillStyle = '#fffdf9'; ctx.fillRect(x0, top, w, bottom - top);
     ctx.strokeStyle = PAPER.major; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0 + 0.5, top); ctx.lineTo(x0 + 0.5, bottom); ctx.stroke();
     const hr = this.hr(), on = this.flash && performance.now() - this.flash < 180;
     ctx.fillStyle = PAPER.note; ctx.font = `600 12px ${UI}`; ctx.fillText('Heart rate', L, top + 24);
     ctx.fillStyle = on ? '#c2183a' : 'rgba(194,24,58,0.22)'; ctx.font = '14px system-ui'; ctx.fillText('\u2665', x0 + w - 26, top + 24);
-    ctx.fillStyle = PAPER.ink; ctx.font = `700 ${big ? 50 : 34}px ${UI}`; ctx.fillText(hr == null ? '–' : String(hr), L - 2, top + (big ? 74 : 60));
+    ctx.fillStyle = PAPER.ink; ctx.font = `700 ${big ? 50 : 34}px ${UI}`; ctx.fillText(this.hideHR ? '?' : hr == null ? '–' : String(hr), L - 2, top + (big ? 74 : 60));
     ctx.fillStyle = PAPER.note; ctx.font = `500 11px ${UI}`; ctx.fillText('per minute', L, top + (big ? 92 : 76));
     const v = this.vitals; if (!v || this.h <= 250) return; // set by a case: {spo2, bp, etco2}
     const tiles = [['SpO\u2082', '%', v.spo2], ['Blood pressure', 'mmHg', v.bp], ['EtCO\u2082', 'mmHg', v.etco2]].filter((x) => x[2] != null).map(([n, u, x]) => [n, u, /^[-/]+$/.test(String(x)) ? '–' : x]);
@@ -252,7 +257,7 @@ export class Monitor {
     const ctx = this.ctx, w = this.w, G = this.gut;
     ctx.font = `600 12px ${UI}`; ctx.fillStyle = PAPER.label; const kind = this.src.kind === 'real' ? 'Real recording' : 'Simulated'; ctx.fillText(kind, 8, 17);
     const x1 = 8 + ctx.measureText(kind).width + 14;
-    if (this.frozen) { ctx.fillStyle = PAPER.mark; ctx.fillText('Frozen \u00b7 click two points for calipers', x1, 17); }
+    if (this.frozen) { ctx.fillStyle = PAPER.mark; ctx.fillText('Frozen', x1, 17); }
     else if (this.speed !== 1) { ctx.fillStyle = PAPER.mark; ctx.fillText(`Slow motion \u00d7${this.speed}`, x1, 17); }
     ctx.fillStyle = PAPER.note; ctx.font = `500 11px ${UI}`; ctx.textAlign = 'right'; ctx.fillText(`${SPEED} mm/s \u00b7 ${10 * this.gain} mm/mV`, w - 10, 17); ctx.textAlign = 'left';
     if (!(this.marks && this.mode === 'sweep')) return;
@@ -266,45 +271,10 @@ export class Monitor {
     }
   }
 
-  // ---------------- calipers (on a frozen screen) ----------------
-  xToTime(x) {
-    const pxs = this.mm * SPEED, winS = this.waveW / pxs, cyc = Math.floor(this.t / winS), head = (this.t - cyc * winS) * pxs;
-    return x <= head ? cyc * winS + x / pxs : (cyc - 1) * winS + x / pxs;
-  }
-  caliperDown(e) {
-    if (!this.frozen || this.mode !== 'sweep') return;
-    const r = this.c.getBoundingClientRect(), x = e.clientX - r.left - this.gut;
-    if (x < 0 || x > this.waveW) return;
-    const hit = this.calipers.findIndex((c) => Math.abs(c - x) < 8);
-    if (hit >= 0) { this.drag = hit; return; }
-    if (this.calipers.length >= 2) this.calipers = [];
-    this.calipers.push(x); this.drag = this.calipers.length - 1; this.draw();
-  }
-  caliperMove(e) {
-    if (this.drag == null || !this.frozen) return;
-    const r = this.c.getBoundingClientRect();
-    this.calipers[this.drag] = Math.max(0, Math.min(this.waveW, e.clientX - r.left - this.gut)); this.draw();
-  }
-  drawCalipers() {
-    const ctx = this.ctx;
-    ctx.strokeStyle = PAPER.caliper; ctx.lineWidth = 1.4; ctx.setLineDash([5, 3]);
-    for (const x of this.calipers) { ctx.beginPath(); ctx.moveTo(x + 0.5, 26); ctx.lineTo(x + 0.5, this.h - 20); ctx.stroke(); }
-    ctx.setLineDash([]);
-    if (this.calipers.length === 2) {
-      const [a, b] = [...this.calipers].sort((p, q) => p - q);
-      const ms = Math.round(Math.abs(this.xToTime(b) - this.xToTime(a)) * 1000);
-      const txt = `${ms} ms  ·  ${(ms / 40).toFixed(1)} small boxes  ·  ${ms > 0 ? Math.round(60000 / ms) : '–'} /min`;
-      ctx.font = `600 12px ${UI}`; const tw = ctx.measureText(txt).width;
-      const x = Math.min(this.waveW - tw - 12, (a + b) / 2 - tw / 2);
-      ctx.fillStyle = PAPER.caliper; ctx.fillRect(x - 8, this.h - 46, tw + 16, 22);
-      ctx.fillStyle = '#fff'; ctx.fillText(txt, x, this.h - 31);
-    }
-  }
-
   // ---------------- 12-lead view ----------------
   draw12() {
     const ctx = this.ctx, s = this.src;
-    const head = 40, rows = 4, W = this.w, H = this.h - head;
+    const head = this.noHead ? 22 : 40, rows = 4, W = this.w, H = this.h - head;
     // fit 10 s across the width
     this.mm = Math.min(8, W / (10 * SPEED + 6));
     this.drawGrid(0, head, W, H);
@@ -313,9 +283,9 @@ export class Monitor {
     const m = this.m12 && this.m12.key === `${s.id}:${s.seed}:${t0}` ? this.m12 : (this.m12 = { key: `${s.id}:${s.seed}:${t0}`, ...headerMeasurements(s, t0, t0 + 10) });
     ctx.fillStyle = PAPER.ink; ctx.font = `600 13px ${UI}`;
     const f = (v, u = 'ms') => (v == null ? '—' : `${Math.round(v)}${u}`);
-    ctx.fillText(`HR ${f(m.hr, '')}   PR ${f(m.pr)}   QRS ${f(m.qrs)}   QT/QTc ${f(m.qt, '')}/${f(m.qtc)}   Axis ${m.axis == null ? '—' : m.axis + '°'}`, 10, 18);
+    if (!this.noHead) ctx.fillText(`HR ${f(m.hr, '')}   PR ${f(m.pr)}   QRS ${f(m.qrs)}   QT/QTc ${f(m.qt, '')}/${f(m.qtc)}   Axis ${m.axis == null ? '—' : m.axis + '°'}`, 10, 18);
     ctx.fillStyle = PAPER.note; ctx.font = `500 11px ${UI}`;
-    ctx.fillText(`Measurements by ${m.by}. 25 mm/s · 10 mm/mV`, 10, 33);
+    ctx.fillText(`${this.noHead ? '' : `Measurements by ${m.by}. `}25 mm/s · 10 mm/mV`, 10, this.noHead ? 15 : 33);
     const layout = [['I', 'aVR', 'V1', 'V4'], ['II', 'aVL', 'V2', 'V5'], ['III', 'aVF', 'V3', 'V6']];
     const rowH = H / rows, colW = (W - 6 * this.mm) / 4, x0 = 6 * this.mm, pxs = this.mm * SPEED, k = this.mm * 10 * this.gain;
     ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1.3; ctx.lineJoin = 'round';

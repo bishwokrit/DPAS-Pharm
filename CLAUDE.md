@@ -23,7 +23,9 @@ browser; settings, AI key, drug library and drug flashcards are shared). Lecture
 - **Sketch mode** (hidden page, Ctrl+Alt+S; never rename it) runs: EKG trainer with sub-tabs, sketch of the day, then the games at the
   bottom. The EKG trainer is its own app at `docs/sketch/ekg/`: change it in the private `pa-ekg` repo, run `npm run check`,
   `node tools/smoke.cjs` and `tools/build_site.sh` there, then `./run.sh ekg` here. Keep its scripts and styles separate from the site's,
-  keep its data credits and "study aid only" footer, and take EKG facts and doses only from the trainer's own sheets and cases.
+  keep its data credits and "study aid only" footer, and take EKG facts and doses only from the trainer's own sheets and cases. Its 3D heart must stay
+  anatomically right (owner's top priority): after any change to it, `tools/heart/check.mjs` compares wall thickness, activation order and
+  timing with published ranges.
 - Pharm 2 drug cards go in `work/drugs_p2.py` (set `LEC = "L05"`, then `card(period, name, …)`; `S(8, 9)` cites the slides).
   They join the shared library only when Pharm 2 is built; Pharm 1 citations then read `P1 L01 …`.
 - Pharm 2 author files use the helpers in `semesters/pharm2/work/authoring.py` (copy the shape of `L04/`: `names_`, `author_`,
@@ -60,8 +62,9 @@ Never weaken a gate to make it pass. Fix the content. `audit_skip` / `READING_SK
   fact that a practice-exam question tests (grep the exam banks for it first; `./run.sh check` also flags exam answers the
   guide doesn't teach).
 - **Lean, not dense:** one idea per bullet (≤25 words, gate at 40), merge repeats, prefer one table over five bullets.
-  Gates: textbook-only bullets ≤30% of the guide; deck ≤2.25× the lecture's slide count (the deck carries the lecture
-  quick checks plus one question per part; the full question set lives on the site).
+  Gates: textbook-only bullets ≤30% of the guide; lean decks (owner's decision), ≤1.4× the lecture's slide count (Pharm 1's
+  archive keeps 2.25×): each part opens on its high-yield points, several sections share a slide, textbook-only detail sits in the notes
+  under a slide (safety facts stay on it), and one question per part plus an answer key closes the deck.
 - **Easier to learn:** a student with only the guide, or only the deck, can answer any exam question on the lecture.
   Make it easier through order, short bullets, discriminator tables, flows, why-hooks and interactive figures.
 - Textbook facts are `("text", "p. N")` with ’ for apostrophes so `./run.sh check` can verify every number on its page.

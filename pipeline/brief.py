@@ -51,7 +51,7 @@ def main(lec, work):
          "molecular-biology and industry detail with no prescribing decision attached. PA students are short on time: lean, never dense.",
          "- **Easier to learn:** order (big idea → mechanism → clinical use → traps), one idea per bullet (≤25 words), "
          "discriminator tables, flows, why-hooks. A student with only the guide or only the deck can answer any exam question.",
-         "- **Length gates:** textbook-only bullets ≤30% of the guide; bullets ≤40 words; deck ≤2.25× the lecture’s slides.",
+         "- **Length gates:** textbook-only bullets ≤30% of the guide; bullets ≤40 words; deck ≤1.4× the lecture’s slides.",
          f"- **Template:** `{kind}` for every class/topic"
          + (" (overview, prototype, moa, indications, adverse — boxed warnings first, contra, interactions, pk, monitoring, pearls)."
             if kind == "drug_class" else " (definitions, how, clinical, examples, traps)."),

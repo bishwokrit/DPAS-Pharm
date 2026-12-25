@@ -47,14 +47,16 @@
     els.forEach((e) => { e.classList.add("in"); e.querySelectorAll("[data-count]").forEach(count); });
     gsap.fromTo(els, { opacity: 0, y: 26, scale: 0.985, transition: "none" }, { opacity: 1, y: 0, scale: 1, duration: 0.95, ease: "expo.out", stagger: 0.07, clearProps: "transform,opacity,transition" });
   };
-  ST.batch(".appear", { start: "top 94%", onEnter: reveal, interval: 0.08, batchMax: 8 });
-  // things that appear later (cards drawn by scripts, unhidden sections) still get revealed and measured
-  const refresh = (() => { let t = 0; return () => { clearTimeout(t); t = setTimeout(() => { ST.refresh(); document.querySelectorAll(".appear:not(.in)").forEach((e) => { const r = e.getBoundingClientRect(); if (r.top < innerHeight * 0.94 && r.bottom > 0 && e.offsetParent) reveal([e]); }); }, 120); }; })();
-  new ResizeObserver(refresh).observe(document.body);
-  // safety net: anything already on screen gets revealed even if a fast jump skipped its trigger
-  let sweep = 0;
-  addEventListener("scroll", () => { if (sweep) return; sweep = setTimeout(() => { sweep = 0; const els = [...document.querySelectorAll(".appear:not(.in)")].filter((e) => { const r = e.getBoundingClientRect(); return e.offsetParent && r.top < innerHeight && r.bottom > -innerHeight * 3; }); if (els.length) reveal(els); }, 250); }, { passive: true });
-  addEventListener("load", refresh);
+  // The browser reports what scrolls into view, so nothing is measured by hand. (Measuring every card on a long page, as
+  // ScrollTrigger does, froze the Drugs page for half a second.) Things added later by scripts are picked up too.
+  const io = new IntersectionObserver((es) => {
+    const now = es.filter((e) => e.isIntersecting || (e.boundingClientRect.bottom < 0 && e.boundingClientRect.width)).map((e) => e.target);
+    now.forEach((e) => io.unobserve(e));
+    for (let i = 0; i < now.length; i += 8) reveal(now.slice(i, i + 8));
+  }, { rootMargin: "0px 0px -6% 0px" });
+  const watch = (root) => { if (root.matches?.(".appear:not(.in)")) io.observe(root); root.querySelectorAll?.(".appear:not(.in)").forEach((e) => io.observe(e)); };
+  watch(document);
+  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && watch(n)))).observe(document.body, { childList: true, subtree: true });
 
   // ---- nav: one underline that glides to the link you point at, and back to the current page
   const nav = document.querySelector(".nav-main");

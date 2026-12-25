@@ -1,5 +1,8 @@
 // Printable cheat sheets: one A4/Letter page each, black on white when printed.
 import { TERRITORIES } from './stemi.js';
+import { RHYTHMS, simSource } from './sources.js';
+import { drawStatic } from './monitor.js';
+import { pickWindow } from './compare.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const flow = (rows) => `<div class="flow">${rows.map((r) => `<div class="fl-row">${r.map((b) => `<div class="fl-box ${b.k || ''}">${b.h ? `<b>${b.h}</b>` : ''}${b.t ? `<span>${b.t}</span>` : ''}</div>`).join('')}</div>`).join('<div class="fl-arrow">↓</div>')}</div>`;
@@ -80,20 +83,53 @@ export const SHEETS = [
     <p class="sh-note">Based on the AHA adult algorithms (2020 guidelines, 2023 focused update). Always follow current guidelines and local protocols.</p>` },
 ];
 
+// ---- the two big ones: a cram sheet for the whole course, and one printed page to carry ----
+// First moves, condensed from the ACLS, tachycardia, AV block and electrolyte sheets above.
+const MOVE = {
+  sinus_brady: 'Unstable: atropine 1 mg IV, then pace', sinus_tach: 'Treat the cause', afib: 'Rate control, stroke risk', afib_rvr: 'Stable: rate control. Unstable: synchronized shock', aflutter_21: 'As for AF. Vagal or adenosine only unmasks it', svt: 'Vagal, then adenosine 6 mg, then 12 mg',
+  avrt_ortho: 'Vagal, then adenosine. Unstable: synchronized shock', avrt_anti: 'Procainamide. Unstable: synchronized shock', af_wpw: 'No AV-nodal blockers. Procainamide or cardiovert', mat: 'Treat the lungs and hypoxia', idioventricular: 'Do not suppress it', aivr: 'Usually leave it alone',
+  vt: 'Pulse and stable: amiodarone 150 mg. Unstable: synchronized shock. No pulse: defibrillate', torsades: 'Magnesium 1–2 g IV. No pulse: defibrillate', vf_coarse: 'CPR and defibrillate', vf_fine: 'Still shockable: defibrillate', mobitz1: 'Often benign. Symptomatic: atropine', mobitz2: 'Prepare to pace', avb_high: 'Pace', avb3: 'Pace',
+  pace_fail_capture: 'Symptomatic: transcutaneous pacing', asystole: 'CPR and epinephrine. No shock', p_asystole: 'Treat as asystole. Pacing may capture', hyperk: 'Calcium first, then shift, then remove', hypok: 'Replace K⁺ and Mg²⁺', long_qt: 'Stop QT drugs, correct K⁺ and Mg²⁺',
+};
+const STEPS8 = [['Rate', '300 ÷ big boxes, or QRS in 6 s × 10'], ['Rhythm', 'P before every QRS? Regular?'], ['Axis', 'I and aVF both up = normal'], ['PR', '120–200 ms'], ['QRS', 'Under 110 narrow, 120 or more wide'], ['QTc', 'Under 450 men, under 460 women'], ['Hypertrophy', 'S V1 + R V5 or V6 ≥ 35 mm'], ['ST and T', '2 contiguous leads, look for reciprocal change']];
+const gallery = () => `<div class="cram-grid">${RHYTHMS.map((r) => `<a class="cram-r" href="#/explore?r=${r.id}"><canvas data-r="${r.id}" aria-hidden="true"></canvas><small>${esc(r.group)}</small><b>${esc(r.name)}</b><ul>${r.features.slice(0, 2).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${MOVE[r.id] ? `<p>${esc(MOVE[r.id])}</p>` : ''}</a>`).join('')}</div>`;
+const part = (id) => { const x = SHEETS.find((q) => q.id === id); return `<section class="panel cram-s" id="cram-${id}"><h2>${esc(x.title)}</h2>${x.html}</section>`; };
+const CRAM = () => `<nav class="cram-nav no-print" aria-label="Cram sheet sections">${[['steps', 'The read'], ['normals', 'Numbers'], ['rhythms', 'Every rhythm'], ['avblock', 'AV block'], ['tachy', 'Tachycardia'], ['stemi', 'STEMI'], ['lytes', 'Electrolytes, QT'], ['acls', 'ACLS doses']].map(([k, t]) => `<button class="chip" data-to="cram-${k}">${t}</button>`).join('')}</nav>
+  <section class="panel cram-s" id="cram-steps"><h2>The read, in the same order every time</h2><ol class="cram-steps">${STEPS8.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></section>
+  ${part('normals')}<section class="panel cram-s" id="cram-rhythms"><h2>Every rhythm: what it shows, what you do</h2>${gallery()}</section>${['avblock', 'tachy', 'stemi', 'lytes', 'acls'].map(part).join('')}`;
+
+const rows = (list) => list.map(([a, ...b]) => `<tr><th>${a}</th>${b.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('');
+const POCKET = `<article class="sheet pocket"><header><h2>ECG pocket sheet</h2><span>Study aid. Follow local protocols and current guidelines.</span></header><div class="pk">
+  <section><h3>Read in order</h3><p>Rate · rhythm · axis · PR · QRS · QTc · hypertrophy · ST and T · compare with the old ECG</p></section>
+  <section><h3>Paper and rate</h3><table>${rows([['Small box', '40 ms, 0.1 mV'], ['Big box', '200 ms, 0.5 mV'], ['Regular', '300 ÷ big boxes: 300, 150, 100, 75, 60, 50'], ['Irregular', 'QRS in 6 s × 10']])}</table></section>
+  <section><h3>Normal intervals</h3><table>${rows([['PR', '120–200 ms'], ['QRS', 'under 110 ms. Wide: 120 or more'], ['QTc', 'under 450 men, 460 women. Over 500: torsades risk'], ['Quick QT', 'T ends before halfway to the next QRS']])}</table></section>
+  <section><h3>Axis</h3><table>${rows([['I up, aVF up', 'normal'], ['I up, aVF down', 'II up: normal. II down: left axis'], ['I down, aVF up', 'right axis'], ['Both down', 'extreme']])}</table></section>
+  <section><h3>AV blocks</h3><table>${rows([['First degree', 'PR over 200 ms, every P conducts'], ['Mobitz I', 'PR grows, then a dropped QRS'], ['Mobitz II', 'PR constant, sudden dropped QRS: get the pacer'], ['Third degree', 'P and QRS unrelated: pace']])}</table></section>
+  <section class="wide"><h3>Rhythm, clue, first move</h3><table class="three">${rows([
+    ['Sinus tachycardia', '101–150, P before each QRS', 'Find the cause'], ['SVT', 'Regular, narrow, 150–220, no clear P', 'Vagal, adenosine 6 then 12 mg'], ['Flutter 2:1', 'Regular, about 150, sawtooth in II, III, aVF', 'Rate control'], ['AF', 'Irregularly irregular, no P', 'Rate control, stroke risk'], ['MAT', '3 or more P shapes, over 100', 'Treat the lungs'],
+    ['Pre-excited AF', 'Fast, irregular, wide, changing shape', 'No nodal blockers. Procainamide or shock'], ['VT', 'Regular, wide: VT until proven otherwise', 'Stable: amiodarone 150 mg over 10 min'], ['Torsades', 'Twisting, long QT', 'Magnesium 1–2 g IV'], ['VF, pulseless VT', 'Chaos, or VT with no pulse', 'CPR, defibrillate, epinephrine 1 mg'], ['Asystole, PEA', 'Flat, or a rhythm with no pulse', 'CPR, epinephrine 1 mg, Hs and Ts'], ['Hyperkalemia', 'Peaked T, wide QRS, sine wave', 'Calcium, insulin + glucose, albuterol']])}</table></section>
+  <section><h3>Bundle branch blocks</h3><table>${rows([['RBBB', 'rSR′ in V1, wide S in I and V6'], ['LBBB', 'Broad notched R in I and V6, deep S in V1. Use Sgarbossa for STEMI']])}</table></section>
+  <section><h3>Unstable with a pulse?</h3><p>Low BP, altered, shock, ischemic pain, acute heart failure</p><table>${rows([['Fast', 'Synchronized shock. Narrow regular 50–100 J, AF 120–200 J, wide regular 100 J'], ['Slow', 'Atropine 1 mg every 3–5 min (max 3 mg), then pace, or dopamine or epinephrine drip']])}</table></section>
+  <section><h3>Cardiac arrest</h3><table>${rows([['CPR', '100–120/min, 5 cm deep, pauses under 10 s'], ['Epinephrine', '1 mg every 3–5 min'], ['Amiodarone', '300 mg after the 3rd shock, then 150 mg']])}</table></section>
+  <section><h3>STEMI map</h3><table class="three">${rows([['Inferior', 'II, III, aVF', 'RCA (most). Get V4R'], ['Anterior', 'V1–V4', 'LAD'], ['Lateral', 'I, aVL, V5, V6', 'Circumflex or diagonal'], ['Posterior', 'ST depression V1–V3', 'Get V7–V9']])}</table><p>1 mm or more in 2 contiguous leads. V2–V3: 2 mm (men 40+), 2.5 mm (men under 40), 1.5 mm (women)</p></section>
+  <section><h3>Never</h3><p>Diltiazem or verapamil for a wide tachycardia you are not sure of. Nodal blockers in pre-excited AF. Nitrates in a right ventricular infarct.</p></section>
+</div></article>`;
+
 export class SheetsPage {
   constructor(main, id) {
-    const one = SHEETS.find((s) => s.id === id);
-    const list = one ? [one] : SHEETS;
+    const one = SHEETS.find((s) => s.id === id), big = id === 'cram' || id === 'pocket', chips = [['cram', 'Cram sheet'], ['pocket', 'Pocket sheet'], ...(big ? [['', 'Single topics']] : SHEETS.map((s) => [s.id, s.title]))];
+    const title = id === 'cram' ? ['The whole course, one scroll', 'Every number, every rhythm with its strip, and the first move. Tap a rhythm to open it live.'] : id === 'pocket' ? ['Pocket sheet', 'One printed page for the first day: numbers, rhythms and first moves.'] : one ? [one.title, 'One page. Prints black on white.'] : ['Sheets', 'Cram the whole course, or print one page to carry.'];
     main.innerHTML = `
       <section class="sheets">
-        <div class="page-head no-print">
-          <p class="eyebrow">Cheat sheets</p><h1>One page each, made to print</h1>
-          <p class="lead">Print a single sheet or all of them (they print black on white, one per page, whatever theme you use on screen).</p>
-          <div class="chips">${SHEETS.map((s) => `<a class="chip${s === one ? ' on' : ''}" href="#/sheets/${s.id}">${esc(s.title)}</a>`).join('')}${one ? '<a class="chip" href="#/sheets">All sheets</a>' : ''}</div>
-          <p><button class="btn primary" id="print">Print ${one ? 'this sheet' : 'all sheets'}</button></p>
-        </div>
-        ${list.map((s) => `<article class="sheet panel"><header><h2>${esc(s.title)}</h2><span>EKG Mastery · study aid</span></header>${s.html}</article>`).join('')}
+        <div class="sheets-top no-print"><div><h1>${esc(title[0])}</h1><p class="lead">${title[1]}</p></div>${id !== 'cram' && (big || one) ? '<button class="btn primary big" id="print">Print this page</button>' : ''}</div>
+        ${id && (one || big) ? `<div class="chips no-print">${chips.map(([k, t]) => `<a class="chip${k === id ? ' on' : ''}" href="#/sheets${k ? `/${k}` : ''}">${esc(t)}</a>`).join('')}</div>` : ''}
+        ${id === 'cram' ? CRAM() : id === 'pocket' ? POCKET : one ? `<article class="sheet panel"><header><h2>${esc(one.title)}</h2><span>EKG Mastery · study aid</span></header>${one.html}</article>`
+          : `<div class="go-grid two"><a class="go-card tall" href="#/sheets/cram"><strong>Cram sheet</strong><span>The whole course on one scroll: the read, the numbers, all ${RHYTHMS.length} rhythms with strips and first moves, STEMI, electrolytes and ACLS doses.</span></a><a class="go-card tall" href="#/sheets/pocket"><em>Print</em><strong>Pocket sheet</strong><span>One page for your pocket. Made for a first day on the floor, when you need an answer in five seconds.</span></a></div><h2 class="sheets-h">Single topics</h2><div class="go-grid three">${SHEETS.map((s) => `<a class="go-card" href="#/sheets/${s.id}"><strong>${esc(s.title)}</strong></a>`).join('')}</div>`}
       </section>`;
-    main.querySelector('#print').onclick = () => window.print();
+    const pb = main.querySelector('#print'); if (pb) pb.onclick = () => window.print();
+    main.querySelectorAll('[data-to]').forEach((b) => { b.onclick = () => document.getElementById(b.dataset.to).scrollIntoView({ behavior: document.documentElement.dataset.motion === 'reduce' ? 'auto' : 'smooth', block: 'start' }); });
+    const draw = (c) => { const src = simSource(c.dataset.r, 11, 24); drawStatic(c, src, { secs: 5, t0: pickWindow(src) }); };
+    if ('IntersectionObserver' in window) { this.io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { this.io.unobserve(e.target); draw(e.target); } }), { rootMargin: '500px' }); main.querySelectorAll('canvas[data-r]').forEach((c) => this.io.observe(c)); } else main.querySelectorAll('canvas[data-r]').forEach(draw);
   }
+  stop() { this.io?.disconnect(); }
 }

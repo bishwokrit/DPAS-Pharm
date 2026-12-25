@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-from sem import WORK, INPUTS, OUTPUTS, SHARED, DOCS, lectures_in  # this semester's folders (semesters.json)
+from sem import ARCHIVE, WORK, INPUTS, OUTPUTS, SHARED, DOCS, lectures_in  # this semester's folders (semesters.json)
 
 
 def _load(path):
@@ -72,5 +72,5 @@ def check(lec):
 
 MAX_TB_SHARE = 0.30   # textbook-only bullets as a share of all guide bullets
 MAX_WORDS = 40        # words per bullet
-MAX_DECK_RATIO = 2.25 # deck slides per lecture slide (deck includes tables, figures and quick-check Q/A slides)
+MAX_DECK_RATIO = 2.25 if ARCHIVE else 1.4  # deck slides per lecture slide: lean decks from Pharm 2 on (owner's decision)
 DECK_FIXED = 8        # title, objectives, about, roadmap and part dividers every deck has, however short the lecture

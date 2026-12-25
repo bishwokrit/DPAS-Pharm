@@ -80,28 +80,50 @@
   $("dx-sort").value = sort;
   $("dx-sort").addEventListener("change", (e) => { sort = e.target.value; sto.set("dx:sort2", sort); draw(); });
 
-  // ---- grid
-  function draw() {
-    pills();
-    const qq = q.toLowerCase();
-    const [cmp, group] = SORTS[sort];
-    const list = DR.filter((d) => (showTb || !tbOnly(d)) && (!sgOnly || inSg(d)) && (!tag || d.tags.includes(tag)) &&
-      (!qq || (d.name + " " + d.cls + " " + d.aliases.join(" ") + " " + d.tags.join(" ") + " " + d.facts.map((f) => f.text).join(" ")).toLowerCase().includes(qq))).sort(cmp);
-    let last = null;
-    $("dx-grid").innerHTML = list.map((d, i) => {
-      const g = group ? group(d) : null, head = g && g !== last ? `<h2 class="dx-group">${esc(g)} <span>${list.filter((x) => group(x) === g).length}</span></h2>` : "";
-      last = g;
-      return head + `<button class="dx-tile appear in" style="--d:${Math.min(i, 12) * 0.025}s" data-name="${esc(d.name)}" id="${slug(d.name)}">
-      <span class="dx-pick ${picked.includes(d.name) ? "on" : ""}" data-pick title="Add to compare">${picked.includes(d.name) ? "✓" : "+"}</span>
+  // ---- grid: every tile is built once; searching and filtering only show, hide or reorder them, so typing never stalls
+  const grid = $("dx-grid"), T = new Map(), H = new Map();
+  const metaOf = (d) => `${filled(d)} of 8 fields · ${d.n_mentions} mention${d.n_mentions === 1 ? "" : "s"} in lectures`;
+  let order = "", metaTb = showTb;
+  function build() {
+    grid.innerHTML = DR.map((d, i) => `<button class="dx-tile appear in" data-i="${i}" data-name="${esc(d.name)}" id="${slug(d.name)}" hidden>
+      <span class="dx-pick" data-pick title="Add to compare">+</span>
       <span class="dx-unit">${d.group || `Period ${d.unit}`}${tbOnly(d) ? ' <span class="tag tb" title="Textbook-only drug: from the assigned reading, not the slides">TB</span>' : ""}</span><span class="dx-name">${esc(d.name)}</span><span class="dx-cls">${d.cls === "Not covered in materials" ? "" : esc(d.cls)}</span>
       <span class="dx-tags-mini">${d.tags.slice(0, 3).map((t) => `<i>${esc(t)}</i>`).join("")}</span>
-      <span class="dx-meta">${filled(d)} of 8 fields · ${d.n_mentions} mention${d.n_mentions === 1 ? "" : "s"} in lectures</span></button>`;
-    }).join("");
-    $("dx-empty").hidden = list.length > 0;
-    $("dx-grid").querySelectorAll(".dx-tile").forEach((b) => b.addEventListener("click", (e) => {
-      if (e.target.closest("[data-pick]")) { togglePick(b.dataset.name); return; }
-      open(b.dataset.name, b);
-    }));
+      <span class="dx-meta">${metaOf(d)}</span></button>`).join("");
+    [...grid.children].forEach((el) => { const d = DR[+el.dataset.i]; T.set(d.name, { el, hay: (d.name + " " + d.cls + " " + d.aliases.join(" ") + " " + d.tags.join(" ") + " " + d.facts.map((f) => f.text).join(" ")).toLowerCase() }); });
+    grid.addEventListener("click", (e) => {
+      const b = e.target.closest(".dx-tile"); if (!b) return;
+      e.target.closest("[data-pick]") ? togglePick(b.dataset.name) : open(b.dataset.name, b);
+    });
+  }
+  function draw() {
+    if (!T.size) build();
+    pills();
+    const qq = q.toLowerCase(), [cmp, group] = SORTS[sort], n = new Map(), show = new Set();
+    const sorted = [...DR].sort(cmp);
+    sorted.forEach((d) => {
+      if ((showTb || !tbOnly(d)) && (!sgOnly || inSg(d)) && (!tag || d.tags.includes(tag)) && (!qq || T.get(d.name).hay.includes(qq))) { show.add(d.name); if (group) n.set(group(d), (n.get(group(d)) || 0) + 1); }
+    });
+    const key = sort + (showTb ? "+" : "");
+    if (order !== key) {  // a new sort: put the same tiles (and their group headings) in the new order
+      order = key; H.clear();
+      const f = document.createDocumentFragment(); let last = null;
+      sorted.forEach((d) => {
+        const g = group ? group(d) : null;
+        if (g && g !== last) { const h = document.createElement("h2"); h.className = "dx-group"; h.append(g + " ", document.createElement("span")); H.set(g, h); f.append(h); }
+        last = g; f.append(T.get(d.name).el);
+      });
+      grid.replaceChildren(f);
+    }
+    if (metaTb !== showTb) { metaTb = showTb; DR.forEach((d) => (T.get(d.name).el.querySelector(".dx-meta").textContent = metaOf(d))); }
+    DR.forEach((d) => { const el = T.get(d.name).el, off = !show.has(d.name); if (el.hidden !== off) el.hidden = off; });
+    H.forEach((h, g) => { const c = n.get(g) || 0; h.hidden = !c; h.lastChild.textContent = c; });
+    paintPicks();
+    $("dx-empty").hidden = show.size > 0;
+  }
+  function paintPicks() {
+    grid.querySelectorAll(".dx-pick.on").forEach((x) => { x.classList.remove("on"); x.textContent = "+"; });
+    picked.forEach((name) => { const x = T.get(name)?.el.querySelector(".dx-pick"); if (x) { x.classList.add("on"); x.textContent = "✓"; } });
   }
   $("dx-q").addEventListener("input", (e) => { q = e.target.value; draw(); });
   // tag filters live in a panel that opens from the Filter button; the active filter shows as a removable pill
@@ -139,7 +161,7 @@
   function togglePick(name) {
     picked = picked.includes(name) ? picked.filter((n) => n !== name) : [...picked, name].slice(-2);
     const b = $("dx-cmp"); b.disabled = picked.length < 2; b.textContent = `Compare (${picked.length}/2)`;
-    paintTray(); draw();
+    paintTray(); paintPicks();
   }
   $("dx-cmp").addEventListener("click", () => compare());
   function compare() {
@@ -160,17 +182,17 @@
     $("dx-sheet-in").querySelector("[data-qboth]").onclick = () => quizFor({ name: `${a.name} + ${b.name}`, pattern: `${a.pattern}|${b.pattern}` });
     // swap either drug in place: no need to close the comparison and start over
     $("dx-sheet-in").querySelectorAll("[data-swap]").forEach((sel) => sel.addEventListener("change", () => {
-      picked[+sel.dataset.swap] = sel.value; paintTray(); draw(); compare();
+      picked[+sel.dataset.swap] = sel.value; paintTray(); paintPicks(); compare();
     }));
   }
 
   // ---- detail sheet
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let molKill = null;  // the drug's structure, faint in the panel's top-right corner
+  let closing = 0, molKill = null;  // the drug's structure, faint in the panel's top-right corner
   function sheet(htmlStr, from) {
     molKill?.(); molKill = null;
     const sh = $("dx-sheet"), wasOpen = sh.classList.contains("open");
-    $("dx-sheet-in").innerHTML = htmlStr; sh.hidden = false; $("dx-scrim").hidden = false; sh.scrollTop = 0;
+    $("dx-sheet-in").innerHTML = htmlStr; sh.hidden = false; $("dx-scrim").hidden = false; sh.scrollTop = 0; clearTimeout(closing);
     if (from && !calm && !wasOpen && sh.animate) {
       // the card flips over and grows into the side panel
       sh.style.transition = "none"; sh.classList.add("open");
@@ -194,7 +216,7 @@
   function close() {
     molKill?.(); molKill = null;
     $("dx-sheet").classList.remove("open"); $("dx-scrim").classList.remove("open");
-    setTimeout(() => { $("dx-sheet").hidden = true; $("dx-scrim").hidden = true; }, 280);
+    closing = setTimeout(() => { $("dx-sheet").hidden = true; $("dx-scrim").hidden = true; }, 280);
     document.documentElement.style.overflow = "";
     if (location.hash) history.replaceState(null, "", location.pathname);
   }
@@ -213,12 +235,12 @@
       <h4>In your lectures (${d.n_mentions})</h4>${d.mentions.length ? `<ul class="dx-ment">${d.mentions.filter((m) => showTb || !m.tb).map((m) => `<li><span class="small muted">${esc(m.lid)} · ${esc(m.where)}</span><div>${m.tb ? '<span class="tag tb">TB</span>' : ""}${md(m.text)}${cite(m.src)}</div><a class="jump" href="${esc(m.href)}">Open →</a></li>`).join("")}</ul>` : '<p class="muted small">Only in the assigned reading so far.</p>'}
       <p class="small muted" style="margin-top:16px">Every field comes from the lecture slides or the assigned textbook pages (<span class="tag tb">TB</span> = textbook only). Fields fill in as later periods teach the drug.</p><p class="dx-med"><strong>For studying only, not medical advice.</strong> Doses and warnings here are simplified for the exam; confirm with current official prescribing information before any clinical use. <a href="../legal/index.html#medical">Medical disclaimer</a></p>`, from);
     const s = $("dx-sheet-in");
-    window.dpasMolData?.("../").then((M) => { if (M[d.name] && s.querySelector("h2")?.textContent === d.name && !molKill) molKill = window.dpasMol3d($("dx-sheet"), $("dx-sheet"), M[d.name], { size: innerWidth < 700 ? 180 : 260 }); });
+    setTimeout(() => window.dpasMolData?.("../").then((M) => { if (!$("dx-sheet").hidden && M[d.name] && s.querySelector("h2")?.textContent === d.name && !molKill) molKill = window.dpasMol3d($("dx-sheet"), $("dx-sheet"), M[d.name], { size: innerWidth < 700 ? 180 : 260 }); }), calm ? 0 : 660);
     // Sketch mode only: the EKG trainer pages that show this drug at work
     const sk = (() => { try { return JSON.parse(localStorage.getItem("sketch")) === true; } catch { return false; } })();
     if (sk && EKG[d.name]) s.querySelector(".dx-facts").insertAdjacentHTML("afterend", `<div class="dx-ekg"><span class="dx-ekg-k">On the EKG</span>${EKG[d.name].map(([h, t]) => `<a href="../sketch/ekg/index.html#/${h}">${esc(t)} →</a>`).join("")}</div>`);
     s.querySelector("[data-quiz]").addEventListener("click", () => quizFor(d));
-    s.querySelector("[data-vs]").addEventListener("change", (e) => { if (e.target.value) { picked = [d.name, e.target.value]; paintTray(); draw(); compare(); } });
+    s.querySelector("[data-vs]").addEventListener("change", (e) => { if (e.target.value) { picked = [d.name, e.target.value]; paintTray(); paintPicks(); compare(); } });
   }
 
   // ---- quiz: every self-test and exam question that mentions this drug

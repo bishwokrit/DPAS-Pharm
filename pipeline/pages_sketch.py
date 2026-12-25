@@ -123,10 +123,10 @@ EKG = [
         ("artifacts", "Artifact", "Is it the heart, or the wires? Tremor, loose leads, CPR and more."),
         ("sheets/normals", "Normal values", "The intervals to know and how to measure them, on one page.")]),
     ("practice", "Practice", [
+        ("practice", "Endless practice", "An ECG, the numbers a machine prints, four choices. Then the next one."),
         ("daily", "Daily 10", "Ten questions a day. What you miss comes back until it sticks."),
         ("cases", "Case runs", "Six patients. Read the rhythm, choose the treatment, see what happens next."),
         ("rapid", "Rapid fire", "Name the rhythm fast. Good for the five minutes before class."),
-        ("calipers", "Calipers", "Measure PR, QRS, QT and R–R yourself, then see how close you were."),
         ("artifacts", "Artifact or arrhythmia?", "Tell a shaking patient from a dangerous rhythm."),
         ("progress", "My progress", "Accuracy, streak and what is due. Saved in this browser only.")]),
     ("twelve", "12-lead", [
@@ -134,13 +134,15 @@ EKG = [
         ("twelve/stemi", "STEMI territories", "Which wall, which artery, which leads, and the look-alikes."),
         ("axis", "Axis practice", "Turn the axis and watch every lead change.")]),
     ("drugs", "Drugs & the EKG", None),
-    ("sheets", "Cheat sheets", [
-        ("sheets/normals", "Normal values & measuring", "Made to print, one page."),
-        ("sheets/avblock", "AV block: which degree?", "Made to print, one page."),
-        ("sheets/tachy", "Tachycardia: narrow or wide?", "Made to print, one page."),
-        ("sheets/stemi", "STEMI: criteria, territories, mimics", "Made to print, one page."),
-        ("sheets/lytes", "Electrolytes, drugs and the QT", "Made to print, one page."),
-        ("sheets/acls", "ACLS doses at a glance", "Made to print, one page.")]),
+    ("sheets", "Sheets", [
+        ("sheets/cram", "Cram the whole course", "Every number, every rhythm with its strip, and the first move."),
+        ("sheets/pocket", "Pocket sheet", "One printed page to carry on your first day."),
+        ("sheets/normals", "Normal values & measuring", "One topic, one page."),
+        ("sheets/avblock", "AV block: which degree?", "One topic, one page."),
+        ("sheets/tachy", "Tachycardia: narrow or wide?", "One topic, one page."),
+        ("sheets/stemi", "STEMI: criteria, territories, mimics", "One topic, one page."),
+        ("sheets/lytes", "Electrolytes, drugs and the QT", "One topic, one page."),
+        ("sheets/acls", "ACLS doses at a glance", "One topic, one page.")]),
 ]
 # (drugs as named in our library, or plain text) · when · how · watch · (trainer page, link text)
 EKG_DRUGS = [
@@ -169,10 +171,11 @@ def ekg_section(drug_names):
     panes = "".join(f'<div class="ek-pane" role="tabpanel" id="ekp-{k}" aria-labelledby="ekt-{k}"{"" if i == 0 else " hidden"}>{cards(rows) if rows else table}</div>' for i, (k, _, rows) in enumerate(EKG))
     return f"""<section class="section sx-sec" id="ekg"><div class="wrap">
 <div class="ek-hero"><div class="ek-text"><p class="kicker">EKG trainer</p><h2>See every beat from the inside out.</h2>
-<p>A live strip on ECG paper, a heart that fires in step with it, and ten questions a day that bring back what you miss.</p>
-<div class="btns"><a class="btn" href="ekg/index.html#/daily" id="ek-go">Start today’s Daily 10</a><a class="btn ghost" href="ekg/index.html#/path">Learning path</a><a class="btn ghost" href="ekg/index.html#/explore">Simulator</a></div>
+<p>Read ECG after ECG with the numbers a real machine prints. Then watch the same beat cross a real human heart you can turn and look inside.</p>
+<div class="btns"><a class="btn" href="ekg/index.html#/practice">Practice ECGs</a><a class="btn ghost" href="ekg/index.html#/daily" id="ek-go">Today’s Daily 10</a><a class="btn ghost" href="ekg/index.html#/explore">Simulator</a></div>
 <p class="small muted" id="ek-stat"></p></div>
-<a class="ek-pic" href="ekg/index.html#/home" aria-label="Open the EKG trainer"><img src="ekg/assets/heart-four.webp" alt="A see-through heart showing its four chambers and conduction system" width="600" height="560" loading="lazy"></a></div>
+<a class="ek-pic" href="ekg/index.html#/home" aria-label="Open the EKG trainer"><img src="ekg/assets/heart3d.webp" alt="A 3D human heart with a gold impulse running down the bundle branches" width="900" height="900" loading="lazy"></a></div>
+<p class="small muted ek-credit">Heart model adapted from BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC Attribution-Share Alike 2.1 Japan</a>.</p>
 <div class="ek-tabs" role="tablist" aria-label="EKG trainer">{tabs}</div>{panes}</div></section>"""
 
 
