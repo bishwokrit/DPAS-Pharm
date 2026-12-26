@@ -5,7 +5,7 @@ import { Monitor } from './monitor.js';
 import { Narrator, Ladder } from './heart.js';
 import { Heart3D } from './heart3d.js';
 import { heartBar, saved } from './heart-ui.js';
-import { AUDIT, HV } from './heart-audit.js';
+import { AUDIT, HV, RHYTHM_SOURCES } from './heart-audit.js';
 import { attachCalipers, caliperButton, monitorScale } from './caliper-tool.js';
 import { printoutHTML, headerSwitch, wireHeader, levelOf, readOn } from './printout.js';
 import { PracticePage } from './practice.js';
@@ -24,6 +24,7 @@ import { RapidPage } from './rapid.js';
 import { CasePage } from './cases.js';
 import { SheetsPage } from './sheets.js';
 import { ArtifactPage } from './artifacts.js';
+import { ReentryPage } from './reentry.js';
 import { PathPage, unitById, checkOptions, nextUnit, unitState, roadHTML, stepBar, inUnit } from './path.js';
 import { TOOLS, layout, drawNav, initLayout, openTools } from './layout.js';
 import { TodayPage, mountQotd } from './qotd.js';
@@ -113,6 +114,7 @@ function route() {
   else if (h.startsWith('#/today')) current = new TodayPage(main);
   else if (h.startsWith('#/rapid')) current = new RapidPage(main);
   else if (h.startsWith('#/artifacts')) current = new ArtifactPage(main, path.split('/')[2]);
+  else if (h.startsWith('#/reentry')) current = new ReentryPage(main, path.split('/')[2], path.split('/')[3]);
   else if (h.startsWith('#/sheets')) current = new SheetsPage(main, path.split('/')[2]);
   else if (h.startsWith('#/cases')) current = new CasePage(main, path.split('/')[2]);
   else if (h.startsWith('#/calipers')) current = new CaliperPage(main, path.split('/')[2]);
@@ -199,7 +201,7 @@ class ExplorePage {
         <p class="narration" id="nar" aria-live="polite">Choose a part of the beat.</p>
       </details>
       <details class="panel closer" id="deeper"><summary><b>Ladder diagram and action potentials</b><span>For when you want the electrophysiology</span></summary>
-        <h3>Ladder diagram</h3><p class="muted small">Top lane: atria. Middle: AV node and His bundle. Bottom: ventricles. A line that stops in the middle lane is a blocked beat.</p><canvas class="ladder" id="ladder"></canvas>
+        <h3>Ladder diagram</h3><p class="muted small">Top lane: atria. Middle: AV node and His bundle. Bottom: ventricles. A line that stops in the middle lane is a blocked beat: halfway down is the AV node, near the bottom is below it (His\u2013Purkinje).</p><canvas class="ladder" id="ladder"></canvas>
         <h3>Action potentials</h3><p class="muted small">Schematic shapes, timed to this strip.</p><canvas class="apc" id="apc"></canvas><p class="ap-txt" id="aptxt"></p>
       </details>`;
     this.kind = 'sim';
@@ -483,6 +485,9 @@ async function aboutPage() {
         <li><b>No wires between the two nodes:</b> many textbooks draw three internodal tracts. Under the microscope that is ordinary atrial muscle (<a href="https://pubmed.ncbi.nlm.nih.gov/33477750/" target="_blank" rel="noopener">Anderson</a>), so the wave crosses the atrial walls instead.</li>
         <li><b>The squeeze:</b> the base drops about 13 mm toward the apex (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4045599/" target="_blank" rel="noopener">normal 13 to 15 mm</a>) and the apex twists about 7 degrees (<a href="https://www.researchgate.net/publication/11801686_Delineation_of_Normal_Human_Left_Ventricular_Twist_Throughout_Systole_by_Tagged_Cine_Magnetic_Resonance_Imaging" target="_blank" rel="noopener">tagged MRI</a>).</li>
       </ul>
+      <h3 class="h3" id="rhythm-check">Does each rhythm run the right way?</h3>
+      <p>Every simulated rhythm is checked two ways. The direction the gold wave crosses the scanned muscle must match the P and QRS on the strip, and the starting point, the path and any block must match the descriptions below. <a href="#/reentry">See the loops step by step</a>.</p>
+      <div class="tbl"><table class="hc hc-r"><thead><tr><th>Rhythm</th><th>What the heart shows</th><th>Source</th></tr></thead><tbody>${RHYTHM_SOURCES.map((r) => `<tr><th scope="row">${r.name}</th><td>${r.path}</td><td>${r.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('<br>') || 'Teaching sketch'}</td></tr>`).join('')}</tbody></table></div>
       <p><b>What is simplified:</b> it is one heart, and people vary. The valves do not open and close, and the atrial appendages lack detail. The papillary muscles, the cords that tie the valves to them (chordae tendineae) and the moderator band are left out so the chambers and the wiring are easy to see; a real heart has all of them. The fine Purkinje branches are drawn as a pattern, not traced from tissue. Beats are stretched to fit the QRS width of the strip you are watching. In scar, drug effects and rare circuits, treat the picture as a teaching sketch.</p>
       <h2 class="h3">Clinical references</h2>
       <p>Teaching text was checked against current guidelines: the AHA Guidelines for CPR and Emergency Cardiovascular Care (adult ALS algorithms); the ACC/AHA/HRS guidelines on bradycardia and conduction delay (2018), SVT (2015), atrial fibrillation (2023) and ventricular arrhythmias (2017); the AHA/ACCF/HRS recommendations for ECG standardization and interpretation (2009); and the Fourth Universal Definition of Myocardial Infarction (2018). Thresholds used: PR 120–200 ms, QRS wide at ≥120 ms, QTc prolonged at ≥450 ms (men) / ≥460 ms (women) and high risk above 500 ms.</p>

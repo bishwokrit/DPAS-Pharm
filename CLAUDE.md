@@ -25,7 +25,8 @@ browser; settings, AI key, drug library and drug flashcards are shared). Lecture
   `node tools/smoke.cjs` and `tools/build_site.sh` there, then `./run.sh ekg` here. Keep its scripts and styles separate from the site's,
   keep its data credits and "study aid only" footer, and take EKG facts and doses only from the trainer's own sheets and cases. Its 3D heart is a
   teaching model between a scan and a diagram (cut open by default, faint glass front, one color per chamber, bright conduction), and it must stay anatomically right (owner's top priority): after any change to it, `tools/heart/check.mjs` compares wall thickness, activation order and
-  timing with published ranges.
+  timing with published ranges, `tools/heart/vectors.mjs` checks every rhythm's direction and path, and
+  `tools/check_reentry.mjs` checks the re-entry lesson (all part of `npm run check`).
 - Pharm 2 drug cards go in `work/drugs_p2.py` (set `LEC = "L05"`, then `card(period, name, …)`; `S(8, 9)` cites the slides).
   They join the shared library only when Pharm 2 is built; Pharm 1 citations then read `P1 L01 …`.
 - Pharm 2 author files use the helpers in `semesters/pharm2/work/authoring.py` (copy the shape of `L04/`: `names_`, `author_`,

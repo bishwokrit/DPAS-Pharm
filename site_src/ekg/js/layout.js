@@ -5,6 +5,7 @@ import * as store from './store.js';
 export const TOOLS = [
   { id: 'path', href: '#/path', name: 'Path', d: 'Ten units in order, from the P wave to the 12-lead', g: 'Learn' },
   { id: 'learn', href: '#/learn', name: 'Explainers', d: 'One idea in 20 seconds, on the strip and the heart', g: 'Learn' },
+  { id: 'reentry', href: '#/reentry', name: 'Re-entry', d: 'Watch a loop start, run and stop, one step at a time', g: 'Learn' },
   { id: 'axis', href: '#/axis', name: 'Leads & axis', d: 'Where electrodes go and what each lead sees', g: 'Learn' },
   { id: 'artifacts', href: '#/artifacts', name: 'Artifact', d: 'Is it the heart, or the wires?', g: 'Learn' },
   { id: 'practice', href: '#/practice', name: 'Practice', d: 'One ECG after another, four choices each', g: 'Practice' },

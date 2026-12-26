@@ -169,3 +169,11 @@ All of it stops under reduced motion or the Animations switch.
 - **Clean path by default:** home = next step, the path, question of the day. "All tools" pins tools to the menu, switches presets (Clean path, Practice first,
   Everything) and turns home sections on or off.
 - **Artifact** lessons live inside the path units; the old links still work. **Question of the day** replaces sketch of the day (the trainer's page in a frame).
+
+## Rhythm accuracy pass and the re-entry lesson (Dec 26, 2026)
+- **Every rhythm rechecked in the 3D heart** (`tools/heart/vectors.mjs` in `pa-ekg`, 47 rhythms): the gold wave must cross the scanned muscle in the direction the P and QRS say, start in the right
+  place and stop at the right level. Fixed: where PVCs, VT, escape and paced beats start, upside-down P waves from below, block in the AV node or below it, the flutter ring, torsades wording. An impulse
+  that meets a node still recovering says "still recovering", not "blocked". The About page lists each path with its source.
+- **Re-entry lesson** (`#/reentry`): map, heart and strip share one clock; Back / Play / Next at the top, one screen at 1440 x 900, nothing shifts between steps. `tools/check_reentry.mjs` guards the timing.
+- The glow must have no ragged edge: outside and lining are split along a smoothed border, and only the see-through front half fades at its openings.
+- **Insight:** the research section is one quiet line under Saved ("Research behind this page"), closed by default and not in the page menu (owner's decision).

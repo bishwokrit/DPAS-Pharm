@@ -33,6 +33,7 @@ const lostSpike = (src) => src.events.find((e) => e.kind === 'spike' && e.t > sr
 const badSpike = (src) => src.events.find((e) => e.kind === 'spike' && e.t > src.loopStart + 1 && src.events.some((q) => q.kind === 'QRS' && q.origin !== 'paced' && e.t > q.t && e.t - q.t < 0.45))?.t;
 const firstSpike = (src, ch) => src.events.find((e) => e.kind === 'spike' && e.chamber === ch && e.t > src.loopStart + 0.5)?.t;
 
+const LOOPS = { svt: '', flutter: '/flutter', flutter21: '/flutter', avrt: '/avrt', antiavrt: '/avrt/back', vt: '/vt' }; // explainers whose loop has its own step-by-step lesson
 // step: { at(src) -> seconds into the strip, speed, text, dur (s) }
 export const EXPLAINERS = [
   { group: 'The waves', id: 'p', title: 'The P wave', rhythm: 'nsr', seed: 11, steps: [
@@ -78,17 +79,17 @@ export const EXPLAINERS = [
   ] },
 
   { group: 'Fast rhythms', id: 'afib', title: 'Atrial fibrillation', rhythm: 'afib', seed: 2, steps: [
-    { at: (s) => s.loopStart + 1, speed: 0.25, text: 'Hundreds of chaotic wavelets fire across the atria. No organized P waves, just a wavy baseline.' },
+    { at: (s) => s.loopStart + 1, speed: 0.25, text: 'Many disorganized waves cross the atria at once, often set off by the pulmonary veins. No organized P waves, just a wavy baseline.' },
     { at: (s) => s.loopStart + 2, speed: 0.6, text: 'The AV node lets impulses through at random, so the rhythm is irregularly irregular.' },
     { at: (s) => s.loopStart + 5, speed: 1, text: 'Risks: stroke from atrial clots, and fast rates. Think rate control, rhythm control and anticoagulation.' },
   ] },
   { group: 'Fast rhythms', id: 'flutter', title: 'Atrial flutter', rhythm: 'aflutter_41', seed: 2, steps: [
-    { at: (s) => s.loopStart + 1, speed: 0.15, text: 'One big re-entry loop circles the right atrium around the tricuspid valve, about 300 times a minute.' },
+    { at: (s) => s.loopStart + 1, speed: 0.15, text: 'One big loop circles the tricuspid valve in the right atrium, about 300 times a minute. The left atrium just follows along.' },
     { at: (s) => s.loopStart + 2, speed: 0.5, text: 'Each lap makes one saw-tooth flutter wave, best seen in II, III and aVF.' },
     { at: (s) => s.loopStart + 4, speed: 1, text: 'The AV node passes only some: 4:1 gives a rate of 75, 2:1 gives 150. A regular rate of exactly ~150? Look for flutter.' },
   ] },
   { group: 'Fast rhythms', id: 'svt', title: 'SVT (AV nodal re-entry)', rhythm: 'svt', seed: 2, steps: [
-    { at: (s) => s.loopStart + 1, speed: 0.15, text: 'A tiny re-entry circuit spins inside the AV node, using a fast and a slow pathway.' },
+    { at: (s) => s.loopStart + 1, speed: 0.15, text: 'A tiny loop spins at the AV node: down a slow pathway, back up a fast one.' },
     { at: (s) => s.loopStart + 2, speed: 0.4, text: 'Each lap fires the ventricles and the atria at the same time, so the P waves hide in or just after the QRS.' },
     { at: (s) => s.loopStart + 3, speed: 1, text: 'Regular, narrow, usually 150\u2013220. Vagal manoeuvres, then adenosine, can break the circuit.' },
   ] },
@@ -105,7 +106,7 @@ export const EXPLAINERS = [
     { at: (s) => s.loopStart + 2.5, speed: 1, text: 'Each retrograde P follows its QRS (RP over 70 ms, often in the ST segment). Treat like SVT: vagal manoeuvres, adenosine; synchronized cardioversion if unstable.' },
   ] },
   { group: 'Pre-excitation', id: 'antiavrt', title: 'Antidromic AVRT', rhythm: 'avrt_anti', seed: 2, steps: [
-    { at: (s) => s.loopStart + 1, speed: 0.12, text: 'The same circuit run the other way: down the accessory pathway, back up the AV node.' },
+    { at: (s) => s.loopStart + 1, speed: 0.12, text: 'The same circuit run the other way: down the accessory pathway, back up the His bundle and AV node.' },
     { at: (s) => s.loopStart + 1.6, speed: 0.3, text: 'Every beat is fully pre-excited, spreading muscle to muscle, so the QRS is wide and the rhythm looks like VT.' },
     { at: (s) => s.loopStart + 2.5, speed: 1, text: 'A regular wide tachycardia is VT until proven otherwise: treat it as VT if unsure. Procainamide or cardioversion; avoid AV-nodal blockers.' },
   ] },
@@ -121,12 +122,12 @@ export const EXPLAINERS = [
     { at: (s) => firstWhere(s, ventBeat, 0.9), speed: 0.5, text: 'Then a full compensatory pause: the sinus node keeps its own time, but its next P lands while the ventricles are still refractory.' },
   ] },
   { group: 'Ventricular', id: 'vt', title: 'Ventricular tachycardia', rhythm: 'vt', seed: 3, steps: [
-    { at: (s) => s.loopStart + 1, speed: 0.12, text: 'A re-entry circuit in the ventricular muscle fires each beat, usually 150\u2013250 a minute.' },
+    { at: (s) => s.loopStart + 1, speed: 0.12, text: 'The commonest kind is a loop at the edge of an old scar, usually 150\u2013250 a minute. Each lap breaks out at the same spot, so every QRS looks the same.' },
     { at: (s) => s.loopStart + 2, speed: 0.4, text: 'Every QRS is wide. The sinus node may keep firing on its own: P waves marching through (AV dissociation) strongly point to VT.' },
     { at: (s) => s.loopStart + 3, speed: 1, text: 'Pulseless: defibrillate. Pulse but unstable: synchronized cardioversion. Stable: antiarrhythmic and expert help.' },
   ] },
   { group: 'Ventricular', id: 'vf', title: 'Ventricular fibrillation', rhythm: 'vf_coarse', seed: 2, steps: [
-    { at: (s) => s.loopStart + 1, speed: 0.2, text: 'Thousands of wavelets fire chaotically. The muscle quivers and pumps nothing.' },
+    { at: (s) => s.loopStart + 1, speed: 0.2, text: 'Many waves break up and collide all over the ventricles. The muscle quivers and pumps nothing.' },
     { at: (s) => s.loopStart + 2, speed: 0.6, text: 'No P waves, no QRS, no T: only chaotic waves of varying size.' },
     { at: (s) => s.loopStart + 4, speed: 1, text: 'Pulseless and shockable: high-quality CPR and early defibrillation.' },
   ] },
@@ -316,6 +317,7 @@ export class LearnPage {
             <button class="btn play" id="xplay" title="Pause / play">\u275a\u275a</button>
             <button class="btn" id="xnext" title="Next step">\u203a</button>
             <span class="sp"></span>
+            <a class="btn" id="xloop" hidden>See the loop step by step</a>
             <button class="btn" id="xsim">Open in simulator</button>
             <button class="btn" id="xlink" title="Copy a link to this step">Copy link</button>
             <button class="btn" id="xfull" title="Full screen">\u26f6</button>
@@ -351,7 +353,7 @@ export class LearnPage {
     this.x = x; this.src = simSource(x.rhythm, x.seed);
     this.mon.mode = 'sweep'; this.mon.lead1 = 'II'; this.mon.lead2 = 'V1'; this.mon.setSource(this.src);
     this.heart.setSource(this.src);
-    this.main.querySelector('#xtitle').textContent = x.title;
+    this.main.querySelector('#xtitle').textContent = x.title; const lp = this.main.querySelector('#xloop'); lp.hidden = !(x.id in LOOPS); if (!lp.hidden) lp.href = `#/reentry${LOOPS[x.id]}`;
     this.main.querySelector('#bars').innerHTML = x.steps.map(() => '<span><i></i></span>').join('');
     this.main.querySelectorAll('.lchips .chip').forEach((c) => c.classList.toggle('on', c.dataset.x === x.id));
     this.go(step);

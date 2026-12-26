@@ -60,7 +60,7 @@ export const RHYTHMS = [
     build(tl) { const r = tl.r; const rate = r.range(66, 84), pp = 60 / rate, pr = prFor(r, 0.14, 0.18);
       let t = 0.3, beat = 0, next = r.int(3, 5);
       while (t < tl.duration + 1) { const p = tl.P(t); tl.QRS(t + pr, { from: p }); beat++;
-        if (beat === next) { const tp = t + pp * r.range(0.58, 0.70); const e = tl.P(tp, r.pick(['ect1', 'ect2', 'retro']), { ectopic: true });
+        if (beat === next) { const tp = t + pp * r.range(0.58, 0.70); const e = tl.P(tp, r.pick(['ect1', 'ect2', 'ect3']), { ectopic: true });
           tl.QRS(tp + pr + 0.02, { from: e }); t = tp + pp * 1.02; next = beat + r.int(4, 6); }
         else t += pp * (1 + 0.008 * r.normal()); } },
     spec: { rate: [55, 110], regular: false, qrs: [70, 110], p: 'most', pr: [110, 220] },
@@ -107,13 +107,14 @@ export const RHYTHMS = [
     heart: 'wpw' },
   { id: 'avrt_ortho', name: 'Orthodromic AVRT (WPW circuit)', group: 'Pre-excitation',
     build(tl) { const r = tl.r; const rr = 60 / r.range(165, 225), rp = r.range(0.10, 0.13); let t = 0.3;
-      while (t < tl.duration + 1) { tl.QRS(t, { origin: 'reentry', rr, info: { avrt: 'ortho' } }); tl.P(t + rp, 'retro', { retro: true, amp: 0.85 }); t += rr * (1 + 0.003 * r.normal()); } },
+      while (t < tl.duration + 1) { tl.QRS(t, { origin: 'reentry', rr, info: { avrt: 'ortho' } }); tl.P(t + rp, 'retro', { retro: true, amp: 0.85, site: 'retro_way' }); t += rr * (1 + 0.003 * r.normal()); } },
     spec: { rate: [150, 240], regular: true, qrs: [70, 125], p: 'any' },
     features: ['Regular narrow-complex tachycardia, often 180–240', 'Down the AV node, up the accessory pathway: no delta wave during the tachycardia', 'Retrograde P waves after the QRS (in the ST segment, RP over 70 ms): unlike AVNRT, where P hides in the QRS', 'Treat like SVT: vagal manoeuvres, adenosine; synchronized cardioversion if unstable'],
     heart: 'avrt_o', shock: 'sync-if-unstable' },
   { id: 'avrt_anti', name: 'Antidromic AVRT (wide, pre-excited)', group: 'Pre-excitation',
     build(tl) { const r = tl.r; const rr = 60 / r.range(165, 215); let t = 0.3;
-      while (t < tl.duration + 1) { tl.QRS(t, { morph: 'wpw_full', origin: 'reentry', rr, info: { avrt: 'anti' } }); t += rr * (1 + 0.003 * r.normal()); } },
+      while (t < tl.duration + 1) { tl.QRS(t, { morph: 'wpw_full', origin: 'reentry', rr, info: { avrt: 'anti' } }); tl.P(t + rr * 0.56, 'retro', { retro: true, hidden: true }); // up the AV node: the atria fire after the QRS, buried in the T wave
+        t += rr * (1 + 0.003 * r.normal()); } },
     spec: { rate: [150, 230], regular: true, qrs: [130, 210], p: 'any' },
     features: ['Regular wide-complex tachycardia: down the accessory pathway, back up the AV node', 'Looks like VT and should be treated as VT if in doubt', 'Stable: procainamide (or amiodarone); unstable: synchronized cardioversion', 'Avoid AV-nodal blockers if the rhythm is uncertain'],
     heart: 'avrt_a', shock: 'sync-if-unstable' },
@@ -234,19 +235,19 @@ export const RHYTHMS = [
   { id: 'mobitz2', name: 'Second-degree AV block, Mobitz II', group: 'AV block',
     build(tl) { const r = tl.r; const pp = 60 / r.range(66, 90), pr = r.range(0.16, 0.20); const morph = r.pick(['rbbb', 'rbbb_lafb', 'normal']);
       let t = 0.3; while (t < tl.duration + 1) { const n = r.pick([3, 4, 4, 5]);
-        for (let k = 0; k < n; k++) { const p = tl.P(t); if (k < n - 1) tl.QRS(t + pr, { from: p, morph }); else p.blocked = true; t += pp * (1 + 0.004 * r.normal()); } } },
+        for (let k = 0; k < n; k++) { const p = tl.P(t); if (k < n - 1) tl.QRS(t + pr, { from: p, morph }); else { p.blocked = true; p.block = 'his'; } t += pp * (1 + 0.004 * r.normal()); } } },
     spec: { rate: [40, 90], regular: false, qrs: [70, 170], p: 'more', prPattern: 'constant-drop' },
     features: ['Constant PR before AND after the dropped beat', 'Sudden non-conducted P with no warning', 'Block below the AV node (often wide QRS) – can progress to complete block: prepare to pace'],
     heart: 'sinus' },
   { id: 'avb_21', name: '2:1 AV block', group: 'AV block',
     build(tl) { const r = tl.r; const pp = 60 / r.range(72, 100), pr = r.range(0.16, 0.24), morph = r.pick(['normal', 'rbbb']);
-      let t = 0.3, k = 0; while (t < tl.duration + 1) { const p = tl.P(t); if (k++ % 2 === 0) tl.QRS(t + pr, { from: p, morph }); else p.blocked = true; t += pp * (1 + 0.004 * r.normal()); } },
+      let t = 0.3, k = 0; while (t < tl.duration + 1) { const p = tl.P(t); if (k++ % 2 === 0) tl.QRS(t + pr, { from: p, morph }); else { p.blocked = true; p.block = morph === 'normal' ? 'av' : 'his'; } t += pp * (1 + 0.004 * r.normal()); } },
     spec: { rate: [33, 52], regular: true, qrs: [70, 170], p: 'more' },
     features: ['Exactly two P waves for every QRS; the second P is often in or near the T wave', 'Cannot tell Mobitz I from II (never see two PRs in a row)', 'Narrow QRS favours a nodal block; wide QRS favours infranodal'],
     heart: 'sinus' },
   { id: 'avb_high', name: 'High-grade (advanced) AV block', group: 'AV block',
     build(tl) { const r = tl.r; const pp = 60 / r.range(78, 100), pr = r.range(0.18, 0.22), morph = r.pick(['normal', 'rbbb']);
-      let t = 0.3, k = 0; while (t < tl.duration + 1) { const p = tl.P(t); if (k++ % 3 === 0) tl.QRS(t + pr, { from: p, morph }); else p.blocked = true; t += pp * (1 + 0.004 * r.normal()); } },
+      let t = 0.3, k = 0; while (t < tl.duration + 1) { const p = tl.P(t); if (k++ % 3 === 0) tl.QRS(t + pr, { from: p, morph }); else { p.blocked = true; p.block = morph === 'normal' ? 'av' : 'his'; } t += pp * (1 + 0.004 * r.normal()); } },
     spec: { rate: [22, 36], regular: true, qrs: [70, 170], p: 'more' },
     features: ['Two or more consecutive P waves not conducted (here 3:1)', 'The conducted beats have a constant PR (that is what separates it from complete block)', 'Treat like complete heart block: pacing'],
     heart: 'sinus' },
@@ -255,7 +256,7 @@ export const RHYTHMS = [
       let vr = wide ? r.range(26, 38) : r.range(38, 50); const morph = wide ? 'idio' : 'normal';
       // keep the two clocks away from an integer ratio, which could mimic fixed conduction
       while (Math.abs(atr / vr - Math.round(atr / vr)) < 0.2) vr += 1.3;
-      sinusClock(tl, atr, (t) => tl.P(t, 'sinus', { dissociated: true }), { t0: r.range(0.1, 0.6), jitter: 0.006 });
+      sinusClock(tl, atr, (t) => tl.P(t, 'sinus', { dissociated: true, block: wide ? 'his' : 'av' }), { t0: r.range(0.1, 0.6), jitter: 0.006 });
       let t = r.range(0.6, 1.2); const rr = 60 / vr; while (t < tl.duration + 1) { tl.QRS(t, { morph, origin: wide ? 'ventricular' : 'junctional', rr, focus: 'rv' }); t += rr * (1 + 0.004 * r.normal()); }
       tl.escape = wide ? 'ventricular' : 'junctional'; },
     spec: { rate: [20, 52], regular: true, qrs: [70, 230], p: 'dissociated' },
@@ -271,7 +272,7 @@ export const RHYTHMS = [
     heart: 'paced' },
   { id: 'paced_av', name: 'AV sequential (dual-chamber) pacing', group: 'Pacemaker',
     build(tl) { const r = tl.r; const rr = 60 / r.pick([60, 70, 75]), av = r.range(0.15, 0.19); let t = 0.4;
-      while (t < tl.duration + 1) { tl.spike(t, 'A'); const p = tl.P(t + 0.005, 'sinus', { paced: true, amp: 0.8 }); tl.spike(t + av, 'V'); tl.QRS(t + av + 0.008, { morph: 'paced', origin: 'paced', rr, focus: 'apex', from: p }); t += rr; } },
+      while (t < tl.duration + 1) { tl.spike(t, 'A'); const p = tl.P(t + 0.005, 'ect4', { paced: true, amp: 0.8 }); tl.spike(t + av, 'V'); tl.QRS(t + av + 0.008, { morph: 'paced', origin: 'paced', rr, focus: 'apex', from: p }); t += rr; } },
     spec: { rate: [55, 80], regular: true, qrs: [130, 230], p: 'each' },
     features: ['Two spikes per beat: atrial spike → P wave, then ventricular spike → wide QRS', 'The pacemaker sets the AV delay'], heart: 'paced' },
   { id: 'pace_fail_capture', name: 'Pacemaker failure to capture', group: 'Pacemaker',

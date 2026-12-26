@@ -111,7 +111,7 @@ def review_page(syl, built, exams):
            ("Gaps make it stick", "20–40%", "of the time left is about the best gap when the test is a week out. For a test a year away it is 5–10%.", "That is why parts come back days later, not minutes later.", "Cepeda et al., 2008", "https://pubmed.ncbi.nlm.nih.gov/19076480/"),
            ("Mix the topics", "61% vs 38%", "on a surprise test a month later, mixed practice against one topic at a time. These were math classes.", "Best next 10 shuffles three parts together.", "Rohrer et al., 2020", "https://ies.ed.gov/ncee/wwc/Study/89950"),
            ("Forgetting is a curve", "90%", "is the recall level schedulers use to time a review. Each well-spaced review makes the curve flatter.", "The level chart above uses the same kind of curve.", "How FSRS, Anki’s scheduler, works", "https://expertium.github.io/Algorithm.html")]
-    sci = "".join(f'<li><h3>{h}</h3><strong>{n}</strong><p>{t}</p><p class="here">{w}</p><a href="{u}" target="_blank" rel="noopener">{src}</a></li>' for h, n, t, w, src, u in sci)
+    sci = "".join(f'<li><b>{h}.</b> {n} {t} {w} <a href="{u}" target="_blank" rel="noopener">{src}</a></li>' for h, n, t, w, src, u in sci)
     head = lambda k, h, note="", right="": f'<div class="bar-head"><div><p class="kicker">{k}</p><h2>{h}</h2></div><div class="bar-note">{f"<p class=muted>{note}</p>" if note else ""}{right}</div></div>'
     body = f"""<header class="hero wrap in-hero"><div class="in-l"><p class="eyebrow">Insight</p><h1>Read the levels. Skip the guesswork.</h1>
 <div class="in-now" id="in-now"></div>
@@ -127,11 +127,11 @@ def review_page(syl, built, exams):
 <section class="section barred rv-sec" id="patterns"><div class="wrap">{head("Patterns", "How you remember, and how you miss", "Drawn from your own answers. Each chart opens once there is enough to be worth reading.")}
 <div class="mem-grid" id="mem"></div><div id="pat"></div><h3 class="rv-h3">Weakest topics</h3><div id="topics"></div></div></section>
 <section class="section barred rv-sec" id="saved"><div class="wrap">{head("Saved", "Your collections")}
-<div class="seg rv-tabs" id="rv-tabs"></div><div class="rv-panel" id="rv-panel"></div></div></section>
-<section class="section barred rv-sec" id="science"><div class="wrap">{head("Science", "Why this works", "Four findings this page is built on.")}<ul class="sci">{sci}</ul></div></section>
+<div class="seg rv-tabs" id="rv-tabs"></div><div class="rv-panel" id="rv-panel"></div>
+<details class="sci" id="science"><summary>Research behind this page</summary><ul>{sci}</ul></details></div></section>
 <script type="application/json" id="review-data">{cfg}</script>
 <script src="../assets/review.js"></script>"""
-    return page(f"Insight · {SITE_NAME}", body, depth=1, active="review", subtitle="Insight", nav_links='<a href="#practice">Next</a><a href="#progress">Progress</a><a href="#coverage">Map</a><a href="#patterns">Patterns</a><a href="#saved">Saved</a><a href="#science">Science</a>')
+    return page(f"Insight · {SITE_NAME}", body, depth=1, active="review", subtitle="Insight", nav_links='<a href="#practice">Next</a><a href="#progress">Progress</a><a href="#coverage">Map</a><a href="#patterns">Patterns</a><a href="#saved">Saved</a>')
 
 
 # ---------------------------------------------------------------- cumulative drug index

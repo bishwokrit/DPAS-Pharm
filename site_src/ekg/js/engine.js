@@ -38,20 +38,22 @@ export function rng(seed) {
 
 // ---------- wave templates ----------
 // component: t = center (s, from wave onset), s = width (s) or sl/sr for asymmetric, v = vector (mV)
-const P_TEMPLATES = {
+export const P_TEMPLATES = {
   sinus:   [{ t: 0.030, s: 0.014, v: [0.02, 0.12, 0.06] }, { t: 0.066, s: 0.016, v: [0.07, 0.05, -0.06] }],
   // low atrial / retrograde: vector points up (superior) -> inverted in II, III, aVF; upright in aVR
-  retro:   [{ t: 0.035, s: 0.016, v: [-0.03, -0.11, 0.03] }],
+  retro:   [{ t: 0.035, s: 0.016, v: [0.02, -0.12, 0.02] }],
+  // back up a left lateral accessory pathway: the left atrium fires first, so the P is also negative in I and positive in V1
+  retro_way: [{ t: 0.035, s: 0.016, v: [-0.08, -0.09, 0.05] }],
   // ectopic atrial foci (PACs, MAT, ectopic atrial tachycardia)
-  ect1:    [{ t: 0.035, s: 0.017, v: [0.12, 0.04, 0.05] }],   // biphasic-looking, leftward
-  ect2:    [{ t: 0.035, s: 0.015, v: [-0.04, 0.13, 0.07] }],  // rightward
-  ect3:    [{ t: 0.040, s: 0.018, v: [0.03, -0.12, -0.04] }], // low atrial: inverted in II
-  ect4:    [{ t: 0.035, s: 0.016, v: [0.10, 0.16, 0.02] }],   // tall, peaked
+  ect1:    [{ t: 0.035, s: 0.017, v: [0.12, 0.04, 0.05] }],   // upper terminal crest (right atrial side wall): leftward, upright in I and II
+  ect2:    [{ t: 0.035, s: 0.015, v: [-0.04, 0.13, 0.07] }],  // left upper pulmonary vein: rightward, positive in V1, negative in aVL
+  ect3:    [{ t: 0.040, s: 0.018, v: [0.03, -0.12, -0.04] }], // mouth of the coronary sinus: inverted in II, III, aVF
+  ect4:    [{ t: 0.035, s: 0.016, v: [0.05, 0.17, -0.09] }],  // right atrial appendage (also the atrial pacing lead): upright in II, negative in V1
   flat:    [{ t: 0.035, s: 0.016, v: [0.01, 0.05, 0.02] }], // hyperkalemia: flattened P
 };
 
 // QRS templates. dur = nominal QRS duration (s). tv = T-wave vector, tk = T width scale.
-const QRS_TEMPLATES = {
+export const QRS_TEMPLATES = {
   normal: { dur: 0.09, comps: [
     { t: 0.012, s: 0.0055, v: [-0.16, 0.05, 0.22] },   // septum: left -> right, anterior
     { t: 0.037, s: 0.0092, v: [1.00, 0.78, -0.36] },   // LV free wall
@@ -188,7 +190,7 @@ export function render(tl, opts = {}) {
   for (const e of tl.events) {
     if (e.kind === 'P') {
       if (e.hidden) continue;
-      const tpl = P_TEMPLATES[e.type] || P_TEMPLATES.sinus;
+      const tpl = P_TEMPLATES[e.site] || P_TEMPLATES[e.type] || P_TEMPLATES.sinus;
       for (const c of tpl) addComp(e.t, c, G * (e.amp ?? 1), ax);
     } else if (e.kind === 'QRS') {
       const tpl = QRS_TEMPLATES[e.morph];
