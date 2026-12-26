@@ -130,7 +130,7 @@ All of it stops under reduced motion or the Animations switch.
 - **Midterm practice exam:** `semesters/pharm2/work/exams/MID/bank.py` = 30 new questions that need two periods + 40 drawn from the period quizzes
   (`PER_PERIOD`). It shows on Prepare, and it is the first card in the week of the midterm.
 - **Report a problem:** the legal page also has a write-and-copy box for people without a GitHub account. Nothing typed there is sent or saved.
-- **3D structures:** 75 more. Still missing (no trusted source reachable): daridorexant, deutetrabenazine, ubrogepant, zavegepant, atogepant.
+- **3D structures:** 75 more. Still missing (no trusted source reachable): daridorexant, deutetrabenazine, ubrogepant, zavegepant, atogepant. PubChem refuses the cloud machine’s address (Dec 26, 2026), so these need the files downloaded by a person in their own browser.
 
 ## Pharm 2 layouts, and EKGs in Sketch mode (Dec 2026)
 - **Layouts sized for Pharm 2:** the last block group in `site.css` ("layouts sized for Pharmacology 2's own counts"). Grade calculator: even score
