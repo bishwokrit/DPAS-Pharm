@@ -33,7 +33,7 @@ const lostSpike = (src) => src.events.find((e) => e.kind === 'spike' && e.t > sr
 const badSpike = (src) => src.events.find((e) => e.kind === 'spike' && e.t > src.loopStart + 1 && src.events.some((q) => q.kind === 'QRS' && q.origin !== 'paced' && e.t > q.t && e.t - q.t < 0.45))?.t;
 const firstSpike = (src, ch) => src.events.find((e) => e.kind === 'spike' && e.chamber === ch && e.t > src.loopStart + 0.5)?.t;
 
-const LOOPS = { svt: '', flutter: '/flutter', flutter21: '/flutter', avrt: '/avrt', antiavrt: '/avrt/back', vt: '/vt' }; // explainers whose loop has its own step-by-step lesson
+const LOOPS = { svt: '', flutter: '/flutter', flutter21: '/flutter', avrt: '/avrt', antiavrt: '/avrt/back', vt: '/vt' }, SLIDERS = { hyperk: '?at=1', hypok: '?at=-1', longqt: '/drugs/qt?at=1' }; // explainers whose loop has its own step-by-step lesson
 // step: { at(src) -> seconds into the strip, speed, text, dur (s) }
 export const EXPLAINERS = [
   { group: 'The waves', id: 'p', title: 'The P wave', rhythm: 'nsr', seed: 11, steps: [
@@ -353,7 +353,7 @@ export class LearnPage {
     this.x = x; this.src = simSource(x.rhythm, x.seed);
     this.mon.mode = 'sweep'; this.mon.lead1 = 'II'; this.mon.lead2 = 'V1'; this.mon.setSource(this.src);
     this.heart.setSource(this.src);
-    this.main.querySelector('#xtitle').textContent = x.title; const lp = this.main.querySelector('#xloop'); lp.hidden = !(x.id in LOOPS); if (!lp.hidden) lp.href = `#/reentry${LOOPS[x.id]}`;
+    this.main.querySelector('#xtitle').textContent = x.title; const lp = this.main.querySelector('#xloop'); const sl = x.id in SLIDERS; lp.hidden = !(x.id in LOOPS || sl); lp.textContent = sl ? 'Drag it yourself' : 'See the loop step by step'; if (!lp.hidden) lp.href = sl ? `#/effects${SLIDERS[x.id]}` : `#/reentry${LOOPS[x.id]}`;
     this.main.querySelector('#bars').innerHTML = x.steps.map(() => '<span><i></i></span>').join('');
     this.main.querySelectorAll('.lchips .chip').forEach((c) => c.classList.toggle('on', c.dataset.x === x.id));
     this.go(step);

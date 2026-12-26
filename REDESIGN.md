@@ -141,7 +141,9 @@ All of it stops under reduced motion or the Animations switch.
 - **EKG trainer** (`docs/sketch/ekg/`, built by `pipeline/ekg.py` from `site_src/ekg/`): every strip is ECG paper in both themes, the heart is a
   rendered hologram, and it shares the site's light/dark setting, lock, backup and "delete my data". While Sketch mode is on, 15 drug sheets link to the
   matching EKG page (`EKG` in `drugs.js`). `tests/pages.mjs` checks every link into the trainer.
-- Ideas for later: drug effects drawn live on the strip, a QTc calculator, a potassium slider.
+- **Potassium, drugs and QTc** (`#/effects` in the trainer; `js/effects.js`, shapes in `js/effects-model.js`): one slider bends the beat, the strip and the 3D heart
+  together. Every fact comes from the trainer's electrolyte and interval sheets, and no potassium level is ever shown, because a strip cannot give one.
+  `tools/check_effects.mjs` measures every setting. 22 drug sheets now link to EKG pages.
 
 ## Feedback round (Dec 25, 2026)
 - **Home, Prepare, Syllabus:** section titles sit in a bar with their note on the right (`.bar-head`), so no title leaves an empty half. Weeks run in two

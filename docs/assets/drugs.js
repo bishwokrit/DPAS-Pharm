@@ -14,14 +14,16 @@
   const SECS = [["moa", "Mechanism of action"], ["ind", "Indications"], ["contra", "Contraindications"], ["ae", "Adverse effects"],
     ["ix", "Clinically significant interactions"], ["pt", "Distinguishing characteristics / patient-specific factors"], ["extra", "Extra information"]];
   // EKG trainer pages (docs/sketch/ekg/) shown on these drugs' sheets while Sketch mode is on
-  const NODE = [["learn/afrvr", "AF with a fast rate"], ["learn/afwpw", "Why never in AF with WPW"]];
+  const NODE = [["effects/drugs/node", "Watch it slow the strip"], ["learn/afrvr", "AF with a fast rate"], ["learn/afwpw", "Why never in AF with WPW"]];
+  const LONGQT = [["effects/drugs/qt", "Watch the QT stretch"], ["effects/qtc", "QTc calculator"], ["learn/tdp", "Torsades"]], TCA = [["effects/drugs/tca", "What an overdose does to the QRS"]], SHIFT = [["effects", "Drag potassium up and down"], ["learn/hyperk", "Hyperkalemia: peaked T waves"]];
   const EKG = {
     Atropine: [["cases/brady", "Slow pulse case"], ["learn/avb3", "Complete heart block"]],
     Epinephrine: [["cases/vf", "VF arrest case"], ["cases/asys", "Asystole case"]],
     Diltiazem: NODE, Verapamil: NODE, Metoprolol: NODE, Esmolol: NODE, Atenolol: NODE, Propranolol: NODE,
-    Digoxin: [["sheets/lytes", "Digoxin effect and toxicity"], ["learn/afwpw", "Why never in AF with WPW"]],
-    Insulin: [["learn/hyperk", "Hyperkalemia: peaked T waves"]], "Regular insulin": [["learn/hyperk", "Hyperkalemia: peaked T waves"]], Albuterol: [["learn/hyperk", "Hyperkalemia: peaked T waves"]],
-    Methadone: [["learn/longqt", "Long QT"], ["learn/tdp", "Torsades"]], Ondansetron: [["learn/longqt", "Long QT"], ["learn/tdp", "Torsades"]], Haloperidol: [["learn/longqt", "Long QT"], ["learn/tdp", "Torsades"]],
+    Digoxin: [["effects/drugs/dig", "Watch the ST segment sag"], ["sheets/lytes", "Digoxin effect and toxicity"], ["learn/afwpw", "Why never in AF with WPW"]],
+    Insulin: SHIFT, "Regular insulin": SHIFT, Albuterol: SHIFT,
+    Amitriptyline: TCA, Nortriptyline: TCA, Imipramine: TCA, Clomipramine: TCA,
+    Methadone: LONGQT, Ondansetron: LONGQT, Haloperidol: LONGQT, Chlorpromazine: LONGQT, Clarithromycin: LONGQT, Moxifloxacin: LONGQT,
   };
   const NONE = '<p class="dx-none">Not covered in the lectures or assigned reading yet.</p>';
   const clsLine = (d) => (d.cls === "Not covered in materials" ? '<span class="muted">Not covered yet — taught in a later period</span>' : `${esc(d.cls)}${cite(d.cls_src)}`);

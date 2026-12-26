@@ -56,6 +56,7 @@ export const UNITS = [
   { id: 'special', name: 'Special cases', sub: 'Electrolytes, long QT, pre-excitation',
     goal: 'Recognize hyper- and hypokalemia, a long QT, and a WPW pattern on a resting ECG.',
     explainers: ['hyperk', 'hypok', 'longqt'],
+    drills: [['#/effects', 'Drag potassium up and down'], ['#/effects/drugs', 'What four drugs do to the strip'], ['#/effects/qtc', 'Is this QT too long?']],
     quiz: ['hyperk', 'hypok', 'long_qt', 'wpw', 'nsr'] },
 ];
 

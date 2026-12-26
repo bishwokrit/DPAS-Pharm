@@ -38,13 +38,13 @@ float chaos(vec3 p, float r){ float a = noise(p * 4.2 + vec3(0., clock * r, cloc
 void main(){
   float side = dot(P - cp, cn); if (mode == 1 && kind != 6 && side > 0.) discard; if (mode == 2 && side < 0.) discard;
   bool see = mode > 1, muscle = kind < 2 || kind == 6, hollow = !gl_FrontFacing && !see;
-  vec3 n = normalize(see || look.x > .5 && kind < 2 ? mix(N, M, see ? 1. : .55) : N); if (!gl_FrontFacing) n = -n; vec3 e = normalize(vec3(0., 0., 3.4) - V);
+  vec3 n = normalize(see || look.x > .5 && kind < 2 ? mix(N, M, see ? 1. : .55) : N); vec3 e = normalize(vec3(0., 0., 3.4) - V); if (mode == 3 ? dot(n, e) < 0. : !gl_FrontFacing) n = -n; float torn = mode == 3 ? 1. - smoothstep(.07, .30, length(fwidth(M))) : 1.; // where thin slivers of wall meet at an opening the light would fray, so it fades there
   float grain = 0.;
   if (muscle && !see) { // fine relief: fibers that wrap the ventricles, lobules in the fat. Quieter in the diagram look
     vec3 w = vec3(P.x + P.z * .55, P.y, P.z - P.x * .5); float g0 = fbm(w * vec3(9., 9., 48.)), g1 = fbm((w + vec3(.003, .0, .006)) * vec3(9., 9., 48.)), ft = kind == 0 ? fat : 0.;
     float l0 = fbm(P * 30.), l1 = fbm((P + .008) * 30.); float d = mix((g1 - g0) * .8, (l1 - l0) * 1.25, ft) * (1. - .8 * look.x); if (kind != 6) n = normalize(n + d * vec3(.7, .55, .3)); grain = (mix(g0, l0, ft) - .5) * (1. - .6 * look.x); }
   vec3 L = normalize(vec3(-.45, .75, .62)), L2 = normalize(vec3(.8, -.15, .35)); float dif = max(dot(n, L), 0.), fill = max(dot(n, L2), 0.);
-  float nv = clamp(dot(n, e), 0., 1.), rim = pow(1. - nv, 2.6), sp = pow(max(dot(n, normalize(L + e)), 0.), 46.), sp2 = pow(max(dot(n, normalize(L + e)), 0.), 9.);
+  float nv = clamp(dot(n, e), 0., 1.), rim = pow(1. - nv, 2.6) * torn, sp = pow(max(dot(n, normalize(L + e)), 0.), 46.), sp2 = pow(max(dot(n, normalize(L + e)), 0.), 9.);
   vec3 holo = kind == 0 ? mix(vec3(.105, .36, .56), vec3(.40, .62, .70), fat * .8) : kind == 1 ? vec3(.10, .30, .47) : kind == 2 ? vec3(.46, .42, .56) : kind == 3 ? vec3(.13, .37, .68) : kind == 4 ? vec3(.92, .52, .50) : vec3(.20, .42, .80);
   if (kind == 0) holo = mix(holo, vec3(.17, .43, .62), .6 * up);
   vec3 flesh = kind == 0 ? mix(vec3(.52, .13, .11), vec3(.86, .68, .42), fat * .85) : kind == 1 ? vec3(.50, .16, .14) : kind == 2 ? vec3(.80, .42, .36) : kind == 3 ? vec3(.34, .38, .58) : kind == 4 ? vec3(.78, .16, .12) : vec3(.27, .30, .52);
@@ -66,7 +66,7 @@ void main(){
     c = base * (mix(.13, .30, look.x) + dif * mix(.95, .62, look.x) + fill * .26) + shine * (sp * mix(.38, .16, look.x) + sp2 * .07) + mix(edge, vec3(.55, .35, .32), look.z) * rim * mix(mix(.75, .42, look.x), .4, look.z);
     if (kind == 1 && mode == 1) c *= .55 + .50 * smoothstep(-.46, .02, side);  // deeper parts of a chamber fall into shade
   }
-  if (see) { float body = kind == 0 ? .05 : kind == 8 ? .16 : kind == 7 ? .25 : kind > 3 ? .5 : .045; a = clamp((body + rim * (kind == 8 ? .22 : .62) + sp * .22) * glass, 0., 1.); c = mix(c, edge * (.5 + rim), kind == 8 || kind == 4 || kind == 5 ? .1 : .6); }
+  if (see) { float body = kind == 0 ? .05 : kind == 8 ? .16 : kind == 7 ? .25 : kind > 3 ? .5 : .045; a = clamp((body + rim * (kind == 8 ? .22 : .62) + sp * torn * .22) * glass, 0., 1.); c = mix(c, edge * (.5 + rim), kind == 8 || kind == 4 || kind == 5 ? .1 : .6); }
   c *= 1. - .03 * look.y * (1. - sin(gl_FragCoord.y * 1.6));                              // the faintest scan line
   float g = 0., tail = 0.;
   if (muscle) {

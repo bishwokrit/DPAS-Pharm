@@ -70,7 +70,8 @@ export const SHEETS = [
       <tr><th>Digoxin</th><td>Effect: "reverse tick" sagging ST depression, short QT. Toxicity: almost any arrhythmia, classically atrial tachycardia with block, bidirectional VT, frequent PVCs, and AV block.</td></tr>
       <tr><th>Sodium-channel blockers (TCA overdose)</th><td>Wide QRS, tall terminal R in aVR, right axis shift, sinus tachycardia. Sodium bicarbonate.</td></tr>
       <tr><th>QT-prolonging drugs</th><td>Class IA and III antiarrhythmics, macrolides and fluoroquinolones, antipsychotics, methadone, ondansetron and others: check the QTc before and after starting them.</td></tr>
-    </table>` },
+    </table>
+    <p class="sh-note no-print">See it move: <a href="#/effects">potassium</a>, <a href="#/effects/drugs">drugs</a>, <a href="#/effects/qtc">QTc calculator</a>.</p>` },
   { id: 'acls', title: 'ACLS doses at a glance (adult)', html: `
     <table class="sh-t">
       <tr><th>VF / pulseless VT</th><td>CPR, shock (biphasic per manufacturer, often 120–200 J; monophasic 360 J), CPR 2 min. Epinephrine 1 mg IV/IO after the 2nd shock, then every 3–5 min. Amiodarone 300 mg after the 3rd shock, then 150 mg; or lidocaine 1–1.5 mg/kg, then 0.5–0.75 mg/kg.</td></tr>

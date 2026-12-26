@@ -25,6 +25,7 @@ import { CasePage } from './cases.js';
 import { SheetsPage } from './sheets.js';
 import { ArtifactPage } from './artifacts.js';
 import { ReentryPage } from './reentry.js';
+import { EffectsPage } from './effects.js';
 import { PathPage, unitById, checkOptions, nextUnit, unitState, roadHTML, stepBar, inUnit } from './path.js';
 import { TOOLS, layout, drawNav, initLayout, openTools } from './layout.js';
 import { TodayPage, mountQotd } from './qotd.js';
@@ -115,6 +116,7 @@ function route() {
   else if (h.startsWith('#/rapid')) current = new RapidPage(main);
   else if (h.startsWith('#/artifacts')) current = new ArtifactPage(main, path.split('/')[2]);
   else if (h.startsWith('#/reentry')) current = new ReentryPage(main, path.split('/')[2], path.split('/')[3]);
+  else if (h.startsWith('#/effects')) current = new EffectsPage(main, path.split('/')[2], path.split('/')[3]);
   else if (h.startsWith('#/sheets')) current = new SheetsPage(main, path.split('/')[2]);
   else if (h.startsWith('#/cases')) current = new CasePage(main, path.split('/')[2]);
   else if (h.startsWith('#/calipers')) current = new CaliperPage(main, path.split('/')[2]);

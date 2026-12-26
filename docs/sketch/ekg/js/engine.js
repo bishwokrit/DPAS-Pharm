@@ -182,7 +182,7 @@ export function render(tl, opts = {}) {
     for (let i = a; i <= b; i++) {
       const x = i / FS - ctr;
       const u = x / (x < 0 ? sl : sr);
-      const g = c.peak ? Math.exp(-Math.pow(Math.abs(u), 1.25) - 0.15 * u * u * u * u) : gauss(u); // 'peak' = tented, pointed wave that still ends cleanly
+      const g = typeof c.peak === 'number' ? (1 - c.peak) * gauss(u) + c.peak * Math.exp(-Math.pow(Math.abs(u), 1.25) - 0.15 * u * u * u * u) : c.peak ? Math.exp(-Math.pow(Math.abs(u), 1.25) - 0.15 * u * u * u * u) : gauss(u); // 'peak' = tented, pointed wave that still ends cleanly
       vec[i * 3] += v[0] * g; vec[i * 3 + 1] += v[1] * g; vec[i * 3 + 2] += v[2] * g;
     }
   };
@@ -196,10 +196,11 @@ export function render(tl, opts = {}) {
       const tpl = QRS_TEMPLATES[e.morph];
       const k = G * (e.amp ?? 1);
       const rot = ax + (e.rot ?? 0);
-      for (const c of tpl.comps) addComp(e.t, c, k, rot);
+      for (const c of e.comps || tpl.comps) addComp(e.t, c, k, rot); // e.comps: a shape made for one lesson (js/effects-model.js)
       // ST deviation (rarely used: hypokalemia)
       if (e.st) addComp(e.t, { t: tpl.dur + 0.06, s: 0.05, v: e.st }, 1, rot);
       // T wave: asymmetric, slow upstroke / faster downstroke, ends at QT
+      if (e.tWave) { addComp(e.t, e.tWave, k, rot); continue; }
       const tf = (e.tFactor ?? 1) * tl.tScale;
       const qt = e.qt;
       const sym = e.tSym; // hyperkalemia: narrow, tall, symmetric

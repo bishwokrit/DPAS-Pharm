@@ -8,7 +8,7 @@ const srv = http.createServer((q, r) => { let f = path.join(root, decodeURICompo
 await new Promise((ok) => srv.listen(0, ok)); const base = `http://localhost:${srv.address().port}/`;
 const pages = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html") && !fs.readFileSync(p, "utf8").includes('http-equiv="refresh"')) pages.push(path.relative(root, p)); } })(root);
 // the EKG trainer is one page with many screens inside: check each of its main screens too
-const EKG_SCREENS = ["path", "learn/hyperk", "axis", "twelve", "twelve/stemi", "calipers", "explore", "daily", "cases", "cases/brady", "rapid", "artifacts", "sheets", "progress", "about", "reentry", "reentry/avrt", "reentry/compare"];
+const EKG_SCREENS = ["path", "learn/hyperk", "axis", "twelve", "twelve/stemi", "calipers", "explore", "daily", "cases", "cases/brady", "rapid", "artifacts", "sheets", "progress", "about", "reentry", "reentry/avrt", "reentry/compare", "effects", "effects/drugs/tca", "effects/qtc"];
 if (pages.includes("sketch/ekg/index.html")) pages.push(...EKG_SCREENS.map((s) => "sketch/ekg/index.html#/" + s));
 const exe = ["/opt/pw-browsers/chromium"].find((x) => fs.existsSync(x));
 const b = await chromium.launch(exe ? { executablePath: exe } : {});
