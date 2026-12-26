@@ -114,7 +114,7 @@ def anki_data(built, exams):
             continue
         c = json.loads((WORK / lid / "content.resolved.json").read_text())
         parts = [{"n": i, "name": cl["name"], "anchor": slug(cl["name"])} for i, cl in enumerate(c["classes"], 1)]
-        lectures.append({"id": lid, "unit": int(lec["unit"]), "title": c["lecture"]["title"], "date": lec["date"], "parts": parts})
+        lectures.append({"id": lid, "unit": int(lec["unit"]), "title": c["lecture"]["title"], "date": lec["date"], "quiz": next((e["date"] for e in syl.get("exams", []) if e.get("kind") == "quiz" and str(e.get("unit")) == str(lec["unit"])), None), "parts": parts})
         base = dict(lid=lid, unit=int(lec["unit"]))
         for i, cl in enumerate(c["classes"], 1):
             at = dict(base, part=i)

@@ -450,8 +450,8 @@
     const lecs = CFG.lectures.filter((l) => scope === "all" || l.unit === cur), by = {};
     pool.forEach((q) => { const k = partOf(q); if (k) (by[k] ||= []).push(q); });
     if (!lecs.length) { $("cover").innerHTML = '<p class="rv-empty">No lectures in this period yet.</p>'; return; }
-    const untouched = [];
-    $("cover").innerHTML = `<div class="rv-cov">${lecs.map((l) => `<div class="rv-cov-row"><div class="rv-cov-l"><strong>${l.id}</strong><span>${esc(l.title.replace(/^.*—\s*/, ""))}</span></div><div class="rv-cov-cells">${(l.parts || []).map((p) => {
+    const untouched = [], mapCols = (n) => (n < 8 ? n : [7, 6, 5].map((c) => [c, (c - (n % c)) % c]).sort((a, b) => a[1] - b[1])[0][0]);  // the column count that leaves the fewest empty cells
+    $("cover").innerHTML = `<div class="rv-cov">${lecs.map((l) => `<div class="rv-cov-row"><div class="rv-cov-l"><strong>${l.id}</strong><span>${esc(l.title.replace(/^.*—\s*/, ""))}</span></div><div class="rv-cov-cells" style="--n:${mapCols((l.parts || []).length)}">${(l.parts || []).map((p) => {
       const qs = by[`${l.id}:${p.n}`] || [], ans = qs.filter((q) => status(q) !== "new"), ok = ans.filter((q) => ["right", "fixed"].includes(status(q)));
       const share = qs.length ? ans.length / qs.length : 0, acc = ans.length ? ok.length / ans.length : 0;
       const st = !qs.length ? "none" : !ans.length ? "new" : share >= 0.6 && acc >= 0.8 ? "hi" : acc >= 0.6 ? "mid" : "lo";

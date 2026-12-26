@@ -144,7 +144,7 @@ export class StemiPage {
     this.$('#dmeta').textContent = `PTB-XL ${this.meta.record.replace('PTB-XL ', '')} · ${ageText(this.meta)}${this.meta.sex ? ` ${this.meta.sex}` : ''} · 25 mm/s, 10 mm/mV`;
     const st = STEPS.find((s) => s.id === 'st');
     this.opts = st.opts(this.meta);
-    this.$('#dopts').innerHTML = this.opts.map(([k, l], i) => `<button class="opt" data-k="${k}"><span class="kbd">${['1', '2', 'Space', '4'][i]}</span>${l}</button>`).join('');
+    this.$('#dopts').innerHTML = this.opts.map(([k, l], i) => `<button class="opt" data-k="${k}"><span class="kbd">${i + 1}</span>${l}</button>`).join('');
     this.$('#dopts').querySelectorAll('.opt').forEach((b) => b.onclick = () => this.answer(b.dataset.k));
     this.$('#dafter').hidden = true; this.$('#dnext').hidden = true;
   }

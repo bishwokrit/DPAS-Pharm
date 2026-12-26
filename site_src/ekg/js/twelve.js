@@ -189,7 +189,7 @@ export class TwelvePage {
     this.$('#qstep').textContent = `Step ${this.step + 1} of ${STEPS.length}: ${s.name}`;
     this.$('#qtext').textContent = s.q;
     this.opts = s.opts(m);
-    this.$('#qopts').innerHTML = this.opts.map(([k, label], i) => `<button class="opt" data-k="${k}"><span class="kbd">${['1', '2', 'Space', '4'][i]}</span>${label}</button>`).join('');
+    this.$('#qopts').innerHTML = this.opts.map(([k, label], i) => `<button class="opt" data-k="${k}"><span class="kbd">${i + 1}</span>${label}</button>`).join('');
     this.$('#qopts').querySelectorAll('.opt').forEach((b) => b.onclick = () => this.answer(b.dataset.k));
     this.$('#qfb').hidden = true; this.$('#qnext').hidden = true; this.done = false;
     this.t0 = performance.now();

@@ -224,6 +224,9 @@ if __name__ == "__main__":
         import subprocess
         subprocess.run(["node", str(ROOT / "tests" / "looks.mjs")] + sys.argv[2:3])
     elif arg == "site":
+        import build_exam
+        for eid in json.loads((WORK / "exams" / "catalog.json").read_text()) if (WORK / "exams" / "catalog.json").exists() else []:
+            build_exam.main(eid)  # quiz pages share the site's bar and styles, so they are refreshed with it
         import build_site
         build_site.main()
     elif arg == "ekg":  # bring the EKG trainer's finished files in from ../pa-ekg, then rebuild the site

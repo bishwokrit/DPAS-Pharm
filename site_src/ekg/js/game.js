@@ -1,5 +1,6 @@
 // "Daily 10": a short, low-stress daily session. No timer on screen, no exam mode.
 // Mistakes come back (spaced repetition) and feedback explains the likely reasoning behind a wrong pick.
+import { fxName } from './effects-quiz.js';
 import { copyLink, questionHash } from './share.js';
 import { simSource, realSource, realIndex, byId, RHYTHMS, headerMeasurements } from './sources.js';
 import { mountCompare } from './compare.js';
@@ -24,6 +25,7 @@ export function itemName(item) {
   if (kind === 'tw') return `12-lead step: ${{ rate: 'rate', rhythm: 'rhythm', axis: 'axis', pr: 'PR interval', qrs: 'QRS width', qtc: 'QTc', lvh: 'hypertrophy', st: 'ST segments / STEMI' }[a] || a}`;
   if (kind === 'ax') return `Axis: ${{ normal: 'normal', lad: 'left axis deviation', rad: 'right axis deviation', extreme: 'extreme axis' }[a] || a}`;
   if (kind === 'cal') return `Calipers: ${{ pr: 'PR interval', qrs: 'QRS duration', qt: 'QT interval', rr: 'R–R interval' }[a] || a}`;
+  if (kind === 'fx') return fxName(a);
   if (kind === 'art') return `Artifact: ${a}`;
   if (kind === 'c') return `Concept: ${CONCEPTS[+a]?.q || a}`;
   return item;

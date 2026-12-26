@@ -51,6 +51,7 @@
   fetch(`data.json?v=${v}`).then((r) => r.json()).then((data) => {
     D = data;
     const known = S.known || [];  // lectures added since the last visit join the deck by themselves
+    if (!S.lids && !S.src && quizSoon()) S.depth = 1;
     S.lids = S.lids ? [...S.lids, ...D.lectures.map((l) => l.id).filter((id) => known.length && !known.includes(id))] : [nextLec().id]; S.known = D.lectures.map((l) => l.id);
     if (!S.src) S.src = srcForDepth(S.depth);
     D.lectures.forEach((l) => { if (!S.parts[l.id]) S.parts[l.id] = l.parts.map((p) => p.n); });
@@ -170,12 +171,14 @@
     return { days, per, peak, min: Math.round((peak * 10 + per * 15) / 60), by };
   }
   // one lecture: a week after its class, when its quiz is; otherwise three weeks from now
-  function quizDay(today) { const l = S.lids.length === 1 && lecOf(S.lids[0]), q = l && l.date && new Date(+new Date(l.date + "T00:00") + 7 * 864e5); return q && q > today ? new Date(q.getFullYear(), q.getMonth(), q.getDate()) : new Date(+today + 21 * 864e5); }
+  function quizDay(today) { const l = S.lids.length === 1 && lecOf(S.lids[0]), q = l && (l.quiz ? new Date(l.quiz + "T00:00") : l.date && new Date(+new Date(l.date + "T00:00") + 7 * 864e5)); return q && q > today ? new Date(q.getFullYear(), q.getMonth(), q.getDate()) : new Date(+today + 21 * 864e5); }
   const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const nextLec = () => D.lectures.find((l) => l.date && l.date >= isoDay(new Date())) || D.lectures[D.lectures.length - 1];
+  const nextLec = () => D.lectures.find((l) => (l.quiz || l.date) && (l.quiz || l.date) >= isoDay(new Date())) || D.lectures[D.lectures.length - 1];
+  // under five days to the quiz, a full-depth deck is more than anyone can learn: start from the essentials
+  const quizSoon = () => { const l = nextLec(), d = l && (l.quiz || l.date); return !!d && new Date(d + "T00:00") - Date.now() < 5 * 864e5; };
   const PRESETS = [["week", "This week's quiz", "One lecture, standard depth"], ["sharp", "Small and sharp", "Every lecture, essentials only"], ["full", "Full course", "Standard depth, all lectures"]];
   function preset(k) {
-    Object.assign(S, { q: "", missed: false, tidy: true, every: false, clozeMode: "separate", types: k === "sharp" ? ["cloze", "basic"] : ["cloze", "basic", "mcq"], depth: k === "sharp" ? 1 : 2, lids: k === "week" ? [nextLec().id] : D.lectures.map((l) => l.id) });
+    Object.assign(S, { q: "", missed: false, tidy: true, every: false, clozeMode: "separate", types: k === "sharp" ? ["cloze", "basic"] : ["cloze", "basic", "mcq"], depth: k === "sharp" || (k === "week" && quizSoon()) ? 1 : 2, lids: k === "week" ? [nextLec().id] : D.lectures.map((l) => l.id) });
     S.src = srcForDepth(S.depth); D.lectures.forEach((l) => (S.parts[l.id] = l.parts.map((p) => p.n))); preview = 0;
   }
 
@@ -197,7 +200,7 @@
             <button class="ak-exp${open.has(l.id) ? " open" : ""}" data-exp="${l.id}" aria-label="Choose parts of ${l.id}">${ps.length < l.parts.length ? `${ps.length}/${l.parts.length} parts` : "All parts"}<i></i></button>
             ${open.has(l.id) ? `<div class="ak-parts">${l.parts.map((p) => `<button data-part="${l.id}:${p.n}" ${on ? "" : "disabled"}>${chk(ps.includes(p.n))}<span>Part ${p.n} · ${esc(p.name)}</span></button>`).join("")}</div>` : ""}</div>`;
         }).join("")}</div>`).join("")}</div>
-        <div class="ak-filter"><input type="search" id="ak-q" placeholder="Only cards about… (e.g. CYP3A4, half-life, warfarin)" value="${esc(S.q)}" aria-label="Filter by keyword">
+        <div class="ak-filter"><input type="search" id="ak-q" placeholder="Only cards about… (e.g. kidney, seizure, warfarin)" value="${esc(S.q)}" aria-label="Filter by keyword">
         <button class="ak-tog${S.missed ? " on" : ""}" data-missed>${chk(S.missed)}Only questions I've missed</button></div></section>
 
       <section class="ak-step"><div class="ak-sh"><span class="ak-n">2</span><div><h2 class="ak-h">How deep</h2><p>Pick a level, then fine-tune the sources.</p></div></div>

@@ -1523,6 +1523,7 @@ html[data-pmotion="off"] ::view-transition-old(root), html[data-pmotion="off"] :
 @media (max-width: 860px) { .rv-streak { grid-template-columns: 1fr; } }
 .rv-cov { display: grid; gap: 10px; }
 .rv-cov-row { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: stretch; }
+@media (min-width: 1100px) { .rv-cov-cells { grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)) !important; } }
 .rv-cov-l { display: grid; align-content: center; } .rv-cov-l span { font-size: 12.5px; color: var(--text-2); }
 .rv-cov-cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
 .rv-cell { position: relative; overflow: hidden; display: grid; gap: 2px; text-align: left; border: 0; cursor: pointer; font: inherit; color: var(--text); padding: 12px 12px 16px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); transition: transform .2s cubic-bezier(.2,.8,.2,1); }
@@ -3278,3 +3279,37 @@ html.sem-open .first-screen::before { content: ""; position: absolute; inset: -1
 
 @media (max-width: 600px) { .wk summary:has(.wk-topic) .wk-topic { flex-basis: 100%; order: 2; } }
 @media (max-width: 640px) { .now-grid { grid-template-columns: minmax(0, 1fr); } .now-lead { min-width: 0; } }
+
+/* ---------- from the student test (Dec 26) ---------- */
+/* welcome: one slim line at the bottom, so it never sits on the first button */
+@media (min-width: 1000px) {
+  .tipcard.strip { left: 50%; width: max-content; max-width: calc(100vw - 380px); translate: -50% 0; padding: 10px 12px 10px 20px; border-radius: 980px; display: flex; align-items: center; gap: 18px; font-size: 13.5px; }
+  .tipcard.strip ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; } .tipcard.strip li { margin: 0; white-space: nowrap; } .tipcard.strip .tip-btns { flex-wrap: nowrap; }
+  .tipcard.strip .tip-btns .btn { white-space: nowrap; }
+}
+@media (min-width: 1000px) and (max-width: 1500px) { .tipcard.strip li:last-child { display: none; } }
+.sr-tip { padding: 14px 16px 4px; color: var(--text-2); font-size: 14px; } .sr-tip em { color: var(--text); font-style: normal; font-weight: 600; }
+/* lecture guide: the parts by name, in the open space beside the title */
+.gd-toc h2 { font-size: 13px; font-weight: 650; color: var(--text-2); margin: 0 0 8px; letter-spacing: 0; }
+.gd-toc { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 22px 16px; }
+.gd-toc ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 20px; } .gd-toc li { break-inside: avoid; margin: 0; }
+.gd-toc a { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; padding: 6px 0; color: var(--text); font-size: 14px; line-height: 1.35; text-decoration: none; } .gd-toc a:hover { color: var(--accent); }
+.gd-toc a span { display: grid; place-items: center; width: 24px; height: 24px; margin-top: -2px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 650; }
+@media (min-width: 1100px) { .hero.duo.gd-hero { grid-template-columns: minmax(0, 1fr) minmax(480px, 620px); } }
+@media (max-width: 560px) { .gd-toc ol { columns: 1; } }
+/* one-line notes use the whole card, two to a row */
+.callout ul:has(> li:only-child) { columns: auto 1 !important; }
+@media (min-width: 900px) { .co-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; } .co-pair .callout { margin: 0; } }
+/* prepare: the current period keeps its full cards; the others are one slim row each */
+@media (min-width: 1100px) {
+  #pr-units.slim .pr-unit:not(.now) { padding: 9px 0; } #pr-units.slim .pr-unit.now { padding-bottom: 30px; } #pr-units.slim .pr-unit:last-child { padding-bottom: 40px; }
+  #pr-units.slim .pr-unit:not(.now) .sec-head { position: static; align-self: center; } #pr-units.slim .pr-unit:not(.now) .sec-head h2 { font-size: 18px; } #pr-units.slim .pr-unit:not(.now) .sec-head .kicker { font-size: 12.5px; margin: 0 0 2px; } #pr-units.slim .pr-unit:not(.now) .sec-head p.muted { font-size: 13px; margin: 3px 0 0; }
+  #pr-units.slim .pr-unit:not(.now) .bento { height: 100%; }
+  #pr-units.slim .pr-unit:not(.now) .tile { min-height: 78px; padding: 12px 14px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; } #pr-units.slim .pr-unit:not(.now) .tile-ic { width: 34px; height: 34px; margin: 0; }
+  #pr-units.slim .pr-unit:not(.now) .tile > div { display: flex; flex-direction: column-reverse; } #pr-units.slim .pr-unit:not(.now) .tile h3 { font-size: 15px; margin: 0; } #pr-units.slim .pr-unit:not(.now) .tile-k { font-size: 12px; margin: 2px 0 0; } #pr-units.slim .pr-unit:not(.now) .tile :is(p, .tile-go) { display: none; }
+}
+/* quiz start sheet: how on the left, which questions on the right, so Start is on screen without scrolling */
+@media (min-width: 900px) { .qm-setup .qm-card { max-width: 900px; padding: 30px 32px; } .qm-setup .qm-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; margin: 18px 0 6px; } .qm-setup .qm-modes { margin: 8px 0 0; } }
+.qm-which { transition: opacity .2s; } .qm-which.off { opacity: .45; }
+/* a two-sentence page title breaks between the sentences, not inside one */
+.hero.duo h1 { text-wrap: balance; }

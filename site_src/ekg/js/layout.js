@@ -41,7 +41,7 @@ export function drawNav() {
   const h = location.hash || '#/home', l = layout(), nav = document.querySelector('nav.main-nav');
   const best = TOOLS.filter((t) => h === t.href || h.startsWith(`${t.href}/`) || h.startsWith(`${t.href}?`)).sort((a, b) => b.href.length - a.href.length)[0], shown = l.pins.includes(best?.id);
   const link = (href, name, on) => `<a href="${href}"${on ? ' class="active" aria-current="page"' : ''}>${name.replace('&', '&amp;')}</a>`;
-  nav.innerHTML = link('#/home', 'Home', h.startsWith('#/home')) + TOOLS.filter((t) => l.pins.includes(t.id)).map((t) => link(t.href, t.name, t === best)).join('') + `<button id="alltools" class="${best && !shown ? 'active' : ''}" aria-haspopup="dialog">${best && !shown ? best.name.replace('&', '&amp;') : 'All tools'}</button>`;
+  nav.innerHTML = link('#/home', 'Home', h.startsWith('#/home')) + TOOLS.filter((t) => l.pins.includes(t.id)).map((t) => link(t.href, t.name, t === best)).join('') + `<button id="alltools" class="${best && !shown ? 'active' : ''}" aria-haspopup="dialog">All tools</button>`;
   document.querySelectorAll('nav.tabbar a').forEach((a) => a.classList.toggle('active', h.startsWith(a.getAttribute('href'))));
 }
 const dlg = () => document.getElementById('toolsheet');

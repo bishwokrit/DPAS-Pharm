@@ -179,3 +179,19 @@ All of it stops under reduced motion or the Animations switch.
 - **Re-entry lesson** (`#/reentry`): map, heart and strip share one clock; Back / Play / Next at the top, one screen at 1440 x 900, nothing shifts between steps. `tools/check_reentry.mjs` guards the timing.
 - The glow must have no ragged edge: outside and lining are split along a smoothed border, and only the see-through front half fades at its openings.
 - **Insight:** the research section is one quiet line under Saved ("Research behind this page"), closed by default and not in the page menu (owner's decision).
+
+## Student user test and full visual check (Dec 26, 2026)
+Walked the site as a new student (Mon Feb 8, 2027) at 1440 and 1920 px, light and dark. Found and fixed:
+- **Links that missed.** "Part 6" landed up to 2,500 px past its heading, because figures above it change height while they load. Every same-page link, search result and
+  page load with a `#` now goes through `dpasGo` in `site.js`: hop close, glide, and hold the heading in place until the page settles. Do not go back to plain smooth scrolling.
+- **Search:** a drug's name opens its card first; an empty box offers the main pages (entries with `"k": "go"` in `pages_tools.search_index`).
+- **Welcome card** is one slim line at the bottom with one button, and it never comes back.
+- **Lecture guides** list their parts by name beside the title (`.gd-toc`); the part links in the bar show the name on hover.
+- **Prepare:** full cards for the current period, one slim row for each other period (`#pr-units.slim`).
+- **Quiz start sheet** is two columns, so Start is on screen; "Exam conditions" dims the pickers it ignores.
+- **Anki builder:** "This week's quiz" is the quiz that is really next, and starts from Essentials when it is under five days away.
+- **Even rows:** midterm and final sit among the readings on Syllabus; the Insight map picks a column count that fills its rows; one-line notes use the full card.
+- **Quiz pages** are rebuilt by `./run.sh site`, so they no longer fall behind the rest. `tests/looks.mjs` now also covers this semester's main pages.
+- **EKG trainer:** potassium, drugs and QTc quiz (`js/effects-quiz.js`, Practice → "Potassium, drugs & QTc"); even case grid; answer keys read 1, 2, 3; "All tools" keeps its name.
+- **Second midterm practice exam:** `exams/MIDB/bank.py`, 30 new questions + 40 drawn, none shared with the first.
+- **Periods 8–13:** a private head start lives in `dpas-textbook/pharm2/drafts/` (Period 8 done). Nothing from it goes on the site before the slides arrive.

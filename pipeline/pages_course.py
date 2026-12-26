@@ -47,14 +47,17 @@ def final_exam_tile(up):
             '<h3>Comprehensive final mock</h3><p>A fixed exam across all six units, in your exam’s decision style, with a debrief at the end.</p></div><span class="tile-go">Start →</span></a>')
 
 
-def midterm_tile(up):
-    """The cumulative midterm mock (work/exams/MID), on the practice page of a weekly-quiz semester and in the exam-week panel."""
-    f = DOCS / "exams" / "midterm" / "meta.json"
+def midterm_tile(up, second=False):
+    """The cumulative midterm mocks (work/exams/MID and MIDB), on the practice page of a weekly-quiz semester; the first is also in the exam-week panel."""
+    slug = "midterm2" if second else "midterm"
+    f = DOCS / "exams" / slug / "meta.json"
     if not f.exists():
         return ""
     m = json.loads(f.read_text())
-    return (f'<a class="tile appear" style="--d:.06s" href="{up}exams/midterm/index.html" data-progress="exam" data-slug="midterm" data-total="{m["count"]}"><span class="tile-ic">{icon("timer")}</span><div><div class="tile-k">{m["count"]} questions · {m["minutes"]} minutes</div>'
-            '<h3>Midterm practice exam</h3><p>Periods 1–7 together, with questions that need two periods to answer.</p><div class="progress"></div></div><span class="tile-go">Start →</span></a>')
+    name, about = (("Midterm practice exam 2", "Periods 1–7 again, with 70 different questions. Best a few days after the first.") if second
+                   else ("Midterm practice exam", "Periods 1–7 together, with questions that need two periods to answer."))
+    return (f'<a class="tile appear" style="--d:.06s" href="{up}exams/{slug}/index.html" data-progress="exam" data-slug="{slug}" data-total="{m["count"]}"><span class="tile-ic">{icon("timer")}</span><div><div class="tile-k">{m["count"]} questions · {m["minutes"]} minutes</div>'
+            f'<h3>{name}</h3><p>{about}</p><div class="progress"></div></div><span class="tile-go">Start →</span></a>')
 
 
 def unit_tiles(u, syl, built, exams_built, up="", full=False):
@@ -194,7 +197,7 @@ def practice_page(syl, built, exams_built):
 <script type="application/json" id="qp-data">{qp_json}</script>
 <section class="section" id="tools"><div class="wrap"><p class="kicker">Tools</p><h2>Cards and quick sets</h2><div class="bento bento-2">{tools}</div></div></section>
 <div id="pr-units">{secs}</div>
-<section class="section" id="final"><div class="wrap"><p class="kicker">Cumulative</p><h2>{"Keep it all fresh" if WEEKLY and not FINAL_PREP else "Final prep"}</h2><div class="bento bento-2">{final_prep}{final_tile("../")}{final_exam_tile("../") if FINAL_PREP else midterm_tile("../")}</div></div></section>
+<section class="section" id="final"><div class="wrap"><p class="kicker">Cumulative</p><h2>{"Keep it all fresh" if WEEKLY and not FINAL_PREP else "Final prep"}</h2><div class="bento bento-2">{final_prep}{final_tile("../")}{final_exam_tile("../") if FINAL_PREP else midterm_tile("../") + midterm_tile("../", True)}</div></div></section>
 <script type="application/json" id="practice-data">{upnext}</script>
 <script src="../assets/mol3d.js"></script><script src="../assets/dotd.js"></script><script src="../assets/quizprep.js"></script>"""
     return page(f"Prepare · {SITE_NAME}", split_heads(body), depth=1, active="practice")
@@ -529,6 +532,12 @@ def syllabus_page(syl, sched, built):
                      f'<span class="muted small">{(kind_ + " " + when(exam["date"])) if exam else "No quiz: on the final" if WEEKLY else ""}</span></summary>'
                      f'<p class="small"><strong>Reading:</strong> {html.escape(sched["readings"].get(u, ""))}</p>'
                      + (f'<ul>{"".join(f"<li><strong>{k}</strong> {html.escape(v)}</li>" for k, v in objs.items())}</ul>' if objs else '<p class="small muted">Objectives listed in the syllabus PDF.</p>') + "</details>")
+    if WEEKLY:  # the two big exams take their place among the periods, in date order
+        for e in sorted((x for x in syl.get("exams", []) if x.get("kind") != "quiz"), key=lambda x: x["date"], reverse=True):  # last first, so each keeps its place
+            at = sum(1 for l in syl["lectures"] if l["date"] < e["date"])
+            links = "".join(f'<a class="btn ghost small" href="../exams/{s_}/index.html">{t}</a>' for s_, t in (("midterm", "Practice exam"), ("midterm2", "Practice exam 2")) if "Midterm" in e["label"] and (DOCS / "exams" / s_).exists())
+            units.insert(at, f'<details class="card unit big"><summary><span class="part">Exam</span><strong>{html.escape(e["label"].split(" (")[0])}</strong><span class="muted small">{when(e["date"])}</span></summary>'
+                             f'<p class="small">50 five-option questions on {html.escape(e["label"].split("(")[1].rstrip(")")) if "(" in e["label"] else "Periods 1–13"}.</p>{f"<div class=btns>{links}</div>" if links else ""}</details>')
     data = json.dumps({"items": g["items"], "bonus": bonus, "scale": g["scale"], "finalMin": g.get("final_min", 75), "points": by_pts, "due": sched["due"]}, ensure_ascii=False).replace("</", "<\\/")
     cstats = (WORK / "class_stats.json").read_text().replace("</", "<\\/")
     facts = syl.get("facts") or [("3", "credit hours"), ("2×", "a week · 2.5 h"), ("1,000", "points"), ("6 + 1", "unit exams + final"), ("75%", "to pass")]

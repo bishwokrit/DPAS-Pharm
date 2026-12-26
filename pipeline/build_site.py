@@ -370,8 +370,8 @@ def part_html(c, cl, n, lec_dir, pending):
                                                         f"<li>Textbook: {md(cf['textbook']['text'])}{cite(cf['textbook']['src'])}</li>"]))
     whys = [f"<li>{md(h['text'])}{cite(h.get('src', ''))}</li>" for h in cl.get("hooks", []) if h["kind"] == "why"]
     mnems = [f"<li>{md(h['text'])}{cite(h.get('src', ''))}</li>" for h in cl.get("hooks", []) if h["kind"] == "mnemonic"]
-    out.append(callout("why", "Why it happens", whys))
-    out.append(callout("mnem", "Mnemonic (memory aid)", mnems))
+    pair = len(whys) == 1 and len(mnems) == 1  # one line each: side by side, not two half-empty bars
+    out.append(('<div class="co-pair">' if pair else "") + callout("why", "Why it happens", whys) + callout("mnem", "Mnemonic (memory aid)", mnems) + ("</div>" if pair else ""))
     out.append("</div></section>")
     return "".join(out)
 
@@ -419,13 +419,14 @@ def guide_page(lec, c, slides, lec_dir, files):
     total = sum(p[1] for p in plan)
     find = part_finder(c)
     anchors = {cl["name"]: (i, slug(cl["name"])) for i, cl in enumerate(c["classes"], 1)}
-    nav = "".join(f'<a href="#{a}">{t}</a>' for a, t in [("plan", "Plan"), ("summary", "Summary"), ("objectives", "Objectives")] +
-                  [(slug(cl["name"]), f"Part {i}") for i, cl in enumerate(c["classes"], 1)] + [("cram", "Cram sheet"), ("selftest", "Self-test"), ("checklist", "Checklist")])
+    nav = "".join(f'<a href="#{a}"{f' title="{html.escape(n)}"' if n else ""}>{t}</a>' for a, t, n in [("plan", "Plan", ""), ("summary", "Summary", ""), ("objectives", "Objectives", "")] +
+                  [(slug(cl["name"]), f"Part {i}", cl["name"]) for i, cl in enumerate(c["classes"], 1)] + [("cram", "Cram sheet", ""), ("selftest", "Self-test", ""), ("checklist", "Checklist", "")])
     dl = "".join(f'<a class="btn {"" if i == 0 else "ghost"}" href="{href}">{label}</a>' for i, (label, href) in enumerate(files))
-    body = [f'<header class="hero wrap"><p class="eyebrow">{when_line(lec)} · {html.escape(c["lecture"].get("date", ""))}</p>',
+    body = [f'<header class="hero wrap duo gd-hero"><div class="duo-l"><p class="eyebrow">{when_line(lec)} · {html.escape(c["lecture"].get("date", ""))}</p>',
             f'<h1>{md(c["lecture"]["title"])}</h1>',
             f'<p class="lede">{len(c["classes"])} parts · every fact cited to its slide or textbook page. About {total} minutes of focused study.</p>',
-            f'<div class="btns noprint">{dl}</div></header>']
+            f'<div class="btns noprint">{dl}</div></div>'
+            '<nav class="duo-r gd-toc noprint" aria-label="Parts of this lecture"><h2>In this lecture</h2><ol>' + "".join(f'<li><a href="#{slug(cl["name"])}"><span>{i}</span>{html.escape(cl["name"])}</a></li>' for i, cl in enumerate(c["classes"], 1)) + "</ol></nav></header>"]
     # plan
     body.append('<section class="section" id="plan"><div class="wrap"><h2>Study plan</h2><div class="plan">' +
                 "".join(f'<a class="card link-card" href="#{a}"><div class="mins">{m}<span class="small muted"> min</span></div><h3 style="margin:6px 0 4px">{t} <span class="go">→</span></h3><div class="small muted">{d}</div></a>' for t, m, d, a in plan) +

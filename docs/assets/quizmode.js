@@ -315,14 +315,17 @@
     const topics = [...new Set(all.map((q) => q.topic).filter(Boolean))];
     el.innerHTML = `<div class="qm-scroll"><div class="qm-card">
       <h2>${esc(base.title || "Focus quiz")}</h2><p class="muted">Full screen, one question at a time. Works with a keyboard or a Bluetooth remote ring.</p>
-      <label class="qm-field">Questions<select name="n">${[10, 20, 40, all.length].filter((v, i, a) => v <= all.length && a.indexOf(v) === i).map((v) => `<option value="${v}">${v === all.length ? `All ${v}` : v}</option>`).join("")}</select></label>
-      ${topics.length > 1 ? `<div class="qm-field"><span>Topics <small class="muted">pick one or more · none = all</small></span><div class="qm-topics">${topics.map((t) => `<label class="qm-topic"><input type="checkbox" name="topic" value="${esc(t)}"><span>${esc(t)} <small>${all.filter((q) => q.topic === t).length}</small></span></label>`).join("")}</div><div class="small muted" data-avail></div></div>` : ""}
-      ${base.missed?.length ? `<label class="qm-check"><input type="checkbox" name="missed"> Only questions I've missed (${base.missed.length})</label>` : ""}
+      <div class="qm-cols"><div><div class="qm-field"><span>How</span></div>
       <div class="qm-modes">
         <label><input type="radio" name="mode" value="study" ${base.minutes ? "" : "checked"}><span><strong>Study</strong>Explanation after every question</span></label>
         ${base.minutes ? `<label><input type="radio" name="mode" value="exam" checked><span><strong>Exam conditions</strong>All ${all.length} questions in ${base.minutes} minutes, results at the end</span></label>` : ""}
         <label><input type="radio" name="mode" value="timed"><span><strong>Timed (PANCE pace)</strong>1 min per question, results at the end</span></label>
       </div>
+      </div><div class="qm-which">
+      <label class="qm-field">Questions<select name="n">${[10, 20, 40, all.length].filter((v, i, a) => v <= all.length && a.indexOf(v) === i).map((v) => `<option value="${v}">${v === all.length ? `All ${v}` : v}</option>`).join("")}</select></label>
+      ${topics.length > 1 ? `<div class="qm-field"><span>Topics <small class="muted">pick one or more · none = all</small></span><div class="qm-topics">${topics.map((t) => `<label class="qm-topic"><input type="checkbox" name="topic" value="${esc(t)}"><span>${esc(t)} <small>${all.filter((q) => q.topic === t).length}</small></span></label>`).join("")}</div><div class="small muted" data-avail></div></div>` : ""}
+      ${base.missed?.length ? `<label class="qm-check"><input type="checkbox" name="missed"> Only questions I've missed (${base.missed.length})</label>` : ""}
+      </div></div>
       <div class="btns"><button class="btn" data-go>Start</button><button class="btn ghost" data-cancel>Cancel</button></div>
       <p class="small muted">Keys: ↑ ↓ choose · Enter lock in · → next · ← back · A–E · H hint · F flag · Esc exit. Leave any time — it saves, and resumes when you come back.</p></div></div>`;
     document.body.append(el);
@@ -348,6 +351,9 @@
       el.remove();
       start(qs, { ...base, timed, feedback: timed ? "end" : "each", secondsPer: mode === "exam" ? (base.minutes * 60) / qs.length : 60, resumeKey: rkey, _resume: false });
     });
+    // the full exam takes every question, so the pickers step back while it is chosen
+    const which = () => { const full = el.querySelector("[name=mode]:checked").value === "exam"; el.querySelector(".qm-which").classList.toggle("off", full); el.querySelectorAll(".qm-which :is(input, select)").forEach((x) => (x.disabled = full)); };
+    el.querySelectorAll("[name=mode]").forEach((m) => m.addEventListener("change", which)); which();
     el.querySelector("[data-go]").focus();
   }
 

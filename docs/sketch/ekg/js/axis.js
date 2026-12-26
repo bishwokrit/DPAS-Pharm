@@ -377,7 +377,7 @@ class AxisPractice {
     if (this.ans === 'quad') {
       this.$('#pprompt').textContent = 'Which axis is this? Look at the limb leads.';
       this.$('#pwheelbox').hidden = true;
-      this.$('#popts').innerHTML = ['normal', 'lad', 'rad', 'extreme'].map((c, i) => `<button class="opt" data-c="${c}"><span class="kbd">${['1', '2', 'Space', '4'][i]}</span>${CAT_SHORT[c]}</button>`).join('');
+      this.$('#popts').innerHTML = ['normal', 'lad', 'rad', 'extreme'].map((c, i) => `<button class="opt" data-c="${c}"><span class="kbd">${i + 1}</span>${CAT_SHORT[c]}</button>`).join('');
       this.$('#popts').querySelectorAll('.opt').forEach((b) => b.onclick = () => this.answer(b.dataset.c));
     } else {
       this.$('#pprompt').textContent = 'Click the wheel where you think the mean QRS axis points.';

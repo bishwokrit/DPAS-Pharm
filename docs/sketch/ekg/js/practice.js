@@ -11,6 +11,7 @@ import { heartBar, saved } from './heart-ui.js';
 import { mountCompare } from './compare.js';
 import { attachCalipers, caliperButton, monitorScale } from './caliper-tool.js';
 import { printoutHTML, headerSwitch, wireHeader, levelOf, readOn } from './printout.js';
+import { qEffect } from './effects-quiz.js';
 import * as store from './store.js';
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -22,7 +23,7 @@ const FAST = ['sinus_tach', 'afib_rvr', 'aflutter_21', 'svt', 'avrt_ortho', 'avr
 export const FOCUS = [
   { id: 'mix', name: 'Everything', d: 'Rhythms, 12-leads, axis, intervals and next steps' }, { id: 'rhythm', name: 'Rhythms', d: 'Every rhythm in the set' }, { id: 'twelve', name: 'Real 12-leads', d: 'Bundle branch blocks, STEMI, LVH, WPW' },
   { id: 'blocks', name: 'Heart blocks', d: 'First degree to complete' }, { id: 'fast', name: 'Fast rhythms', d: 'Narrow or wide, regular or not' }, { id: 'axis', name: 'Axis', d: 'Read it from I, II and aVF' }, { id: 'interval', name: 'Rate & intervals', d: 'Measure it yourself: rate, PR, QRS' },
-  { id: 'next', name: 'Next step', d: 'What would you do?' }, { id: 'weak', name: 'My weak spots', d: 'What you miss most' },
+  { id: 'next', name: 'Next step', d: 'What would you do?' }, { id: 'effects', name: 'Potassium, drugs & QTc', d: 'Name what bent the strip, treat it, work out a QTc' }, { id: 'weak', name: 'My weak spots', d: 'What you miss most' },
 ];
 
 async function qAxis() {
@@ -67,8 +68,8 @@ export class PracticePage {
     const due = this.back.findIndex((b) => b.at <= this.n && b.focus === this.focus); if (due >= 0) { const [b] = this.back.splice(due, 1), q = await b.make(); if (q) { q.again = true; q.make = b.make; return q; } }
     const idx = await realIndex(), twelve = [...new Set(idx.records.filter((r) => REAL_CATS[r.category]?.twelve).map((r) => r.category))], rhythms = RHYTHMS.map((r) => r.id);
     const id = (keys, real) => { const k = this.choose(keys); this.recent = [k, ...this.recent].slice(0, 5); return [() => qIdentify(k, real), k]; }, x = Math.random(); let make;
-    const kind = { rhythm: 'rhythm', twelve: 'twelve', blocks: 'blocks', fast: 'fast', axis: 'axis', interval: 'interval', next: 'next', weak: 'weak' }[this.focus] || (x < 0.5 ? 'rhythm' : x < 0.68 ? 'twelve' : x < 0.8 ? 'next' : x < 0.9 ? 'axis' : 'interval');
-    if (kind === 'axis') make = qAxis; else if (kind === 'interval') { const k = pick(['rate', 'pr', 'qrs']); make = () => qMeasure(k); }
+    const kind = { rhythm: 'rhythm', twelve: 'twelve', blocks: 'blocks', fast: 'fast', axis: 'axis', interval: 'interval', next: 'next', effects: 'effects', weak: 'weak' }[this.focus] || (x < 0.46 ? 'rhythm' : x < 0.62 ? 'twelve' : x < 0.74 ? 'next' : x < 0.82 ? 'axis' : x < 0.91 ? 'interval' : 'effects');
+    if (kind === 'axis') make = qAxis; else if (kind === 'effects') make = async () => { let q; for (let i = 0; i < 12; i++) { q = qEffect(); if (!(this.fx ||= []).includes(q.item)) break; } this.fx = [q.item, ...this.fx].slice(0, 3); return q; }; else if (kind === 'interval') { const k = pick(['rate', 'pr', 'qrs']); make = () => qMeasure(k); }
     else if (kind === 'next') { const r = pick(SCENARIOS.flatMap((s) => s.r)); make = () => qScenario(r); } else if (kind === 'weak') { const st = Object.values(store.stats()).filter((s) => s.item.startsWith('rx:') && s.acc < 0.85).sort((a, b) => a.acc - b.acc).slice(0, 8).map((s) => s.item.slice(3)); make = id(st.length ? st : rhythms)[0]; this.noWeak = !st.length; }
     else make = id(kind === 'twelve' ? twelve : kind === 'blocks' ? group('AV block') : kind === 'fast' ? FAST : rhythms, kind === 'twelve' ? true : Math.random() < 0.35)[0];
     const q = await make(); if (q) q.make = make; return q;

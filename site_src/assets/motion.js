@@ -12,9 +12,8 @@
   // ---- smooth scrolling (mouse wheel / trackpad; touch keeps native scrolling)
   let lenis = null;
   if (window.Lenis) {
-    const pad = parseFloat(getComputedStyle(html).scrollPaddingTop) || 72;
     lenis = new window.Lenis({
-      lerp: 0.11, wheelMultiplier: 1, anchors: { offset: -pad },
+      lerp: 0.11, wheelMultiplier: 1,  // in-page links are handled by dpasGo in site.js
       // panels, quizzes, search and Sidekick scroll on their own
       prevent: (node) => !!node.closest?.(".dx-sheet, .sk-panel, .qm, .sr-box, .set-pop, .deeper-pop, .tipcard, .sx-gate, .tabbar, [data-lenis-prevent]"),
     });

@@ -45,11 +45,7 @@ def global_kb(syl, sched, built, exams):
         g["summary"] += k["summary"][:3]
         g["faq"] += k["faq"][:4]
     g["pages"] = [{"t": x["t"], "u": x["u"]} for x in search_index(syl, sched, built, exams) if x.get("g") == "Pages"] + [
-        {"t": "Drug index — every drug, cited, with compare and quiz", "u": "drugs/index.html"},
-        {"t": "Insight — Daily 10, retry misses, weakest topics, scores by unit, saved notes", "u": "review/index.html"},
-        {"t": "Prepare — practice exams, self-tests, Drug of the Day and Anki decks", "u": "practice/index.html"},
-        {"t": "Anki — build flashcard decks from any lecture, drug or question", "u": "anki/index.html"},
-        {"t": "What you need on the final", "u": "syllabus/index.html#final"}, {"t": "Week-by-week schedule", "u": "syllabus/index.html#schedule"}]
+        {"t": "What you need on the final", "u": "syllabus/index.html#final"}]
     cal = [f"{c['date']}: class — {c['topic']}" for c in sched["classes"]] + [f"{d['date']}: {d['kind']} — {d['label']}" + (f" (note: {d['note']})" if d.get("note") else "") for d in sched["due"]]
     gr = sched["grading"]
     g["course"] = ("COURSE CALENDAR (from the syllabus):\n" + "\n".join(sorted(cal)) + "\n\nGRADING: " +
@@ -61,14 +57,20 @@ def global_kb(syl, sched, built, exams):
 
 def search_index(syl, sched, built, exams):
     """Small entries for the ⌘K search: {t: text, g: group, u: url (from site root), s: citation}."""
-    out = [{"t": "Home — next exam, lectures, practice exams", "g": "Pages", "u": "index.html"},
-           {"t": "Syllabus — schedule, grading, grade calculator", "g": "Pages", "u": "syllabus/index.html"},
-           {"t": "Grade calculator", "g": "Pages", "u": "syllabus/index.html#calc"}]
+    # "k": "go" marks the short list the search box offers before anything is typed
+    out = [{"t": "Home", "g": "Pages", "u": "index.html"},
+           {"t": "Drug library: every drug, with compare and flashcards", "g": "Pages", "u": "drugs/index.html", "k": "go"},
+           {"t": "Prepare: practice quizzes, self-tests and recaps", "g": "Pages", "u": "practice/index.html", "k": "go"},
+           {"t": "Insight: Daily 10, your misses and weakest topics", "g": "Pages", "u": "review/index.html", "k": "go"},
+           {"t": "Anki deck builder", "g": "Pages", "u": "anki/index.html", "k": "go"},
+           {"t": "Schedule and due dates", "g": "Pages", "u": "syllabus/index.html#schedule", "k": "go"},
+           {"t": "Grade calculator", "g": "Pages", "u": "syllabus/index.html#calc", "k": "go"},
+           {"t": "Syllabus", "g": "Pages", "u": "syllabus/index.html"}]
     for ex in exams:
-        out.append({"t": f"{ex['title']} — practice exam", "g": "Pages", "u": f"exams/{ex['id']}/index.html"})
+        out.append({"t": ex["title"], "g": "Pages", "u": f"exams/{ex['id']}/index.html"})
     for lid, b in built.items():
         kb = json.loads((DOCS / lid / "kb.json").read_text())
-        out.append({"t": f"{lid} · {b['title']} — study guide", "g": "Pages", "u": f"{lid}/index.html"})
+        out.append({"t": f"{lid} study guide: {b['title']}", "g": "Pages", "u": f"{lid}/index.html"})
         for ch in kb["chunks"]:
             out.append({"t": ch["text"], "g": f"{lid} · {ch['where']}", "u": f"{lid}/index.html#{ch['anchor']}", "s": ch["src"]})
         for c in kb["cards"]:
@@ -89,7 +91,7 @@ def search_index(syl, sched, built, exams):
     sys.path.insert(0, str(SHARED))
     import drugs as DR
     for d in DR.DRUGS:
-        out.append({"t": (d['name'] if d['cls'].startswith('Not covered') else f"{d['name']} — {d['cls']}"), "g": "Drug index", "u": f"drugs/index.html#{slug(d['name'])}"})
+        out.append({"t": (d['name'] if d['cls'].startswith('Not covered') else f"{d['name']}: {d['cls']}"), "k": "drug", "g": "Drug index", "u": f"drugs/index.html#{slug(d['name'])}"})
         for f in d["facts"]:
             out.append({"t": f"{d['name']}: {f['text']}", "g": "Drug index", "u": f"drugs/index.html#{slug(d['name'])}", "s": f["src"]})
     for d in sched["due"]:

@@ -63,8 +63,8 @@ export const TOOLS = {
 for (const k of ['node', 'dig', 'qt', 'tca']) Object.assign(TOOLS[k], { min: 0, max: 1, start: 0, ends: ['No drug', 'Full effect'], label: TOOLS[k].name });
 
 // a run of identical beats, ready for the strip and the 3D heart. q0 = the first beat to show, laps = how long the seamless loop is
-export function effectSource(shape, seconds = 9) {
-  const tl = new Timeline(seconds + 1, 3, { axis: 0, gain: 1 }), q0 = 0.5;
+export function effectSource(shape, seconds = 9, body = { axis: 0, gain: 1 }) {
+  const tl = new Timeline(seconds + 1, 3, body), q0 = 0.5;
   for (let t = q0 - 2 * shape.rr; t < seconds + 1.4; t += shape.rr) { const p = shape.pr ? tl.P(t - shape.pr, 'sinus', { amp: shape.pAmp }) : null, q = tl.QRS(t, { from: p, qt: shape.end }); q.qt = shape.end; q.dur = shape.dur; q.comps = shape.comps; q.tWave = shape.tWave; }
   return { kind: 'sim', id: 'effects', fs: FS, duration: seconds + 1, loop: seconds, loopStart: 0, leads: render(tl, { noise: false }), events: tl.sorted(), continuous: [], heart: 'sinus', beats: [], q0, rr: shape.rr };
 }

@@ -22,6 +22,8 @@ const SHOTS = [
   ["lecture-selftest", "pharm-1/L05/index.html", "#selftest"], ["figure", "pharm-1/L07/index.html", "figure[data-viz]"], ["drugs", "pharm-1/drugs/index.html"], ["drugs-dark", "pharm-1/drugs/index.html", null, 1280, "dark"],
   ["practice", "pharm-1/practice/index.html"], ["insight", "pharm-1/review/index.html"], ["syllabus", "pharm-1/syllabus/index.html"], ["grades", "pharm-1/syllabus/index.html", "#calc"], ["class-stats", "pharm-1/syllabus/index.html", "#class"],
   ["exam", "pharm-1/exams/unit3/index.html"], ["anki", "pharm-1/anki/index.html"], ["p2-home", "index.html"],
+  ["p2-guide", "L04/index.html"], ["p2-part", "L04/index.html", ".part-sec"], ["p2-prepare", "practice/index.html"], ["p2-units", "practice/index.html", "#pr-units"], ["p2-syllabus", "syllabus/index.html"], ["p2-units-list", "syllabus/index.html", "#units"],
+  ["p2-insight", "review/index.html"], ["p2-exam", "exams/period5/index.html"], ["p2-anki", "anki/index.html"], ["p2-drugs", "drugs/index.html"],
 ];
 const FROZEN = new Date("2026-11-09T15:00:00Z").getTime();
 const exe = ["/opt/pw-browsers/chromium"].find((p) => fs.existsSync(p));
@@ -35,6 +37,7 @@ for (const [name, url, sel, w = 1280, scheme = "light"] of SHOTS) {
   await p.addInitScript((t) => {
     const D = Date; // eslint-disable-next-line no-global-assign
     Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(t); } static now() { return t; } };
+    Math.random = () => 0.42; // the rotating one-liners stay on the same line
     try { localStorage.setItem("prefs", JSON.stringify({ motion: "off" })); } catch {}
     document.addEventListener("DOMContentLoaded", () => { const s = document.createElement("style"); s.textContent = ".tipcard,.sk-fab,.dotd,.dx-mol,canvas{visibility:hidden!important}*{caret-color:transparent!important}"; document.head.append(s); });
   }, FROZEN);

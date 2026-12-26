@@ -15,7 +15,7 @@ export const readOn = (page) => { const s = store.get().settings; return page ==
 export const levelOf = (page) => (headerOn() ? (readOn(page) ? 'full' : 'numbers') : 'off');
 export const headerSwitch = (id) => `<button class="btn sw" id="${id}" type="button" role="switch" aria-label="Patient header" title="Show or hide the ID, name and measurements above the strip"><i aria-hidden="true"></i>Header</button>`;
 export function wireHeader(btn, redraw) { const paint = () => btn.setAttribute('aria-checked', headerOn()); btn.onclick = () => { store.setSetting('header', !headerOn()); paint(); redraw(); }; paint(); }
-const CRITICAL = /^(vt|vf_|torsades|asystole|p_asystole|avb3|avb_high|mobitz2|af_wpw|vtach|vfib|stemi|hyperk|pace_fail)/;
+const CRITICAL = /^(vt|vf_|torsades|asystole|p_asystole|avb3|avb_high|mobitz2|af_wpw|vtach|vfib|stemi|hyperk|fx_hyperk|pace_fail)/;
 const NORMAL = new Set(['nsr', 'normal', 'sinus_arrhythmia', 'early_repol']);
 
 export function patientOf(src) {

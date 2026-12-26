@@ -26,6 +26,7 @@ import { SheetsPage } from './sheets.js';
 import { ArtifactPage } from './artifacts.js';
 import { ReentryPage } from './reentry.js';
 import { EffectsPage } from './effects.js';
+import { fxName } from './effects-quiz.js';
 import { PathPage, unitById, checkOptions, nextUnit, unitState, roadHTML, stepBar, inUnit } from './path.js';
 import { TOOLS, layout, drawNav, initLayout, openTools } from './layout.js';
 import { TodayPage, mountQotd } from './qotd.js';
@@ -399,8 +400,8 @@ function progressPage() {
   const focus = weak[0] ? itemName(weak[0].item) : unseen[0] ? nameOf(unseen[0].id) : null;
   const pct = (x) => `${Math.round(x * 100)}%`, sec = (ms) => `${(ms / 1000).toFixed(1)} s`;
   const byType = {}; for (const a of s.attempts) { const b = byType[a.qtype] ||= { n: 0, r: 0 }; b.n++; if (a.correct) b.r++; }
-  const typeName = { identify: 'Rhythm ID', twelve: '12-lead', scenario: 'Clinical scenarios', grid: 'Tap the rhythm', measure: 'Measuring', concept: 'Concepts', caliper: 'Caliper practice', artifact: 'Artifact or arrhythmia', rapid: 'Rapid fire', case: 'Case runs', 'twelve-step': '12-lead steps', stemi: 'STEMI territories', axis: 'Axis' };
-  const lab = (a, k) => (['identify', 'twelve', 'grid', 'rapid'].includes(a.qtype) ? nameOf(k) : a.qtype === 'scenario' ? ACTIONS[k] || k : k);
+  const typeName = { identify: 'Rhythm ID', twelve: '12-lead', scenario: 'Clinical scenarios', grid: 'Tap the rhythm', measure: 'Measuring', concept: 'Concepts', caliper: 'Caliper practice', artifact: 'Artifact or arrhythmia', rapid: 'Rapid fire', case: 'Case runs', 'twelve-step': '12-lead steps', stemi: 'STEMI territories', axis: 'Axis', effect: 'Potassium, drugs & QTc' };
+  const lab = (a, k) => (['identify', 'twelve', 'grid', 'rapid'].includes(a.qtype) ? nameOf(k) : a.qtype === 'scenario' ? ACTIONS[k] || k : a.qtype === 'effect' ? fxName(k) : k);
   const misses = s.attempts.filter((a) => !a.correct).slice(-40).reverse();
   main.innerHTML = `
     <section class="card">
@@ -443,7 +444,7 @@ function progressPage() {
     <section class="card">
       <h2 class="h3">Your data</h2>
       <p class="muted">Progress is stored only in this browser. Export it to move to another device or as a backup.</p>
-      <div class="row"><button class="btn" id="exp">Export progress</button><label class="btn">Import<input type="file" id="imp" accept="application/json" hidden></label><button class="btn danger" id="rst">Reset all progress</button></div>
+      <div class="row data-row"><button class="btn" id="exp">Export progress</button><label class="btn">Import<input type="file" id="imp" accept="application/json" hidden></label><button class="btn danger" id="rst">Reset all progress</button></div>
     </section>`;
   $('#exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([store.exportJSON()], { type: 'application/json' })); a.download = `ekg-progress-${store.dayLabel(store.today())}.json`; a.click(); };
   $('#imp').onchange = async (e) => { try { store.importJSON(await e.target.files[0].text()); progressPage(); } catch (err) { alert(err.message); } };

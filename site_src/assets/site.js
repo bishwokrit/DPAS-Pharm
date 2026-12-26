@@ -23,24 +23,53 @@
   // search shortcut hint matches the keyboard: ⌘K on Apple devices, Ctrl K elsewhere
   if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) document.querySelectorAll(".kbd-k").forEach((k) => (k.textContent = "⌘K"));
 
+  // ---- jumps that land. Figures and answers above a heading change height as they load, so a plain link (or a smooth scroll that
+  // aims once) ends up screens away on a long guide. This hops close, glides the rest, and keeps the heading in place until the page settles.
+  let jumpRun = 0;
+  const jumpTop = (el) => {
+    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 72, box = el.getBoundingClientRect();
+    const head = el.matches("section, header") ? [...el.querySelectorAll(".part, .kicker, h1, h2, h3")].find((h) => h.offsetHeight) : null, h = head?.getBoundingClientRect();
+    return h && h.top - box.top < 260 ? h.top - pad - 28 : box.top - pad;  // a section's own padding is not worth a third of the screen
+  };
+  window.dpasGo = (el, center) => {
+    const run = ++jumpRun, lens = window.dpasLenis, still = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.pmotion === "off";
+    const want = () => { const r = el.getBoundingClientRect(); return Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, scrollY + (center ? r.top - Math.max(130, (innerHeight - r.height) / 2) : jumpTop(el)))); };
+    const to = (y) => (lens ? lens.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: "instant" }));
+    const far = want() - scrollY; if (still) to(want()); else if (Math.abs(far) > innerHeight * 2) to(want() - Math.sign(far) * innerHeight * 0.7);
+    const from = scrollY, t0 = performance.now(), T = still ? 0 : 520, end = T + 1500, ev = ["wheel", "touchstart", "pointerdown", "keydown"], quit = () => { if (run === jumpRun) jumpRun++; };
+    setTimeout(() => ev.forEach((e) => addEventListener(e, quit, { passive: true, once: true })), 0);
+    const step = (now) => {
+      const t = now - t0; if (run !== jumpRun || t > end) { ev.forEach((e) => removeEventListener(e, quit)); return; }
+      const p = T ? Math.min(1, Math.max(0, t / T)) : 1, y = want(), at = from + (y - from) * (1 - (1 - p) ** 3); if (Math.abs(at - scrollY) > 1) to(at);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = decodeURIComponent(a.getAttribute("href").slice(1)), el = id && document.getElementById(id); if (!el) return;
+    e.preventDefault(); const old = location.href; if (location.hash.slice(1) !== id) { history.pushState(null, "", `#${id}`); dispatchEvent(new HashChangeEvent("hashchange", { oldURL: old, newURL: location.href })); }
+    dpasGo(el); if (!el.matches("a, button, input, summary, [tabindex]")) el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true });
+  });
+  if (location.hash.length > 1) addEventListener("load", () => { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el && scrollY < jumpTop(el) + scrollY + 4000) dpasGo(el); });
+
   // ---- one-time tips: a short welcome on the first visit, and a backup reminder once there's progress worth keeping
-  const tip = (key, html, delay) => {
+  const tip = (key, html, delay, strip) => {
     if (store.get(key, false)) return;
     try { if (sessionStorage.getItem(key)) return; } catch { /* blocked */ }
     setTimeout(() => {
       if (document.querySelector(".tipcard")) return;
       const t = document.createElement("div");
-      t.className = "tipcard"; t.setAttribute("role", "dialog"); t.innerHTML = html + '<div class="tip-btns"><button class="btn small" data-ok>Got it</button><button class="btn ghost small" data-never>Don\'t remind me again</button></div>';
+      t.className = `tipcard${strip ? " strip" : ""}`; t.setAttribute("role", "dialog"); t.innerHTML = html + '<div class="tip-btns"><button class="btn small" data-ok>Got it</button>' + (strip ? "" : '<button class="btn ghost small" data-never>Don\'t remind me again</button>') + "</div>";
       document.body.append(t); requestAnimationFrame(() => t.classList.add("on"));
       const hide = () => { t.classList.remove("on"); setTimeout(() => t.remove(), 300); };
-      // "Got it" hides it for this visit; "Don't remind me again" hides it for good on this device
-      t.querySelector("[data-ok]").onclick = () => { try { sessionStorage.setItem(key, "1"); } catch { /* blocked */ } hide(); };
-      t.querySelector("[data-never]").onclick = () => { store.set(key, true); hide(); };
+      // "Got it" hides it for this visit (the welcome strip: for good); "Don't remind me again" hides it for good on this device
+      t.querySelector("[data-ok]").onclick = () => { if (strip) store.set(key, true); try { sessionStorage.setItem(key, "1"); } catch { /* blocked */ } hide(); };
+      t.querySelector("[data-never]")?.addEventListener("click", () => { store.set(key, true); hide(); });
       t.querySelector("[data-open-set]")?.addEventListener("click", () => { document.querySelector(".set-btn")?.click(); });
     }, delay);
   };
-  tip("tip:welcome", `<strong>Welcome</strong><ul><li><b>Sidekick</b> (bottom right, or press <kbd>/</kbd>) answers questions from the course materials.</li>
-    <li><b>Focus</b> on lecture pages hides everything but what you're reading.</li><li>Your progress saves <b>on this device</b>. Theme, text size and more are under the gear.</li></ul>`, 1800);
+  tip("tip:welcome", `<strong>Welcome</strong><ul><li><b>Search</b> finds any drug or fact.</li><li><b>Sidekick</b> (bottom right) answers questions from the course.</li><li>Progress saves <b>on this device</b>.</li></ul>`, 1800, true);
   let progress = 0;
   try { progress = (window.dpasKeys ? dpasKeys() : Object.keys(localStorage)).filter((k) => /^(miss:|done:|exam:|grades:|sk:fc:|sk:notes:|check:)/.test(k)).length; } catch { /* blocked */ }
   let welcomed = store.get("tip:welcome", false); try { welcomed ||= !!sessionStorage.getItem("tip:welcome"); } catch { /* blocked */ }
@@ -428,7 +457,7 @@
     const t = new Date(); t.setHours(0, 0, 0, 0);
     const ex = JSON.parse(pd.textContent).exams.find((e) => e.unit && new Date(e.date + "T00:00") >= t);
     const sec = ex && pu.querySelector(`[data-unit="${ex.unit}"]`);
-    if (sec) { pu.prepend(sec); sec.querySelector(".pr-now").hidden = false; }
+    if (sec) { pu.prepend(sec); sec.classList.add("now"); sec.querySelector(".pr-now").hidden = false; pu.classList.add("slim"); }
     // after the current one: earlier units, newest first, then the ones still to come, in order
     const cur = ex ? ex.unit : 1e9, rank = (s) => { const u = +s.dataset.unit; return u < cur ? cur - u : 1e3 + u; };
     [...pu.children].slice(sec ? 1 : 0).sort((a, b) => rank(a) - rank(b)).forEach((s) => pu.append(s));
@@ -553,6 +582,8 @@
       }
       if (terms.length > 1 && e._n.includes(terms.join(" "))) score += 4;
       if (e.u.split("#")[0].endsWith(here)) score += 1.5;  // this page first
+      if (e.k === "drug" && norm(e.t).startsWith(terms.join(" "))) score += 9;  // typing a drug's name opens that drug
+      if (e.g === "Pages") score += 2;
       return { e, score: score - GROUP_RANK(e.g) * 0.4 - e.t.length / 900 };
     }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 40).map((x) => x.e);
   }
@@ -563,14 +594,13 @@
   };
   function draw() {
     const q = input.value;
-    hits = q.trim() ? run(q) : [];
+    hits = q.trim() ? run(q) : index.filter((e) => e.k === "go");  // nothing typed yet: the places people go most
     sel = 0;
-    if (!q.trim()) { list.innerHTML = '<div class="sr-empty">Search every lecture, cram row, question, objective, and deadline. Try <em>CYP3A4</em>, <em>half-life</em>, <em>quiz 2</em>, or <em>loading dose</em>.</div>'; return; }
     if (!hits.length) { list.innerHTML = '<div class="sr-empty">No matches. Not covered in materials — or try fewer words.</div>'; return; }
     let last = "";
-    list.innerHTML = hits.map((h, i) => {
-      const head = h.g !== last ? `<div class="sr-g">${esc(h.g)}</div>` : "";
-      last = h.g;
+    list.innerHTML = (q.trim() ? "" : `<div class="sr-tip">Type a drug, a class, a symptom or a date. Try <em>${esc(document.documentElement.dataset.eg || "propranolol")}</em>.</div>`) + hits.map((h, i) => {
+      const g = !q.trim() ? "Go to" : h.k === "drug" ? "Drug card" : h.g, head = g !== last ? `<div class="sr-g">${esc(g)}</div>` : "";
+      last = g;
       const t = h.t.length > 220 ? h.t.slice(0, 218) + "…" : h.t;
       return `${head}<a class="sr" href="${root + h.u + (h.u.includes("#") && h.g !== "Pages" ? "" : "")}" data-i="${i}">${mark(t, q)}${h.s ? ` <span class="cite">${esc(h.s)}</span>` : ""}</a>`;
     }).join("");
@@ -584,7 +614,7 @@
     const [path, hash] = (root + h.u).split("#");
     const samePage = new URL(path, location.href).pathname === location.pathname;
     close();
-    if (samePage) { if (hash) location.hash = hash; highlight(input.value, hash); }
+    if (samePage) { if (hash && location.hash !== `#${hash}`) { const old = location.href; history.pushState(null, "", `#${hash}`); dispatchEvent(new HashChangeEvent("hashchange", { oldURL: old, newURL: location.href })); const el = document.getElementById(hash); if (el) window.dpasGo(el); } highlight(input.value, hash); }
     else location.href = root + h.u;
   }
   async function open() {
@@ -592,7 +622,7 @@
       box = document.createElement("div");
       box.className = "sr-box";
       box.innerHTML = `<div class="sr-panel" role="dialog" aria-label="Search"><div class="sr-in"><svg viewBox="0 0 16 16" width="18" height="18"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <input type="search" placeholder="Search…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="sr-list"></div>
+        <input type="search" placeholder="Search drugs, facts, quizzes, dates…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="sr-list"></div>
         <div class="sr-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span>Results open at the spot, highlighted</span></div></div>`;
       document.body.append(box);
       input = box.querySelector("input"); list = box.querySelector(".sr-list");
@@ -634,7 +664,7 @@
       parts.forEach((p, i) => { if (i % 2) { const m = Object.assign(document.createElement("mark"), { className: "find", textContent: p }); first ||= m; frag.append(m); } else if (p) frag.append(p); });
       n.replaceWith(frag);
     });
-    if (first) setTimeout(() => first.scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+    if (first) setTimeout(() => window.dpasGo(first, true), 150);
     setTimeout(() => document.querySelectorAll("mark.find").forEach((m) => m.classList.add("fade")), 6000);
   }
   let pending = null;
