@@ -200,7 +200,11 @@ canvas.ladder { width: 100%; height: 118px; display: block; border-radius: 10px;
 .feedback { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--warn-bg); border: 1px solid var(--line); line-height: 1.5; font-size: 15px; }
 .feedback.ok { background: var(--ok-bg); }
 .feedback p { margin: 0 0 8px; }
-.feedback details { margin-top: 6px; } .feedback summary { cursor: pointer; font-weight: 600; }
+.feedback .verdict { font-size: 17px; margin-bottom: 4px; }
+/* the summary card: a short label, then one or two lines */
+.sum { margin: 10px 0 0; } .sum > div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line-2); }
+.sum dt { font-size: 13px; font-weight: 600; line-height: 1.7; color: var(--muted); } .sum dd { margin: 0; line-height: 1.5; } .sum .pick dt { color: var(--ink); }
+.feedback .sum + .credit, .feedback .sum + .muted { margin-top: 8px; }
 .after { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
 .heart-reveal { margin-top: 14px; display: grid; gap: 10px; }
 .heart-reveal .heart-host { background: radial-gradient(120% 90% at 50% 40%, #0c2140 0%, #061226 55%, #030a16 100%); border: 1px solid rgba(80, 180, 255, 0.25); border-radius: 16px; }
@@ -751,3 +755,12 @@ p a:not(.btn):not(.chip), li a:not(.btn):not(.chip), .muted a:not(.btn):not(.chi
 
 .opts:has(> .opt:nth-child(3):last-child):not(.one) { grid-template-columns: repeat(3, 1fr); } @media (max-width: 640px) { .opts:has(> .opt:nth-child(3):last-child) { grid-template-columns: 1fr; } }
 .data-row { justify-content: flex-start; }
+
+/* ---- one beat, step by step (js/heart-beat.js) and the pause in the AV node ---- */
+.h3-hold { fill: none !important; opacity: 0; transition: opacity 0.35s; stroke-width: 3.2; } .h3-tags .h3-hold.bg { stroke: rgba(4, 12, 28, 0.55); } .h3-tags .h3-hold.fg { stroke: #fff2c0; stroke-linecap: round; transform-box: fill-box; transform-origin: center; transform: rotate(-90deg); }
+.beat { padding: 0 16px 14px; } .beat-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.beat-steps button { border: 0; background: none; padding: 8px 0 2px; font: 600 13px var(--font); color: #a9c3e2; text-align: left; cursor: pointer; border-radius: 6px; } .beat-steps button:hover, .beat-steps .on { color: #fff; }
+.beat-steps i { display: block; height: 4px; border-radius: 2px; margin-bottom: 7px; background: linear-gradient(90deg, #ffc64d 0 0) no-repeat 0 0 / calc(var(--p, 0) * 100%) 100%, rgba(150, 195, 255, 0.2); }
+.beat-say { margin: 6px 0 0; min-height: 1.5em; font-size: 15.5px; line-height: 1.5; color: #dcebff; text-wrap: pretty; }
+.beat-say.over { margin: 0; padding: 0 16px 12px; min-height: 5.2em; font-size: 14.5px; } .beat-say[hidden] { display: none; }
+@media (max-width: 1200px) { .beat-say { min-height: 3em; } } @media (max-width: 700px) { .beat-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

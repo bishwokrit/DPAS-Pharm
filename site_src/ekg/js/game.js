@@ -1,10 +1,10 @@
 // "Daily 10": a short, low-stress daily session. No timer on screen, no exam mode.
 // Mistakes come back (spaced repetition) and feedback explains the likely reasoning behind a wrong pick.
 import { fxName } from './effects-quiz.js';
-import { copyLink, questionHash } from './share.js';
 import { simSource, realSource, realIndex, byId, RHYTHMS, headerMeasurements } from './sources.js';
 import { mountCompare } from './compare.js';
-import { REAL_CATS, CONFUSERS, PAIR_HINTS, SCENARIOS, ACTIONS, CONCEPTS, LITFL, TWELVE_FEATURES } from './content.js';
+import { REAL_CATS, CONFUSERS, SCENARIOS, ACTIONS, CONCEPTS } from './content.js';
+import { card, rows, summaryOf } from './summary.js';
 import { Monitor, drawStatic } from './monitor.js';
 import { Heart3D } from './heart3d.js';
 import { heartBar, saved } from './heart-ui.js';
@@ -30,7 +30,6 @@ export function itemName(item) {
   if (kind === 'c') return `Concept: ${CONCEPTS[+a]?.q || a}`;
   return item;
 }
-const featuresOf = (key) => byId[key]?.features || TWELVE_FEATURES[key] || [];
 
 // which rhythm key a real record counts as
 export const REAL_OVERRIDE = { 'ptbxl-16401': 'aflutter_41', 'ptbxl-23': 'aflutter_21' };
@@ -191,36 +190,26 @@ export function feedback(q, picked) {
   const ok = picked === q.answer;
   const A = q.options.find((o) => o.key === q.answer)?.label || q.answer;
   const B = q.options.find((o) => o.key === picked)?.label || picked;
+  const label = (k) => q.options.find((o) => o.key === k)?.label || nameOf(k);
+  const verdict = `<p class="verdict"><b>${ok ? 'Yes' : 'Not quite'}: ${esc(A)}</b></p>`;
   let html = '';
   if (q.type === 'identify' || q.type === 'twelve' || q.type === 'grid') {
-    const feats = featuresOf(q.answer);
-    if (ok) html = `<p><b>Yes: ${esc(A)}.</b> ${measuredLine(q.src || q.tiles?.find((t) => t.key === q.answer))}</p>`;
-    else {
-      const hint = PAIR_HINTS[`${q.answer}|${picked}`];
-      html = `<p>The answer was <b>${esc(A)}</b>. I can see why you picked <b>${esc(B)}</b>: ` +
-        (hint ? esc(hint) : `it shares some features with this strip. ${esc(B)} would usually show: ${esc(featuresOf(picked).slice(0, 2).join('; ') || 'a different pattern')}. Here, notice instead: ${esc(feats.slice(0, 2).join('; '))}.`) + `</p>` +
-        `<p class="muted">${measuredLine(q.src || q.tiles?.find((t) => t.key === q.answer))}</p>`;
-    }
-    if (feats.length) html += `<details ${ok ? '' : 'open'}><summary>What to look for in ${esc(A)}</summary><ul>${feats.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></details>`;
+    const nums = measuredLine(q.src || q.tiles?.find((t) => t.key === q.answer));
+    html = verdict + (nums ? `<p class="muted small">${esc(nums)}</p>` : '') + card(q.answer, picked, label);
   } else if (q.type === 'scenario') {
-    html = ok ? `<p><b>Yes.</b> ${esc(q.scenario.why)}</p>` :
-      `<p>The best answer was <b>${esc(A)}</b>. I can see why you picked "${esc(B)}"${picked === 'sync' || picked === 'defib' ? ': electricity feels decisive' : picked === 'amio' ? ': it is a familiar antiarrhythmic' : ''}. But notice: ${esc(q.scenario.why)}</p>`;
-    html += `<p class="muted">Rhythm shown: ${esc(nameOf(q.src.key))}. Study aid only — follow current guidelines and local protocols.</p>`;
+    html = verdict + rows([['Why', q.scenario.why], ['Rhythm', q.src.key && `${nameOf(q.src.key)}. ${summaryOf(q.src.key)?.s || ''}`]]) + '<p class="muted small">Study aid only. Follow current guidelines and local protocols.</p>';
   } else if (q.type === 'measure') {
-    const how = { pr: 'From the START of the P wave to the START of the QRS. One small box = 40 ms, one big box = 200 ms.',
-      qrs: 'From where the QRS leaves the baseline to where it returns (the J point). 3 small boxes = 120 ms.',
-      rate: 'Regular rhythm: 300 ÷ big boxes between R waves (or 1500 ÷ small boxes). Irregular: QRS count in 6 s × 10.' }[q.kind];
-    html = `<p>${ok ? '<b>Yes.</b>' : `The answer was <b>${esc(A)}</b>.`} The strip was drawn with ${q.kind === 'rate' ? 'a rate' : `a ${q.kind.toUpperCase()}`} of <b>${q.truth} ${q.unit}</b> (${(q.truth / 40).toFixed(1)} small boxes${q.kind === 'rate' ? ' is not relevant here' : ''}). ${esc(how)}</p>`;
-    if (q.kind === 'rate') html = html.replace(/ \([\d.]+ small boxes is not relevant here\)/, '');
-    if (!ok && q.kind === 'pr') html += '<p class="muted">Common slip: measuring from the peak of the P, or to the peak of the R. Use the very first deflection of each.</p>';
-    html += `<p class="muted">Rhythm: ${esc(nameOf(q.src.key))}.</p>`;
+    const how = { pr: 'Start of the P wave to the start of the QRS. One small box is 40 ms, one big box is 200 ms.',
+      qrs: 'Where the QRS leaves the baseline to where it returns (the J point). 3 small boxes is 120 ms.',
+      rate: 'Regular: 300 ÷ big boxes between R waves, or 1500 ÷ small boxes. Irregular: QRS count in 6 s × 10.' }[q.kind];
+    const normal = { pr: '120–200 ms', qrs: 'Under 110 ms. Wide is 120 ms or more.', rate: '60–100 a minute' }[q.kind];
+    html = verdict + rows([['This strip', `${q.truth} ${q.unit}${q.kind === 'rate' ? '' : ` (${(q.truth / 40).toFixed(1)} small boxes)`}, in ${nameOf(q.src.key)}`], ['Normal', normal], ['How', how],
+      !ok && q.kind === 'pr' && ['Common slip', 'Measuring from the peak of the P, or to the peak of the R. Use the very first deflection of each.', 'pick']]);
   } else if (q.type === 'concept') {
-    html = `<p>${ok ? '<b>Yes.</b>' : `The answer was <b>${esc(A)}</b>; "${esc(B)}" is a common mix-up.`} ${esc(q.concept.why)}</p>`;
+    html = verdict + rows([['Why', q.concept.why]]);
   }
-  const key = q.src?.key || q.answer;
   const credit = q.src?.kind === 'real' ? `<p class="credit">Real recording: ${esc(q.src.meta.record)} — ${esc(q.src.source.name)}, ${esc(q.src.source.licence)}. <a href="${q.src.source.url}" target="_blank" rel="noopener">source</a></p>` : '';
-  const lit = LITFL[key] ? `<a href="${LITFL[key]}" target="_blank" rel="noopener">Read more on LITFL ↗</a>` : '';
-  return { ok, html: html + credit + (lit ? `<p class="more">${lit}</p>` : '') };
+  return { ok, html: html + credit };
 }
 
 // ---------------- UI ----------------
@@ -291,7 +280,6 @@ export class DailyGame {
         <div class="after" hidden>
           ${q.src && q.type !== 'twelve' && q.type !== 'concept' ? '<button class="btn" id="showheart">Show the conduction</button>' : ''}
           ${q.src && q.type !== 'twelve' && q.type !== 'grid' && q.type !== 'concept' ? '<button class="btn" id="qmarks" aria-pressed="false">Mark P · QRS · T</button>' : ''}
-          ${(q.type === 'identify' || q.type === 'twelve') && q.src ? '<button class="btn" id="qlink" title="Copy a link to this exact strip">Copy link</button>' : ''}
           <button class="btn primary" id="next">${this.i + 1 < this.qs.length ? 'Next' : 'Finish'} →</button>
         </div>
         <div class="heart-reveal" hidden><div class="holo"><div class="heart-host h3-dark"></div><div class="gbar"></div></div></div>
@@ -320,7 +308,6 @@ export class DailyGame {
     const sh = this.root.querySelector('#showheart'); if (sh) sh.onclick = () => this.revealHeart();
     const qm = this.root.querySelector('#qmarks');
     if (qm) qm.onclick = () => { const m = this.monitor; if (!m) return; m.marks = !m.marks; qm.classList.toggle('on', m.marks); qm.setAttribute('aria-pressed', String(m.marks)); m.draw(); };
-    const ql = this.root.querySelector('#qlink'); if (ql) ql.onclick = () => copyLink(questionHash(q.src), ql);
   }
 
   revealHeart() {
@@ -356,7 +343,7 @@ export class DailyGame {
       if (shown?.kind === 'real') { shown = byId[q.answer] ? simSource(q.answer, undefined, 20) : null; twin = true; }
       const pickedTile = q.type === 'grid' ? q.tiles.find((t) => t.key === k) : null;
       const cmp = document.createElement('div'); cmp.className = 'cmp';
-      const d = f.querySelector('details'); if (d) d.before(cmp); else f.appendChild(cmp);
+      f.appendChild(cmp);
       if (!shown || !mountCompare(cmp, shown, nameOf(q.answer), k, nameOf(k), pickedTile, twin)) cmp.remove();
     }
     this.root.querySelector('.after').hidden = false;

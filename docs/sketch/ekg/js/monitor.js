@@ -258,7 +258,7 @@ export class Monitor {
     ctx.font = `600 12px ${UI}`; ctx.fillStyle = PAPER.label; const kind = this.src.kind === 'real' ? 'Real recording' : 'Simulated'; ctx.fillText(kind, 8, 17);
     const x1 = 8 + ctx.measureText(kind).width + 14;
     if (this.frozen) { ctx.fillStyle = PAPER.mark; ctx.fillText('Frozen', x1, 17); }
-    else if (this.speed !== 1) { ctx.fillStyle = PAPER.mark; ctx.fillText(`Slow motion \u00d7${this.speed}`, x1, 17); }
+    else if (this.speed !== 1) { ctx.fillStyle = PAPER.mark; ctx.fillText(this.follow ? 'Slow motion' : `Slow motion \u00d7${this.speed}`, x1, 17); }
     ctx.fillStyle = PAPER.note; ctx.font = `500 11px ${UI}`; ctx.textAlign = 'right'; ctx.fillText(`${SPEED} mm/s \u00b7 ${10 * this.gain} mm/mV`, w - 10, 17); ctx.textAlign = 'left';
     if (!(this.marks && this.mode === 'sweep')) return;
     ctx.fillText(this.src.kind === 'real' ? 'Marks: automatic measurement, approximate' : 'Marks: simulator timing', 8, this.h - 6);

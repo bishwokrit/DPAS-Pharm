@@ -27,7 +27,7 @@ const NOISE = `float hash(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; retur
 float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * f * (f * (f * 6. - 15.) + 10.);
   return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y), mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z); }`;
 // kind: 0 outside of the wall, 1 lining, 2 artery, 3 vein, 4 coronary artery, 5 coronary vein, 6 cut face, 7 valve, 8 chamber space
-// mode: 0 solid, 1 solid but only behind the cut, 2 glass but only in front of it, 3 glass
+// mode: 0 solid, 1 solid but only behind the cut, 2 glass but only in front of it, 3 glass, 4 thin membrane behind the cut (valves), 5 vessel: one even layer of tinted glass that fades out where the scan ends
 const FS = `#version 300 es
 precision highp float; precision highp int;
 in vec3 N, M, P, V; in vec2 ring; in float fat, T, isA, left, up, rim_; out vec4 o;
@@ -36,9 +36,9 @@ ${NOISE}
 float fbm(vec3 x){ return noise(x) * .6 + noise(x * 2.1 + 7.3) * .4; }
 float chaos(vec3 p, float r){ float a = noise(p * 4.2 + vec3(0., clock * r, clock * r * .6)), b = noise(p * 5.1 - vec3(clock * r * .8, 0., 3.)); return smoothstep(.10, .0, abs(a - b)); }
 void main(){
-  float side = dot(P - cp, cn); if (mode == 1 && kind != 6 && side > 0.) discard; if (mode == 2 && side < 0.) discard;
+  float side = dot(P - cp, cn); if ((mode == 1 && kind != 6 || mode == 4) && side > 0.) discard; if (mode == 2 && side < 0.) discard;
   bool see = mode > 1, muscle = kind < 2 || kind == 6, hollow = !gl_FrontFacing && !see;
-  vec3 n = normalize(see || look.x > .5 && kind < 2 ? mix(N, M, see ? 1. : .55) : N); vec3 e = normalize(vec3(0., 0., 3.4) - V); if (mode == 3 ? dot(n, e) < 0. : !gl_FrontFacing) n = -n; float torn = mode == 3 ? 1. - smoothstep(.07, .30, length(fwidth(M))) : 1.; // where thin slivers of wall meet at an opening the light would fray, so it fades there
+  vec3 n = normalize(see || look.x > .5 && kind < 2 ? mix(N, M, see ? 1. : .55) : N); vec3 e = normalize(vec3(0., 0., 3.4) - V); if (mode > 2 ? dot(n, e) < 0. : !gl_FrontFacing) n = -n; float torn = mode > 2 ? 1. - smoothstep(.07, .30, length(fwidth(M))) : 1.; // where thin slivers of wall meet at an opening the light would fray, so it fades there
   float grain = 0.;
   if (muscle && !see) { // fine relief: fibers that wrap the ventricles, lobules in the fat. Quieter in the diagram look
     vec3 w = vec3(P.x + P.z * .55, P.y, P.z - P.x * .5); float g0 = fbm(w * vec3(9., 9., 48.)), g1 = fbm((w + vec3(.003, .0, .006)) * vec3(9., 9., 48.)), ft = kind == 0 ? fat : 0.;
@@ -54,19 +54,19 @@ void main(){
   vec3 flat_ = muscle || kind == 8 ? room : kind == 2 ? vec3(.80, .25, .29) : kind == 3 ? vec3(.20, .42, .82) : kind == 4 ? vec3(.95, .45, .42) : vec3(.32, .50, .90);
   if (kind == 0) flat_ = mix(flat_, vec3(.50, .40, .52), .30);
   if (kind == 6) { holo = vec3(.16, .30, .44); flesh = vec3(.62, .24, .20); flat_ = mix(vec3(.34, .22, .33), mix(vec3(.25, .27, .42), vec3(.42, .20, .28), left), .45); }
-  if (kind == 7) { holo = vec3(.62, .80, .88); flesh = vec3(.88, .78, .66); flat_ = vec3(.93, .88, .78); }
+  if (kind == 7) { holo = vec3(.62, .80, .88); flesh = vec3(.88, .78, .66); flat_ = mix(room, vec3(.86, .78, .78), .45); }
   if (kind == 8) { holo = flat_ * .8; flesh = flat_; }
   vec3 base = flat_ * look.x + holo * look.y + flesh * look.z; base *= 1. + grain * .5;
   vec3 edge = mix(vec3(.22, .72, 1.), mix(vec3(.35, .75, 1.), vec3(1., .55, .58), kind == 2 ? 1. : kind == 3 ? 0. : left), look.x), shine = mix(vec3(.55, .85, 1.), vec3(1., .95, .9), look.z);
   vec3 c; float a = 1.;
   if (kind == 6) { // the cut muscle: flat, with a bright line where it meets a chamber or the outside
-    float d = rim_ * 4., w = fwidth(d) * 1.1; float ln = 1. - smoothstep(.0, .55 + w, d); c = base * (.92 + .30 * smoothstep(.2, 3.2, d) + .10 * dot(n, L)); c = mix(c, mix(mix(vec3(.60, .82, 1.), vec3(1., .74, .76), left * .7), vec3(1., .84, .78), look.z), ln * .62);
+    float d = rim_ * 4., w = fwidth(d) * 1.1; float ln = 1. - smoothstep(.0, .55 + w, d); float fib = fbm(vec3(P.x * 26., P.y * 26., P.z * 26.) + 3.) - .5; c = base * (.80 + .20 * smoothstep(.0, 1.5, d) + .26 * smoothstep(.4, 3.4, d) + .10 * dot(n, L)) * (1. + fib * .10); c = mix(c, mix(mix(vec3(.60, .82, 1.), vec3(1., .74, .76), left * .7), vec3(1., .84, .78), look.z), ln * .62);
   } else if (hollow && kind > 1) { c = base * .30;                         // looking into a cut vessel
   } else {
-    c = base * (mix(.13, .30, look.x) + dif * mix(.95, .62, look.x) + fill * .26) + shine * (sp * mix(.38, .16, look.x) + sp2 * .07) + mix(edge, vec3(.55, .35, .32), look.z) * rim * mix(mix(.75, .42, look.x), .4, look.z);
+    c = base * (mix(.13, .30, look.x) + dif * mix(.95, .62, look.x) + fill * .26) + shine * (sp * mix(.38, .16, look.x) + sp2 * .07) * (kind == 1 ? .3 : 1.) + mix(edge, vec3(.55, .35, .32), look.z) * rim * mix(mix(.75, .42, look.x), .4, look.z);
     if (kind == 1 && mode == 1) c *= .55 + .50 * smoothstep(-.46, .02, side);  // deeper parts of a chamber fall into shade
   }
-  if (see) { float body = kind == 0 ? .05 : kind == 8 ? .16 : kind == 7 ? .25 : kind > 3 ? .5 : .045; a = clamp((body + rim * (kind == 8 ? .22 : .62) + sp * torn * .22) * glass, 0., 1.); c = mix(c, edge * (.5 + rim), kind == 8 || kind == 4 || kind == 5 ? .1 : .6); }
+  if (see) { float body = kind == 0 ? .05 : kind == 8 ? .16 : kind == 7 ? .10 : kind > 3 ? .5 : mode == 5 ? .30 : .045; a = clamp((body + rim * (kind == 8 || kind == 7 ? .22 : .62) + sp * torn * (kind == 7 ? .05 : .22)) * (kind == 7 || mode == 5 ? 1. : glass), 0., 1.); if (mode == 5) a *= 1. - .88 * smoothstep(.56, .92, length(P - vec3(0., 0., .04))); c = mix(c, edge * (.5 + rim), kind == 8 || kind == 4 || kind == 5 || kind == 7 ? .1 : mode == 5 ? .28 : .6); }
   c *= 1. - .03 * look.y * (1. - sin(gl_FragCoord.y * 1.6));                              // the faintest scan line
   float g = 0., tail = 0.;
   if (muscle) {
@@ -86,20 +86,24 @@ void main(){
 // conduction fibers: ribbons that always face the viewer
 const LV = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec3 d; layout(location=2) in vec4 k; // side, seconds, width, stage
-layout(location=3) in float id; uniform mat4 vp; uniform vec2 px; uniform vec3 gp, gn, pin; uniform float sys, wide, kick; uniform vec3 cp, cn; uniform float open; out float s, t, st, w, ahead; flat out float br;
+layout(location=3) in float id; uniform mat4 vp; uniform vec2 px; uniform vec3 gp, gn, pin; uniform float sys, wide, kick; uniform vec3 cp, cn; uniform float open; out float s, t, st, w, ahead; out float br;
 ${BEAT}
 void main(){ vec3 q = beat(p, 1., 0., 0.);
   vec4 a = vp * vec4(q, 1.), b = vp * vec4(q + d * .01, 1.); vec2 u = normalize((b.xy / b.w - a.xy / a.w) / px + 1e-6), m = vec2(-u.y, u.x);
   gl_Position = a + vec4(m * px * k.x * k.z * wide * a.w, -.006 * a.w, 0.); s = k.x; t = k.y; st = k.w; w = k.z; br = id; ahead = open * smoothstep(.03, .16, dot(p - cp, cn)); }`;
 const LF = `#version 300 es
-precision highp float; in float s, t, st, w, ahead; flat in float br; out vec4 o; uniform vec4 head[4]; uniform float rest, dim, block[5]; uniform vec3 gold, amber, stop; uniform vec3 loop;
-void main(){ float x = abs(s), wire = 1. - smoothstep(.24, .40, x), jacket = exp(-x * x * 7.) * (1. - smoothstep(.6, 1., x)), halo = exp(-s * s * 4.2) * (1. - smoothstep(.70, 1., x)), twig = step(2.5, st) * step(st, 3.5), fine = mix(1., .24, twig) * (st < .5 ? .5 : 1.);
+precision highp float; in float s, t, st, w, ahead; in float br; out vec4 o; uniform vec4 head[4]; uniform float rest, dim, block[5]; uniform vec3 gold, amber, stop; uniform vec3 loop;
+void main(){ float x = abs(s), wire = 1. - smoothstep(.24, .40, x), jacket = exp(-x * x * 7.) * (1. - smoothstep(.6, 1., x)), halo = exp(-s * s * 4.2) * (1. - smoothstep(.70, 1., x)), twig = step(2.5, st) * step(st, 3.5), fine = mix(1., .17, twig) * (st < .5 ? .5 : 1.);
   float tube = .74 + .34 * sqrt(max(0., 1. - x * x * 6.5)) - .10 * s;                                          // lit like a round cord
   if (st > 3.5) { if (abs(br - loop.x) > .5) discard; float d = fract((loop.y - t) * loop.z), k = exp(-d * 3.4) * smoothstep(0., .03, d) , hd = exp(-d * d * 420.) * step(.5, abs(loop.z)); vec3 c = vec3(.55, .30, .06) * wire * tube + mix(amber, vec3(1., .95, .75), k) * wire * k + vec3(1., .97, .85) * hd * wire + (gold * (.8 * k + .5 * hd) + amber * .12) * halo; o = vec4(c, max(wire, jacket * .30)); return; }
   int i = int(st + .5); vec4 H = head[i]; // H: position of the front 0..1+, lit (fades out), tail length, cut-off
-  float cut = br > .5 && br < 5. ? block[int(br + .5)] : 0., on = H.y * (1. - cut) * (1. - smoothstep(H.w - .04, H.w + .01, t)), d = H.x - t, front = smoothstep(-.05, .03, d), al = rest * fine;
+  float cut = br > .5 && br < 4.5 ? block[int(br + .5)] : 0., on = H.y * (1. - cut) * (1. - smoothstep(H.w - .04, H.w + .01, t)), d = H.x - t, front = smoothstep(-.05, .03, d), al = rest * fine;
   float wake = on * front * exp(-max(d, 0.) / H.z) * (.42 + .58 * exp(-max(d, 0.) * 1.6)), comet = on * exp(-d * d * (d > 0. ? 26. : 260.)) * mix(1., .55, twig), f = max(wake, comet);
   vec3 cable = mix(vec3(.90, .66, .22), vec3(.95, .25, .28), cut);
+  if (br > 4.5 && br < 6.5) { // the way across the right atrium: a dotted trail, because there is no cable here, only the quickest route through the muscle
+    float u = fract(br) / .98, y = (fract(u * 17.) - .5) * 1.2, dotty = 1. - smoothstep(.17, .27, length(vec2(x, y))), hd = on * exp(-d * d * (d > 0. ? 900. : 1800.)), run = on * front * exp(-max(d, 0.) / .22), e = smoothstep(.0, .05, u) * smoothstep(1., .93, u);
+    vec3 cc = vec3(.98, .82, .46) * dotty * .62 * rest * (1. - run) + vec3(1., .90, .60) * dotty * run + (gold * .80 + amber * .30) * halo * run * .62 + vec3(1., .95, .80) * hd * (1. - smoothstep(.34, .62, x)) + gold * halo * hd * 1.1; o = vec4(cc * e, max(dotty * .62 * rest, max(run * halo * .35, hd * wire)) * e); return; }
+  if (twig > .5 && dim < .5) discard; // Purkinje fibers line the inside of the chamber: never drawn through a wall
   f *= mix(1., .62, twig) * mix(.35, 1., rest); float k = (st > .5 && st < 1.5 ? max(dim, .85) : dim) * mix(1., .42, ahead); // the His bundle runs inside the septum, so it is never dimmed; wires on the removed half are faint
   vec3 c = cable * tube * wire * al * .84 + (mix(vec3(1., .94, .72), vec3(1., .78, .34), twig) - cable * .4 * al) * wire * f * .9 + vec3(.35, .32, .24) * comet * wire * (1. - .7 * twig) + (gold * .95 + amber * .35) * halo * (f * .85 + comet * .55) * mix(1., .5, twig);
   o = vec4(c * k, max(max(wire, jacket * .34) * al, wire * f * .8) * k); }`;
@@ -115,10 +119,10 @@ precision highp float; in vec2 u; out vec4 o; uniform sampler2D tex; uniform vec
 void main(){ vec3 c = vec3(0.); float w = 0.; for (int i = -6; i <= 6; i++) { float k = exp(-float(i * i) / 14.); vec3 s = texture(tex, u + dir * float(i)).rgb;
   if (pick > .5) s *= smoothstep(.20, .5, s.g - s.b); c += s * k; w += k; } o = vec4(c / w, 1.); }`;
 const CF = `#version 300 es
-precision highp float; in vec2 u; out vec4 o; uniform sampler2D tex, glow; void main(){ vec4 a = texture(tex, u); vec3 g = texture(glow, u).rgb; o = vec4(a.rgb + g * .85, clamp(a.a + max(g.r, g.g) * .5, 0., 1.)); }`;
+precision highp float; in vec2 u; out vec4 o; uniform sampler2D tex, glow; void main(){ vec4 a = texture(tex, u); vec3 g = texture(glow, u).rgb; o = vec4(a.rgb + g * .62, clamp(a.a + max(g.r, g.g) * .5, 0., 1.)); }`;
 
 const KIND = { outer: 0, inner: 1, artery: 2, vein: 3, coronary: 4, cvein: 5, cut: 6, valve: 7, room: 8 }, FAR = 90;
-const BRANCH = { LA: 1, LP: 2, LS: 3, RA: 4, flutter: 11, avnrt: 12, avrt: 13, vt: 14 };
+const BRANCH = { LA: 1, LP: 2, LS: 3, RA: 4, back: 5, flutter: 11, avnrt: 12, avrt: 13, vt: 14 };
 let data; // one download, shared by every heart on the page
 const load = () => (data ||= Promise.all([fetch('assets/heart3d.json').then((r) => r.json()), fetch('assets/heart3d.bin').then((r) => r.arrayBuffer())]).then(([m, b]) => ({ m, b })).catch((e) => { data = null; throw e; }));
 
@@ -152,7 +156,7 @@ export const LOOK = { view: 'cut', look: 'diagram', glass: 0.5, labels: 'all', v
 const HOME = { cut: [0.06, 0.46], glass: [0.32, 0.12], whole: [0.32, 0.05] };
 // names on the heart: [mark, name, group, when it lights up]. Chamber names sit in the chamber, the rest hang on a leader line
 const TAGS = [['cRA', 'Right atrium', 'chamber'], ['cLA', 'Left atrium', 'chamber'], ['cRV', 'Right ventricle', 'chamber'], ['cLV', 'Left ventricle', 'chamber'], ['sept', 'Septum', 'side', null, 1],
-  ['sa', 'SA node', 'wire', (S) => S.sa > 0.4, 0], ['av', 'AV node', 'wire', (S) => S.av > 0.6 || (S.stop > 0.2 && S.stopAt === 'av'), 0], ['his', 'Bundle of His', 'wire', (S) => (S.stop > 0.2 && S.stopAt === 'his') || S.head[1][1] && S.head[1][0] > 0.86 && S.head[1][0] < 1.6 && S.head[1][3] > 1, 0],
+  ['sa', 'SA node', 'wire', (S) => S.sa > 0.4, 0], ['path', 'To the AV node', 'wire', (S) => S.from === 'sinus' && S.head[0][1] > 0.5 && S.head[0][0] < 0.5, 0], ['av', 'AV node', 'wire', (S) => S.av > 0.6 || (S.stop > 0.2 && S.stopAt === 'av'), 0], ['his', 'Bundle of His', 'wire', (S) => (S.stop > 0.2 && S.stopAt === 'his') || S.head[1][1] && S.head[1][0] > 0.86 && S.head[1][0] < 1.6 && S.head[1][3] > 1, 0],
   ['rbb', 'Right bundle branch', 'wire', (S) => S.head[2][1] && S.head[2][0] > 0.1 && S.head[2][0] < 2.4 && !S.cut[4], 0], ['lbb', 'Left bundle branch', 'wire', (S) => S.head[2][1] && S.head[2][0] > 0.1 && S.head[2][0] < 2.4 && !S.cut[1], 1], ['org', '', 'wire', (S) => S.start && S.start.lit > 0.25, 0], ['pkj', 'Purkinje fibers', 'wire', (S) => S.head[3][1] && S.head[3][0] > 0 && S.head[3][0] < 2.2, 1]];
 
 export class Heart3D {
@@ -205,7 +209,7 @@ export class Heart3D {
     this.reach = reachOf(F, T, n);
     // fibers
     const V = [], I = []; let base = 0;
-    for (const l of m.lines) { const p = l.p, L = p.length; p.forEach((q, i) => { const a = p[Math.max(0, i - 1)], c = p[Math.min(L - 1, i + 1)], d = [0, 1, 2].map((j) => c[j] - a[j]), len = Math.hypot(...d) || 1, t = l.t ? l.t[i] : l.a + (l.b - l.a) * (i / (L - 1)); for (const s of [-1, 1]) V.push(...q, ...d.map((x) => x / len), s, t, l.w, l.s, BRANCH[l.n] || 0); if (i) I.push(base + i * 2 - 2, base + i * 2 - 1, base + i * 2, base + i * 2, base + i * 2 - 1, base + i * 2 + 1); }); base += L * 2; }
+    for (const l of m.lines) { const p = l.p, L = p.length; p.forEach((q, i) => { const a = p[Math.max(0, i - 1)], c = p[Math.min(L - 1, i + 1)], d = [0, 1, 2].map((j) => c[j] - a[j]), len = Math.hypot(...d) || 1, t = l.t ? l.t[i] : l.a + (l.b - l.a) * (i / (L - 1)); const u = i / (L - 1), thin = l.s === 2 ? 1 - 0.55 * Math.max(0, (u - 0.7) / 0.3) : l.s === 3 ? 1 - 0.65 * u : 1, id = (BRANCH[l.n] || 0) + (l.n === 'back' ? u * 0.98 : 0); for (const s of [-1, 1]) V.push(...q, ...d.map((x) => x / len), s, t, l.w * thin, l.s, id); if (i) I.push(base + i * 2 - 2, base + i * 2 - 1, base + i * 2, base + i * 2, base + i * 2 - 1, base + i * 2 + 1); }); base += L * 2; }
     this.la = gl.createVertexArray(); gl.bindVertexArray(this.la); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
     attr(0, 3, gl.FLOAT, false, 44, 0); attr(1, 3, gl.FLOAT, false, 44, 12); attr(2, 4, gl.FLOAT, false, 44, 24); attr(3, 1, gl.FLOAT, false, 44, 40);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(I), gl.STATIC_DRAW); this.ln = I.length;
@@ -226,6 +230,8 @@ export class Heart3D {
   resize() {}
   update(t) { this.at = t; this.last_ = performance.now(); if (this.on && !this.dead && this.seen && !document.hidden) this.draw(); }
 
+  // seconds from the start of a P wave until its wave reaches the AV node
+  avArrival(P) { const o = A_FROM[P.site] ? P.site : A_FROM[P.type] ? P.type : 'sinus'; return this.reach ? this.meta.avt[A_FROM[o].indexOf(0)] * 0.095 / this.reach[o] : 0.047; }
   // the place an abnormal beat starts from, so it can be marked: a focus, a pacing lead, an escape site, or the accessory pathway
   startOf(P, Q, c, s, t) {
     const lit = (e) => Math.max(0, Math.min(1, (t - e.t + 0.02) / 0.02) * Math.exp(-Math.max(0, t - e.t - 0.05) / 0.16));
@@ -238,7 +244,7 @@ export class Heart3D {
 
   // everything the shaders need to know about this instant of the ECG
   state(t) {
-    const s = { aS: [-99, 0.2, 0, 0], vS: [-99, 0.3, 0, 0], aO: six(), vO: six(), slow: [1e-3, 1e-3], head: [0, 1, 2, 3].map(() => [0, 0, 1, 9]), sa: 0, av: 0, stop: 0, stopAt: 'av', sys: 0, kick: 0, cut: [0, 0, 0, 0, 0], loop: [0, 0], from: null, start: null };
+    const s = { aS: [-99, 0.2, 0, 0], vS: [-99, 0.3, 0, 0], aO: six(), vO: six(), slow: [1e-3, 1e-3], head: [0, 1, 2, 3].map(() => [0, 0, 1, 9]), sa: 0, av: 0, stop: 0, stopAt: 'av', sys: 0, kick: 0, cut: [0, 0, 0, 0, 0], hold: null, loop: [0, 0], from: null, start: null };
     if (!this.src) return s;
     const P = this.last(this.ps, t), Q = this.last(this.qrs, t), c = this.cont.find((k) => t >= k.t0 && t < k.t1), dead = (x, a, b, k = 0.06) => [x, a, k, b], off = [0, 0, 1, 9];
     const flut = c?.type === 'flutter', vChaos = c && (c.type === 'vf' || c.type === 'tdp'), aChaos = flut || c?.type === 'af', fade = (x, end, over = 0.16) => (x < 0 ? 0 : x < end ? 1 : Math.max(0, 1 - (x - end) / over) ** 2); // a lit path dims away, it never blinks off
@@ -265,6 +271,7 @@ export class Heart3D {
       const low = P.block === 'his', stopped = !pq || ownBeat, end = stopped ? (low ? 0.115 : 0.16) : Math.max(in_ + 0.03, pq.t - P.t + his(pq));
       s.head[1] = dead((pa - in_) / (end - in_), pa > in_ ? fade(pa - end, 0.06) || +(pa < end) : 0, stopped && !low ? 0.5 : 9, 0.35);
       if (stopped && !ownBeat && pa > 0.12 && pa < 0.55) { s.stop = 1 - Math.abs(pa - 0.33) / 0.22; s.stopAt = low ? 'his' : 'av'; s.busy = !P.block && (P.dissociated || this.qrs.some((q) => q.origin === 'ventricular' && q.t <= P.t && P.t - q.t < 0.5)); } // stopped in the AV node, or below it at the His bundle. busy: nothing is diseased, the node is only still recovering from the ventricular beat
+      if (!stopped && pa >= in_ && pa < end + 0.05) s.hold = Math.min(1, (pa - in_) / (end - in_)); // how much of the pause in the node has passed
       s.av = pa <= in_ ? 0 : pa < end + 0.02 ? 1 : Math.max(0, 1 - (pa - end) / 0.26);
     }
     const net = (q) => q && !vChaos && q.origin !== 'ventricular' && ['normal', 'rbbb', 'rbbb_lafb', 'lbbb', 'wpw'].includes(V_FROM[q.morph] ? q.morph : 'normal'), soon = net(nextQ) && nextQ.t + his(nextQ) <= t, look = soon ? nextQ : net(Q) ? Q : null, qa = look ? t - look.t : 9, b0 = look ? (qa - his(look)) / HV : 0;
@@ -310,11 +317,12 @@ export class Heart3D {
     gl.uniform4fv(u.aS, S.aS); gl.uniform4fv(u.vS, S.vS); gl.uniform1f(u.now, this.at); gl.uniform1f(u.clock, this.at % 60); gl.uniform1f(u.glass, O.glass * 2); gl.uniform1f(u.front, S.start?.at === 'V2' ? 1 : 0); gl.uniform3fv(u.look, [+(O.look === 'diagram'), +(O.look === 'holo'), +(O.look === 'natural')]); gl.uniform3fv(u.cp, this.meta.cut.p); gl.uniform3fv(u.cn, this.meta.cut.n); gl.uniform3fv(u.gold, gold); gl.uniform3fv(u.amber, amber);
     const all = this.meta.parts, show = (p) => (p.kind === 'artery' || p.kind === 'vein' ? O.vessels || whole : p.kind === 'coronary' || p.kind === 'cvein' ? O.coronary || whole : true);
     const run = (mode, ok) => { gl.uniform1i(u.mode, mode); for (const p of all) if (ok(p) && show(p)) { gl.uniform1i(u.kind, KIND[p.kind]); gl.drawElements(gl.TRIANGLES, p.count, this.it, p.start * this.isz); } };
-    const solid = (p) => p.kind !== 'room' && p.kind !== 'cut', skin = (p) => solid(p) && p.kind !== 'inner' && p.kind !== 'valve';
+    const solid = (p) => p.kind !== 'room' && p.kind !== 'cut', skin = (p) => solid(p) && p.kind !== 'inner' && p.kind !== 'valve', pipe = (p) => p.kind === 'artery' || p.kind === 'vein', layer = (mode, ok) => { gl.depthMask(true); gl.colorMask(false, false, false, false); run(mode, ok); gl.colorMask(true, true, true, true); gl.depthMask(false); run(mode, ok); }; // nearest surface only
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
-    if (whole) run(0, solid); else if (cut) { run(1, solid); run(0, (p) => p.kind === 'cut'); }
+    if (whole) run(0, solid); else if (cut) { run(1, (p) => solid(p) && !pipe(p) && p.kind !== 'valve'); run(0, (p) => p.kind === 'cut'); }
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     if (O.view === 'glass') { gl.depthMask(false); gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); run(3, (p) => p.kind === 'inner'); gl.cullFace(gl.BACK); run(3, (p) => p.kind === 'room' || p.kind === 'valve'); gl.disable(gl.CULL_FACE); }
+    if (cut) layer(4, (p) => p.kind === 'valve');
     // light: added on top, brighter when you look inside
     gl.depthMask(false);
     const l = this.line; gl.useProgram(l.p); gl.bindVertexArray(this.la); gl.uniformMatrix4fv(l.u.vp, false, M); gl.uniform2fv(l.u.px, px); gl.uniform1f(l.u.wide, Math.min(w, h) * 0.0118 * this.zoom); gl.uniform3fv(l.u.gp, this.meta.plane.p); gl.uniform3fv(l.u.gn, this.meta.plane.n); gl.uniform3fv(l.u.pin, this.meta.marks.ivc); gl.uniform1f(l.u.sys, calm ? 0 : S.sys); gl.uniform1f(l.u.kick, calm ? 0 : S.kick);
@@ -322,12 +330,12 @@ export class Heart3D {
     const wires = (k) => { gl.uniform1f(l.u.dim, k); gl.drawElements(gl.TRIANGLES, this.ln, gl.UNSIGNED_SHORT, 0); };
     if (whole) { gl.disable(gl.DEPTH_TEST); wires(1); } else { gl.depthFunc(gl.GREATER); wires(0.34); gl.depthFunc(gl.LEQUAL); wires(1); } // behind a wall they show, but fainter
     // the front half, or the whole shell, as one thin layer of glass: nearest surface only, so it never clouds what is inside
-    if (!whole) { gl.useProgram(q.p); gl.bindVertexArray(this.va); const m = cut ? 2 : 3; if (O.glass > 0.01) { gl.depthMask(true); gl.colorMask(false, false, false, false); run(m, skin); gl.colorMask(true, true, true, true); gl.depthMask(false); run(m, skin); } }
+    if (!whole) { gl.useProgram(q.p); gl.bindVertexArray(this.va); const m = cut ? 2 : 3; if (cut) layer(5, pipe); if (O.glass > 0.01) layer(m, cut ? (p) => skin(p) && !pipe(p) : skin); }
     gl.disable(gl.DEPTH_TEST);
     const o = this.dot; gl.useProgram(o.p); gl.bindVertexArray(this.qa); gl.uniform2fv(o.u.px, px);
     const spot = (p, col, amt, size) => { if (amt < 0.01) return; const c = [0, 1, 2, 3].map((i) => M[i] * p[0] + M[4 + i] * p[1] + M[8 + i] * p[2] + M[12 + i]); gl.uniform4fv(o.u.c, c); gl.uniform3fv(o.u.col, col); gl.uniform1f(o.u.amt, amt); gl.uniform1f(o.u.size, h * size); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
     const see = whole ? 0 : 1, bs = whole ? 1 : 1.25; gl.uniform1f(o.u.bead, 0);
-    for (const n of this.main) { const H = S.head[n.s], k = (H[0] - n.a) / (n.b - n.a), id = BRANCH[n.n] || 0; if (H[1] < 0.05 || k < 0 || k > 1 || H[0] > H[3] || S.cut[id]) continue; const x = k * (n.p.length - 1), i = Math.min(n.p.length - 2, Math.floor(x)), e = Math.min(1, k * 12, (1 - k) * 12); spot(n.p[i].map((v, j) => v + (n.p[i + 1][j] - v) * (x - i)), gold, H[1] * e * (n.s ? 1.15 : 0.7), 0.034 * bs); }
+    for (const n of this.main) { const H = S.head[n.s], k = n.t ? n.t.findIndex((x) => x >= H[0]) / (n.t.length - 1) : (H[0] - n.a) / (n.b - n.a), id = BRANCH[n.n] || 0; if (H[1] < 0.05 || k < 0 || k > 1 || H[0] > H[3] || S.cut[id]) continue; const x = k * (n.p.length - 1), i = Math.min(n.p.length - 2, Math.floor(x)), e = Math.min(1, k * 12, (1 - k) * 12); spot(n.p[i].map((v, j) => v + (n.p[i + 1][j] - v) * (x - i)), gold, H[1] * e * (n.s ? 1.15 : 0.7), 0.034 * bs); }
     gl.uniform1f(o.u.bead, see); spot(this.meta.marks.sa, gold, 0.10 + S.sa * 1.3, 0.040 * bs); const low = S.stop > 0 && S.stopAt === 'his'; spot(this.meta.marks.av, S.stop > 0 && !low ? [1, 0.2, 0.25] : gold, 0.10 + 0.95 * Math.max(S.av, low ? 0 : S.stop), 0.037 * bs); if (low) spot(this.meta.marks.his, [1, 0.2, 0.25], 0.10 + 0.95 * S.stop, 0.037 * bs); if (S.start) { gl.uniform1f(o.u.bead, 1); spot(this.meta.starts[S.start.at], [1, 0.62, 0.2], 0.12 + 1.1 * S.start.lit, 0.034 * bs); } this.place(M, S, R);
     // resolve, blur the gold, put it together
     gl.disable(gl.BLEND); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.scene); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.flat.f); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST);
@@ -341,6 +349,7 @@ export class Heart3D {
     const el = (t, c, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); if (c) e.setAttribute('class', c); p.appendChild(e); return e; }, svg = this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'h3-tags'); svg.setAttribute('aria-hidden', 'true'); this.host.appendChild(svg);
     if (!this.meta.marks.pkj) { const L = this.meta.lines.filter((l) => l.s === 3 && l.n === 'LA'), l = L.sort((a, b) => b.p.length - a.p.length)[0]; this.meta.marks.pkj = l.p[l.p.length >> 1]; }
     this.tags = TAGS.filter((t) => want.includes(t[2])).map(([k, name, kind, hot, col]) => { const g = el('g', kind, svg); return { k, name, kind, hot, col, g, line: kind === 'chamber' ? null : el('path', '', g), dot: kind === 'side' ? el('circle', '', g) : null, txt: el('text', '', g), y: null }; });
+    this.ring = want.includes('wire') ? ['bg', 'fg'].map((c) => { const e = el('circle', `h3-hold ${c}`, svg); e.setAttribute('r', 15); e.setAttribute('pathLength', 100); return e; }) : null;
     for (const t of this.tags) { t.txt.textContent = t.name; t.dot?.setAttribute('r', 2.6); } this.sized = 0;
   }
   place(M, S, R) {
@@ -350,9 +359,10 @@ export class Heart3D {
     this.svg.classList.toggle('shut', !open || this.opt.view === 'whole');
     for (const t of this.tags) { if (t.k === 'org') { const s = S.start; t.g.style.display = s ? '' : 'none'; if (!s) continue; if (t.was !== s.at + s.name) { t.was = s.at + s.name; t.txt.textContent = W < 820 ? s.short || s.name : s.name; t.w = t.txt.getComputedTextLength(); t.y = null; t.col = this.meta.starts[s.at][0] > -0.12 && s.at !== 'V2' ? 1 : 0; } this.meta.marks.org = this.meta.starts[s.at]; }
       t.p = at(this.meta.marks[t.k]); if (this.focus) { const out = t.p[0] < 24 || t.p[0] > W - 24 || t.p[1] < 24 || t.p[1] > H - 24; t.g.style.display = out ? 'none' : ''; if (out) continue; } const hot = !!(t.hot && t.hot(S)); if (hot !== t.on) { t.on = hot; t.g.classList.toggle('hot', hot); }
-      if (t.k === 'av' || t.k === 'his') { const no = S.stop > 0.15 && S.stopAt === t.k ? (S.busy ? 'still recovering' : 'blocked') : ''; if (no !== (t.no || '')) { t.no = no; t.g.classList.toggle('no', !!no); t.txt.textContent = no ? `${t.name}: ${no}` : t.name; t.w = t.txt.getComputedTextLength(); } }
+      if (t.k === 'av' || t.k === 'his') { const no = S.stop > 0.15 && S.stopAt === t.k ? (S.busy ? 'still recovering' : 'blocked') : t.k === 'av' && S.hold != null && S.hold < 1 ? 'pause' : ''; if (no !== (t.no || '')) { t.no = no; t.g.classList.toggle('no', !!no && no !== 'pause'); t.txt.textContent = no ? `${t.name}: ${no}` : t.name; t.w = t.txt.getComputedTextLength(); } }
       if (t.kind === 'chamber') { t.txt.setAttribute('x', t.p[0].toFixed(1)); t.txt.setAttribute('y', (t.p[1] + 4 + (t.k === 'cRA' ? -0.052 : t.k === 'cLV' ? 0.05 : 0) * (small ? 0 : H)).toFixed(1)); continue; }
       const s = R[0] >= 0 ? t.col : 1 - t.col; if (s !== t.s) { t.s = s; t.y = null; } cols[s].push(t); } // right heart on the viewer's left, until you walk round the back
+    if (this.ring) { const on = S.hold != null, [x, y] = at(this.meta.marks.av); for (const e of this.ring) { e.style.opacity = on ? (S.hold < 1 ? 1 : 0) : 0; e.setAttribute('cx', x.toFixed(1)); e.setAttribute('cy', y.toFixed(1)); } if (on) this.ring[1].setAttribute('stroke-dasharray', `${(S.hold * 100).toFixed(1)} 100`); } // a ring that fills while the AV node holds the wave
     cols.forEach((c, s) => { c.sort((a, b) => a.p[1] - b.p[1]); const gap = small ? 17 : 24, ys = c.map((t) => t.p[1] - 14); for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + gap); const over = Math.max(0, (ys[ys.length - 1] || 0) - (H - 16)); for (let i = ys.length - 1; i >= 0; i--) ys[i] = Math.max(16 + i * gap, Math.min(ys[i], i === ys.length - 1 ? ys[i] - over : ys[i + 1] - gap));
       c.forEach((t, i) => { t.y = t.y == null || reduced() ? ys[i] : t.y + (ys[i] - t.y) * 0.18; const x = s ? W - 10 : 10, x1 = s ? x - t.w - 7 : x + t.w + 7, [a, b] = t.p; t.txt.setAttribute('x', x); t.txt.setAttribute('y', (t.y + 4).toFixed(1)); t.txt.setAttribute('text-anchor', s ? 'end' : 'start');
         const far = s ? a < x1 - 14 : a > x1 + 14; t.line.setAttribute('d', far ? `M${x1.toFixed(1)} ${t.y.toFixed(1)}H${(x1 + (s ? -10 : 10)).toFixed(1)}L${a.toFixed(1)} ${b.toFixed(1)}` : `M${x1.toFixed(1)} ${t.y.toFixed(1)}L${a.toFixed(1)} ${b.toFixed(1)}`); if (t.dot) { t.dot.setAttribute('cx', a.toFixed(1)); t.dot.setAttribute('cy', b.toFixed(1)); } }); });

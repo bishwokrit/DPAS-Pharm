@@ -195,3 +195,15 @@ Walked the site as a new student (Mon Feb 8, 2027) at 1440 and 1920 px, light an
 - **EKG trainer:** potassium, drugs and QTc quiz (`js/effects-quiz.js`, Practice → "Potassium, drugs & QTc"); even case grid; answer keys read 1, 2, 3; "All tools" keeps its name.
 - **Second midterm practice exam:** `exams/MIDB/bank.py`, 30 new questions + 40 drawn, none shared with the first.
 - **Periods 8–13:** a private head start lives in `dpas-textbook/pharm2/drafts/` (Period 8 done). Nothing from it goes on the site before the slides arrive.
+
+## Home page centerpiece, EKG answer cards, SA to AV (Dec 27, 2026)
+- **Home hero** (`pipeline/home_hero.py`, `site_src/assets/home.js`): the current period's signature drug as a real 3D molecule (heavy atoms from `mol3d.json`) that turns, can be dragged, and
+  rearranges into the next drug when a period is pointed at. Its caption is the drug card's own first fact, cited. Pick a period's drug in `semesters/pharm2/work/home_stars.json`; without an entry
+  the lecture's first drug with a structure is used, so a new period works by itself.
+- **The semester is a drug-level curve:** one dose per class on its true date (one-week half-life, so it builds to steady state), filled up to today. It stays all semester; the opener only changes the headline.
+- **Period cards** get a color (`COLORS`) and their molecule the day they are posted; until then a plain ring. Number discs pick the brightest version of the color that still passes contrast (`disc`).
+- `.first-screen.hs` is the new layout. Check it with `?opener` off by faking the date with a running clock (a frozen clock also freezes the headline's fade-in).
+- **EKG practice answers** end on a short card (Giveaway, Your pick, Means, Do, Look-alike) instead of a link out (owner's decision). Text lives in `js/summary.js` of `pa-ekg`; `tools/check_summaries.mjs` checks every answer pair.
+- **SA to AV:** a dotted trail shows the way the wave takes through ordinary atrial muscle (a route, never a cable), a ring fills while the AV node holds the beat, and the trainer's home page plays one beat in
+  six slow, named steps (`js/heart-beat.js`; "Follow the beat" in the simulator). Trail and Bachmann's bundle are traced by `tools/heart/pathways.py`, to be run after `bake_mesh.py`.
+- **Valve leaflets** are faint and sit behind the chambers' names (owner's decision).

@@ -40,7 +40,7 @@
         ${glance.length ? `<div class="dotd-glance"><div class="tile-k">At a glance</div><ul>${glance.map((f) => `<li>${f.tb ? '<span class="tag tb">TB</span>' : ""}${md(f.text)} <span class="cite">${esc(f.src)}</span></li>`).join("")}</ul></div>` : ""}`;
       el.hidden = false;
       el.querySelector("[data-go]").onclick = () => study(done);
-      window.dpasMolData?.(root).then((M) => { if (M[d.name] && !el.querySelector(".mol3d-wrap")) window.dpasMol3d(el.querySelector(".dotd-sky"), window, M[d.name], { size: 220, recede: false }); });
+      window.dpasMolData?.(root).then((M) => { if (M[d.name] && window.dpasMolStill) { el.querySelector(".dotd-sky").innerHTML = window.dpasMolStill(M[d.name]); return; } if (M[d.name] && !el.querySelector(".mol3d-wrap")) window.dpasMol3d(el.querySelector(".dotd-sky"), window, M[d.name], { size: 220, recede: false }); });
     }
 
     function study(again) {

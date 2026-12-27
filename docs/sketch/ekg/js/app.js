@@ -4,6 +4,7 @@ import { simSource, realSource, realIndex, RHYTHMS, byId } from './sources.js';
 import { Monitor } from './monitor.js';
 import { Narrator, Ladder } from './heart.js';
 import { Heart3D } from './heart3d.js';
+import { STEPS, stepAt, beatSteps, paceAt, ease } from './heart-beat.js';
 import { heartBar, saved } from './heart-ui.js';
 import { AUDIT, HV, RHYTHM_SOURCES } from './heart-audit.js';
 import { attachCalipers, caliperButton, monitorScale } from './caliper-tool.js';
@@ -153,7 +154,7 @@ class HomePage {
           <p class="un-alt">Prefer questions? <a href="#/practice">Practice ECGs</a></p>`
           : `<p class="lead">${L_.first === 'path' ? 'You have passed every unit. Keep it fresh with a few ECGs a day.' : 'One ECG after another, with the numbers a real machine prints.'}</p><div class="row"><a class="btn primary big" href="#/practice">Practice ECGs</a><a class="btn big" href="${nx ? `#/path/${nx.u.id}` : '#/path'}">Learning path</a></div>`}
         </div>
-        <div class="holo hero-heart"><div class="heart-host" id="hheart"></div><div id="hbar"></div></div>
+        <div class="holo hero-heart"><div class="heart-host" id="hheart"></div><div class="beat"><div class="beat-steps" role="group" aria-label="Follow one beat">${STEPS.map((x, i) => `<button type="button" data-step="${x.k}"><i></i><span>${i + 1}. ${x.name}</span></button>`).join('')}</div><p class="beat-say" id="hsay"></p></div><div id="hbar"></div></div>
       </section>
       ${L_.home.map((k) => SECT[k] || '').join('')}
       <p class="home-foot muted small"><button class="btn" data-tools>Make this page yours</button><span>Real ECGs come from open research databases on PhysioNet (PTB-XL, MIT-BIH). Simulated strips are measured blind by separate code before they are used. <a href="#/about">Sources and licences</a></span></p>`;
@@ -164,7 +165,12 @@ class HomePage {
     this.running = true; let paused = prefs.reducedMotion(), at = 1.0, last = null;
     const L = this.src.loop, S = this.src.loopStart, pb = $('#hpause');
     const syncP = () => { pb.textContent = paused ? 'Play' : 'Pause'; pb.setAttribute('aria-pressed', String(paused)); }; pb.onclick = () => { paused = !paused; syncP(); }; syncP();
-    const tick = (ts) => { if (!this.running) return; const dt = last == null ? 0 : Math.min(0.1, (ts - last) / 1000); last = ts; if (!paused) at = (at + dt * 0.25) % L; this.heart.update(S + at); requestAnimationFrame(tick); }; // well under real time, so the eye can follow it
+    // one beat, over and over, slow where the eye needs time; a step can be picked to hold the heart there
+    const btns = [...main.querySelectorAll('[data-step]')], say = $('#hsay'); let was = null, v = 0.05;
+    const show = () => { const t = S + at, x = stepAt(this.heart, t), i = x ? STEPS.findIndex((q) => q.k === x.k) : -1; if (x) btns.forEach((b, j) => { b.style.setProperty('--p', j < i ? 1 : j === i ? x.share.toFixed(3) : 0); }); if (x && x.k !== was) { was = x.k; btns.forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', String(j === i)); }); say.textContent = STEPS[i].say; } };
+    const tick = (ts) => { if (!this.running) return; const dt = last == null ? 0 : Math.min(0.1, (ts - last) / 1000); last = ts; if (!paused) { v = ease(v, paceAt(this.heart, S + at), dt); at = (at + dt * v) % L; } this.heart.update(S + at); show(); requestAnimationFrame(tick); };
+    btns.forEach((b) => { b.onclick = () => { const e = beatSteps(this.heart, S + at)?.edges.find(([k]) => k === b.dataset.step); if (!e) return; at = e[1] + (e[2] - e[1]) * ({ sa: 0.9, atria: 0.62, av: 0.55, his: 0.75, vent: 0.35 }[e[0]] ?? 0.4) - S; paused = true; syncP(); this.heart.at = S + at; show(); }; });
+    say.textContent = STEPS[0].say;
     requestAnimationFrame(tick);
   }
   stop() { this.running = false; this.heart?.destroy(); }
@@ -195,7 +201,7 @@ class ExplorePage {
               <button class="btn" id="simlink" title="Copies a web address that reopens this exact strip">Share this strip</button></div></details>
           </div>
         </div>
-        <div class="holo sim-heart"><div class="heart-host" id="heart"></div><div id="hbar"></div></div>
+        <div class="holo sim-heart"><div class="heart-host" id="heart"></div><p class="beat-say over" id="simsay" hidden></p><div id="hbar"></div></div>
       </div>
       <div class="panel info" id="info"></div>
       <details class="panel closer" id="stepper"><summary><b>Step through one beat</b><span>Pause on the P wave, PR, QRS, ST or T and read what the heart is doing</span></summary>
@@ -210,7 +216,8 @@ class ExplorePage {
     this.kind = 'sim';
     this.mon = new Monitor($('#mon'), { onTick: (t, m) => this.tick(t, m), onFreeze: (on) => { if (!on && this.mon.mode === 'sweep') this.cal.close(); this.syncKeys(); } }); this.mon.noHead = true;
     this.cal = attachCalipers(this.mon.c, monitorScale(this.mon), { onOpen: () => { if (this.mon.mode === 'sweep' && !this.mon.frozen) this.mon.freeze(true); setCal(true); }, onClose: () => setCal(false) }); const setCal = caliperButton($('#scal'), this.cal);
-    this.heart = new Heart3D($('#heart'), saved()); heartBar($('#hbar'), this.heart, { extra: '<span class="h3-tip">Drag to turn</span>' }); this.nar = new Narrator(); this.ladder = new Ladder($('#ladder')); this.ap = new APPanel($('#apc'), $('#aptxt')); this.seg = new SegmentBar($('#segbar'));
+    this.heart = new Heart3D($('#heart'), saved()); heartBar($('#hbar'), this.heart, { extra: '<button class="chip" type="button" id="hfollow" aria-pressed="false">Follow the beat</button>' }); this.nar = new Narrator(); this.ladder = new Ladder($('#ladder')); this.ap = new APPanel($('#apc'), $('#aptxt')); this.seg = new SegmentBar($('#segbar'));
+    $('#hfollow').onclick = () => this.follow(!this.mon.follow);
     this.mon.grid = store.get().settings.grid;
     $('#kind').onclick = (e) => { const b = e.target.closest('button'); if (b) this.setKind(b.dataset.k); };
     $('#pick').onchange = () => this.load();
@@ -237,9 +244,13 @@ class ExplorePage {
     this.setKind(this.want.real ? 'real' : 'sim');
     this.mon.start();
   }
+  follow(on) { // slow motion that changes with the beat, with one line that says what is happening
+    this.mon.follow = on; const b = $('#hfollow'), box = $('#simsay'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); box.hidden = !on; this.v = 0.2; this.said = null;
+    if (on) { if (this.mon.frozen) this.mon.freeze(false); document.querySelectorAll('#speeds button').forEach((x) => x.classList.remove('on')); } else this.setSpeed(1);
+  }
   head() { const lv = levelOf('sim'); $('#shead').innerHTML = printoutHTML(this.src, { level: lv }); this.mon.bare = lv !== 'off'; this.mon.resize(); this.mon.draw(); this.cal.paint(); }
   say() { $('#nar').textContent = this.nar.narrate(this.mon.localTime()); } // only when the reader has stopped on a moment
-  setSpeed(v) { this.mon.speed = v; document.querySelectorAll('#speeds button').forEach((b) => b.classList.toggle('on', +b.dataset.v === v)); }
+  setSpeed(v) { if (this.mon.follow) { this.mon.follow = false; $('#hfollow').classList.remove('on'); $('#hfollow').setAttribute('aria-pressed', 'false'); $('#simsay').hidden = true; } this.mon.speed = v; document.querySelectorAll('#speeds button').forEach((b) => b.classList.toggle('on', +b.dataset.v === v)); }
   jump(k) {
     const segs = segments(beatAt(this.src, this.mon.localTime()));
     let t = jumpTarget(segs, k);
@@ -381,6 +392,7 @@ class ExplorePage {
   tick(t, m) {
     if (!this.src || m.src !== this.src) return;
     this.heart.update(t);
+    if (m.follow) { const now = performance.now(), dt = Math.min(0.1, (now - (this.tf || now)) / 1000); this.tf = now; m.speed = this.v = ease(this.v, paceAt(this.heart, t), dt); const x = stepAt(this.heart, t), said = x ? STEPS.find((q) => q.k === x.k).say : this.nar.narrate(t); if (said !== this.said) { this.said = said; $('#simsay').textContent = said; } }
     if ($('#stepper').open) { this.seg.draw(this.src, t); if (!m.frozen) $('#scrub').value = Math.round(((t - (this.src.loopStart || 0)) / (this.src.loop || this.src.duration)) * 1000); }
     if ($('#deeper').open) { this.ladder.draw(m.t); this.ap.draw(m.t); }
   }
@@ -485,7 +497,7 @@ async function aboutPage() {
       <div class="tbl"><table class="hc" id="hcheck"><thead><tr><th>Checked</th><th>This heart</th><th>Published</th><th>Source</th></tr></thead><tbody></tbody></table></div>
       <ul>
         <li><b>First to fire:</b> three spots on the left side: high on the front wall by the septum, mid-septum, and the back wall by the septum. The right ventricle follows 5 to 10 ms later at its anterior papillary muscle. The back of the left base fires last (<a href="https://dspace.library.uu.nl/handle/1874/206909" target="_blank" rel="noopener">Durrer 1970</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1513523/" target="_blank" rel="noopener">review</a>).</li>
-        <li><b>No wires between the two nodes:</b> many textbooks draw three internodal tracts. Under the microscope that is ordinary atrial muscle (<a href="https://pubmed.ncbi.nlm.nih.gov/33477750/" target="_blank" rel="noopener">Anderson</a>), so the wave crosses the atrial walls instead.</li>
+        <li><b>No wires between the two nodes:</b> many textbooks draw three internodal tracts. Under the microscope that is ordinary atrial muscle (<a href="https://pubmed.ncbi.nlm.nih.gov/33477750/" target="_blank" rel="noopener">Anderson</a>), so the wave crosses the atrial walls instead. The dotted trail marks the way it takes through that muscle; it is a route, not a cable.</li>
         <li><b>The squeeze:</b> the base drops about 13 mm toward the apex (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4045599/" target="_blank" rel="noopener">normal 13 to 15 mm</a>) and the apex twists about 7 degrees (<a href="https://www.researchgate.net/publication/11801686_Delineation_of_Normal_Human_Left_Ventricular_Twist_Throughout_Systole_by_Tagged_Cine_Magnetic_Resonance_Imaging" target="_blank" rel="noopener">tagged MRI</a>).</li>
       </ul>
       <h3 class="h3" id="rhythm-check">Does each rhythm run the right way?</h3>

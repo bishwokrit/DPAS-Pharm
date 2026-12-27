@@ -5,6 +5,7 @@ import re
 from datetime import date
 
 from build_site import ROOT, DOCS, SITE_NAME, COURSE, md, page  # shared helpers
+import home_hero
 from sem import WEEKLY, WORK, INPUTS, OUTPUTS, SHARED, S as SEM, UNIT, FINAL_PREP  # this semester's folders
 _SEM_LABEL = COURSE + (" · " + SEM["term"] if SEM.get("term") else "")
 
@@ -221,18 +222,15 @@ OPEN_HEADLINE = {"early": ["Break finished?", "Not yet. Enjoy it."], "soon": ["B
 
 
 def _opener(syl):
-    """Hero takeover until the first class (local midnight): headline, fine print, the semester as a track, two buttons. Add ?opener to preview it."""
+    """Hero takeover until the first class (local midnight): headline, fine print, two buttons. Add ?opener to preview it."""
     first = min(l["date"] for l in syl["lectures"])
-    stops = sorted([[l["date"], str(l["unit"])] for l in syl["lectures"]] + [[e["date"], "M" if e.get("mid") else "F"] for e in syl.get("exams", []) if e.get("kind") != "quiz"])
     lid = next(l["id"] for l in syl["lectures"] if l["date"] == first)
     return f"""<div class="op-acts" id="open-acts" hidden><a class="btn" href="{lid}/index.html">Get a head start</a><a class="btn ghost" href="syllabus/index.html#schedule">See the semester</a></div>
-<script>(function(){{var D={json.dumps(first)},S={json.dumps(stops)},H={json.dumps(OPEN_HEADLINE, ensure_ascii=False)};var d=new Date(D+"T00:00"),n=new Date();if(n>=d&&!/[?&]opener\\b/.test(location.search))return;
+<script>(function(){{var D={json.dumps(first)},H={json.dumps(OPEN_HEADLINE, ensure_ascii=False)};var d=new Date(D+"T00:00"),n=new Date();if(n>=d&&!/[?&]opener\\b/.test(location.search))return;
 var R=document.documentElement,left=Math.ceil((d-n)/864e5),h=left>3?H.early:H.soon;R.classList.add("sem-open");
 var T=document.querySelector(".home-hero .hero-title");T.innerHTML='<span class="line">'+h[0]+'</span><span class="line accent-text">'+h[1]+'</span>';T.insertAdjacentHTML("afterend",'<p class="sd-fine">(class starts '+d.toLocaleDateString("en-US",{{weekday:"long",month:"long",day:"numeric"}})+')</p>');
 document.getElementById("home-teaser").textContent=H.text;
-var G=document.createElement("div"),L=S.length-1,f=function(x){{return new Date(x+"T00:00").toLocaleDateString("en-US",{{month:"short",day:"numeric"}})}};G.className="fx-track op-track";G.setAttribute("role","img");G.setAttribute("aria-label","The semester ahead: "+(L-1)+" periods, a midterm on "+f(S.find(function(s){{return s[1]=="M"}})[0])+" and a final on "+f(S[L][0]));
-G.innerHTML='<div class="fx-rail">'+S.map(function(s,i){{var k=s[1],e=f(s[0]);return '<span class="fx-pip'+(i==0?' op-start':k=="M"||k=="F"?' op-big':'')+'" style="--x:'+(i/L*100)+'%"><b>'+k+'</b><em>'+(k=="M"?"<i>Midterm</i>":k=="F"?"<i>Final</i>":"")+e+'</em></span>'}}).join("")+'</div>';
-document.getElementById("open-acts").hidden=false;document.addEventListener("DOMContentLoaded",function(){{document.querySelector(".first-screen").appendChild(G)}})}})();</script>
+document.getElementById("open-acts").hidden=false}})();</script>
 """
 
 
@@ -291,7 +289,7 @@ def home_page(syl, built, exams_built):
     teasers = [{"date": l["date"], "text": built[l["id"]]["teaser"]} for l in syl["lectures"] if l["id"] in built and built[l["id"]].get("teaser")]
     first = min(syl["lectures"], key=lambda l: l["date"])
     upnext = json.dumps({"exams": syl.get("exams", []), "due": sched["due"], "first": {"date": first["date"], "title": first["title"], "id": first["id"]}, **({} if FINAL_PREP else {"finalPrep": False})}).replace("</", "<\\/")
-    hero = f"""<section class="first-screen">
+    hero = f"""<section class="first-screen{" hs" if WEEKLY else ""}">
 <header class="hero home-hero wrap">
 <p class="eyebrow appear">{html.escape(_SEM_LABEL)}</p>
 <h1 class="hero-title"><span class="line">Study smarter.</span><span class="line accent-text">Remember longer.</span></h1>
@@ -333,7 +331,7 @@ G.innerHTML='<div class="fx-track-k"><span>The semester</span><span>'+(NX+1)+' o
 var X=document.getElementById("sem-done");X.hidden=false;var sp="";for(var j=0;j<14;j++)sp+='<i style="--a:'+(j*25.7)+'deg;--dl:'+(j%5*.12)+'s;--r:'+(70+j%4*22)+'px"></i>';
 X.innerHTML='<div class="sd-burst" aria-hidden="true">'+sp+'</div>'+(AV?'<div class="sd-big"><b>'+AV+'<small>%</small></b><span>class average across all '+(["zero","one","two","three","four","five","six","seven","eight","nine"][NX]||NX)+' unit exams</span>'+(FM?'<div class="sd-vs"><span><em>Class final</em>'+FM+'%</span></div>':'')+'</div>':'<div class="sd-big"><b>'+(NX+1)+'<small>/'+(NX+1)+'</small></b><span>exams cleared</span></div>')+'<p class="sd-see">See you next semester.</p><button type="button" class="sd-go" data-wrapped>Your semester, wrapped \\u25b8</button><p class="fx-sub">Limited time \\u00b7 until Tue, Dec 15 \\u00b7 1 minute</p>'}})();</script>
 </header>
-<div class="wrap"><div class="up3" id="home-up"></div>
+{home_hero.hero(syl, built) if WEEKLY else ""}<div class="wrap"><div class="up3" id="home-up"></div>
 <script type="application/json" id="home-data">{upnext}</script></div>
 </section>"""
     if not FINAL_PREP:  # final week and semester-complete screens belong to a semester whose final prep is switched on
@@ -351,12 +349,12 @@ X.innerHTML='<div class="sd-burst" aria-hidden="true">'+sp+'</div>'+(AV?'<div cl
                 f'<p class="pr-sub" id="pr-sub"></p>{groups}<div class="dotd" id="dotd" hidden></div></div></section>')
     exam_of = {str(e["unit"]): e for e in syl.get("exams", []) if e.get("unit") is not None}
     # the course as one even grid, in date order: every period, the midterm and the final. site.js marks done / up next / current.
-    tiles = []
-    for l in syl["lectures"]:
+    tiles, star = [], home_hero.stars(built)
+    for i, l in enumerate(syl["lectures"]):
         u, b = str(l["unit"]), built.get(l["id"])
         ex = exam_of.get(u)
         foot = f'{assess(syl, u)[0]} {date.fromisoformat(ex["date"]).strftime("%b %-d")}' if ex else "On the final"
-        tiles.append((l["date"], f'<a class="pd{"" if b else " wait"}" href="{l["id"] + "/index.html" if b else "syllabus/index.html#schedule"}" data-class="{l["date"]}" data-exam="{ex["date"] if ex else ""}">'
+        tiles.append((l["date"], f'<a class="pd{"" if b else " wait"}" href="{l["id"] + "/index.html" if b else "syllabus/index.html#schedule"}" data-class="{l["date"]}" data-exam="{ex["date"] if ex else ""}" style="{home_hero.paint(i)}">{home_hero.mol_svg(star[l["id"]]["mol"]) if l["id"] in star else home_hero.RING}'
                       f'<span class="pd-top"><span class="pd-n">{u}</span><span class="pd-badge" hidden></span></span><strong>{html.escape(syl["units"][u])}</strong>'
                       f'<span class="pd-d">{date.fromisoformat(l["date"]).strftime("%a, %b %-d")}</span><span class="pd-f">{foot}<em>{"Ready" if b else "Not posted yet"}</em></span></a>'))
     for e in syl.get("exams", []):
@@ -378,7 +376,7 @@ X.innerHTML='<div class="sd-burst" aria-hidden="true">'+sp+'</div>'+(AV?'<div cl
 </div></section>
 ''')
     return page(f"{SITE_NAME} · {COURSE}", hero + exam_week(syl, built) + (_wrapped(syl, built, exams_built) + final_panel if FINAL_PREP else "") + now_section(syl, built, sched) + study + practice
-                + '<script src="assets/mol3d.js"></script><script src="assets/dotd.js"></script>')
+                + '<script src="assets/home.js"></script><script src="assets/mol3d.js"></script><script src="assets/dotd.js"></script>')
 
 
 

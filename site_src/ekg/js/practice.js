@@ -92,7 +92,7 @@ export class PracticePage {
     this.n++; if (fb.ok) { this.right++; this.run++; } else { this.run = 0; this.back.push({ at: this.n + 3 + Math.floor(Math.random() * 3), make: q.make, focus: this.focus }); }
     if (this.n % 10 === 0) store.finishSession(this.right, this.n);
     this.$('#popts').querySelectorAll('.opt').forEach((b) => { b.disabled = true; if (b.dataset.k === q.answer) b.classList.add('right'); else if (b.dataset.k === k) b.classList.add('wrong'); });
-    const f = this.$('#pfb'); f.innerHTML = fb.html; f.querySelectorAll('details').forEach((d) => { d.open = true; }); f.hidden = false; f.classList.toggle('ok', fb.ok); this.$('#pafter').hidden = false; this.$('#pkeys').hidden = true; this.$('#pheart').hidden = q.type === 'twelve' || q.type === 'axis'; this.head(); this.mon.hideHR = false; this.stats();
+    const f = this.$('#pfb'); f.innerHTML = fb.html; f.hidden = false; f.classList.toggle('ok', fb.ok); this.$('#pafter').hidden = false; this.$('#pkeys').hidden = true; this.$('#pheart').hidden = q.type === 'twelve' || q.type === 'axis'; this.head(); this.mon.hideHR = false; this.stats();
     if (!fb.ok && q.type === 'identify') { let shown = q.src, twin = false; if (shown.kind === 'real') { shown = byId[q.answer] ? simSource(q.answer, undefined, 20) : null; twin = true; }
       const box = document.createElement('div'); box.className = 'panel cmp'; this.$('#pmore').appendChild(box); if (!shown || !mountCompare(box, shown, nameOf(q.answer), k, nameOf(k), null, twin)) box.remove(); }
   }

@@ -27,7 +27,7 @@ export async function mountQotd(box) {
   const foot = (s) => { box.querySelector('.qd-foot').textContent = s.done ? `${s.ok ? 'Right' : 'Missed'} today${s.streak > 1 ? ` · ${s.streak} days in a row` : ''}. A new strip tomorrow.` : s.streak ? `${s.streak} day${s.streak === 1 ? '' : 's'} in a row. One try.` : 'One try. A new strip every day.'; };
   const reveal = (k) => {
     box.querySelectorAll('.opt').forEach((b) => { b.disabled = true; if (b.dataset.k === q.answer) b.classList.add('right'); else if (b.dataset.k === k) b.classList.add('wrong'); });
-    const fb = feedback(q, k), f = box.querySelector('.qd-fb'); f.innerHTML = `${fb.html}<div class="row"><a class="btn primary" target="_top" href="${location.pathname}#/explore?r=${id}&s=${seed}">Watch it on the heart</a><a class="btn" target="_top" href="${location.pathname}#/practice">More like this</a></div>`; f.querySelectorAll('details').forEach((d) => { d.open = true; }); f.classList.toggle('ok', fb.ok); f.hidden = false; return fb.ok;
+    const fb = feedback(q, k), f = box.querySelector('.qd-fb'); f.innerHTML = `${fb.html}<div class="row"><a class="btn primary" target="_top" href="${location.pathname}#/explore?r=${id}&s=${seed}">Watch it on the heart</a><a class="btn" target="_top" href="${location.pathname}#/practice">More like this</a></div>`; f.classList.toggle('ok', fb.ok); f.hidden = false; return fb.ok;
   };
   if (st.done && q.options.some((o) => o.key === st.picked)) reveal(st.picked); else if (st.done) reveal(q.answer);
   foot(st);
