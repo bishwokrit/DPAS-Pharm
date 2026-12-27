@@ -657,7 +657,7 @@ Learning objectives covered: P7.2, G3, G7, G8
 - Reduced tolerance after incarceration, hospitalization, detoxification, or abstinence sharply increases overdose risk. (S32)
 
 ### Figure: Read the pupils, the breathing and the heat
-- Schematic (illustrative): four common pictures. A mixed supply can blur them, so treat what you see. (S20; S23; S43; S55)
+- Schematic (illustrative): three common pictures. A mixed supply can blur them, so treat what you see. (S20; S23; S43; S55)
 
 ### Assessment & Harm Reduction — Memory hooks
 - Why it happens: Why hand out naloxone to someone who is still using? A person who dies today cannot recover tomorrow. Harm reduction keeps the patient alive long enough to choose treatment. (S32; S57)

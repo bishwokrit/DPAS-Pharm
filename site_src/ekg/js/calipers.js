@@ -36,7 +36,7 @@ export const CAL_KINDS = {
     name: 'R–R interval', tol: 20,
     pool: ['nsr', 'sinus_brady', 'sinus_tach', 'afib', 'aflutter_41', 'avb3', 'junctional', 'accel_junctional', 'sinus_arrhythmia'],
     ask: 'Measure the R–R interval from the marked beat to the next one.',
-    how: 'Put both calipers on the same point of two neighbouring QRS complexes (the R peak, or the start of each QRS). Rate = 60 000 ÷ R–R in ms, or 1500 ÷ the number of small boxes.',
+    how: 'Put both calipers on the same point of two neighboring QRS complexes (the R peak, or the start of each QRS). Rate = 60 000 ÷ R–R in ms, or 1500 ÷ the number of small boxes.',
     normal: 'An R–R of 600–1000 ms is a rate of 60–100/min. In an irregular rhythm a single R–R gives only that beat\'s rate: count complexes over 6 s and multiply by 10 for the average.',
   },
 };
@@ -262,7 +262,7 @@ export class CaliperPage {
     let extra = '';
     if (q.kind === 'qt') {
       const rr = q.rrPrev || q.rr, qtc = Math.round(q.truth / Math.sqrt(rr));
-      extra = `<p>With the preceding R–R of ${Math.round(rr * 1000)} ms, QTc (Bazett) = ${q.truth} ÷ √${rr.toFixed(2)} = <b>${qtc} ms</b>${qtc >= 500 ? ' (over 500: high risk)' : qtc >= 460 ? ' (prolonged)' : qtc >= 450 ? ' (prolonged in a man)' : ' (normal)'}.</p>`;
+      extra = `<p>With the preceding R–R of ${Math.round(rr * 1000)} ms, QTc (Bazett) = ${q.truth} ÷ √${rr.toFixed(2)} = <b>${qtc} ms</b>${qtc > 500 ? ' (over 500: high risk)' : qtc >= 460 ? ' (prolonged)' : qtc >= 450 ? ' (prolonged in a man)' : ' (normal)'}.</p>`;
     }
     if (q.kind === 'rr') extra = `<p>Rate for this beat: 60 000 ÷ ${q.truth} = <b>${Math.round(60000 / q.truth)} /min</b>.</p>`;
     const fb = this.$('#calfb');

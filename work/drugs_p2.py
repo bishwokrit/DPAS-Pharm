@@ -58,9 +58,9 @@ card(1, "Levalbuterol", "Short-acting beta-2 agonist (SABA)", S(8), ["Asthma", "
 _LABA_CONTRA = [("Asthma without an inhaled corticosteroid: LABA monotherapy increases asthma-related death risk.", S(11, 7))]
 
 
-def _laba(pt):
+def _laba(pt, use="Maintenance bronchodilation in asthma (with an ICS) or COPD."):
     return {"moa": [("Prolonged beta-2 receptor-mediated bronchodilation.", S(10))],
-            "ind": [("Maintenance bronchodilation in asthma (with an ICS) or COPD.", S(10, 11))],
+            "ind": [(use, S(10, 11))],
             "contra": _LABA_CONTRA, "ae": [("Tremor, tachycardia, palpitations, hypokalemia.", S(11))], "ix": _B2_IX, "pt": pt}
 
 
@@ -70,8 +70,8 @@ card(1, "Salmeterol", _LABA, S(10), ["Asthma", "COPD", "Maintenance", "Inhaled"]
      "ix": [*_B2_IX, ("Nirmatrelvir/ritonavir may raise salmeterol levels: do not use together.", "p. 368")]})
 card(1, "Formoterol", _LABA, S(10), ["Asthma", "COPD", "Maintenance", "Inhaled"], _laba([
      ("Rapid onset, so ICS-formoterol can be used for maintenance and/or relief (MART/SMART).", S(11, 29))]))
-card(1, "Arformoterol", _LABA, S(10), ["COPD", "Maintenance", "Inhaled"], _laba([("Used in COPD, by nebulizer.", "p. 380")]))
-card(1, "Olodaterol", _LABA, S(10), ["COPD", "Maintenance", "Inhaled"], _laba([("Once daily; approved only for COPD.", "p. 368")]))
+card(1, "Arformoterol", _LABA, S(10), ["COPD", "Maintenance", "Inhaled"], _laba([("Used in COPD, by nebulizer.", "p. 380")], "Maintenance bronchodilation in COPD."))
+card(1, "Olodaterol", _LABA, S(10), ["COPD", "Maintenance", "Inhaled"], _laba([("Once daily; approved only for COPD.", "p. 368")], "Maintenance bronchodilation in COPD."))
 card(1, "Vilanterol", _LABA, S(10), ["Asthma", "COPD", "Maintenance", "Inhaled"], _laba([("Once daily; available only in combination inhalers.", "p. 368")]))
 card(1, "Ipratropium", "Short-acting muscarinic antagonist (SAMA)", S(16), ["COPD", "Asthma", "Anticholinergic", "Inhaled"], {
      "moa": [("Blocks airway muscarinic receptors and reduces vagal bronchoconstriction.", S(16))],
@@ -549,7 +549,7 @@ for _n, _r in (("Phenelzine", "Oral."), ("Tranylcypromine", "Oral."), ("Selegili
          "moa": [("Inhibits monoamine oxidase: less breakdown of serotonin, norepinephrine, and dopamine.", S(13))], "ind": [("Selected treatment-resistant or atypical depressive disorders.", S(13))],
          "contra": [("Most other antidepressants.", S(14))], "ae": [_SUI, ("Hypertensive crisis, serotonin syndrome, orthostasis, weight gain, sexual dysfunction, sleep disturbance.", S(14))],
          "ix": [("Serotonergic medications, sympathomimetics, and tyramine-containing foods.", S(14))],
-         "pt": [("Washout: 2 weeks from most serotonergic drugs, 4–5 weeks from fluoxetine.", "p. 577")], "extra": [(_r, S(13))]})
+         "pt": [("Washout: 2 weeks from most serotonergic drugs, 5 weeks from fluoxetine.", "p. 577")], "extra": [(_r, S(13))]})
 card(4, "Bupropion", "Norepinephrine-dopamine reuptake inhibitor", S(15), [*_DEP, "Tobacco cessation"], {
      "moa": [("Inhibits norepinephrine and dopamine reuptake.", S(15))], "ind": [("Depression, seasonal affective disorder, and tobacco cessation (oral).", S(15))],
      "contra": [("Seizure disorders, current or prior anorexia or bulimia, and abrupt alcohol or sedative/antiepileptic withdrawal.", S(16))],

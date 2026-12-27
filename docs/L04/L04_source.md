@@ -161,7 +161,7 @@ Learning objectives covered: P4.1, P4.2, G1, G2, G3, G4, G5, G6, G7, G8
 
 ### Tricyclics & MAO Inhibitors — Contraindications
 - MAO inhibitors are contraindicated with most other antidepressants. (S14)
-- [TB] Washout: stop serotonergic antidepressants 2 weeks before an MAO inhibitor, and fluoxetine 4–5 weeks before. (p. 577)
+- [TB] Washout: stop serotonergic antidepressants 2 weeks before an MAO inhibitor, and fluoxetine 5 weeks before. (p. 577)
 
 ### Tricyclics & MAO Inhibitors — Drug interactions
 - Tricyclics: monoamine oxidase inhibitors, other anticholinergic or sedative medications, cardiac-risk medications. (S12)

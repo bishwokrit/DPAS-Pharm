@@ -982,7 +982,7 @@
       "src": "S14"
      },
      {
-      "text": "Washout: stop serotonergic antidepressants 2 weeks before an MAO inhibitor, and fluoxetine 4–5 weeks before.",
+      "text": "Washout: stop serotonergic antidepressants 2 weeks before an MAO inhibitor, and fluoxetine 5 weeks before.",
       "src": "p. 577",
       "tb": true
      }
@@ -1323,7 +1323,7 @@
         "on": [
          "ss"
         ],
-        "note": "Contraindicated. Wait 2 weeks after most serotonergic drugs, 4–5 weeks after fluoxetine. (S14; p. 577)"
+        "note": "Contraindicated. Wait 2 weeks after most serotonergic drugs, 5 weeks after fluoxetine. (S14; p. 577)"
        }
       ],
       "read": "Start with the drug alone, then add one mistake at a time."
@@ -1567,7 +1567,7 @@
      "kind": "mechanism",
      "stem": "Why must fluoxetine be stopped longer than other SSRIs before starting an MAO inhibitor?",
      "correct": "It and its metabolite last for weeks",
-     "why_correct": "Long half-life: wait 4–5 weeks (p. 577).",
+     "why_correct": "Long half-life: wait 5 weeks (p. 577).",
      "distractors": [
       {
        "text": "It permanently blocks the enzyme",
@@ -1595,7 +1595,7 @@
      "title": "Switching to an MAO inhibitor",
      "steps": [
       "Stop the other antidepressant",
-      "Wait 2 weeks; 4–5 weeks for fluoxetine",
+      "Wait 2 weeks; 5 weeks for fluoxetine",
       "Teach the tyramine and decongestant list",
       "Start, and watch blood pressure"
      ],
@@ -5792,7 +5792,7 @@
    },
    {
     "prompt": "Fluoxetine → MAO inhibitor",
-    "answer": "Wait 4–5 weeks",
+    "answer": "Wait 5 weeks (the book says 4–5)",
     "src": "p. 577",
     "tb": true
    },

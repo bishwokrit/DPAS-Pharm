@@ -2384,7 +2384,7 @@
   ],
   "sg": [],
   "kind": "vignette",
-  "stem": "A man clean for eight months walks past the building where he used cocaine. His heart races and he craves it. What best explains this?",
+  "stem": "A man eight months in recovery walks past the building where he used cocaine. His heart races and he craves it. What best explains this?",
   "correct": "A learned cue has triggered craving",
   "distractors": [
    {
@@ -2668,8 +2668,8 @@
     "why": "Salt is not the problem."
    }
   ],
-  "why_correct": "Fluoxetine and its metabolite clear slowly. Wait 4–5 weeks before an MAO inhibitor.",
-  "takeaway": "Fluoxetine out for 4–5 weeks.",
+  "why_correct": "Fluoxetine and its metabolite clear slowly. Wait 5 weeks before an MAO inhibitor.",
+  "takeaway": "Fluoxetine out for 5 weeks.",
   "discriminator": "Other serotonergic antidepressants: 2 weeks.",
   "src": "L04 S14; p. 577",
   "id": "MIDB-052",
@@ -2692,7 +2692,7 @@
    },
    "D": {
     "text": "Wait several more weeks",
-    "why": "Fluoxetine and its metabolite clear slowly. Wait 4–5 weeks before an MAO inhibitor.",
+    "why": "Fluoxetine and its metabolite clear slowly. Wait 5 weeks before an MAO inhibitor.",
     "correct": true
    },
    "E": {

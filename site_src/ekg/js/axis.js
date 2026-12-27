@@ -33,6 +33,11 @@ export const LEAD_INFO = {
   V6:  { wall: 'Low lateral', pos: 'Mid-axillary line, same level as V4', text: 'Looks from the patient\'s left side, nearly along lead I in the horizontal plane. Normally a small septal q then a tall R.' },
 };
 
+// how the machine builds the lead (Einthoven's triangle, Goldberger's augmented leads, Wilson's central terminal)
+const HOW = (L) => (L[0] === 'V' ? `Compares ${L} with one reference point: RA, LA and LL averaged. That average stands for the center of the heart.`
+  : L[0] === 'a' ? 'Compares one limb with the average of the other two, so the lead runs from the middle of the opposite side, through the heart, to its corner.'
+    : 'Compares two limbs. The arms and left leg act as wires, so the lead runs along one side of a triangle around the heart.');
+
 const MORPHS = [
   ['normal', 'Normal conduction'], ['rbbb', 'Right bundle branch block'], ['lbbb', 'Left bundle branch block'],
   ['rbbb_lafb', 'RBBB + left anterior fascicular block'], ['paced', 'RV apical pacing'],
@@ -162,7 +167,7 @@ export class AxisPage {
             <div class="lchips" id="leadchips">${[...LIMB, ...PREC].map((L) => `<button class="chip" data-l="${L}">${L}</button>`).join('')}</div>
             <div class="lead-info" id="leadinfo" aria-live="polite"></div>
             <details class="place"><summary>Place the chest leads in this order</summary><ol class="place-steps">${STEPS.map(([k, t]) => `<li data-s="${k}"><b>${k}</b><span>${t}</span></li>`).join('')}</ol></details>
-            <p class="small muted place-note">Limb electrodes go on the inner wrists and just above the ankles. Colors are the US cable colors. <a href="https://litfl.com/ecg-lead-positioning/" target="_blank" rel="noopener">More on LITFL</a></p>
+            <p class="small muted place-note">Limb electrodes go on the inner wrists and just above the ankles. RL is only the ground: no lead is measured from it. Colors are the US cable colors. <a href="https://litfl.com/ecg-lead-positioning/" target="_blank" rel="noopener">More on LITFL</a></p>
           </div>
         </div>
         <div class="axis-views">
@@ -270,7 +275,7 @@ export class AxisPage {
     this.$('#leadchips').querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c.dataset.l === L));
     for (const w of [this.wf, this.wh]) for (const [k, g] of Object.entries(w.axes)) g.classList.toggle('on', k === L);
     const info = LEAD_INFO[L];
-    this.$('#leadinfo').innerHTML = `<b>${L}</b> <span class="tag">${info.wall}</span> <span class="muted small">${info.pos}</span><p>${info.text}</p>`;
+    this.$('#leadinfo').innerHTML = `<b>${L}</b> <span class="tag">${info.wall}</span> <span class="muted small">${info.pos}</span><p>${info.text}</p><p class="small muted lead-how">${HOW(L)}</p>`;
     this.$('#biglbl').textContent = `Lead ${L}`;
     this.torso?.show(L); this.$('.place-steps').querySelectorAll('li').forEach((li) => li.classList.toggle('on', li.dataset.s === L));
     this.drawStrips(true);
@@ -421,7 +426,7 @@ class AxisPractice {
     why += `</p><p>The most isoelectric limb lead is <b>${iso}</b>, so the axis is about 90° away from it.</p>`;
     const sign = (a) => `${a > 0 ? '+' : ''}${Math.round(a)}°`;
     this.$('#pfb').className = `feedback${ok ? ' ok' : ''}`;
-    this.$('#pfb').innerHTML = `<p><b>${ok ? 'Correct.' : 'Not quite.'}</b> The mean QRS axis is <b>${sign(A)}</b>: ${CAT_NAME[q.cat]}.${deg != null ? ` You picked ${sign(deg)} (within ±${tol}° counts).` : ''}${q.kind === 'real' && borderline(A) ? ' It sits on a boundary, so either neighbouring answer is accepted.' : ''}</p>${why}
+    this.$('#pfb').innerHTML = `<p><b>${ok ? 'Correct.' : 'Not quite.'}</b> The mean QRS axis is <b>${sign(A)}</b>: ${CAT_NAME[q.cat]}.${deg != null ? ` You picked ${sign(deg)} (within ±${tol}° counts).` : ''}${q.kind === 'real' && borderline(A) ? ' It sits on a boundary, so either neighboring answer is accepted.' : ''}</p>${why}
       ${q.kind === 'real' ? `<p>This record: <b>${REAL_CATS[q.meta.category]?.name || q.meta.category}</b>${q.meta.age ? `, ${q.meta.age >= 90 ? 'over 89' : q.meta.age}${q.meta.sex ? ` ${q.meta.sex}` : ''}` : ''}.</p>` : ''}
       <details><summary>${q.cat === 'normal' ? 'About the normal range' : `What causes ${CAT_SHORT[q.cat].toLowerCase()}?`}</summary><p>${CAUSES[q.cat]}</p></details>`;
     this.$('#pfb').hidden = false;

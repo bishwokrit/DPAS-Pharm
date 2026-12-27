@@ -772,76 +772,96 @@
       "type": "pathway",
       "title": "full opioid agonist effects",
       "chart": true,
-      "h": 360,
+      "h": 442,
       "point": "Constipation persists. Nausea may improve.",
       "nodes": [
        {
-        "id": "br",
-        "label": "Brain: relief, sedation",
+        "id": "mu",
+        "label": "Mu receptors\nswitched on",
         "x": 10,
-        "y": 10,
-        "w": 220,
+        "y": 190,
+        "w": 230,
         "col": "blue"
        },
        {
+        "id": "br",
+        "label": "Pain relief, sedation",
+        "x": 350,
+        "y": 10,
+        "w": 270,
+        "col": "sage"
+       },
+       {
         "id": "lu",
-        "label": "Breathing",
-        "x": 10,
-        "y": 110,
-        "w": 220,
+        "label": "Slow breathing",
+        "x": 350,
+        "y": 82,
+        "w": 270,
         "col": "coral"
        },
        {
         "id": "ey",
-        "label": "Pupils",
-        "x": 10,
-        "y": 210,
-        "w": 220,
+        "label": "Pinpoint pupils",
+        "x": 350,
+        "y": 154,
+        "w": 270,
         "col": "amber"
        },
        {
         "id": "gut",
-        "label": "Bowel",
-        "x": 330,
-        "y": 10,
-        "w": 220,
+        "label": "Constipation, nausea",
+        "x": 350,
+        "y": 226,
+        "w": 270,
         "col": "amber"
        },
        {
         "id": "bl",
-        "label": "Bladder",
-        "x": 330,
-        "y": 110,
-        "w": 220,
+        "label": "Urinary retention",
+        "x": 350,
+        "y": 298,
+        "w": 270,
         "col": "amber"
        },
        {
         "id": "sk",
-        "label": "Skin",
-        "x": 330,
-        "y": 210,
-        "w": 220,
+        "label": "Itching",
+        "x": 350,
+        "y": 370,
+        "w": 270,
         "col": "amber"
        }
       ],
       "edges": [
        [
-        "br",
+        "mu",
+        "br"
+       ],
+       [
+        "mu",
+        "lu"
+       ],
+       [
+        "mu",
+        "ey"
+       ],
+       [
+        "mu",
         "gut"
        ],
        [
-        "lu",
+        "mu",
         "bl"
        ],
        [
-        "ey",
+        "mu",
         "sk"
        ]
       ],
       "drugs": [
        {
         "label": "Morphine",
-        "at": "br",
+        "at": "mu",
         "on": [
          "br",
          "lu",
@@ -854,7 +874,7 @@
        },
        {
         "label": "Morphine + a benzodiazepine",
-        "at": "br",
+        "at": "lu",
         "on": [
          "br",
          "lu"
@@ -1350,60 +1370,88 @@
       "type": "pathway",
       "title": "breathing, chest wall, rhythm",
       "chart": true,
-      "h": 360,
+      "h": 298,
       "point": "Every opioid slows breathing. Ask what else this one does.",
       "nodes": [
        {
-        "id": "bs",
-        "label": "Breathing drive",
+        "id": "fen",
+        "label": "Fentanyl",
         "x": 10,
-        "y": 10,
-        "w": 220,
-        "col": "coral"
+        "y": 46,
+        "w": 230,
+        "col": "blue"
+       },
+       {
+        "id": "met",
+        "label": "Methadone",
+        "x": 10,
+        "y": 190,
+        "w": 230,
+        "col": "deep"
        },
        {
         "id": "ch",
-        "label": "Chest wall",
-        "x": 10,
-        "y": 110,
-        "w": 220,
-        "col": "amber"
+        "label": "Rigid chest wall",
+        "x": 350,
+        "y": 10,
+        "w": 270,
+        "col": "coral"
        },
        {
-        "id": "ht",
-        "label": "Heart rhythm",
-        "x": 10,
-        "y": 210,
-        "w": 220,
+        "id": "bs",
+        "label": "Slow breathing",
+        "x": 350,
+        "y": 82,
+        "w": 270,
         "col": "coral"
        },
        {
         "id": "gut",
-        "label": "Bowel",
-        "x": 330,
-        "y": 10,
-        "w": 220,
+        "label": "Sedation, constipation",
+        "x": 350,
+        "y": 154,
+        "w": 270,
         "col": "amber"
+       },
+       {
+        "id": "ht",
+        "label": "Long QT, torsades",
+        "x": 350,
+        "y": 226,
+        "w": 270,
+        "col": "coral"
        }
       ],
       "edges": [
        [
-        "bs",
+        "fen",
         "ch"
        ],
        [
-        "ch",
-        "ht"
+        "fen",
+        "bs"
        ],
        [
-        "ht",
+        "fen",
         "gut"
+       ],
+       [
+        "met",
+        "bs"
+       ],
+       [
+        "met",
+        "gut"
+       ],
+       [
+        "met",
+        "ht"
        ]
       ],
       "drugs": [
        {
         "label": "Fentanyl",
-        "at": "bs",
+        "at": "fen",
         "on": [
          "bs",
          "ch",
@@ -1413,7 +1461,7 @@
        },
        {
         "label": "Methadone",
-        "at": "bs",
+        "at": "met",
         "on": [
          "bs",
          "ht",
@@ -4365,61 +4413,82 @@
       "type": "pathway",
       "title": "cocaine toxicity",
       "chart": true,
-      "h": 360,
+      "h": 298,
       "point": "Agitated and hot: benzodiazepine. Slowed conduction: sodium bicarbonate.",
       "nodes": [
        {
-        "id": "br",
-        "label": "Brain: seizure, psychosis",
+        "id": "mt",
+        "label": "Monoamine transporters\nblocked",
         "x": 10,
-        "y": 10,
+        "y": 46,
         "w": 230,
+        "col": "blue"
+       },
+       {
+        "id": "na",
+        "label": "Sodium channels\nblocked",
+        "x": 10,
+        "y": 190,
+        "w": 230,
+        "col": "deep"
+       },
+       {
+        "id": "br",
+        "label": "Seizure, psychosis",
+        "x": 350,
+        "y": 10,
+        "w": 270,
         "col": "coral"
        },
        {
-        "id": "ht",
-        "label": "Heart: arrhythmia",
-        "x": 10,
-        "y": 110,
-        "w": 230,
+        "id": "tp",
+        "label": "Overheating",
+        "x": 350,
+        "y": 82,
+        "w": 270,
         "col": "coral"
        },
        {
         "id": "ar",
-        "label": "Arteries: spasm",
-        "x": 10,
-        "y": 210,
-        "w": 230,
+        "label": "High pressure, artery spasm",
+        "x": 350,
+        "y": 154,
+        "w": 270,
         "col": "amber"
        },
        {
-        "id": "tp",
-        "label": "Heat",
-        "x": 330,
-        "y": 10,
-        "w": 200,
+        "id": "ht",
+        "label": "Arrhythmia",
+        "x": 350,
+        "y": 226,
+        "w": 270,
         "col": "coral"
        }
       ],
       "edges": [
        [
-        "br",
-        "ht"
+        "mt",
+        "br"
        ],
        [
-        "ht",
+        "mt",
+        "tp"
+       ],
+       [
+        "mt",
         "ar"
        ],
        [
-        "ar",
-        "tp"
+        "na",
+        "ht"
        ]
       ],
       "drugs": [
        {
         "label": "Cocaine",
-        "at": "br",
         "on": [
+         "mt",
+         "na",
          "br",
          "ht",
          "ar",
@@ -4437,7 +4506,7 @@
        },
        {
         "label": "Sodium bicarbonate",
-        "at": "ht",
+        "at": "na",
         "on": [
          "ht"
         ],
@@ -6582,88 +6651,130 @@
      "image": "P2L07_toxid.png",
      "title": "Read the pupils, the breathing and the heat",
      "src": "S20; S23; S43; S55",
-     "caption": "Schematic (illustrative): four common pictures. A mixed supply can blur them, so treat what you see.",
+     "caption": "Schematic (illustrative): three common pictures. A mixed supply can blur them, so treat what you see.",
      "viz": {
       "type": "pathway",
       "title": "toxidromes",
       "chart": true,
-      "h": 360,
+      "h": 370,
       "point": "Small pupils and slow breathing: opioid. Big pupils and hot: stimulant.",
       "nodes": [
        {
-        "id": "br",
-        "label": "Alertness",
+        "id": "op",
+        "label": "Opioid overdose",
         "x": 10,
-        "y": 10,
-        "w": 200,
+        "y": 34,
+        "w": 230,
         "col": "blue"
        },
        {
-        "id": "pu",
-        "label": "Pupils",
+        "id": "st",
+        "label": "Stimulant intoxication",
         "x": 10,
-        "y": 110,
-        "w": 200,
+        "y": 154,
+        "w": 230,
+        "col": "coral"
+       },
+       {
+        "id": "wd",
+        "label": "Opioid withdrawal",
+        "x": 10,
+        "y": 274,
+        "w": 230,
         "col": "amber"
        },
        {
-        "id": "lu",
-        "label": "Breathing",
-        "x": 330,
+        "id": "un",
+        "label": "Unresponsive, slow breathing",
+        "x": 350,
         "y": 10,
-        "w": 200,
+        "w": 270,
         "col": "coral"
        },
        {
-        "id": "ht",
-        "label": "Pulse and pressure",
-        "x": 330,
-        "y": 110,
-        "w": 200,
+        "id": "pin",
+        "label": "Pinpoint pupils",
+        "x": 350,
+        "y": 82,
+        "w": 270,
+        "col": "amber"
+       },
+       {
+        "id": "fast",
+        "label": "Agitated, hot, fast pulse",
+        "x": 350,
+        "y": 154,
+        "w": 270,
         "col": "coral"
+       },
+       {
+        "id": "wide",
+        "label": "Wide pupils",
+        "x": 350,
+        "y": 226,
+        "w": 270,
+        "col": "amber"
+       },
+       {
+        "id": "gi",
+        "label": "Vomiting, diarrhea",
+        "x": 350,
+        "y": 298,
+        "w": 270,
+        "col": "amber"
        }
       ],
       "edges": [
        [
-        "br",
-        "pu"
+        "op",
+        "un"
        ],
        [
-        "pu",
-        "lu"
+        "op",
+        "pin"
        ],
        [
-        "lu",
-        "ht"
+        "st",
+        "fast"
+       ],
+       [
+        "st",
+        "wide"
+       ],
+       [
+        "wd",
+        "wide"
+       ],
+       [
+        "wd",
+        "gi"
        ]
       ],
       "drugs": [
        {
         "label": "Opioid overdose",
-        "at": "br",
+        "at": "op",
         "on": [
-         "br",
-         "pu",
-         "lu"
+         "un",
+         "pin"
         ],
         "note": "Air, then naloxone. (S20)"
        },
        {
         "label": "Stimulant",
-        "at": "br",
+        "at": "st",
         "on": [
-         "br",
-         "pu",
-         "ht"
+         "fast",
+         "wide"
         ],
         "note": "Benzodiazepine, cooling. (S40; S43)"
        },
        {
         "label": "Opioid withdrawal",
-        "at": "br",
+        "at": "wd",
         "on": [
-         "br",
-         "pu"
+         "wide",
+         "gi"
         ],
         "note": "Usually not fatal by itself. (S23)"
        }

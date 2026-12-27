@@ -1,6 +1,6 @@
 // ACLS-style case runs: the monitor shows the patient's rhythm and vitals, you pick the next
-// action, and the case responds. Doses and energies follow the AHA adult algorithms (2020
-// guidelines and the 2023 focused update). Study aid only: follow local protocols.
+// action, and the case responds. Doses and energies follow the AHA adult algorithms (2025
+// guidelines). Study aid only: follow local protocols.
 import { simSource } from './sources.js';
 import { Monitor } from './monitor.js';
 import * as store from './store.js';
@@ -52,9 +52,9 @@ export const CASES = [
       a: { rhythm: 'svt', v: { bp: '124/78', spo2: 99, rr: 18 }, see: 'Warm, alert, mild chest flutter, no chest pain.',
         ask: 'Stable, regular, narrow-complex tachycardia. First step?',
         choices: [
-          { t: 'Vagal manoeuvres (modified Valsalva)', g: B, next: 'b', why: 'Stable regular narrow-complex tachycardia: start with vagal manoeuvres. The modified Valsalva (strain, then lie flat with legs raised) works more often than the standard one.' },
-          { t: 'Synchronized cardioversion 50–100 J', g: X, next: 'a', why: 'Cardioversion is for the unstable patient. This patient is stable: try vagal manoeuvres and adenosine first.' },
-          { t: 'Amiodarone 150 mg IV', g: X, next: 'a', why: 'Not first line for a stable narrow regular tachycardia; vagal manoeuvres and adenosine come first.' },
+          { t: 'Vagal maneuvers (modified Valsalva)', g: B, next: 'b', why: 'Stable regular narrow-complex tachycardia: start with vagal maneuvers. The modified Valsalva (strain, then lie flat with legs raised) works more often than the standard one.' },
+          { t: 'Synchronized cardioversion 100 J', g: X, next: 'a', why: 'Cardioversion is for the unstable patient. This patient is stable: try vagal maneuvers and adenosine first.' },
+          { t: 'Amiodarone 150 mg IV', g: X, next: 'a', why: 'Not first line for a stable narrow regular tachycardia; vagal maneuvers and adenosine come first.' },
         ] },
       b: { rhythm: 'svt', v: { bp: '122/76', spo2: 99, rr: 18 }, see: 'No change after a good Valsalva.',
         ask: 'Next?',
@@ -81,14 +81,14 @@ export const CASES = [
       a: { rhythm: 'afib_rvr', v: { bp: '72/40', spo2: 93, rr: 24 }, see: 'Cool, mottled knees, slow to answer.',
         ask: 'Irregular narrow tachycardia with hypotension, chest pain and altered mental status. Treatment?',
         choices: [
-          { t: 'Synchronized cardioversion (120–200 J biphasic), sedation if time allows', g: B, next: 'end', why: 'Any tachycardia causing instability gets synchronized cardioversion. For AF the starting energy is 120–200 J biphasic (narrow regular rhythms such as flutter or SVT often need only 50–100 J).' },
+          { t: 'Synchronized cardioversion (200 J biphasic), sedation if time allows', g: B, next: 'end', why: 'Any tachycardia causing instability gets synchronized cardioversion. For AF start at 200 J biphasic or more: lower first shocks fail more often. SVT and VT with a pulse start at 100 J.' },
           { t: 'Adenosine 6 mg rapid IV push', g: X, next: 'a2', why: 'Adenosine will not convert AF, and in an unstable patient it only delays the shock.' },
           { t: 'Diltiazem IV for rate control', g: X, next: 'a2', why: 'Rate control is for STABLE AF. Diltiazem lowers BP further in a patient who is already in shock.' },
           { t: 'Unsynchronized shock (defibrillation)', g: X, next: 'a2', why: 'This patient has a pulse: an unsynchronized shock can land on the T wave and cause VF. Use the SYNC button.' },
         ] },
       a2: { rhythm: 'afib_rvr', v: { bp: '66/38', spo2: 92, rr: 26 }, see: 'Worse: BP falling, barely rousable.',
         ask: 'Now?',
-        choices: [{ t: 'Synchronized cardioversion 120–200 J', g: OK, next: 'end', why: 'Synchronized cardioversion is the answer for the unstable patient. Check SYNC is on before every shock (many devices reset it after each one).' }] },
+        choices: [{ t: 'Synchronized cardioversion 200 J', g: OK, next: 'end', why: 'Synchronized cardioversion is the answer for the unstable patient. Check SYNC is on before every shock (many devices reset it after each one).' }] },
       end: { end: 'good', rhythm: 'nsr', v: { bp: '108/68', spo2: 97, rr: 18 }, see: 'Sinus rhythm after one shock; mentation improving. Start anticoagulation planning and look for the trigger (ischemia, sepsis, thyrotoxicosis).' },
     } },
   {
@@ -98,7 +98,7 @@ export const CASES = [
       a: { rhythm: 'vt', v: { bp: '118/72', spo2: 97, rr: 18 }, see: 'Warm, no chest pain, talking normally.',
         ask: 'Regular wide-complex tachycardia, stable. Best next step?',
         choices: [
-          { t: 'Expert consult and an antiarrhythmic infusion (amiodarone 150 mg over 10 min, or procainamide); pads on', g: B, next: 'b', why: 'Stable wide-complex tachycardia: treat as VT until proven otherwise. Antiarrhythmic infusion (amiodarone 150 mg over 10 minutes, procainamide 20–50 mg/min, or sotalol) with pads on and ready to cardiovert. Adenosine may be considered only if the rhythm is regular and monomorphic.' },
+          { t: 'Expert consult and an antiarrhythmic infusion (amiodarone 150 mg over 10 min, or procainamide); pads on', g: B, next: 'b', why: 'Stable wide-complex tachycardia: treat as VT until proven otherwise. Antiarrhythmic infusion (amiodarone 150 mg over 10 minutes, or procainamide 20–50 mg/min) with pads on and ready to cardiovert. Adenosine may be considered only if the rhythm is regular and monomorphic.' },
           { t: 'Diltiazem to slow the rate', g: X, next: 'x', why: 'Calcium-channel blockers can cause collapse in VT. Never give them for a wide-complex tachycardia of unknown origin.' },
           { t: 'Defibrillate now', g: X, next: 'a', why: 'This patient has a pulse and is stable: an unsynchronized shock is wrong. If they become unstable, use synchronized cardioversion (100 J).' },
         ] },
@@ -116,8 +116,8 @@ export const CASES = [
       c: { rhythm: 'nsr', v: { bp: '96/58', spo2: 95, etco2: 38, rr: 12 }, see: 'After one shock and 2 minutes of CPR: organized rhythm, a carotid pulse, end-tidal CO₂ jumped from 12 to 38.',
         ask: 'Return of spontaneous circulation. Priorities?',
         choices: [
-          { t: 'Airway and breathing (SpO₂ 92–98%), keep systolic BP ≥ 90 / MAP ≥ 65, 12-lead ECG, cath lab if STEMI', g: B, next: 'end', why: 'Post-cardiac-arrest care: avoid hypoxia and hyperoxia, avoid hypotension, get a 12-lead quickly (STEMI → emergency coronary angiography), and use temperature control if the patient is not following commands.' },
-          { t: 'Give 100% oxygen indefinitely and a fluid bolus only if the BP drops below 60', g: X, next: 'c', why: 'Aim for SpO₂ 92–98% (hyperoxia may harm) and treat a systolic below 90 / MAP below 65.' },
+          { t: 'Airway and breathing (SpO₂ 90–98%), keep MAP ≥ 65, 12-lead ECG, cath lab if STEMI', g: B, next: 'end', why: 'Post-cardiac-arrest care: avoid hypoxia and hyperoxia, avoid hypotension, get a 12-lead quickly (STEMI → emergency coronary angiography), and control temperature (32–37.5 °C for at least 36 hours) if the patient is not following commands.' },
+          { t: 'Give 100% oxygen indefinitely and a fluid bolus only if the BP drops below 60', g: X, next: 'c', why: 'Aim for SpO₂ 90–98% (too much oxygen may harm) and treat a MAP below 65.' },
         ] },
       end: { end: 'good', rhythm: 'nsr', v: { bp: '104/64', spo2: 96, etco2: 38, rr: 14 }, see: 'Stable after ROSC. 12-lead: no STEMI; the cause is scar-related VT. Cardiology for an ICD assessment.' },
     } },
@@ -147,8 +147,8 @@ export const CASES = [
       d: { rhythm: 'sinus_tach', v: { bp: '92/56', spo2: 94, etco2: 41 }, see: 'Next rhythm check: organized rhythm, end-tidal CO₂ up to 41, a pulse is felt.',
         ask: 'ROSC. Which matters most in the next 10 minutes?',
         choices: [
-          { t: '12-lead ECG, SpO₂ 92–98%, systolic BP ≥ 90 / MAP ≥ 65, and a plan for temperature control', g: B, next: 'end', why: 'Post-arrest bundle: oxygenation without hyperoxia, blood pressure support, early 12-lead for STEMI, and deliberate temperature control (with fever prevention) if the patient is not following commands.' },
-          { t: 'A second dose of amiodarone 150 mg', g: X, next: 'd', why: 'The arrest drugs stop at ROSC; now the focus is post-arrest care.' },
+          { t: '12-lead ECG, SpO₂ 90–98%, MAP ≥ 65, and a plan for temperature control', g: B, next: 'end', why: 'Post-arrest bundle: oxygenation without hyperoxia, blood pressure support, early 12-lead for STEMI, and temperature control (32–37.5 °C for at least 36 hours) if the patient is not following commands.' },
+          { t: 'A second dose of amiodarone 150 mg', g: X, next: 'd', why: 'The second dose is for VF that keeps going or comes back. With a pulse, oxygen, blood pressure and a 12-lead come first.' },
         ] },
       end: { end: 'good', rhythm: 'sinus_tach', v: { bp: '104/62', spo2: 96, etco2: 39 }, see: 'The 12-lead shows an anterior STEMI: straight to the cath lab.' },
     } },
@@ -166,14 +166,14 @@ export const CASES = [
       b: { rhythm: 'asystole', v: { bp: '---/---', spo2: '---', etco2: 13 }, see: 'Missed dialysis twice. The last potassium two days ago was 6.4.',
         ask: 'Which reversible cause should you treat now?',
         choices: [
-          { t: 'Hyperkalemia: IV calcium (e.g. calcium chloride 1 g) and consider sodium bicarbonate, while CPR continues', g: B, next: 'c', why: 'Suspected hyperkalemic arrest: give IV calcium to stabilize the myocardium and consider bicarbonate (and insulin with glucose after ROSC), alongside standard ACLS.' },
+          { t: 'Hyperkalemia: IV calcium (e.g. calcium chloride 1 g) and consider sodium bicarbonate, while CPR continues', g: B, next: 'c', why: 'Suspected hyperkalemic arrest: give IV calcium to stabilize the myocardium and consider bicarbonate (and insulin with glucose), alongside standard ACLS. The evidence during arrest is limited, so never let these delay CPR or epinephrine.' },
           { t: 'Hypothermia: start rewarming', g: X, next: 'b', why: 'Nothing here suggests hypothermia. Missed dialysis points to potassium.' },
           { t: 'Tension pneumothorax: needle decompression', g: X, next: 'b', why: 'No trauma, ventilation is easy and breath sounds are equal. The history points to hyperkalemia.' },
         ] },
       c: { rhythm: 'hyperk', v: { bp: '84/50', spo2: 93, etco2: 36 }, see: 'After calcium and two more cycles: an organized rhythm with peaked T waves and a pulse.',
         ask: 'ROSC with peaked T waves. Next?',
         choices: [
-          { t: 'Shift potassium into cells (insulin + glucose, salbutamol), repeat calcium if needed, urgent dialysis; post-arrest care', g: B, next: 'end', why: 'Calcium protects the heart for 30–60 minutes only. Shift potassium (insulin with glucose, nebulized salbutamol) and remove it (dialysis), with standard post-arrest care.' },
+          { t: 'Shift potassium into cells (insulin + glucose, albuterol), repeat calcium if needed, urgent dialysis; post-arrest care', g: B, next: 'end', why: 'Calcium protects the heart for 30–60 minutes only. Shift potassium (insulin with glucose, nebulized albuterol) and remove it (dialysis), with standard post-arrest care.' },
           { t: 'Nothing more: the rhythm is back', g: X, next: 'c', why: 'The potassium is still high and the arrest can recur. Keep treating it.' },
         ] },
       end: { end: 'good', rhythm: 'nsr', v: { bp: '112/66', spo2: 96, etco2: 37 }, see: 'Potassium falling; T waves normalizing. Off to emergency dialysis.' },
@@ -191,7 +191,7 @@ export class CasePage {
     const done = store.get().cases || {};
     this.main.innerHTML = `
       <section class="page-head"><p class="eyebrow">Cases</p><h1>Run the code</h1>
-        <p class="lead">The monitor shows the patient; you choose what happens next, and the patient responds. Each case follows the AHA adult algorithms (2020 guidelines, 2023 update). Study aid only: follow your local protocols.</p></section>
+        <p class="lead">The monitor shows the patient; you choose what happens next, and the patient responds. Each case follows the AHA adult algorithms (2025 guidelines). Study aid only: follow your local protocols.</p></section>
       <div class="case-grid">${CASES.map((c) => `<a class="card case-card" href="#/cases/${c.id}"><span class="pill">${esc(c.tag)}</span><h2 class="h3">${esc(c.title)}</h2><p class="muted">${esc(c.intro)}</p>${done[c.id] ? `<p class="small">Best: ${done[c.id]}%</p>` : ''}</a>`).join('')}</div>`;
   }
   run(c) {

@@ -96,7 +96,7 @@ export const QRS_TEMPLATES = {
     { t: 0.045, s: 0.0220, v: [0.55, 0.65, -0.75] },
     { t: 0.110, s: 0.0240, v: [0.40, 0.50, -0.55] },
   ], tv: [-0.28, -0.32, 0.35] },
-  // pre-excitation (left lateral accessory pathway, the commonest): the ventricle starts early and
+  // pre-excitation (left lateral accessory pathway, the most common): the ventricle starts early and
   // slowly through ordinary muscle (the delta wave: slurred upstroke, positive in II and V1,
   // negative in I/aVL), then normal conduction catches up and fuses with it. Short PR, QRS ~120 ms.
   wpw: { dur: 0.12, comps: [

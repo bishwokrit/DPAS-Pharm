@@ -7,7 +7,7 @@ from build_site import DOCS, SITE_NAME, page
 
 # Where reports go. A public GitHub issue needs a (free) GitHub account; swap this for a form link any time.
 REPORT_URL = "https://github.com/bishwokrit/DPAS-Pharm/issues/new"
-UPDATED = "December 16, 2026"
+UPDATED = "December 27, 2026"
 
 SECTIONS = [
     ("privacy", "Privacy", """
@@ -30,7 +30,7 @@ Hold it down to confirm.</li>
 """),
     ("terms", "Terms of use", """
 <ul>
-<li><strong>A free study aid.</strong> PA–S Rx is a free, non-commercial study tool made by a student for classmates. No ads, nothing for sale.</li>
+<li><strong>A free study aid.</strong> PA–S Rx is a free, non-commercial study tool made by a PA student for fellow PA students. No ads, nothing for sale.</li>
 <li><strong>Not the official course.</strong> Your course materials, syllabus and instructors are the official source.
 Where this site and the course differ, <strong>the course wins.</strong></li>
 <li><strong>No guarantees.</strong> We work hard to get every fact right and cite it, but the site is provided "as is",

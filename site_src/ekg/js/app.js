@@ -327,7 +327,7 @@ class ExplorePage {
       html += `<p class="muted small">Variant #${s.seed}. Every simulated rhythm is checked by code that measures it blind; see About.</p>`;
     } else {
       const m = s.meta;
-      html += `${m.note ? `<p>${esc(m.note)}</p>` : ''}<p class="credit">Real recording: ${esc(m.record)}${m.age ? `, ${m.age >= 89 ? '≥89' : Math.round(m.age)} y ${esc(m.sex || '')}` : ''}. Source: <a href="${s.source.url}" target="_blank" rel="noopener">${esc(s.source.name)}</a>, licence ${esc(s.source.licence)}. Signals filtered for baseline wander and mains hum, resampled to 250 Hz; loops every 10 s. The heart animation for real recordings is driven by the detected beats, so atrial timing is approximate.</p>`;
+      html += `${m.note ? `<p>${esc(m.note)}</p>` : ''}<p class="credit">Real recording: ${esc(m.record)}${m.age ? `, ${m.age >= 89 ? '≥89' : Math.round(m.age)} y ${esc(m.sex || '')}` : ''}. Source: <a href="${s.source.url}" target="_blank" rel="noopener">${esc(s.source.name)}</a>, license ${esc(s.source.licence)}. Signals filtered for baseline wander and mains hum, resampled to 250 Hz; loops every 10 s. The heart animation for real recordings is driven by the detected beats, so atrial timing is approximate.</p>`;
     }
     if (lit) html += `<p class="more"><a href="${lit}" target="_blank" rel="noopener">Read more on LITFL ↗</a></p>`;
     html += '</div><div class="twin" id="twin" hidden></div></div>';
@@ -355,7 +355,7 @@ class ExplorePage {
     box.innerHTML = `<h3>${s.kind === 'sim' ? 'Real twin' : 'Simulated twin'}</h3>
       <p class="muted small">Same paper speed (25 mm/s) and size (10 mm/mV): the simulated lead II above, a real recording of the same rhythm below. Look for what matches, and for what real life adds (noise, beat-to-beat variation, odd shapes).</p>
       <canvas class="twinc" id="twinc" aria-label="Simulated and real strips of the same rhythm"></canvas>
-      <p class="credit">Real: ${esc(real.meta.record)} (licence ${esc(real.source.licence)})${real.meta.note ? `. ${esc(real.meta.note)}` : ''}</p>
+      <p class="credit">Real: ${esc(real.meta.record)} (license ${esc(real.source.licence)})${real.meta.note ? `. ${esc(real.meta.note)}` : ''}</p>
       <div class="row">${reals.length > 1 ? `<button class="btn" id="twnext">Another real example (${(pick % reals.length) + 1} of ${reals.length})</button>` : ''}
       <button class="btn primary" id="twplay">Play the ${s.kind === 'sim' ? 'real recording' : 'simulated version'} as a live strip</button></div>`;
     const cv = $('#twinc');
@@ -485,11 +485,11 @@ async function aboutPage() {
       <p><b>Real recordings</b> come from open research databases (below). Each one was chosen only where the expert label, an independent computer interpretation and the measured intervals all agree, and then reviewed by eye. The 12-lead examples (bundle branch blocks, WPW, LVH, STEMI) are all real.</p>
       <p><b>Simulated strips</b> are drawn by this app's rhythm engine for clean textbook rhythms (AV blocks with exact PR behavior, PVC patterns, VT, VF, pacing…). Every simulated rhythm is checked by separate measuring code that does not know the answer: it must find the right rate, regularity, QRS width, PR behavior, P-wave relationship and beat pattern on 60 random variants of each rhythm before the rhythm is allowed into the app. They were also inspected visually.</p>
       <p>Hyperkalemia and hypokalemia strips are simulated teaching patterns (no verified real examples were available in the free datasets used).</p>
-      <h2 class="h3">Data sources and licences</h2>
+      <h2 class="h3">Data sources and licenses</h2>
       <ul>${Object.values(idx.sources).map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a> — ${esc(s.licence)}. ${esc(s.cite)}</li>`).join('')}</ul>
       <p class="muted small">Recordings were filtered (baseline wander and mains hum removed) and resampled to 250 Hz; otherwise unchanged. ${idx.records.length} recordings are included.</p>
       <h2 class="h3">The 3D heart</h2>
-      <p>The heart's surface, vessels and valves come from <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC Attribution-Share Alike 2.1 Japan</a>. The model was cut to the heart, smoothed, simplified and colored; the adapted model (assets/heart3d) and the chest pictures on the Leads page (assets/chest, assets/torso) are shared under the same licence.</p>
+      <p>The heart's surface, vessels and valves come from <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC Attribution-Share Alike 2.1 Japan</a>. The model was cut to the heart, smoothed, simplified and colored; the adapted model (assets/heart3d) and the chest pictures on the Leads page (assets/chest, assets/torso) are shared under the same license.</p>
       <p><b>Why it looks like this:</b> it sits between a scan and a diagram on purpose. The shapes come from the scan. The see-through front half and one color per chamber follow teaching research, where in single small studies <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11269326/" target="_blank" rel="noopener">color-coded 3D models beat photo-realistic ones</a> and <a href="https://nschwartz.yourweb.csuchico.edu/2006%20Butcher%20LearningWithDiagrams.pdf" target="_blank" rel="noopener">simpler heart diagrams were learned best</a>. Customize, under any heart, switches to plain hologram or natural colors.</p>
       <p><b>The cut:</b> a true coronal slice (one that splits front from back) misses the left atrium, because that chamber lies at the very back. So the slice is tilted <span id="htilt">35</span> degrees, about the least that opens all four chambers well.</p>
       <h3 class="h3" id="heart-check">How accurate is it?</h3>

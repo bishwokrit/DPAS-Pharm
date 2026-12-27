@@ -93,8 +93,8 @@
     "why": "Salt is not the problem."
    }
   ],
-  "why_correct": "Fluoxetine and its metabolite clear slowly. Wait 4–5 weeks before an MAO inhibitor.",
-  "takeaway": "Fluoxetine out for 4–5 weeks.",
+  "why_correct": "Fluoxetine and its metabolite clear slowly. Wait 5 weeks before an MAO inhibitor.",
+  "takeaway": "Fluoxetine out for 5 weeks.",
   "discriminator": "Other serotonergic antidepressants: 2 weeks.",
   "src": "S14; p. 577",
   "id": "P4-010",
@@ -122,7 +122,7 @@
    },
    "E": {
     "text": "Wait several more weeks",
-    "why": "Fluoxetine and its metabolite clear slowly. Wait 4–5 weeks before an MAO inhibitor.",
+    "why": "Fluoxetine and its metabolite clear slowly. Wait 5 weeks before an MAO inhibitor.",
     "correct": true
    }
   },

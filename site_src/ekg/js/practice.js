@@ -30,7 +30,7 @@ async function qAxis() {
   const idx = await realIndex(), near = (a) => [-30, 90, 180, -180, -90].some((e) => Math.abs(((a + 540) % 360) - 180 - e) < 12);
   const by = {}; for (const r of idx.records) if (r.leadset === '12' && !/^paced|^pace/.test(r.category) && r.measured?.axis != null && !near(r.measured.axis)) (by[axisCat(r.measured.axis)] ||= []).push(r);
   const cat = pick(Object.keys(by)), src = await realSource(pick(by[cat]).id), a = ((src.meta.measured.axis + 540) % 360) - 180; src.key = src.category;
-  const why = { normal: 'Lead I and aVF are both mostly upright.', lad: 'Lead I is upright and aVF is down. Lead II is down too, which confirms a true left axis.', rad: 'Lead I is down and aVF is up.', extreme: 'Lead I and aVF are both down.' }[cat];
+  const why = { normal: a >= 0 ? 'Lead I and aVF are both mostly upright.' : 'Lead I is upright and aVF is slightly down, but lead II is still upright, so the axis is normal.', lad: 'Lead I is upright and aVF is down. Lead II is down too, which confirms a true left axis.', rad: 'Lead I is down and aVF is up.', extreme: 'Lead I and aVF are both down.' }[cat];
   return { type: 'axis', item: `ax:${cat}`, src, answer: cat, twelve: true, hide: ['axis'], prompt: 'What is the QRS axis?', options: Object.entries(CAT_NAME).map(([k, l]) => ({ key: k, label: l })),
     html: (ok, picked) => `<p>${ok ? '<b>Yes.</b>' : `The answer was <b>${esc(CAT_NAME[cat])}</b>, not ${esc(CAT_NAME[picked])}.`} Measured axis <b>${a > 0 ? '+' : ''}${String(Math.round(a)).replace('-', '−')}°</b>. ${why}</p>` };
 }

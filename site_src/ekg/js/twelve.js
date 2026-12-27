@@ -2,7 +2,7 @@
 // hypertrophy -> ST segments, graded one step at a time.
 // Every answer key comes from the record's labels: the GE 12SL measurements (PTB-XL+), the
 // cardiologist's SCP statements (PTB-XL) and the teaching category the record was chosen for.
-// Where a value sits on a boundary, either neighbouring answer is accepted and the feedback says so.
+// Where a value sits on a boundary, either neighboring answer is accepted and the feedback says so.
 import { realIndex, realSource } from './sources.js';
 import { REAL_CATS, TWELVE_FEATURES } from './content.js';
 import { fitCanvas, draw12 } from './trace.js';
@@ -56,7 +56,7 @@ export const STEPS = [
     opts: () => [['normal', 'Normal'], ['lad', 'Left axis deviation'], ['rad', 'Right axis deviation'], ['extreme', 'Extreme axis']],
     key(m) { const a = m.measured.axis, k = axisCat(a), ok = [k]; if (near(((a + 540) % 360) - 180, [-30, 90, -90, 180, -180], 10)) ok.push(axisCat(a + 10), axisCat(a - 10)); return { k, ok }; },
     why(m) { const a = ((m.measured.axis + 540) % 360) - 180, k = axisCat(a);
-      const extra = { lad: has(m, 'LAFB') ? ' The cardiologist coded left anterior fascicular block, the commonest cause.' : (has(m, 'IMI') || has(m, 'ILMI')) ? ' An inferior infarct can do this by removing the inferior forces.' : has(m, 'CLBBB') ? ' LBBB often comes with some left axis shift.' : has(m, 'PACE') ? ' RV apical pacing spreads upward from the apex, giving a superior (left) axis.' : '',
+      const extra = { lad: has(m, 'LAFB') ? ' The cardiologist coded left anterior fascicular block, the most common cause.' : (has(m, 'IMI') || has(m, 'ILMI')) ? ' An inferior infarct can do this by removing the inferior forces.' : has(m, 'CLBBB') ? ' LBBB often comes with some left axis shift.' : has(m, 'PACE') ? ' RV apical pacing spreads upward from the apex, giving a superior (left) axis.' : '',
         extreme: has(m, 'PACE') ? ' Pacing from the RV apex can push the axis this far.' : '', rad: '', normal: '' }[k];
       return `Measured axis <b>${sign(a)}</b>: ${CAT_NAME[k]}.${extra}`; } },
   { id: 'pr', name: 'PR', q: 'What about the PR interval?',
@@ -202,7 +202,7 @@ export class TwelvePage {
     this.$('#qopts').querySelectorAll('.opt').forEach((b) => { b.disabled = true; if (key.ok.includes(b.dataset.k)) b.classList.add('right'); else if (b.dataset.k === k) b.classList.add('wrong'); });
     const label = (x) => this.opts.find((o) => o[0] === x)?.[1] || x;
     this.$('#qfb').className = `feedback${ok ? ' ok' : ''}`;
-    this.$('#qfb').innerHTML = `<p><b>${ok ? 'Correct.' : `Not quite: ${label(key.k)}.`}</b>${key.ok.length > 1 && !ok ? '' : key.ok.length > 1 ? ' (This one sits on a boundary, so either neighbouring answer counts.)' : ''}</p><p>${s.why(m, this.src)}</p>`;
+    this.$('#qfb').innerHTML = `<p><b>${ok ? 'Correct.' : `Not quite: ${label(key.k)}.`}</b>${key.ok.length > 1 && !ok ? '' : key.ok.length > 1 ? ' (This one sits on a boundary, so either neighboring answer counts.)' : ''}</p><p>${s.why(m, this.src)}</p>`;
     this.$('#qfb').hidden = false;
     this.$('#qnext').textContent = this.step + 1 < STEPS.length ? 'Next step ›' : 'See the full read ›';
     this.$('#qnext').hidden = false;

@@ -6,6 +6,9 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: just don't save */ } },
   };
 
+  // a smooth page change. A second change can cut the first one short; that is fine, so its "skipped" notice is not an error
+  const glide = (fn) => { const v = document.startViewTransition(fn); [v.ready, v.finished].forEach((p) => p.catch(() => {})); };
+
   // every answer anywhere on the site, with a time: Insight uses it for fading topics, patterns and the streak calendar.
   // Keyed by the start of the question text, so the same question matches wherever it was answered. Capped at 6,000.
   window.dpasLog = (q, ok, secs) => {
@@ -122,7 +125,7 @@
     const paint = () => { const d = prefs.depth || "all"; document.querySelectorAll(".rd-depth button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.depth === d))); };
     paint();
     const go = (d) => { const run = () => { setPref("depth", d, "all"); paint(); };
-      document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && root.dataset.pmotion !== "off" ? document.startViewTransition(run) : run(); };
+      document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && root.dataset.pmotion !== "off" ? glide(run) : run(); };
     document.addEventListener("click", (e) => {
       const b = e.target.closest(".rd-depth button, .rd-more button"); if (!b) return;
       const y = b.getBoundingClientRect().top; go(b.dataset.depth || "all");
@@ -243,7 +246,7 @@
     };
     set(store.get("focus:v2", false));
     // cross-fade the whole page when focus turns on/off (where the browser supports it)
-    const toggle = (on) => { store.set("focus:v2", on); document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches ? document.startViewTransition(() => set(on)) : set(on); };
+    const toggle = (on) => { store.set("focus:v2", on); document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches ? glide(() => set(on)) : set(on); };
     btn.addEventListener("click", () => toggle(!document.body.classList.contains("focus")));
     bar.querySelector(".fbar-x").addEventListener("click", () => toggle(false));
     addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("focus") && !document.querySelector(".qm, .sr-box.open, .sk-panel.open")) toggle(false); });

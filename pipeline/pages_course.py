@@ -215,10 +215,11 @@ DONE_HEADLINE = ["Job finished?", "Yes, job finished.",
                  "Your transcript gets to say how you finished, and you finished. Go sleep. You\u2019ve earned every hour of it."]
 
 
-# Before the first class: the opener, the closer's mirror image ("Job finished?" / "Yes, job finished."). It switches itself off on day one.
-OPEN_HEADLINE = {"early": ["Break finished?", "Not yet. Enjoy it."], "soon": ["Break finished?", "Yes, break finished."],
-                 "text": "Welcome to Pharm 2. Thirteen periods, one class a week, one quiz a week, and you already know how this works: "
-                         "small and steady beats one heroic night. The first periods are ready whenever you are."}
+# Before the first class: the opener (warm welcome, then the dare). It switches itself off on day one, and the everyday title
+# below keeps the same voice for the semester.
+OPEN_HEADLINE = {"early": ["Welcome back.", "Let\u2019s raise the bar."], "soon": ["Welcome back.", "Let\u2019s raise the bar."],
+                 "text": "You made it through one semester of this, so we know what you can do. Pharm 2 asks for more: thirteen periods, "
+                         "a quiz every week, and drugs that act on the brain itself. Rest up, bring your questions, and start whenever you\u2019re ready."}
 
 
 def _opener(syl):
@@ -292,7 +293,7 @@ def home_page(syl, built, exams_built):
     hero = f"""<section class="first-screen{" hs" if WEEKLY else ""}">
 <header class="hero home-hero wrap">
 <p class="eyebrow appear">{html.escape(_SEM_LABEL)}</p>
-<h1 class="hero-title"><span class="line">Study smarter.</span><span class="line accent-text">Remember longer.</span></h1>
+<h1 class="hero-title"><span class="line">Good to see you.</span><span class="line accent-text">Let\u2019s raise the bar.</span></h1>
 <p class="lede hero-teaser" id="home-teaser">{html.escape(teasers[-1]["text"]) if teasers else ""}</p>
 <script type="application/json" id="teaser-data">{json.dumps(teasers).replace("</", "<\\/")}</script>
 <div class="xd" id="exam-day" hidden></div>
@@ -609,7 +610,7 @@ a.addEventListener("click",function(e){{var w=document.querySelector('.sch-week[
 {'<p class="muted">Each 1% of the grade is 10 points. Hover a slice or a row.</p>' + draft if by_pts else f'<p class="muted">{html.escape(g["draft"])}</p>' if g.get("draft") else ""}
 {grade_body}</div></section>
 <section class="section" id="calc"><div class="wrap"><p class="kicker">Grade calculator</p><h2>Where your grade stands</h2>
-<p class="muted">Enter scores as you get them. Saved only in this browser.</p>
+<p class="muted">Enter scores as percents (18 of 20 is 90). Saved only in this browser.</p>
 <div id="calcapp"></div>
 <script type="application/json" id="grade-data">{data}</script></div></section>
 <section class="section" id="final"><div class="wrap"><p class="kicker">The final</p><h2>What you need on the final</h2>

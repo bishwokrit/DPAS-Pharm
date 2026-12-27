@@ -67,10 +67,10 @@ FIGURES = {
     MOR: [
         {"image": "P2L07_organs.png", "title": "One receptor, head to toe", "src": "S7; S9; S10; S18",
          "caption": "Schematic (illustrative): mu receptors sit in the brain, the spinal cord and peripheral tissues such as the gut. Pain relief and harm come from the same action.",
-         "viz": {"type": "pathway", "title": "full opioid agonist effects", "chart": True, "h": 360, "point": "Constipation persists. Nausea may improve.",
-                 "nodes": [node("br", "Brain: relief, sedation", 10, 10, 220, "blue"), node("lu", "Breathing", 10, 110, 220, "coral"), node("ey", "Pupils", 10, 210, 220, "amber"), node("gut", "Bowel", 330, 10, 220, "amber"), node("bl", "Bladder", 330, 110, 220, "amber"), node("sk", "Skin", 330, 210, 220, "amber")],
-                 "edges": [["br", "gut"], ["lu", "bl"], ["ey", "sk"]],
-                 "drugs": [{"label": "Morphine", "at": "br", "on": ["br", "lu", "ey", "gut", "bl", "sk"], "note": "Avoid in kidney impairment: metabolites accumulate. (S9; S10; S17)"}, {"label": "Morphine + a benzodiazepine", "at": "br", "on": ["br", "lu"], "note": "The two depress breathing together. (S10; S18)"}],
+         "viz": {"type": "pathway", "title": "full opioid agonist effects", "chart": True, "h": 442, "point": "Constipation persists. Nausea may improve.",
+                 "nodes": [node("mu", "Mu receptors\nswitched on", 10, 190, 230, "blue"), node("br", "Pain relief, sedation", 350, 10, 270, "sage"), node("lu", "Slow breathing", 350, 82, 270, "coral"), node("ey", "Pinpoint pupils", 350, 154, 270, "amber"), node("gut", "Constipation, nausea", 350, 226, 270, "amber"), node("bl", "Urinary retention", 350, 298, 270, "amber"), node("sk", "Itching", 350, 370, 270, "amber")],
+                 "edges": [["mu", "br"], ["mu", "lu"], ["mu", "ey"], ["mu", "gut"], ["mu", "bl"], ["mu", "sk"]],
+                 "drugs": [{"label": "Morphine", "at": "mu", "on": ["br", "lu", "ey", "gut", "bl", "sk"], "note": "Avoid in kidney impairment: metabolites accumulate. (S9; S10; S17)"}, {"label": "Morphine + a benzodiazepine", "at": "lu", "on": ["br", "lu"], "note": "The two depress breathing together. (S10; S18)"}],
                  "read": "Pick a drug and see every place it acts."}},
     ],
     PSY: [

@@ -606,7 +606,7 @@
   "distractors": [
    {
     "text": "Stopped fluoxetine two weeks ago",
-    "why": "Fluoxetine needs 4 to 5 weeks."
+    "why": "Fluoxetine needs 5 weeks."
    },
    {
     "text": "Stopped sertraline five days ago",
@@ -622,7 +622,7 @@
    }
   ],
   "why_correct": "Most serotonergic antidepressants need a 2-week washout before an MAO inhibitor. Fluoxetine needs longer because it lingers.",
-  "takeaway": "Washout: 2 weeks for most, 4 to 5 for fluoxetine.",
+  "takeaway": "Washout: 2 weeks for most, 5 for fluoxetine.",
   "discriminator": "Check time off the old drug and everything still being taken.",
   "src": "S14; p. 577",
   "id": "P4B-007",
@@ -640,7 +640,7 @@
    },
    "C": {
     "text": "Stopped fluoxetine two weeks ago",
-    "why": "Fluoxetine needs 4 to 5 weeks.",
+    "why": "Fluoxetine needs 5 weeks.",
     "correct": false
    },
    "D": {

@@ -122,7 +122,7 @@ export function separator(a, b, nameA, nameB) {
   }
   // 4. QRS width (when every beat on each strip is the same width)
   if (a.uniform !== false && b.uniform !== false && both('qrs') && (a.qrs >= 120) !== (b.qrs >= 120)) return { dim: 'qrs', text: `QRS width. ${nameA}: about ${a.qrs} ms (${a.qrs >= 120 ? 'wide' : 'narrow'}). ${nameB}: about ${b.qrs} ms (${b.qrs >= 120 ? 'wide' : 'narrow'}). Three small boxes (120 ms) is the line.` };
-  if (both('qrs') && a.qrs >= 120 && b.qrs >= 120 && a.uniform && b.uniform && Math.abs(a.rate - b.rate) > 0.25 * Math.max(a.rate, b.rate)) return { dim: 'rate', text: `The rate. Both are wide-complex rhythms from the ventricle; ${nameA} runs at about ${a.rate}/min and ${nameB} at about ${b.rate}/min. Under 40 is an idioventricular escape, 40–100 accelerated idioventricular, over 100 VT.` };
+  if (both('qrs') && a.qrs >= 120 && b.qrs >= 120 && a.uniform && b.uniform && Math.abs(a.rate - b.rate) > 0.25 * Math.max(a.rate, b.rate)) return { dim: 'rate', text: `The rate. Both are wide-complex rhythms from the ventricle; ${nameA} runs at about ${a.rate}/min and ${nameB} at about ${b.rate}/min. 20–40 is an idioventricular escape, about 50–110 is accelerated idioventricular, and faster than that is VT.` };
   // 5. which beats are normal and which are not
   const mixed = (p) => p.seq && new Set(p.seq).size > 1;
   if (sim && a.seq.length && b.seq.length && (mixed(a) || mixed(b)) && (a.seq.join('') !== b.seq.join('') || a.vShapes !== b.vShapes)) {

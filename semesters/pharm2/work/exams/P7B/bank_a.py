@@ -76,7 +76,7 @@ BANK_A = [
       [("An overdose of opioids in the milk", "Overdose would slow breathing."), ("An allergy to the mother’s milk", "The exposure explains it."), ("A cannabis effect on the bowel", "Not this drug."), ("A serotonin syndrome at birth", "Methadone withdrawal fits.")],
       "Neonatal abstinence syndrome: irritability, shrill crying, diarrhea or seizures.", "Exposed baby, shrill cry: withdrawal.", "The mother’s treatment still matters.", "p. 596"),
     # reward
-    Q(RW, ["P7.1", "G2"], v, "A man clean for eight months walks past the building where he used cocaine. His heart races and he craves it. What best explains this?", "A learned cue has triggered craving",
+    Q(RW, ["P7.1", "G2"], v, "A man eight months in recovery walks past the building where he used cocaine. His heart races and he craves it. What best explains this?", "A learned cue has triggered craving",
       [("Cocaine has remained in his fat for months", "Not taught."), ("Physical withdrawal has just begun", "It ended months ago."), ("His tolerance has suddenly increased", "Tolerance is lost."), ("His dopamine receptors have been blocked", "He takes no blocker.")],
       "Reward strengthens learned associations. Cue-driven craving can persist after withdrawal ends.", "Place, person, stress: relapse triggers.", "Plan for cues, not only for symptoms.", "S35; p. 610"),
     # stimulants
@@ -110,7 +110,7 @@ BANK_A = [
     Q(HR, ["P7.2", "G7"], v, "A confused man is brought in with an unknown pill. The team argues about which drug it was. What should be done first?", "Check breathing, temperature and glucose",
       [("Send the pill away and wait for a result", "Stabilize first."), ("Ask about housing and treatment access", "Important, but later."), ("Give buprenorphine in case it was heroin", "Wrong use and timing."), ("Offer a sterile equipment kit", "Important, but later.")],
       "Stabilize airway, breathing, circulation, temperature, glucose and seizures before naming the drug.", "Stabilize first, name it later.", "Unknown products may hold several drugs.", "S55"),
-    Q(HR, ["P7.2", "G8"], v, "A clinic will give buprenorphine only to patients with three clean urine tests. Why does this policy cause harm?", "Medication is first-line care, not a reward",
-      [("Urine tests cannot detect any opioid", "Not the point, and not taught."), ("Buprenorphine works only in active users", "Not true."), ("Clean patients never need any medicine", "Relapse risk remains high."), ("Buprenorphine must be given with alcohol", "Alcohol makes it dangerous.")],
+    Q(HR, ["P7.2", "G8"], v, "A clinic will give buprenorphine only to patients with three negative urine tests. Why does this policy cause harm?", "Medication is first-line care, not a reward",
+      [("Urine tests cannot detect any opioid", "Not the point, and not taught."), ("Buprenorphine works only in active users", "Not true."), ("Patients who test negative never need medicine", "Relapse risk remains high."), ("Buprenorphine must be given with alcohol", "Alcohol makes it dangerous.")],
       "Medication treatment is first-line care, not a reward for abstinence. It reduces mortality.", "Treat first. Abstinence can follow.", "Add naloxone and safer-use supplies.", "S32; S57"),
 ]

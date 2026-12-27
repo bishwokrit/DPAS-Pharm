@@ -1789,7 +1789,7 @@
   ],
   "sg": [],
   "kind": "vignette",
-  "stem": "A woman drove to a store while asleep on zolpidem. She still cannot fall asleep at bedtime. Which drug avoids the same reaction?",
+  "stem": "A woman drove to a store while asleep on zolpidem. She still cannot fall asleep at bedtime. Which drug is the most sensible alternative?",
   "correct": "Ramelteon",
   "distractors": [
    {
@@ -1809,7 +1809,7 @@
     "why": "Orexin antagonists can also cause complex sleep behaviors."
    }
   ],
-  "why_correct": "Ramelteon acts on melatonin receptors, helps sleep onset, and does not carry complex sleep behaviors on its list.",
+  "why_correct": "Ramelteon acts on melatonin receptors, helps sleep onset, and belongs to neither group. Still warn her: any sleep drug deserves a check-in.",
   "takeaway": "Sleep-driving: leave the “Z” drugs, and be wary of orexin blockers.",
   "discriminator": "A new class can still share an old danger.",
   "src": "S18; S22; S24",
@@ -1818,7 +1818,7 @@
   "options": {
    "A": {
     "text": "Ramelteon",
-    "why": "Ramelteon acts on melatonin receptors, helps sleep onset, and does not carry complex sleep behaviors on its list.",
+    "why": "Ramelteon acts on melatonin receptors, helps sleep onset, and belongs to neither group. Still warn her: any sleep drug deserves a check-in.",
     "correct": true
    },
    "B": {

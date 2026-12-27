@@ -1203,12 +1203,12 @@
     "why": "It does not block beta-2."
    },
    {
-    "text": "Cevimeline",
-    "why": "Not a migraine preventive."
+    "text": "Clonidine",
+    "why": "It activates alpha-2; the airway is spared."
    },
    {
-    "text": "Donepezil",
-    "why": "Not used for migraine prevention."
+    "text": "Trospium",
+    "why": "It blocks muscarinic receptors, not beta-2."
    },
    {
     "text": "Tamsulosin",
@@ -1223,8 +1223,8 @@
   "answer": "B",
   "options": {
    "A": {
-    "text": "Donepezil",
-    "why": "Not used for migraine prevention.",
+    "text": "Trospium",
+    "why": "It blocks muscarinic receptors, not beta-2.",
     "correct": false
    },
    "B": {
@@ -1233,8 +1233,8 @@
     "correct": true
    },
    "C": {
-    "text": "Cevimeline",
-    "why": "Not a migraine preventive.",
+    "text": "Clonidine",
+    "why": "It activates alpha-2; the airway is spared.",
     "correct": false
    },
    "D": {

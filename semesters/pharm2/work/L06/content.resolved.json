@@ -1505,76 +1505,95 @@
       "type": "pathway",
       "title": "dopamine agonist effects",
       "chart": true,
-      "h": 360,
+      "h": 442,
       "point": "The same drug that frees the hands can change behavior. Ask about it at every visit.",
       "nodes": [
        {
-        "id": "mov",
-        "label": "Movement:\nless off time",
+        "id": "d2",
+        "label": "Dopamine receptors\nswitched on",
         "x": 10,
+        "y": 190,
+        "w": 230,
+        "col": "blue"
+       },
+       {
+        "id": "mov",
+        "label": "Better movement",
+        "x": 350,
         "y": 10,
-        "w": 220,
+        "w": 270,
         "col": "sage"
        },
        {
         "id": "beh",
-        "label": "Behavior: gambling,\nhallucinations",
-        "x": 10,
-        "y": 110,
-        "w": 220,
+        "label": "Gambling, hallucinations",
+        "x": 350,
+        "y": 82,
+        "w": 270,
         "col": "coral"
        },
        {
         "id": "slp",
-        "label": "Sleep: sudden\nsleep attacks",
-        "x": 10,
-        "y": 210,
-        "w": 220,
+        "label": "Sudden sleep attacks",
+        "x": 350,
+        "y": 154,
+        "w": 270,
         "col": "coral"
        },
        {
         "id": "bp",
-        "label": "Pressure drop\non standing",
-        "x": 330,
-        "y": 10,
-        "w": 220,
+        "label": "Pressure drop on standing",
+        "x": 350,
+        "y": 226,
+        "w": 270,
         "col": "amber"
        },
        {
         "id": "ede",
         "label": "Leg swelling",
-        "x": 330,
-        "y": 110,
-        "w": 220,
+        "x": 350,
+        "y": 298,
+        "w": 270,
         "col": "amber"
        },
        {
         "id": "nau",
         "label": "Nausea",
-        "x": 330,
-        "y": 210,
-        "w": 220,
+        "x": 350,
+        "y": 370,
+        "w": 270,
         "col": "amber"
        }
       ],
       "edges": [
        [
-        "mov",
+        "d2",
+        "mov"
+       ],
+       [
+        "d2",
+        "beh"
+       ],
+       [
+        "d2",
+        "slp"
+       ],
+       [
+        "d2",
         "bp"
        ],
        [
-        "beh",
+        "d2",
         "ede"
        ],
        [
-        "slp",
+        "d2",
         "nau"
        ]
       ],
       "drugs": [
        {
         "label": "Pramipexole",
-        "at": "mov",
         "on": [
          "mov",
          "beh",
@@ -1587,13 +1606,14 @@
        },
        {
         "label": "Apomorphine",
-        "at": "mov",
         "on": [
          "mov",
+         "beh",
+         "slp",
          "bp",
          "nau"
         ],
-        "note": "Subcutaneous rescue for off episodes. (S12; S13)"
+        "note": "Subcutaneous rescue for off episodes. Never with ondansetron. (S12; S13)"
        }
       ],
       "read": "Pick a drug and see every place it acts."
@@ -2770,92 +2790,123 @@
       "type": "pathway",
       "title": "antimuscarinic and amantadine effects",
       "chart": true,
-      "h": 360,
+      "h": 442,
       "point": "Less tremor, but at a price an older patient may not be able to pay.",
       "nodes": [
        {
-        "id": "tre",
-        "label": "Tremor",
+        "id": "m",
+        "label": "Muscarinic receptors\nblocked",
         "x": 10,
+        "y": 82,
+        "w": 230,
+        "col": "blue"
+       },
+       {
+        "id": "n",
+        "label": "Less NMDA signal,\nmore dopamine",
+        "x": 10,
+        "y": 298,
+        "w": 230,
+        "col": "blue"
+       },
+       {
+        "id": "tre",
+        "label": "Less tremor",
+        "x": 350,
         "y": 10,
-        "w": 200,
+        "w": 270,
         "col": "sage"
        },
        {
-        "id": "mem",
-        "label": "Memory",
-        "x": 10,
-        "y": 110,
-        "w": 200,
-        "col": "coral"
+        "id": "gut",
+        "label": "Dry mouth, constipation",
+        "x": 350,
+        "y": 82,
+        "w": 270,
+        "col": "amber"
        },
        {
         "id": "eye",
-        "label": "Vision",
-        "x": 10,
-        "y": 210,
-        "w": 200,
+        "label": "Blurred vision, urinary retention",
+        "x": 350,
+        "y": 154,
+        "w": 270,
         "col": "amber"
        },
        {
-        "id": "mou",
-        "label": "Saliva",
-        "x": 330,
-        "y": 10,
-        "w": 200,
-        "col": "amber"
-       },
-       {
-        "id": "bow",
-        "label": "Bowel",
-        "x": 330,
-        "y": 110,
-        "w": 200,
-        "col": "amber"
-       },
-       {
-        "id": "bla",
-        "label": "Bladder",
-        "x": 330,
-        "y": 210,
-        "w": 200,
+        "id": "mem",
+        "label": "Confusion",
+        "x": 350,
+        "y": 226,
+        "w": 270,
         "col": "coral"
+       },
+       {
+        "id": "dys",
+        "label": "Less dyskinesia",
+        "x": 350,
+        "y": 298,
+        "w": 270,
+        "col": "sage"
+       },
+       {
+        "id": "sk",
+        "label": "Livedo reticularis, edema",
+        "x": 350,
+        "y": 370,
+        "w": 270,
+        "col": "amber"
        }
       ],
       "edges": [
        [
-        "tre",
-        "mou"
+        "m",
+        "tre"
        ],
        [
-        "mem",
-        "bow"
+        "m",
+        "gut"
        ],
        [
-        "eye",
-        "bla"
+        "m",
+        "eye"
+       ],
+       [
+        "m",
+        "mem"
+       ],
+       [
+        "n",
+        "mem"
+       ],
+       [
+        "n",
+        "dys"
+       ],
+       [
+        "n",
+        "sk"
        ]
       ],
       "drugs": [
        {
         "label": "Trihexyphenidyl",
-        "at": "tre",
+        "at": "m",
         "on": [
          "tre",
-         "mem",
+         "gut",
          "eye",
-         "mou",
-         "bow",
-         "bla"
+         "mem"
         ],
         "note": "Avoid in older adults or cognitive impairment. (S20; S21)"
        },
        {
         "label": "Amantadine",
-        "at": "tre",
+        "at": "n",
         "on": [
-         "tre",
-         "mem"
+         "mem",
+         "dys",
+         "sk"
         ],
         "note": "Adjust for the kidney; taper. (S18; S19)"
        }

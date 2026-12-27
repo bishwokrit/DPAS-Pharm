@@ -129,7 +129,7 @@ BANK_A = [
       "Vessels relax, pressure drops, and the reflex answer is tachycardia.", "Vasodilator: expect a reflex fast pulse.", "The mirror image of phenylephrine.", "S36; S37"),
     # ---------------------------------------------------------------- beta blockers
     Q(BE, ["P2.2", "G5"], v, "A 38-year-old with migraines and asthma asks about prevention. Which drug should be avoided?", "Propranolol",
-      [("Memantine", "It does not block beta-2."), ("Cevimeline", "Not a migraine preventive."), ("Donepezil", "Not used for migraine prevention."), ("Tamsulosin", "It blocks alpha-1.")],
+      [("Memantine", "It does not block beta-2."), ("Clonidine", "It activates alpha-2; the airway is spared."), ("Trospium", "It blocks muscarinic receptors, not beta-2."), ("Tamsulosin", "It blocks alpha-1.")],
       "Propranolol is used for migraine prevention but is nonselective and contraindicated in asthma.", "Migraine + asthma: not propranolol.", "The second diagnosis decides the drug.", "S40; S41"),
     Q(BE, ["P2.2", "G4"], v, "A critically ill patient needs brief heart-rate control that can be turned off within minutes. Which beta blocker fits?", "Esmolol",
       [("Nadolol", "Oral and long-acting in use."), ("Atenolol", "Oral therapy."), ("Bisoprolol", "Oral therapy."), ("Timolol", "Ophthalmic use.")],

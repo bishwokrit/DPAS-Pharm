@@ -81,7 +81,7 @@ export const RHYTHMS = [
   { id: 'aflutter_21', name: 'Atrial flutter with 2:1 block', group: 'Atrial',
     build(tl) { buildFlutter(tl, () => 2); },
     spec: { rate: [125, 175], regular: true, qrs: [70, 110], p: 'flutter' },
-    features: ['Regular narrow tachycardia at about 150 (300 ÷ 2): always suspect flutter', 'Sawtooth flutter waves, negative in II/III/aVF; one is often hidden in the QRS or T', 'Vagal manoeuvres / adenosine slow the ventricles and unmask the waves (they do not convert flutter)'],
+    features: ['Regular narrow tachycardia at about 150 (300 ÷ 2): always suspect flutter', 'Sawtooth flutter waves, negative in II/III/aVF; one is often hidden in the QRS or T', 'Vagal maneuvers / adenosine slow the ventricles and unmask the waves (they do not convert flutter)'],
     heart: 'flutter', shock: 'sync-if-unstable' },
   { id: 'aflutter_41', name: 'Atrial flutter with 4:1 block', group: 'Atrial',
     build(tl) { buildFlutter(tl, () => 4); },
@@ -97,7 +97,7 @@ export const RHYTHMS = [
     build(tl) { const r = tl.r; const rr = 60 / r.range(160, 205); let t = 0.3;
       while (t < tl.duration + 1) { const q = tl.QRS(t, { origin: 'reentry', info: { avnrt: true } }); tl.P(t + 0.055, 'retro', { retro: true, amp: 0.8 }); t += rr * (1 + 0.003 * r.normal()); } },
     spec: { rate: [150, 220], regular: true, qrs: [70, 125], p: 'any' },
-    features: ['Regular narrow-complex tachycardia, usually 150–220', 'No visible P before the QRS (retrograde P hidden in or just after the QRS – "pseudo-r′" in V1)', 'Abrupt onset/offset; vagal manoeuvres, then adenosine if stable'],
+    features: ['Regular narrow-complex tachycardia, usually 150–220', 'No visible P before the QRS (retrograde P hidden in or just after the QRS – "pseudo-r′" in V1)', 'Abrupt onset/offset; vagal maneuvers, then adenosine if stable'],
     heart: 'avnrt', shock: 'sync-if-unstable' },
   // ---------------- PRE-EXCITATION (WPW) ----------------
   { id: 'wpw', name: 'Pre-excitation (WPW pattern)', group: 'Pre-excitation',
@@ -109,7 +109,7 @@ export const RHYTHMS = [
     build(tl) { const r = tl.r; const rr = 60 / r.range(165, 225), rp = r.range(0.10, 0.13); let t = 0.3;
       while (t < tl.duration + 1) { tl.QRS(t, { origin: 'reentry', rr, info: { avrt: 'ortho' } }); tl.P(t + rp, 'retro', { retro: true, amp: 0.85, site: 'retro_way' }); t += rr * (1 + 0.003 * r.normal()); } },
     spec: { rate: [150, 240], regular: true, qrs: [70, 125], p: 'any' },
-    features: ['Regular narrow-complex tachycardia, often 180–240', 'Down the AV node, up the accessory pathway: no delta wave during the tachycardia', 'Retrograde P waves after the QRS (in the ST segment, RP over 70 ms): unlike AVNRT, where P hides in the QRS', 'Treat like SVT: vagal manoeuvres, adenosine; synchronized cardioversion if unstable'],
+    features: ['Regular narrow-complex tachycardia, often 180–240', 'Down the AV node, up the accessory pathway: no delta wave during the tachycardia', 'Retrograde P waves after the QRS (in the ST segment, RP over 70 ms): unlike AVNRT, where P hides in the QRS', 'Treat like SVT: vagal maneuvers, adenosine; synchronized cardioversion if unstable'],
     heart: 'avrt_o', shock: 'sync-if-unstable' },
   { id: 'avrt_anti', name: 'Antidromic AVRT (wide, pre-excited)', group: 'Pre-excitation',
     build(tl) { const r = tl.r; const rr = 60 / r.range(165, 215); let t = 0.3;
@@ -243,7 +243,7 @@ export const RHYTHMS = [
     build(tl) { const r = tl.r; const pp = 60 / r.range(72, 100), pr = r.range(0.16, 0.24), morph = r.pick(['normal', 'rbbb']);
       let t = 0.3, k = 0; while (t < tl.duration + 1) { const p = tl.P(t); if (k++ % 2 === 0) tl.QRS(t + pr, { from: p, morph }); else { p.blocked = true; p.block = morph === 'normal' ? 'av' : 'his'; } t += pp * (1 + 0.004 * r.normal()); } },
     spec: { rate: [33, 52], regular: true, qrs: [70, 170], p: 'more' },
-    features: ['Exactly two P waves for every QRS; the second P is often in or near the T wave', 'Cannot tell Mobitz I from II (never see two PRs in a row)', 'Narrow QRS favours a nodal block; wide QRS favours infranodal'],
+    features: ['Exactly two P waves for every QRS; the second P is often in or near the T wave', 'Cannot tell Mobitz I from II (never see two PRs in a row)', 'Narrow QRS favors a nodal block; wide QRS favors infranodal'],
     heart: 'sinus' },
   { id: 'avb_high', name: 'High-grade (advanced) AV block', group: 'AV block',
     build(tl) { const r = tl.r; const pp = 60 / r.range(78, 100), pr = r.range(0.18, 0.22), morph = r.pick(['normal', 'rbbb']);
@@ -304,7 +304,7 @@ export const RHYTHMS = [
   { id: 'p_asystole', name: 'Ventricular standstill (P-wave asystole)', group: 'Arrest',
     build(tl) { const r = tl.r; tl.cont('drift', 0, tl.duration, { seed: r.int(1, 999) }); sinusClock(tl, r.range(60, 85), (t) => { const p = tl.P(t); p.blocked = true; }); },
     spec: { rate: null, regular: null, qrs: null, p: 'more', continuous: true },
-    features: ['P waves continue but no QRS follows', 'Complete AV block without an escape rhythm', 'Treat as asystole; pacing may capture'], heart: 'pasys', shock: 'none' },
+    features: ['P waves continue but no QRS follows', 'Complete AV block without an escape rhythm', 'Cardiac arrest: treat as asystole (CPR, epinephrine)'], heart: 'pasys', shock: 'none' },
 
   // ---------------- PATTERNS (simulated) ----------------
   { id: 'hyperk', name: 'Hyperkalemia (peaked T waves)', group: 'Electrolytes & QT', simulatedPattern: true,

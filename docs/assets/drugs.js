@@ -26,7 +26,7 @@
     Methadone: LONGQT, Ondansetron: LONGQT, Haloperidol: LONGQT, Chlorpromazine: LONGQT, Clarithromycin: LONGQT, Moxifloxacin: LONGQT,
   };
   const NONE = '<p class="dx-none">Not covered in the lectures or assigned reading yet.</p>';
-  const clsLine = (d) => (d.cls === "Not covered in materials" ? '<span class="muted">Not covered yet — taught in a later period</span>' : `${esc(d.cls)}${cite(d.cls_src)}`);
+  const clsLine = (d) => (d.cls === "Not covered in materials" ? '<span class="muted">Not covered in our course sources</span>' : `${esc(d.cls)}${cite(d.cls_src)}`);
   const secFacts = (d, k) => d.facts.filter((f) => (f.sec || "extra") === k && (showTb || !f.tb));  // textbook facts only when "Include textbook" is on
   const lis = (fs) => (fs.length ? `<ul>${fs.map((f) => `<li>${tb(f)}${md(f.text)}${cite(f.src)}</li>`).join("")}</ul>` : NONE);
   // the drug card: generic name (and brand names) · class · then each field
@@ -35,7 +35,7 @@
       <div class="dx-row"><dt>Drug class</dt><dd>${clsLine(d)}</dd></div>
       ${(d.sg || []).length ? `<div class="dx-row"><dt>In the study guide</dt><dd>${d.sg.map((k) => `<span class="cite">SG ${esc(k)}</span>`).join(" ")}</dd></div>` : ""}
       ${SECS.map(([k, label]) => `<div class="dx-row${secFacts(d, k).length ? "" : " is-none"}"><dt>${label}</dt><dd>${lis(secFacts(d, k))}</dd></div>`).join("")}
-      ${SECS.some(([k]) => !secFacts(d, k).length) ? `<div class="dx-row dx-nonesum"><dt>Not covered yet</dt><dd><p class="dx-none">${SECS.filter(([k]) => !secFacts(d, k).length).map(([, l]) => l.toLowerCase().replace(/ \/ .*/, "")).join(" · ")}</p></dd></div>` : ""}
+      ${SECS.some(([k]) => !secFacts(d, k).length) ? `<div class="dx-row dx-nonesum"><dt>Not covered</dt><dd><p class="dx-none">${SECS.filter(([k]) => !secFacts(d, k).length).map(([, l]) => l.toLowerCase().replace(/ \/ .*/, "")).join(" · ")}</p></dd></div>` : ""}
     </dl>`;
 
   // ---- sorting: A–Z, Z–A, by drug class (grouped), by period (grouped), most mentioned, most complete card; remembered per browser
@@ -58,7 +58,7 @@
   // a short family name for grouping (the full class stays on each card)
   const family = (d) => {
     const c = d.cls;
-    if (c === "Not covered in materials") return "Class taught in a later period";
+    if (c === "Not covered in materials") return "Class not in our sources";
     if (/Biologic DMARD/.test(c)) return "Biologic DMARDs";
     if (/DMARD/.test(c)) return "Conventional & targeted DMARDs";
     if (/NSAID/.test(c) && !/not an NSAID/.test(c)) return "NSAIDs";
@@ -73,7 +73,7 @@
   const byName = (a, b) => a.name.localeCompare(b.name);
   const SORTS = {
     az: [byName, null], za: [(a, b) => b.name.localeCompare(a.name), null],
-    class: [(a, b) => (family(a) === "Class taught in a later period") - (family(b) === "Class taught in a later period") || family(a).localeCompare(family(b)) || byName(a, b), family],
+    class: [(a, b) => (family(a) === "Class not in our sources") - (family(b) === "Class not in our sources") || family(a).localeCompare(family(b)) || byName(a, b), family],
     unit: [(a, b) => (a.unit || 99) - (b.unit || 99) || byName(a, b), (d) => d.group || `Period ${d.unit}`],
     mentions: [(a, b) => b.n_mentions - a.n_mentions || byName(a, b), null],
     complete: [(a, b) => filled(b) - filled(a) || byName(a, b), null],
@@ -230,7 +230,7 @@
     if (!d) return;
     history.replaceState(null, "", "#" + slug(d.name));
     sheet(`<div class="dx-sh-top"><div><div class="kicker">${d.group || `Period ${d.unit}`}</div><h2>${esc(d.name)}</h2>
-      ${d.cls === "Not covered in materials" ? '<div class="muted small">Drug class: covered in a later period</div>' : `<div class="muted">${esc(d.cls)}${cite(d.cls_src)}</div>`}</div><span class="dx-ctl"><button class="sk-x" data-expand aria-label="Expand to full screen" title="Full screen">⤢</button><button class="sk-x" data-close aria-label="Close">✕</button></span></div>
+      ${d.cls === "Not covered in materials" ? '<div class="muted small">Drug class: not covered in our course sources</div>' : `<div class="muted">${esc(d.cls)}${cite(d.cls_src)}</div>`}</div><span class="dx-ctl"><button class="sk-x" data-expand aria-label="Expand to full screen" title="Full screen">⤢</button><button class="sk-x" data-close aria-label="Close">✕</button></span></div>
       <div class="dx-tags-mini" style="margin:12px 0 4px">${d.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</div>
       <div class="dx-acts"><button class="btn small" data-quiz>Quiz me on ${esc(d.name)}</button><a class="btn ghost small dx-utd" href="${esc(d.utd)}" target="_blank" rel="noopener noreferrer" title="Opens UpToDate in a new tab (needs your school or personal subscription)">UpToDate ↗</a><select data-vs aria-label="Compare with another drug"><option value="">Compare with…</option>${DR.filter((x) => x.name !== d.name).map((x) => `<option>${esc(x.name)}</option>`).join("")}</select></div>
       <h4>Drug card</h4><div class="dx-facts">${card(d)}</div>

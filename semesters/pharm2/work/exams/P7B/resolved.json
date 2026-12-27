@@ -997,7 +997,7 @@
   ],
   "sg": [],
   "kind": "vignette",
-  "stem": "A clinic will give buprenorphine only to patients with three clean urine tests. Why does this policy cause harm?",
+  "stem": "A clinic will give buprenorphine only to patients with three negative urine tests. Why does this policy cause harm?",
   "correct": "Medication is first-line care, not a reward",
   "distractors": [
    {
@@ -1009,7 +1009,7 @@
     "why": "Not true."
    },
    {
-    "text": "Clean patients never need any medicine",
+    "text": "Patients who test negative never need medicine",
     "why": "Relapse risk remains high."
    },
    {
@@ -1040,7 +1040,7 @@
     "correct": true
    },
    "D": {
-    "text": "Clean patients never need any medicine",
+    "text": "Patients who test negative never need medicine",
     "why": "Relapse risk remains high.",
     "correct": false
    },
@@ -1261,7 +1261,7 @@
   ],
   "sg": [],
   "kind": "vignette",
-  "stem": "A man clean for eight months walks past the building where he used cocaine. His heart races and he craves it. What best explains this?",
+  "stem": "A man eight months in recovery walks past the building where he used cocaine. His heart races and he craves it. What best explains this?",
   "correct": "A learned cue has triggered craving",
   "distractors": [
    {

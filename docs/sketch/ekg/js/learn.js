@@ -49,7 +49,7 @@ export const EXPLAINERS = [
   { group: 'The waves', id: 'qrs', title: 'The QRS complex', rhythm: 'nsr', seed: 11, steps: [
     { expect: ['PR'], at: (s) => { const [a] = spanOf(s, 1, 'QRS', 0, 0); return [a - 0.045, a + 0.012]; }, speed: 0.03, text: 'The impulse leaves the AV node and races down the His bundle into the right and left bundle branches.' },
     { expect: ['QRS'], at: (s) => spanOf(s, 2, 'QRS', 0.005, 0.01), speed: 0.04, text: 'Purkinje fibers deliver it to the whole ventricular muscle almost at once. The septum goes first, left to right. That is the QRS.' },
-    { at: (s) => beatStart(s, 3), speed: 0.4, text: 'Normal QRS is under 120 ms (3 small boxes). Wide means slow muscle-to-muscle spread: bundle branch block, a ventricular origin, pacing or hyperkalemia.' },
+    { at: (s) => beatStart(s, 3), speed: 0.4, text: 'Normal QRS is under 110 ms. Wide is 120 ms (3 small boxes) or more, from slow muscle-to-muscle spread: bundle branch block, a ventricular origin, pacing or hyperkalemia.' },
   ] },
   { group: 'The waves', id: 'stt', title: 'ST segment, T wave and QT', rhythm: 'nsr', seed: 11, steps: [
     { expect: ['ST'], at: (s) => spanOf(s, 1, 'ST', 0, 0), speed: 0.06, text: 'ST segment: every ventricular cell is depolarized (the plateau, phase 2). No voltage difference, so the line sits flat on the baseline.' },
@@ -91,7 +91,7 @@ export const EXPLAINERS = [
   { group: 'Fast rhythms', id: 'svt', title: 'SVT (AV nodal re-entry)', rhythm: 'svt', seed: 2, steps: [
     { at: (s) => s.loopStart + 1, speed: 0.15, text: 'A tiny loop spins at the AV node: down a slow pathway, back up a fast one.' },
     { at: (s) => s.loopStart + 2, speed: 0.4, text: 'Each lap fires the ventricles and the atria at the same time, so the P waves hide in or just after the QRS.' },
-    { at: (s) => s.loopStart + 3, speed: 1, text: 'Regular, narrow, usually 150\u2013220. Vagal manoeuvres, then adenosine, can break the circuit.' },
+    { at: (s) => s.loopStart + 3, speed: 1, text: 'Regular, narrow, usually 150\u2013220. Vagal maneuvers, then adenosine, can break the circuit.' },
   ] },
 
   { group: 'Pre-excitation', id: 'wpw', title: 'WPW: short PR and the delta wave', rhythm: 'wpw', seed: 2, steps: [
@@ -103,7 +103,7 @@ export const EXPLAINERS = [
   { group: 'Pre-excitation', id: 'avrt', title: 'Orthodromic AVRT', rhythm: 'avrt_ortho', seed: 2, steps: [
     { at: (s) => s.loopStart + 1, speed: 0.12, text: 'A well-timed early beat starts a big circuit: down the AV node and bundles, so the QRS is narrow…' },
     { at: (s) => s.loopStart + 1.6, speed: 0.2, text: '…then back up the accessory pathway to the atria, and round again. No delta wave during the tachycardia: the ventricles are reached the normal way.' },
-    { at: (s) => s.loopStart + 2.5, speed: 1, text: 'Each retrograde P follows its QRS (RP over 70 ms, often in the ST segment). Treat like SVT: vagal manoeuvres, adenosine; synchronized cardioversion if unstable.' },
+    { at: (s) => s.loopStart + 2.5, speed: 1, text: 'Each retrograde P follows its QRS (RP over 70 ms, often in the ST segment). Treat like SVT: vagal maneuvers, adenosine; synchronized cardioversion if unstable.' },
   ] },
   { group: 'Pre-excitation', id: 'antiavrt', title: 'Antidromic AVRT', rhythm: 'avrt_anti', seed: 2, steps: [
     { at: (s) => s.loopStart + 1, speed: 0.12, text: 'The same circuit run the other way: down the accessory pathway, back up the His bundle and AV node.' },
@@ -190,7 +190,7 @@ export const EXPLAINERS = [
   { group: 'Fast rhythms', id: 'flutter21', title: 'Flutter with 2:1 block', rhythm: 'aflutter_21', seed: 3, steps: [
     { at: (s) => s.loopStart + 1, speed: 0.5, text: 'A regular, narrow tachycardia at about 150 a minute.' },
     { at: (s) => s.loopStart + 2, speed: 0.12, text: 'Flutter waves at about 300: every second one conducts, and the other one hides in the QRS or the T wave.' },
-    { at: (s) => s.loopStart + 4, speed: 1, text: 'Regular and close to 150? Always look for flutter. Vagal manoeuvres or adenosine slow the AV node for a moment and unmask the waves (they do not cure it).' },
+    { at: (s) => s.loopStart + 4, speed: 1, text: 'Regular and close to 150? Always look for flutter. Vagal maneuvers or adenosine slow the AV node for a moment and unmask the waves (they do not cure it).' },
   ] },
   { group: 'Junctional', id: 'junct', title: 'Junctional escape rhythm', rhythm: 'junctional', seed: 3, steps: [
     { at: (s) => beatStart(s, 1), speed: 0.5, text: 'The SA node has failed or slowed too much, so the AV junction takes over at its own rate: 40\u201360.' },
@@ -250,7 +250,7 @@ export const EXPLAINERS = [
   { group: 'Heart blocks', id: 'avb21', title: '2:1 AV block', rhythm: 'avb_21', seed: 3, steps: [
     { expect: ['BLOCK'], at: (s) => [blockedP(s, 1), blockedP(s, 1) + 0.4], speed: 0.15, text: 'Every second P wave is blocked: two P waves for every QRS.' },
     { at: (s) => blockedP(s, 1) - 0.8, speed: 0.5, text: 'The blocked P often sits in or near the T wave, so it is easy to miss and call it sinus bradycardia.' },
-    { at: (s) => blockedP(s, 1) + 1.5, speed: 1, text: 'You never see two PRs in a row, so Mobitz I and II cannot be told apart. Narrow QRS favours the AV node; wide QRS favours a block below it.' },
+    { at: (s) => blockedP(s, 1) + 1.5, speed: 1, text: 'You never see two PRs in a row, so Mobitz I and II cannot be told apart. Narrow QRS favors the AV node; wide QRS favors a block below it.' },
   ] },
   { group: 'Heart blocks', id: 'avbhigh', title: 'High-grade AV block', rhythm: 'avb_high', seed: 3, steps: [
     { expect: ['BLOCK'], at: (s) => [blockedP(s, 1), blockedP(s, 1) + 0.4], speed: 0.15, text: 'Two or more P waves in a row fail to conduct.' },
@@ -280,7 +280,7 @@ export const EXPLAINERS = [
   { group: 'Arrest', id: 'pasys', title: 'P-wave asystole', rhythm: 'p_asystole', seed: 3, steps: [
     { expect: ['BLOCK'], at: (s) => [blockedP(s, 1), blockedP(s, 1) + 0.4], speed: 0.2, text: 'P waves keep coming: the atria are still depolarizing\u2026' },
     { at: (s) => blockedP(s, 1) + 0.2, speed: 1, text: '\u2026but nothing gets through, and no escape rhythm takes over: no QRS at all.' },
-    { at: (s) => blockedP(s, 3), speed: 1, text: 'Treat it as asystole: CPR and epinephrine. Pacing may capture the ventricles.' },
+    { at: (s) => blockedP(s, 3), speed: 1, text: 'This is cardiac arrest. Treat it as asystole: CPR and epinephrine.' },
   ] },
   { group: 'Electrolytes & QT', id: 'hypok', title: 'Hypokalemia', rhythm: 'hypok', seed: 3, steps: [
     { expect: ['ST', 'T'], at: (s) => spanOf(s, 1, 'T', 0.02, 0), speed: 0.1, text: 'Low potassium slows repolarization: the T wave flattens and the ST segment sags.' },

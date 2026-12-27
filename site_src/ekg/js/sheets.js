@@ -38,12 +38,12 @@ export const SHEETS = [
   { id: 'tachy', title: 'Tachycardia: narrow or wide?', html: `
     ${flow([
       [{ h: 'Rate over 100 with a pulse. Unstable?', t: 'Hypotension, altered mental status, signs of shock, ischemic chest pain, acute heart failure' }],
-      [{ h: 'Yes → synchronized cardioversion', t: 'Narrow regular 50–100 J · narrow irregular (AF) 120–200 J biphasic · wide regular 100 J · wide irregular: defibrillation dose, NOT synchronized', k: 'bad' }, { h: 'No → QRS width', k: 'q' }],
-      [{ h: 'Narrow (< 120 ms), regular', t: 'Sinus tach · SVT (AVNRT, AVRT) · atrial flutter 2:1 (rate ≈ 150) · atrial tachycardia. Vagal manoeuvres → adenosine 6 mg, then 12 mg (rapid push + flush).' }, { h: 'Narrow, irregular', t: 'AF · flutter with variable block · MAT. Rate control (beta-blocker or diltiazem); anticoagulation decision. Treat the cause of MAT (lung disease).' }],
+      [{ h: 'Yes → synchronized cardioversion', t: 'Biphasic: AF or flutter 200 J · other narrow regular 100 J · wide regular 100 J · polymorphic VT: defibrillation dose, NOT synchronized', k: 'bad' }, { h: 'No → QRS width', k: 'q' }],
+      [{ h: 'Narrow (< 120 ms), regular', t: 'Sinus tach · SVT (AVNRT, AVRT) · atrial flutter 2:1 (rate ≈ 150) · atrial tachycardia. Vagal maneuvers → adenosine 6 mg, then 12 mg (rapid push + flush).' }, { h: 'Narrow, irregular', t: 'AF · flutter with variable block · MAT. Rate control (beta-blocker or diltiazem); anticoagulation decision. Treat the cause of MAT (lung disease).' }],
       [{ h: 'Wide (≥ 120 ms), regular', t: 'VT until proven otherwise · SVT with aberrancy · pre-excited tachycardia. Expert consult; amiodarone 150 mg over 10 min or procainamide; adenosine only if regular and monomorphic.', k: 'bad' }, { h: 'Wide, irregular', t: 'AF with bundle branch block · pre-excited AF (WPW: NO AV-nodal blockers, give procainamide or cardiovert) · polymorphic VT / torsades (magnesium 1–2 g IV).', k: 'bad' }],
     ])}
     <table class="sh-t">
-      <tr><th>Favours VT</th><td>AV dissociation (P waves marching through) · capture or fusion beats · precordial concordance (all V-leads point the same way) · extreme axis (−90° to ±180°) · QRS over 160 ms · history of MI or cardiomyopathy.</td></tr>
+      <tr><th>Favors VT</th><td>AV dissociation (P waves marching through) · capture or fusion beats · precordial concordance (all V-leads point the same way) · extreme axis (−90° to ±180°) · QRS over 160 ms · history of MI or cardiomyopathy.</td></tr>
       <tr><th>Never</th><td>Calcium-channel blockers for a wide tachycardia of unknown origin · AV-nodal blockers in pre-excited AF · adenosine for irregular or polymorphic wide-complex tachycardia.</td></tr>
       <tr><th>Sinus or not?</th><td>Sinus tach builds up and slows gradually and has a cause (pain, fever, bleeding, hypoxia, PE). Re-entry starts and stops abruptly. A fixed rate of ≈ 150 is flutter 2:1 until you have looked for flutter waves.</td></tr>
     </table>` },
@@ -66,7 +66,7 @@ export const SHEETS = [
       <tr><th>Hypercalcemia</th><td>Short QT (short ST segment); at very high levels, Osborn-like J waves and bradyarrhythmias.</td></tr>
       <tr><th>Hypocalcemia</th><td>Long QT from a long, flat ST segment (the T wave itself is normal).</td></tr>
       <tr><th>Hypomagnesemia</th><td>Long QT, torsades de pointes; often with low K⁺ and Ca²⁺. Magnesium 1–2 g IV for torsades.</td></tr>
-      <tr><th>Hypothermia</th><td>Osborn (J) waves, bradycardia, long intervals, shivering artefact, AF; VF below about 28 °C.</td></tr>
+      <tr><th>Hypothermia</th><td>Osborn (J) waves, bradycardia, long intervals, shivering artifact, AF; VF below about 28 °C.</td></tr>
       <tr><th>Digoxin</th><td>Effect: "reverse tick" sagging ST depression, short QT. Toxicity: almost any arrhythmia, classically atrial tachycardia with block, bidirectional VT, frequent PVCs, and AV block.</td></tr>
       <tr><th>Sodium-channel blockers (TCA overdose)</th><td>Wide QRS, tall terminal R in aVR, right axis shift, sinus tachycardia. Sodium bicarbonate.</td></tr>
       <tr><th>QT-prolonging drugs</th><td>Class IA and III antiarrhythmics, macrolides and fluoroquinolones, antipsychotics, methadone, ondansetron and others: check the QTc before and after starting them.</td></tr>
@@ -79,9 +79,9 @@ export const SHEETS = [
       <tr><th>CPR quality</th><td>100–120/min, at least 5 cm deep, full recoil, minimal pauses (under 10 s), avoid over-ventilation. End-tidal CO₂ under 10 mmHg: improve CPR; a sudden rise to 35–40: likely ROSC.</td></tr>
       <tr><th>Bradycardia with poor perfusion</th><td>Atropine 1 mg every 3–5 min (max 3 mg) → transcutaneous pacing, or dopamine 5–20 mcg/kg/min, or epinephrine 2–10 mcg/min.</td></tr>
       <tr><th>Tachycardia</th><td>Unstable: synchronized cardioversion. Stable narrow regular: vagal → adenosine 6 mg, then 12 mg. Stable wide: amiodarone 150 mg over 10 min (repeat as needed) or procainamide 20–50 mg/min (avoid if long QT or heart failure). Torsades: magnesium 1–2 g IV.</td></tr>
-      <tr><th>After ROSC</th><td>SpO₂ 92–98%, systolic BP ≥ 90 / MAP ≥ 65, 12-lead ECG (STEMI → emergency angiography), deliberate temperature control and fever prevention if not following commands.</td></tr>
+      <tr><th>After ROSC</th><td>SpO₂ 90–98%, MAP ≥ 65, 12-lead ECG (STEMI → emergency angiography). Not following commands: hold temperature at 32–37.5 °C for at least 36 hours.</td></tr>
     </table>
-    <p class="sh-note">Based on the AHA adult algorithms (2020 guidelines, 2023 focused update). Always follow current guidelines and local protocols.</p>` },
+    <p class="sh-note">Based on the AHA adult algorithms (2025 guidelines). Always follow current guidelines and local protocols.</p>` },
 ];
 
 // ---- the two big ones: a cram sheet for the whole course, and one printed page to carry ----
@@ -90,7 +90,7 @@ const MOVE = {
   sinus_brady: 'Unstable: atropine 1 mg IV, then pace', sinus_tach: 'Treat the cause', afib: 'Rate control, stroke risk', afib_rvr: 'Stable: rate control. Unstable: synchronized shock', aflutter_21: 'As for AF. Vagal or adenosine only unmasks it', svt: 'Vagal, then adenosine 6 mg, then 12 mg',
   avrt_ortho: 'Vagal, then adenosine. Unstable: synchronized shock', avrt_anti: 'Procainamide. Unstable: synchronized shock', af_wpw: 'No AV-nodal blockers. Procainamide or cardiovert', mat: 'Treat the lungs and hypoxia', idioventricular: 'Do not suppress it', aivr: 'Usually leave it alone',
   vt: 'Pulse and stable: amiodarone 150 mg. Unstable: synchronized shock. No pulse: defibrillate', torsades: 'Magnesium 1–2 g IV. No pulse: defibrillate', vf_coarse: 'CPR and defibrillate', vf_fine: 'Still shockable: defibrillate', mobitz1: 'Often benign. Symptomatic: atropine', mobitz2: 'Prepare to pace', avb_high: 'Pace', avb3: 'Pace',
-  pace_fail_capture: 'Symptomatic: transcutaneous pacing', asystole: 'CPR and epinephrine. No shock', p_asystole: 'Treat as asystole. Pacing may capture', hyperk: 'Calcium first, then shift, then remove', hypok: 'Replace K⁺ and Mg²⁺', long_qt: 'Stop QT drugs, correct K⁺ and Mg²⁺',
+  pace_fail_capture: 'Symptomatic: transcutaneous pacing', asystole: 'CPR and epinephrine. No shock', p_asystole: 'Treat as asystole: CPR and epinephrine', hyperk: 'Calcium first, then shift, then remove', hypok: 'Replace K⁺ and Mg²⁺', long_qt: 'Stop QT drugs, correct K⁺ and Mg²⁺',
 };
 const STEPS8 = [['Rate', '300 ÷ big boxes, or QRS in 6 s × 10'], ['Rhythm', 'P before every QRS? Regular?'], ['Axis', 'I and aVF both up = normal'], ['PR', '120–200 ms'], ['QRS', 'Under 110 narrow, 120 or more wide'], ['QTc', 'Under 450 men, under 460 women'], ['Hypertrophy', 'S V1 + R V5 or V6 ≥ 35 mm'], ['ST and T', '2 contiguous leads, look for reciprocal change']];
 const gallery = () => `<div class="cram-grid">${RHYTHMS.map((r) => `<a class="cram-r" href="#/explore?r=${r.id}"><canvas data-r="${r.id}" aria-hidden="true"></canvas><small>${esc(r.group)}</small><b>${esc(r.name)}</b><ul>${r.features.slice(0, 2).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${MOVE[r.id] ? `<p>${esc(MOVE[r.id])}</p>` : ''}</a>`).join('')}</div>`;
@@ -110,7 +110,7 @@ const POCKET = `<article class="sheet pocket"><header><h2>ECG pocket sheet</h2><
     ['Sinus tachycardia', '101–150, P before each QRS', 'Find the cause'], ['SVT', 'Regular, narrow, 150–220, no clear P', 'Vagal, adenosine 6 then 12 mg'], ['Flutter 2:1', 'Regular, about 150, sawtooth in II, III, aVF', 'Rate control'], ['AF', 'Irregularly irregular, no P', 'Rate control, stroke risk'], ['MAT', '3 or more P shapes, over 100', 'Treat the lungs'],
     ['Pre-excited AF', 'Fast, irregular, wide, changing shape', 'No nodal blockers. Procainamide or shock'], ['VT', 'Regular, wide: VT until proven otherwise', 'Stable: amiodarone 150 mg over 10 min'], ['Torsades', 'Twisting, long QT', 'Magnesium 1–2 g IV'], ['VF, pulseless VT', 'Chaos, or VT with no pulse', 'CPR, defibrillate, epinephrine 1 mg'], ['Asystole, PEA', 'Flat, or a rhythm with no pulse', 'CPR, epinephrine 1 mg, Hs and Ts'], ['Hyperkalemia', 'Peaked T, wide QRS, sine wave', 'Calcium, insulin + glucose, albuterol']])}</table></section>
   <section><h3>Bundle branch blocks</h3><table>${rows([['RBBB', 'rSR′ in V1, wide S in I and V6'], ['LBBB', 'Broad notched R in I and V6, deep S in V1. Use Sgarbossa for STEMI']])}</table></section>
-  <section><h3>Unstable with a pulse?</h3><p>Low BP, altered, shock, ischemic pain, acute heart failure</p><table>${rows([['Fast', 'Synchronized shock. Narrow regular 50–100 J, AF 120–200 J, wide regular 100 J'], ['Slow', 'Atropine 1 mg every 3–5 min (max 3 mg), then pace, or dopamine or epinephrine drip']])}</table></section>
+  <section><h3>Unstable with a pulse?</h3><p>Low BP, altered, shock, ischemic pain, acute heart failure</p><table>${rows([['Fast', 'Synchronized shock. AF or flutter 200 J, other regular rhythms 100 J'], ['Slow', 'Atropine 1 mg every 3–5 min (max 3 mg), then pace, or dopamine or epinephrine drip']])}</table></section>
   <section><h3>Cardiac arrest</h3><table>${rows([['CPR', '100–120/min, 5 cm deep, pauses under 10 s'], ['Epinephrine', '1 mg every 3–5 min'], ['Amiodarone', '300 mg after the 3rd shock, then 150 mg']])}</table></section>
   <section><h3>STEMI map</h3><table class="three">${rows([['Inferior', 'II, III, aVF', 'RCA (most). Get V4R'], ['Anterior', 'V1–V4', 'LAD'], ['Lateral', 'I, aVL, V5, V6', 'Circumflex or diagonal'], ['Posterior', 'ST depression V1–V3', 'Get V7–V9']])}</table><p>1 mm or more in 2 contiguous leads. V2–V3: 2 mm (men 40+), 2.5 mm (men under 40), 1.5 mm (women)</p></section>
   <section><h3>Never</h3><p>Diltiazem or verapamil for a wide tachycardia you are not sure of. Nodal blockers in pre-excited AF. Nitrates in a right ventricular infarct.</p></section>

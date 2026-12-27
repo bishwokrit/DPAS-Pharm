@@ -3369,3 +3369,5 @@ main:has(.first-screen.hs) { overflow-x: clip; }
 @media (max-width: 999px) { .dotd-sky .pd-mol { top: 20px; right: 16px; width: 96px; height: 96px; margin: 0; } }
 .hs-note { position: absolute; left: 62.6%; top: -16px; margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-2); pointer-events: none; }
 @media (max-width: 999px) { .hs-stage::before { inset: -10% -6%; } }
+/* "18 of 20? Use 90%": sits where the weight was, so nothing moves */
+.gs-conv { font: inherit; font-weight: 600; color: var(--accent-ink, var(--accent)); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }

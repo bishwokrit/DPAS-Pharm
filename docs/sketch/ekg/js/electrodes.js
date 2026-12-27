@@ -32,20 +32,26 @@ export function buildTorso(svg, T) {
   const note = (s, a, b, c = '') => { const t = el('text', { class: `el-note ${c}`, x: a, y: b, 'text-anchor': 'middle' }, marks); t.textContent = s; };
   note('Middle of the collarbone', T.mcl + 4, top - 44); el('path', { class: 'el-guide', d: `M${T.mcl} ${top - 39}V${top}` }, marks);
   for (const [k, [a, b]] of Object.entries(T.ribs)) note(k.slice(1), a - 3, -b + 3, 'el-rib');
-  const at = (k) => T.lines[k][T.lines[k].length - 1]; note('4th space', at('R4')[0] - 28, -at('R4')[1] + 3, 's4'); note('5th space', at('L5')[0] + 1, -at('L5')[1] - 9, 's5');
+  const at = (k) => T.lines[k][T.lines[k].length - 1]; note('4th space', at('R4')[0] - 28, -at('R4')[1] + 3, 's4'); note('5th space', (T.sites.V4[0] + T.sites.V5[0]) / 2, -T.sites.V4[2] + 17, 's5');
   const hl = el('g', { class: 'el-hl' }, svg), dots = {}, pos = {};
   const put = (k, [a, b], r) => { pos[k] = [a, b];
     const d = el('g', { class: `elec${k[0] === 'V' ? '' : ' limb'}`, 'data-e': k, transform: `translate(${a} ${b})`, tabindex: 0, role: 'button', 'aria-label': `Electrode ${k}` }, svg);
     el('circle', { class: 'el-pad', r: r + 3.4 }, d); el('circle', { class: 'el-snap', r, fill: COLOR[k] }, d); const t = el('text', { y: 2.9, 'text-anchor': 'middle', class: DARK.has(k) ? 'on-dark' : 'on-light' }, d); t.textContent = k; el('text', { class: 'el-sign', x: r + 4, y: -r - 1 }, d); dots[k] = d; };
   for (const k of ['RA', 'LA', 'RL', 'LL']) put(k, body(T.limb[k]), 7.4);
   for (const k of ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']) put(k, [T.sites[k][0], -T.sites[k][2]], 7.4);
-  const heart = [12, -1237], mid = [(pos.RA[0] + pos.LA[0] + pos.LL[0]) / 3, (pos.RA[1] + pos.LA[1] + pos.LL[1]) / 3];
+  // Arms and left leg only carry the signal: they join the trunk at the shoulders and the left hip, so the leads form a triangle around the heart
+  // (Einthoven). Averaging all three corners gives its center, the heart: the reference for the chest leads (Wilson).
+  const heart = [12, -1237], core = body([12, 418]), corner = { RA: body([-178, 304]), LA: body([202, 304]), LL: body([12, 646]) };
+  const wire = { RA: [[-250, 792], [-212, 560]], LA: [[249, 792], [207, 560]], LL: [[85, 1500], [82, 1200], [84, 980]] };
   const show = (L) => { last = L; frame();
     hl.innerHTML = ''; for (const d of Object.values(dots)) { d.classList.remove('pos', 'neg'); d.querySelector('.el-sign').textContent = ''; }
     const sign = (k, s) => { dots[k].classList.add(s === '+' ? 'pos' : 'neg'); dots[k].querySelector('.el-sign').textContent = s; };
     const seg = (a, b, c, tip) => el('line', { class: c, x1: a[0], y1: a[1], x2: b[0], y2: b[1], ...(tip ? { 'marker-end': `url(#${id})` } : {}) }, hl), short = (a, b, r) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [b[0] - (b[0] - a[0]) / l * r, b[1] - (b[1] - a[1]) / l * r]; };
-    if (L[0] === 'V') { sign(L, '+'); for (const k of ['RA', 'LA', 'LL']) { sign(k, '−'); seg(pos[k], mid, 'el-ref'); } el('circle', { class: 'el-mid', cx: mid[0], cy: mid[1], r: 3 }, hl); seg(heart, short(heart, pos[L], 12), 'el-lead', true); }
-    else { const n = NEG[L].map((k) => pos[k]); NEG[L].forEach((k) => sign(k, '−')); sign(POS[L], '+'); let a = n[0]; if (n[1]) { a = [(n[0][0] + n[1][0]) / 2, (n[0][1] + n[1][1]) / 2]; n.forEach((q) => seg(q, a, 'el-ref')); } seg(a, short(a, pos[POS[L]], 12), 'el-lead', true); }
+    const poly = (pts, c) => el('polyline', { class: c, points: pts.map((q) => q.join(',')).join(' ') }, hl), used = L[0] === 'V' ? ['RA', 'LA', 'LL'] : [...NEG[L], POS[L]], neg = L[0] === 'V' ? used : NEG[L];
+    el('polygon', { class: 'el-tri', points: ['RA', 'LA', 'LL'].map((k) => corner[k].join(',')).join(' ') }, hl);
+    for (const k of used) { poly([...wire[k].map(body), corner[k]], neg.includes(k) ? 'el-wire neg' : 'el-wire pos'); sign(k, neg.includes(k) ? '−' : '+'); }
+    if (L[0] === 'V') { sign(L, '+'); for (const k of used) seg(corner[k], core, 'el-ref'); el('circle', { class: 'el-mid', cx: core[0], cy: core[1], r: 4 }, hl); el('circle', { class: 'el-mid', cx: heart[0], cy: heart[1], r: 4 }, hl); seg(heart, short(heart, pos[L], 12), 'el-lead', true); }
+    else { const n = neg.map((k) => corner[k]); let a = n[0]; if (n[1]) { a = [(n[0][0] + n[1][0]) / 2, (n[0][1] + n[1][1]) / 2]; seg(n[0], n[1], 'el-ref'); el('circle', { class: 'el-mid', cx: a[0], cy: a[1], r: 3 }, hl); } el('circle', { class: 'el-core', cx: core[0], cy: core[1], r: 4 }, hl); seg(a, corner[POS[L]], 'el-lead', true); }
   };
   return { dots, marks, show };
 }

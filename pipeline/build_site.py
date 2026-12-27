@@ -629,6 +629,11 @@ def main(pdf=True):
     (DOCS / "search.json").write_text(json.dumps(search_index(syl, sched, built, exams), ensure_ascii=False))
     (DOCS / "sidekick.json").write_text(json.dumps(global_kb(syl, sched, built, exams), ensure_ascii=False))
     (DOCS / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+    # a mistyped or old link lands here. It can be served from any depth, so it carries its own styles and full links
+    home = "https://bishwokrit.github.io/DPAS-Pharm/"
+    (DOCS / "404.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect y=%228%22 width=%2232%22 height=%2216%22 rx=%228%22 fill=%22%230066cc%22/%3E%3C/svg%3E"><title>Page not found · {SITE_NAME}</title>
+<style>:root{{color-scheme:light dark}}body{{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",sans-serif;background:light-dark(#fbfbfd,#0b0c12);color:light-dark(#1d1d1f,#f5f5f7)}}main{{text-align:center;padding:24px}}h1{{font-size:clamp(32px,6vw,52px);letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}}p{{margin:0 0 26px;color:light-dark(#6e6e73,#a4a7b5)}}a{{display:inline-block;margin:4px;padding:11px 22px;border-radius:99px;text-decoration:none;color:#fff;background:#0066cc}}a+a{{background:light-dark(#ececf0,#1e2131);color:inherit}}</style></head>
+<body><main><h1>That page isn\u2019t here.</h1><p>The link may be old or mistyped. Your progress is safe.</p><a href="{home}">Go home</a><a href="{home}drugs/index.html">Drug library</a></main></body></html>""")
     (DOCS / "drugs").mkdir(exist_ok=True)
     (DOCS / "drugs" / "index.html").write_text(drugs_page(built, exams))
     (DOCS / "drugs" / "dotd.json").write_text(json.dumps(dotd_data(built, exams, drug_data(built)), ensure_ascii=False))

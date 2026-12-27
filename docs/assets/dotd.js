@@ -22,7 +22,7 @@
     const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
     const d = pool[day % pool.length];
     const qs = d.qs.map((q) => ({ ...q, link: q.link ? { ...q.link, href: root + q.link.href } : null }));
-    const cls = d.cls === "Not covered in materials" ? "Drug class: covered in a later period" : d.cls;
+    const cls = d.cls === "Not covered in materials" ? "Drug class: not covered in our course sources" : d.cls;
 
     const key = (t) => t.replace(/\W+/g, "").toLowerCase().slice(0, 40), seen = new Set();
     // three quick facts for the card: the lecture's first, textbook ones only to fill up

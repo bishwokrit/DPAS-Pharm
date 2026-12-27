@@ -207,3 +207,12 @@ Walked the site as a new student (Mon Feb 8, 2027) at 1440 and 1920 px, light an
 - **SA to AV:** a dotted trail shows the way the wave takes through ordinary atrial muscle (a route, never a cable), a ring fills while the AV node holds the beat, and the trainer's home page plays one beat in
   six slow, named steps (`js/heart-beat.js`; "Follow the beat" in the simulator). Trail and Bachmann's bundle are traced by `tools/heart/pathways.py`, to be run after `bake_mesh.py`.
 - **Valve leaflets** are faint and sit behind the chambers' names (owner's decision).
+
+## Release check for all students (Dec 27, 2026)
+- **Medical proofread** of every guide, quiz, midterm, drug card (both semesters' cards), figure note and EKG lesson. Corrections are in the sources, so rebuilds keep them.
+- **EKG lead figure** redrawn: the reference point sits at the heart, the right-leg wire is only the ground. Resuscitation targets follow the 2025 guidance.
+- **Six still pictures** (slides and PDF of L06, L07) no longer chain unrelated organs together: draw cause → effects side by side, never organ → organ unless one causes the next.
+- **Drug cards:** a drug taught in several lectures shows each line once with all its citations (end of `work/drugs.py`). TB screening belongs on biologic and JAK cards, not hydroxychloroquine or sulfasalazine.
+- **Home title:** opener "Welcome back. Let's raise the bar."; from January 7 "Good to see you. Let's raise the bar."
+- **Grade calculator:** boxes take percents. A quiz score of 1 to 20 offers a one-tap "18 of 20? Use 90%". Out-of-range numbers snap to 0 or 100, and grades are cut, never rounded up.
+- **404 page** carries its own styles and full links, because it can be served from any depth.

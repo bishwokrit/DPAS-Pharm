@@ -45,7 +45,7 @@ BANK_A = [
       "All antidepressants carry a boxed warning for suicidality under age 25. Arrange early follow-up.", "Under 25: warn and see them early.", "Untreated depression is dangerous too.", "S6; p. 574"),
     Q(SA, ["P4.2", "G4"], v, "A patient stopped fluoxetine 10 days ago and is ready to start phenelzine. What should you do?", "Wait several more weeks",
       [("Start phenelzine today", "Fluoxetine is still present."), ("Start phenelzine at half dose", "The risk remains."), ("Restart fluoxetine with it", "This is the dangerous combination."), ("Start it with a low-salt diet", "Salt is not the problem.")],
-      "Fluoxetine and its metabolite clear slowly. Wait 4–5 weeks before an MAO inhibitor.", "Fluoxetine out for 4–5 weeks.", "Other serotonergic antidepressants: 2 weeks.", "S14; p. 577"),
+      "Fluoxetine and its metabolite clear slowly. Wait 5 weeks before an MAO inhibitor.", "Fluoxetine out for 5 weeks.", "Other serotonergic antidepressants: 2 weeks.", "S14; p. 577"),
     Q(SA, ["P4.2", "G6"], v, "A man on sertraline takes a leftover MAO inhibitor. He becomes agitated and sweaty, and his legs jerk with brisk reflexes. Which sign is most specific?", "Clonus at the ankle",
       [("Sweating", "It appears in several syndromes."), ("Agitation", "It appears in several syndromes."), ("Fast pulse", "It appears in several syndromes."), ("High fever", "It appears in several syndromes.")],
       "Clonus and hyperreflexia point to serotonin syndrome.", "Test the ankles for clonus.", "NMS: lead-pipe and slow reflexes.", "S22; S44"),

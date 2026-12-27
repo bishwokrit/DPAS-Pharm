@@ -1,4 +1,4 @@
-// Artifact module: the commonest "arrhythmias" on a monitor are not cardiac at all.
+// Artifact module: the most common "arrhythmias" on a monitor are not cardiac at all.
 // Noise is added to an electrode (RA, LA or LL), not to a lead, so it shows in exactly the
 // leads that use that electrode (I = LA - RA, II = LL - RA, III = LL - LA). That is the real
 // physics, and the main bedside clue: an arm-electrode problem spares one limb lead.
@@ -31,13 +31,13 @@ export const KINDS = [
     mimics: ['afib', 'vf_fine'],
     look: 'Fine, irregular, fast fuzz on the baseline, coming and going in bursts as the patient tenses.',
     clue: 'The left-arm electrode is involved, so leads I and III are noisy while lead II stays clean, and the P waves and QRS complexes are still there underneath. AF has no P waves in any lead.',
-    fix: 'Warm, relaxed patient; arms supported; electrodes on the torso over bone rather than muscle.',
+    fix: 'Warm, relaxed patient; arms supported; for rhythm monitoring, electrodes on the torso over bone rather than muscle.',
     make(n, r) { const e = zeros(n), m = emg(n, r); const b1 = r.range(0, 6.28); for (let i = 0; i < n; i++) { const t = i / FS; const env = Math.max(0, 0.25 + 0.75 * Math.sin(2 * Math.PI * 0.23 * t + b1)); e.LA[i] = 0.09 * env * m[i]; } return e; } },
   { id: 'parkinson', name: 'Rhythmic (Parkinsonian) tremor', short: 'rhythmic tremor', rhythm: 'nsr', elec: 'RA',
     mimics: ['aflutter_41', 'afib'],
     look: 'Regular little waves at 4–6 per second (240–360 per minute): the same range as flutter waves.',
-    clue: 'Flutter waves are biggest in II, III and aVF and in V1, and they are absent from no limb lead. Here a right-arm tremor shows in I and II and spares lead III, and normal P waves still precede each QRS.',
-    fix: 'Rest the arms on the bed, move limb electrodes to the shoulders, or look at the lead that spares the tremoring limb.',
+    clue: 'Flutter waves are clearest in II, III and aVF, and in V1. Here a right-arm tremor shows in I and II and spares lead III, where flutter would be obvious, and normal P waves still precede each QRS.',
+    fix: 'Rest the arms on the bed, move the arm electrodes to the shoulders for rhythm monitoring, or look at the lead that spares the shaking limb.',
     make(n, r) { const e = zeros(n), f = r.range(4.6, 5.6), ph = r.range(0, 6.28); for (let i = 0; i < n; i++) { const t = i / FS; const a = 0.11 * (0.75 + 0.25 * Math.sin(2 * Math.PI * 0.15 * t)); const p = 2 * Math.PI * f * t + ph + 0.4 * Math.sin(2 * Math.PI * 0.3 * t); e.RA[i] = a * (Math.sin(p) + 0.3 * Math.sin(2 * p + 1)); } return e; } },
   { id: 'hum', name: 'Mains (60 Hz) interference', short: 'mains hum', rhythm: 'nsr', elec: 'all',
     mimics: ['vf_fine', 'afib'],
@@ -115,7 +115,7 @@ function rowFit(a, rowH, pxs) {
   const mv = pxs / 25 * 10, gain = (hi - lo) * mv > rowH - 12 ? 0.5 : 1;
   return { gain, base: Math.min(0.88, Math.max(0.12, (6 + hi * mv * gain + (rowH - 12 - (hi - lo) * mv * gain) / 2) / rowH)) };
 }
-// Three limb leads stacked; with showClean, the artifact-free rhythm is drawn on top in colour
+// Three limb leads stacked; with showClean, the artifact-free rhythm is drawn on top in color
 function paint(cv, s, showClean) {
   const rowH = 118; cv.style.height = `${rowH * 3}px`;
   const f = fitCanvas(cv), pxs = f.w / SECS;
@@ -165,7 +165,7 @@ export class ArtifactPage {
     this.main.innerHTML = `
       <section class="art-page">
         <div class="page-head"><p class="eyebrow">Artifact</p><h1>Is it the heart, or the wires?</h1>
-          <p class="lead">Artifact is the commonest “arrhythmia” on any monitor. Three habits catch almost all of it: <b>look at the patient</b>, <b>look at another lead</b>, and <b>look for QRS complexes marching through the noise</b>.</p>
+          <p class="lead">Artifact is the most common “arrhythmia” on any monitor. Three habits catch almost all of it: <b>look at the patient</b>, <b>look at another lead</b>, and <b>look for QRS complexes marching through the noise</b>.</p>
           <div class="chips" id="kinds">${KINDS.map((x) => `<a class="chip${x.id === id ? ' on' : ''}" href="#/artifacts/${x.id}">${esc(x.name)}</a>`).join('')}</div>
           <p><a class="btn primary" href="#/artifacts/quiz">Quiz: artifact or arrhythmia?</a></p></div>
         <div class="panel">
@@ -223,7 +223,7 @@ export class ArtifactPage {
     const kind = q.strip.kind;
     store.record({ qtype: 'artifact', item: kind ? `art:${kind.id}` : q.answer, correct: ok, picked: optLabel(k), answer: optLabel(q.answer), ms: 0, source: 'sim' });
     const why = kind
-      ? `<p><b>${esc(kind.name)}</b> over ${esc(byId[kind.rhythm].name.toLowerCase())} (the real rhythm is now drawn on top in colour). ${kind.clue}</p>`
+      ? `<p><b>${esc(kind.name)}</b> over ${esc(byId[kind.rhythm].name.toLowerCase())} (the real rhythm is now drawn on top in color). ${kind.clue}</p>`
       : `<p><b>${esc(byId[q.strip.rhythm].name)}</b>: it is present in all three limb leads with the same timing, and no organized QRS complexes march through it at another rate. ${q.strip.rhythm.startsWith('vf') || q.strip.rhythm === 'vt' || q.strip.rhythm === 'torsades' || q.strip.rhythm === 'asystole' ? 'Check the patient and pulse at once: a monitor never diagnoses cardiac arrest on its own.' : ''}</p>`;
     this.main.querySelector('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}">${ok ? '<b>Right.</b>' : '<b>Not quite.</b>'} ${why}<p class="row"><button class="btn primary" id="next">${this.i + 1 < this.n ? 'Next' : 'Finish'}</button>${kind ? ` <a class="btn" href="#/artifacts/${kind.id}">About this artifact</a>` : ''}</p></div>`;
     this.main.querySelector('#next').onclick = () => { this.i++; this.show(); };

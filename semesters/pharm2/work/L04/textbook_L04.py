@@ -19,7 +19,7 @@ ADD = {
     },
     TCA: {
         "monitoring": [("**Overdose of tricyclic antidepressants:** less than a week’s supply can kill. Treat with cardiac monitoring, airway support and sodium bicarbonate.", "p. 575; p. 576")],
-        "contra": [("Washout: stop serotonergic antidepressants 2 weeks before an MAO inhibitor, and fluoxetine 4–5 weeks before.", "p. 577")],
+        "contra": [("Washout: stop serotonergic antidepressants 2 weeks before an MAO inhibitor, and fluoxetine 5 weeks before.", "p. 577")],
         "interactions": [("Foods to avoid with an MAO inhibitor: aged cheese, tap beer, soy products, dried sausage.", "p. 577")],
     },
     OAD: {"pearls": [("Bupropion is not thought to work for anxiety disorders and can be poorly tolerated in anxious patients.", "p. 573")]},
@@ -49,7 +49,7 @@ DISCREPANCIES = [
 
 CRAM = [
     ("Antidepressant boxed warning", "Suicidality under age 25", "p. 574"),
-    ("Fluoxetine → MAO inhibitor", "Wait 4–5 weeks", "p. 577"),
+    ("Fluoxetine → MAO inhibitor", "Wait 5 weeks (the book says 4–5)", "p. 577"),
     ("Tricyclic overdose drug", "Sodium bicarbonate", "p. 576"),
     ("Lithium level timing", "10–12 hours after the dose", "p. 553"),
     ("Lithium toxic level", "Over 2 mEq/L", "p. 554"),
@@ -62,7 +62,7 @@ QUESTIONS = [
          why_correct="It displaces the drug from cardiac sodium channels (p. 576).",
          distractors=[("It blocks reuptake of serotonin", "That is the drug’s own action (S11)."), ("It speeds breakdown in the liver", "Not the mechanism (p. 576)."), ("It reverses sedation in the brain", "Not the mechanism (p. 576)."), ("It binds the tablets in the gut", "Not the mechanism (p. 576).")], src="p. 576"),
     dict(topic=TCA, kind=M, stem="Why must fluoxetine be stopped longer than other SSRIs before starting an MAO inhibitor?", correct="It and its metabolite last for weeks",
-         why_correct="Long half-life: wait 4–5 weeks (p. 577).",
+         why_correct="Long half-life: wait 5 weeks (p. 577).",
          distractors=[("It permanently blocks the enzyme", "It blocks the transporter (S7)."), ("It contains a large dose of tyramine", "It does not."), ("It is stored inside the thyroid gland", "Not taught (S8)."), ("It is absorbed only every few days", "Not taught (S8).")], src="S8; p. 577"),
     dict(topic=BIP, kind=M, stem="Why does a thiazide raise the lithium level?", correct="It lowers lithium’s renal clearance",
          why_correct="Clearance falls by about 25% with thiazides (p. 553).",

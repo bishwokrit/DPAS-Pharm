@@ -31,6 +31,8 @@ NSAID_IX = [("+ anticoagulant → ↑ bleeding; + ACE inhibitor/ARB → ↑ AKI 
 NSAID_PT = [("Older patient with CKD, hypertension, and an anticoagulant: three NSAID red flags — acetaminophen or a non-NSAID strategy is generally safer first-line.", "L03 S37-39")]
 
 DMARD_PT = [("Immunosuppression → infection risk: screen for TB (IGRA or TST) and hepatitis B/C, update vaccines before starting, then CBC and liver/kidney labs every 1–3 months; report fevers promptly.", "L03 S56-57")]
+# the slides ask for TB and hepatitis screening before a biologic (or a drug with the same infection warning), not before every DMARD
+CSDMARD_PT = [("Infection risk is the shared DMARD theme: update vaccines before starting, check CBC and liver/kidney labs regularly, report fevers promptly.", "L03 S56-57")]
 TNF_AE = [("Boxed warning (all TNF inhibitors): malignancy, especially lymphoma.", "p. 692"),
           ("Serious infections — latent TB reactivation, fungal and opportunistic infections, hepatitis B reactivation; new or worse heart failure; demyelinating disease; lupus-like syndrome.", "p. 690; p. 692")]
 
@@ -259,7 +261,7 @@ DRUGS = [
         "ind": [("OA, RA, JRA, and AS; usual dose 100–200 mg bid.", "p. 677")],
         "contra": [*NSAID_CONTRA, ("CV risk rises with COX-2 selectivity — weigh carefully in cardiovascular disease.", "L03 S29")],
         "ae": [("Lower ulcer/bleeding risk than nonselective NSAIDs, but higher cardiovascular event risk; renal risk is similar.", "L03 S29-31; SG U2-R5")],
-        "ix": [*NSAID_IX, ("A CYP2C9 substrate: occasionally interacts with warfarin and raises lithium and fluconazole levels.", "p. 679")],
+        "ix": [*NSAID_IX, ("A CYP2C9 substrate: occasionally interacts with warfarin and raises lithium levels.", "p. 679")],
         "pt": [("GI-ulcer history without CV disease: switching from ibuprofen lowers GI risk with some increase in CV risk — discuss it.", "L03 S32-33"),
                ("Safest for patients at high GI-bleeding risk (or a nonselective NSAID plus omeprazole or misoprostol).", "p. 681")],
         "extra": [("Why the CV risk: endothelial PGI2 falls without a matching drop in platelet TXA2.", "L03 S29-30"),
@@ -303,7 +305,7 @@ DRUGS = [
                 ("Also SLE (decreases mortality), discoid lupus, JIA, Sjögren syndrome.", "p. 684")],
         "ae": [("Retinopathy; dyspepsia, nausea, rashes, myopathy, cardiomyopathy, conduction defects, cytopenias.", "p. 684")],
         "ix": [("Can reduce methotrexate clearance.", "p. 688")],
-        "pt": [("Relatively safe in pregnancy; baseline eye exam, then annual screening after 5 years.", "p. 684"), *DMARD_PT],
+        "pt": [("Relatively safe in pregnancy; baseline eye exam, then annual screening after 5 years.", "p. 684"), *CSDMARD_PT],
         "extra": [("Takes 3–6 months for a clinical response.", "p. 684")],
     }, aliases=["HCQ", "Plaquenil"], unit=2),
     D("Sulfasalazine", "Conventional synthetic DMARD", ["DMARD"], {
@@ -311,7 +313,7 @@ DRUGS = [
                 ("Split into sulfapyridine (likely active in RA) and 5-aminosalicylic acid.", "p. 690")],
         "ind": [("RA, often in combination regimens.", "L03 S47"), ("Also ulcerative colitis; reduces radiologic progression in RA.", "p. 690")],
         "ae": [("About 30% stop it for toxicity: nausea, vomiting, headache, rash; toxic epidermal necrolysis; neutropenia; hemolytic anemia.", "p. 690")],
-        "pt": [("Slow acetylators have more toxicity; reversible male infertility; relatively safe in pregnancy.", "p. 690"), *DMARD_PT],
+        "pt": [("Slow acetylators have more toxicity; reversible male infertility; relatively safe in pregnancy.", "p. 690"), *CSDMARD_PT],
     }, unit=2),
     D("Leflunomide", "Conventional synthetic DMARD (pyrimidine synthesis inhibitor)", ["DMARD"], {
         "moa": [("Inhibits DHODH, blocking pyrimidine synthesis → slower T-cell growth.", "L03 S47-48; p. 687")],
@@ -908,7 +910,7 @@ _MOA.update({
     "Demeclocycline": ("Tetracycline that blunts ADH action in the collecting duct.", "L07 S10"),
     "Levothyroxine": ("Synthetic T4, converted peripherally to active T3, which binds nuclear receptors.", "L07 S12-13"),
     "Methimazole": _TH, "Propylthiouracil": ("Thionamide: blocks organification and coupling and also peripheral T4 → T3 conversion.", "L07 S14-15"),
-    "Potassium iodide": ("Iodine: acutely blocks thyroid hormone release (Wolff-Chaikoff).", "L07 S16; p. 725"),
+    "Potassium iodide": ("Iodine: acutely blocks thyroid hormone release; large doses also block organification (Wolff-Chaikoff).", "L07 S16; p. 725"),
     "Hydrocortisone": ("Cortisol: glucocorticoid with mineralocorticoid activity.", "L07 S21; S27"),
     "Fludrocortisone": ("Mineralocorticoid: renal sodium retention and potassium excretion.", "L07 S20"),
     "Metyrapone": ("Blocks 11-β-hydroxylase, the final step of cortisol synthesis.", "L07 S23-24"),
@@ -992,3 +994,15 @@ if _sem.TAG == "P2":
         for _f in [*_d["facts"], _d]:
             _k = "cls_src" if _f is _d else "src"
             _f[_k] = re.sub(r"(?<!P2 )(?<!P1 )\b(L\d\d)\b", r"P1 \1", _f.get(_k, "") or "")
+    # a drug taught in several lectures collected the same line once per lecture: keep it once, with every citation
+    for _d in DRUGS:
+        _seen = {}
+        for _f in _d["facts"]:
+            _k = (_f.get("sec"), _f["text"])
+            if _k in _seen:
+                _have = _seen[_k]["src"].split("; ")
+                _seen[_k]["src"] = "; ".join(_have + [s for s in _f["src"].split("; ") if s not in _have])
+                _seen[_k]["tb"] = _seen[_k].get("tb") and _f.get("tb")
+            else:
+                _seen[_k] = _f
+        _d["facts"] = list(_seen.values())

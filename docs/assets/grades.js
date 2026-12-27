@@ -50,7 +50,7 @@
     const SHORT = { exam: "Exams", final: "Final", quiz: "Quizzes", db: "Discussions", case: "Cases", ...Object.fromEntries(D.items.filter((i) => i.short).map((i) => [i.key, i.short])) };
     root.innerHTML = `<div class="gs">
       <div class="gs-panel">${cats.map((it) => `<div class="gs-sec${it.count === 1 ? " one" : ""}" style="--c:var(--c-${it.key})">
-          <div class="gs-h"><span class="gs-dot"></span>${it.label}<span>${it.weight}% of the grade</span></div>
+          <div class="gs-h"><span class="gs-dot"></span>${it.label}<span data-share="${it.key}">${it.weight}% of the grade</span></div>
           <div class="gs-in" style="--n:${it.count === 1 ? 1 : it.count > 8 ? 6 : it.count}">${Array.from({ length: it.count }, (_, i) => `<input type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="${it.count === 1 ? "%" : NAMES[it.key](i).replace(/^(\w+) (\d+)$/, (m, a, n) => (it.key === "db" ? "DB " : a.slice(0, 1) + "") + n)}" aria-label="${it.count === 1 ? it.label : NAMES[it.key](i)} percent" data-k="${it.key}" data-i="${i}">`).join("")}</div></div>`).join("")}
         ${!B ? "</div>" : `<div class="gs-sec" style="--c:var(--c-bonus)"><div class="gs-h"><span class="gs-dot"></span>Bonus checkpoints<span id="bonus-pts">+0</span></div>
           <div class="gs-in gs-cpin" style="--n:${D.bonus.count}">${Array.from({ length: D.bonus.count }, (_, i) => `<input type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="CP${i + 1}" title="Checkpoint ${i + 1}: your highest score (≥90% earns ${D.bonus.points_each})" aria-label="Checkpoint ${i + 1} highest percent" data-cp="${i}">`).join("")}</div></div></div>`}
@@ -78,9 +78,24 @@
       inp.addEventListener("input", () => {
         (S[inp.dataset.k] ||= [])[inp.dataset.i] = inp.value === "" ? null : Math.max(0, Math.min(100, +inp.value));
         all.forEach((o) => { if (o !== inp && o.dataset.k === inp.dataset.k && o.dataset.i === inp.dataset.i) o.value = inp.value; });  // the final has a box in both cards
-        saveAll(S); calc();
+        saveAll(S); calc(); points();
       });
+      inp.addEventListener("change", () => { if (inp.value !== "") all.forEach((o) => { if (o.dataset.k === inp.dataset.k && o.dataset.i === inp.dataset.i) o.value = Math.max(0, Math.min(100, +inp.value)); }); });  // 999 shows as the 100 it counts as
     });
+    // boxes take percents. "18" on a 20-question quiz is almost always 18 of 20, so offer to turn it into 90%
+    function points() {
+      D.items.filter((it) => it.count > 1 && it.points_each).forEach((it) => {
+        const el = root.querySelector(`[data-share="${it.key}"]`), full = it.points_each, small = (v) => v > 0 && v <= full, hit = (S[it.key] || []).find(small);
+        if (hit === undefined) { el.textContent = `${it.weight}% of the grade`; return; }
+        el.innerHTML = `<button type="button" class="gs-conv">${hit} of ${full}? Use ${Math.round((hit / full) * 1000) / 10}%</button>`;
+        el.firstChild.addEventListener("click", () => {
+          S[it.key] = S[it.key].map((v) => (small(v) ? Math.round((v / full) * 1000) / 10 : v));
+          all.forEach((o) => { if (o.dataset.k === it.key) o.value = S[it.key][o.dataset.i] ?? ""; });
+          saveAll(S); calc(); points();
+        });
+      });
+    }
+    points();
     // checkpoints: one box each for your highest score. Earlier saves (checked boxes, or two attempts) carry over.
     if (!S.cpb) {
       S.cpb = S.cps ? S.cps.map((r) => { const a = (r || []).filter((v) => v !== null && v !== undefined); return a.length ? Math.max(...a) : null; })
@@ -140,7 +155,7 @@
         const rows = D.items.map((it) => { const vs = Array.from({ length: it.count }, (_, i) => S[it.key]?.[i]).filter(has), each = (it.weight * 10) / it.count;
           return { it, n: vs.length, done: vs.length * each, got: vs.reduce((a, v) => a + (v / 100) * each, 0) }; });
         const done = rows.reduce((a, r) => a + r.done, 0), got = rows.reduce((a, r) => a + r.got, 0), pct = done / 10, left = 100 - pct;
-        const f1 = (x) => (Math.round(x * 10) / 10).toString();
+        const f1 = (x) => (Math.floor(x * 10 + 1e-7) / 10).toString();  // cut, never rounded up, like the projected grade
         root.querySelector("#pd-prog").innerHTML = done ? `<div class="gs-prog-h"><span><strong>${f1(pct)}%</strong> of the semester graded</span><span><strong>${f1(left)}%</strong> still to come</span></div>
           <div class="gs-prog-bar" role="img" aria-label="${f1(pct)} percent of the course grade is graded, ${f1(left)} percent is still to come">${rows.filter((r) => r.done).map((r) => `<i style="width:${r.done / 10}%;--c:var(--c-${r.it.key})" title="${r.it.label}: ${r.n} of ${r.it.count} graded"></i>`).join("")}</div>
           <div class="gs-prog-f">You have earned <strong>${PTS ? f1(got) : f1(got / 10) + "%"}</strong> of the ${PTS ? f1(done) + " points" : f1(pct) + "%"} graded so far (${f1((got / done) * 100)}%). ${left > 0 ? `<strong>${PTS ? f1(1000 - done) : f1(left) + "%"}</strong> ${PTS ? "points are" : "is"} still open: ${rows.filter((r) => r.n < r.it.count).map((r) => r.it.key === "final" ? "the final" : `${r.it.count - r.n} ${r.it.count - r.n === 1 ? (SHORT[r.it.key] || "final").replace(/(zes|s)$/, (m) => (m === "zes" ? "z" : "")).toLowerCase() : (SHORT[r.it.key] || "final").toLowerCase()}`).join(", ")}.` : "Everything is graded."}</div>`

@@ -20,7 +20,7 @@ SUMMARY = [
 FLOWS = {
     PSY: [("Before the first prescription", ["Confirm the syndrome; look for medical and drug causes", "Ask about bipolar disorder, psychosis, substances", "Ask directly about suicide", "Check past response and risks", "Set the follow-up"], "S6")],
     SSR: [("SSRI or SNRI?", ["Depression or anxiety alone → SSRI", "Depression plus pain → SNRI", "High blood pressure → think twice about an SNRI", "Recheck in weeks, not days"], "S7; S9; S10")],
-    TCA: [("Switching to an MAO inhibitor", ["Stop the other antidepressant", "Wait 2 weeks; 4–5 weeks for fluoxetine", "Teach the tyramine and decongestant list", "Start, and watch blood pressure"], "S14; p. 577")],
+    TCA: [("Switching to an MAO inhibitor", ["Stop the other antidepressant", "Wait 2 weeks; 5 weeks for fluoxetine", "Teach the tyramine and decongestant list", "Start, and watch blood pressure"], "S14; p. 577")],
     OAD: [("Pick by what comes with the depression", ["Smoker, or sexual effects → bupropion", "Seizures or eating disorder → not bupropion", "Not sleeping or eating → mirtazapine", "Insomnia only → low-dose trazodone"], "S15; S16; S17; S19; S20")],
     ADS: [("Hot, agitated patient on a serotonergic drug", ["Look for clonus", "Stop every serotonergic drug", "Airway, fluids, active cooling, benzodiazepine", "Selected cases: serotonin antagonist"], "S22; S23")],
     BIP: [("Lithium patient feels sick", ["Vomiting, diarrhea, coarse tremor?", "Ask about new drugs, fluids, salt", "Hold lithium; check level and kidneys", "Severe: hemodialysis"], "S28; S30")],
@@ -106,7 +106,7 @@ FIGURES = {
                  "drugs": [{"label": "Phenelzine alone", "at": "mao", "off": ["mao"], "more": ["ne", "ser"], "note": "Less breakdown of serotonin, norepinephrine and dopamine. For treatment-resistant or atypical depression. (S13)"},
                            {"label": "Phenelzine + aged cheese", "at": "mao", "off": ["mao"], "more": ["tyr", "ne"], "on": ["bp"], "note": "Tyramine is not broken down in the gut, so blood pressure can climb dangerously. (S14; p. 577)"},
                            {"label": "Phenelzine + decongestant", "at": "mao", "off": ["mao"], "more": ["ne"], "on": ["bp"], "note": "Sympathomimetics such as pseudoephedrine can do the same. (S14; p. 577)"},
-                           {"label": "Phenelzine + sertraline", "at": "mao", "off": ["mao"], "more": ["ser"], "on": ["ss"], "note": "Contraindicated. Wait 2 weeks after most serotonergic drugs, 4–5 weeks after fluoxetine. (S14; p. 577)"}],
+                           {"label": "Phenelzine + sertraline", "at": "mao", "off": ["mao"], "more": ["ser"], "on": ["ss"], "note": "Contraindicated. Wait 2 weeks after most serotonergic drugs, 5 weeks after fluoxetine. (S14; p. 577)"}],
                  "read": "Start with the drug alone, then add one mistake at a time."}},
     ],
     OAD: [

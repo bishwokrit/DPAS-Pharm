@@ -14,7 +14,7 @@ const EXTRA = ['V4R', 'V7', 'V8', 'V9'];
 
 export const TERRITORIES = [
   { id: 'inferior', name: 'Inferior', up: ['II', 'III', 'aVF'], down: ['I', 'aVL'], seg: [3, 4, 9, 10, 15], artery: 'RCA (about 80%) or circumflex',
-    points: ['ST elevation in III greater than in II, plus ST depression in I and aVL, favours the RCA.', 'The AV node is usually supplied by the RCA: watch for bradycardia and AV block (often transient).', 'Always check for right ventricular involvement (V4R) and posterior extension (ST depression V1–V3).'] },
+    points: ['ST elevation in III greater than in II, plus ST depression in I and aVL, favors the RCA.', 'The AV node is usually supplied by the RCA: watch for bradycardia and AV block (often transient).', 'Always check for right ventricular involvement (V4R) and posterior extension (ST depression V1–V3).'] },
   { id: 'septal', name: 'Septal', up: ['V1', 'V2'], down: [], seg: [2, 8, 14], artery: 'LAD (septal branches)',
     points: ['Rarely isolated: usually part of an anterior (anteroseptal) infarct.', 'New RBBB with anterior ST elevation suggests a proximal LAD occlusion.'] },
   { id: 'anterior', name: 'Anterior', up: ['V1', 'V2', 'V3', 'V4'], down: ['II', 'III', 'aVF'], seg: [1, 2, 7, 8, 13, 14, 17], artery: 'LAD',
