@@ -27,6 +27,7 @@ import { SheetsPage } from './sheets.js';
 import { ArtifactPage } from './artifacts.js';
 import { ReentryPage } from './reentry.js';
 import { EffectsPage } from './effects.js';
+import { FollowPage, railHTML } from './follow.js';
 import { fxName } from './effects-quiz.js';
 import { PathPage, unitById, checkOptions, nextUnit, unitState, roadHTML, stepBar, inUnit } from './path.js';
 import { TOOLS, layout, drawNav, initLayout, openTools } from './layout.js';
@@ -80,6 +81,7 @@ const KEYS = [
   ['Everywhere', [['?', 'Show or hide this list'], ['Tab / Shift+Tab', 'Move between buttons and links'], ['Enter', 'Press the focused button']]],
   ['Any question (Daily 10, path checks, 12-lead, STEMI, axis, rapid fire)', [['1 · 2 · Space · 4', 'Answer A · B · C · D (3 also answers C)'], ['After answering: 1, 2, Space, 4, Enter or →', 'Next question'], ['F', 'Freeze the monitor (Daily 10)']]],
   ['Simulator', [['Space or F', 'Freeze / unfreeze'], ['← →', 'Step 20 ms while frozen'], ['C', 'Calipers'], ['1 · 4', 'Previous · next rhythm'], ['2', 'New variant of this rhythm'], ['M', 'Mark P waves, QRS and T waves']]],
+  ['Follow the beat', [['Space', 'Pause / play'], ['← → or 1 · 4', 'Previous · next step']]],
   ['Explainers', [['Space', 'Pause / play'], ['← → or 1 · 4', 'Previous · next step'], ['2', 'Next explainer']]],
   ['Practice', [['1 · 2 · Space · 4', 'Answer'], ['Enter', 'Next ECG'], ['F · C', 'Freeze · calipers']]],
   ['Calipers', [['Click or drag', 'Place a caliper'], ['← → (Shift: ×10) or 1 · 4', 'Move the active caliper 4 ms'], ['Space or Tab', 'Switch caliper'], ['Enter or 2', 'Check / next strip']]],
@@ -118,6 +120,7 @@ function route() {
   else if (h.startsWith('#/rapid')) current = new RapidPage(main);
   else if (h.startsWith('#/artifacts')) current = new ArtifactPage(main, path.split('/')[2]);
   else if (h.startsWith('#/reentry')) current = new ReentryPage(main, path.split('/')[2], path.split('/')[3]);
+  else if (h.startsWith('#/beat')) current = new FollowPage(main, path.split('/')[2], +hashQuery().get('step') || 0);
   else if (h.startsWith('#/effects')) current = new EffectsPage(main, path.split('/')[2], path.split('/')[3]);
   else if (h.startsWith('#/sheets')) current = new SheetsPage(main, path.split('/')[2]);
   else if (h.startsWith('#/cases')) current = new CasePage(main, path.split('/')[2]);
@@ -154,7 +157,7 @@ class HomePage {
           <p class="un-alt">Prefer questions? <a href="#/practice">Practice ECGs</a></p>`
           : `<p class="lead">${L_.first === 'path' ? 'You have passed every unit. Keep it fresh with a few ECGs a day.' : 'One ECG after another, with the numbers a real machine prints.'}</p><div class="row"><a class="btn primary big" href="#/practice">Practice ECGs</a><a class="btn big" href="${nx ? `#/path/${nx.u.id}` : '#/path'}">Learning path</a></div>`}
         </div>
-        <div class="holo hero-heart"><div class="heart-host" id="hheart"></div><div class="beat"><div class="beat-steps" role="group" aria-label="Follow one beat">${STEPS.map((x, i) => `<button type="button" data-step="${x.k}"><i></i><span>${i + 1}. ${x.name}</span></button>`).join('')}</div><p class="beat-say" id="hsay"></p></div><div id="hbar"></div></div>
+        <div class="holo hero-heart"><div class="heart-host" id="hheart"></div><div class="beat"><div class="beat-top"><h2>Follow the beat</h2><a class="btn primary" href="#/beat">Open the lesson \u203a</a></div><div class="beat-steps" role="group" aria-label="Follow one beat">${railHTML()}</div><p class="beat-say" id="hsay"></p></div><div id="hbar"></div></div>
       </section>
       ${L_.home.map((k) => SECT[k] || '').join('')}
       <p class="home-foot muted small"><button class="btn" data-tools>Make this page yours</button><span>Real ECGs come from open research databases on PhysioNet (PTB-XL, MIT-BIH). Simulated strips are measured blind by separate code before they are used. <a href="#/about">Sources and licences</a></span></p>`;
@@ -201,7 +204,7 @@ class ExplorePage {
               <button class="btn" id="simlink" title="Copies a web address that reopens this exact strip">Share this strip</button></div></details>
           </div>
         </div>
-        <div class="holo sim-heart"><div class="heart-host" id="heart"></div><p class="beat-say over" id="simsay" hidden></p><div id="hbar"></div></div>
+        <div class="holo sim-heart"><div class="heart-host" id="heart"></div><div class="beat over" id="simbeat" hidden><div class="beat-steps" aria-hidden="true">${railHTML(undefined, 'span')}</div><p class="beat-say" id="simsay"></p></div><div id="hbar"></div></div>
       </div>
       <div class="panel info" id="info"></div>
       <details class="panel closer" id="stepper"><summary><b>Step through one beat</b><span>Pause on the P wave, PR, QRS, ST or T and read what the heart is doing</span></summary>
@@ -216,7 +219,7 @@ class ExplorePage {
     this.kind = 'sim';
     this.mon = new Monitor($('#mon'), { onTick: (t, m) => this.tick(t, m), onFreeze: (on) => { if (!on && this.mon.mode === 'sweep') this.cal.close(); this.syncKeys(); } }); this.mon.noHead = true;
     this.cal = attachCalipers(this.mon.c, monitorScale(this.mon), { onOpen: () => { if (this.mon.mode === 'sweep' && !this.mon.frozen) this.mon.freeze(true); setCal(true); }, onClose: () => setCal(false) }); const setCal = caliperButton($('#scal'), this.cal);
-    this.heart = new Heart3D($('#heart'), saved()); heartBar($('#hbar'), this.heart, { extra: '<button class="chip" type="button" id="hfollow" aria-pressed="false">Follow the beat</button>' }); this.nar = new Narrator(); this.ladder = new Ladder($('#ladder')); this.ap = new APPanel($('#apc'), $('#aptxt')); this.seg = new SegmentBar($('#segbar'));
+    this.heart = new Heart3D($('#heart'), saved()); heartBar($('#hbar'), this.heart, { extra: '<button class="chip follow" type="button" id="hfollow" aria-pressed="false">Follow the beat</button>' }); this.nar = new Narrator(); this.ladder = new Ladder($('#ladder')); this.ap = new APPanel($('#apc'), $('#aptxt')); this.seg = new SegmentBar($('#segbar'));
     $('#hfollow').onclick = () => this.follow(!this.mon.follow);
     this.mon.grid = store.get().settings.grid;
     $('#kind').onclick = (e) => { const b = e.target.closest('button'); if (b) this.setKind(b.dataset.k); };
@@ -245,12 +248,12 @@ class ExplorePage {
     this.mon.start();
   }
   follow(on) { // slow motion that changes with the beat, with one line that says what is happening
-    this.mon.follow = on; const b = $('#hfollow'), box = $('#simsay'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); box.hidden = !on; this.v = 0.2; this.said = null;
+    this.mon.follow = on; const b = $('#hfollow'), box = $('#simbeat'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); box.hidden = !on; this.v = 0.2; this.said = null;
     if (on) { if (this.mon.frozen) this.mon.freeze(false); document.querySelectorAll('#speeds button').forEach((x) => x.classList.remove('on')); } else this.setSpeed(1);
   }
   head() { const lv = levelOf('sim'); $('#shead').innerHTML = printoutHTML(this.src, { level: lv }); this.mon.bare = lv !== 'off'; this.mon.resize(); this.mon.draw(); this.cal.paint(); }
   say() { $('#nar').textContent = this.nar.narrate(this.mon.localTime()); } // only when the reader has stopped on a moment
-  setSpeed(v) { if (this.mon.follow) { this.mon.follow = false; $('#hfollow').classList.remove('on'); $('#hfollow').setAttribute('aria-pressed', 'false'); $('#simsay').hidden = true; } this.mon.speed = v; document.querySelectorAll('#speeds button').forEach((b) => b.classList.toggle('on', +b.dataset.v === v)); }
+  setSpeed(v) { if (this.mon.follow) { this.mon.follow = false; $('#hfollow').classList.remove('on'); $('#hfollow').setAttribute('aria-pressed', 'false'); $('#simbeat').hidden = true; } this.mon.speed = v; document.querySelectorAll('#speeds button').forEach((b) => b.classList.toggle('on', +b.dataset.v === v)); }
   jump(k) {
     const segs = segments(beatAt(this.src, this.mon.localTime()));
     let t = jumpTarget(segs, k);
@@ -392,7 +395,8 @@ class ExplorePage {
   tick(t, m) {
     if (!this.src || m.src !== this.src) return;
     this.heart.update(t);
-    if (m.follow) { const now = performance.now(), dt = Math.min(0.1, (now - (this.tf || now)) / 1000); this.tf = now; m.speed = this.v = ease(this.v, paceAt(this.heart, t), dt); const x = stepAt(this.heart, t), said = x ? STEPS.find((q) => q.k === x.k).say : this.nar.narrate(t); if (said !== this.said) { this.said = said; $('#simsay').textContent = said; } }
+    if (m.follow) { const now = performance.now(), dt = Math.min(0.1, (now - (this.tf || now)) / 1000); this.tf = now; m.speed = this.v = ease(this.v, paceAt(this.heart, t), dt); const x = stepAt(this.heart, t), said = x ? STEPS.find((q) => q.k === x.k).say : this.nar.narrate(t); if (said !== this.said) { this.said = said; $('#simsay').innerHTML = `${x ? `<b>${STEPS.find((q) => q.k === x.k).name}.</b> ` : ''}${esc(said)}`; }
+      const j = x ? STEPS.findIndex((q) => q.k === x.k) : -1; document.querySelectorAll('#simbeat [data-step]').forEach((b, i) => { b.style.setProperty('--p', i < j ? 1 : i === j ? x.share.toFixed(3) : 0); b.classList.toggle('on', i === j); }); }
     if ($('#stepper').open) { this.seg.draw(this.src, t); if (!m.frozen) $('#scrub').value = Math.round(((t - (this.src.loopStart || 0)) / (this.src.loop || this.src.duration)) * 1000); }
     if ($('#deeper').open) { this.ladder.draw(m.t); this.ap.draw(m.t); }
   }

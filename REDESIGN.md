@@ -197,10 +197,10 @@ Walked the site as a new student (Mon Feb 8, 2027) at 1440 and 1920 px, light an
 - **Periods 8–13:** a private head start lives in `dpas-textbook/pharm2/drafts/` (Period 8 done). Nothing from it goes on the site before the slides arrive.
 
 ## Home page centerpiece, EKG answer cards, SA to AV (Dec 27, 2026)
-- **Home hero** (`pipeline/home_hero.py`, `site_src/assets/home.js`): the current period's signature drug as a real 3D molecule (heavy atoms from `mol3d.json`) that turns, can be dragged, and
+- **Home hero** (`pipeline/home_hero.py`, `site_src/assets/home.js`): the current period's signature drug as a constellation (its real 3D structure, heavy atoms from `mol3d.json`) that turns, can be dragged, and
   rearranges into the next drug when a period is pointed at. Its caption is the drug card's own first fact, cited. Pick a period's drug in `semesters/pharm2/work/home_stars.json`; without an entry
   the lecture's first drug with a structure is used, so a new period works by itself.
-- **The semester is a drug-level curve:** one dose per class on its true date (one-week half-life, so it builds to steady state), filled up to today. It stays all semester; the opener only changes the headline.
+- **The semester is laid out by month** (see Dec 28); the first version, a drug-level curve, was dropped.
 - **Period cards** get a color (`COLORS`) and their molecule the day they are posted; until then a plain ring. Number discs pick the brightest version of the color that still passes contrast (`disc`).
 - `.first-screen.hs` is the new layout. Check it with `?opener` off by faking the date with a running clock (a frozen clock also freezes the headline's fade-in).
 - **EKG practice answers** end on a short card (Giveaway, Your pick, Means, Do, Look-alike) instead of a link out (owner's decision). Text lives in `js/summary.js` of `pa-ekg`; `tools/check_summaries.mjs` checks every answer pair.
@@ -216,3 +216,12 @@ Walked the site as a new student (Mon Feb 8, 2027) at 1440 and 1920 px, light an
 - **Home title:** opener "Welcome back. Let's raise the bar."; from January 7 "Good to see you. Let's raise the bar."
 - **Grade calculator:** boxes take percents. A quiz score of 1 to 20 offers a one-tap "18 of 20? Use 90%". Out-of-range numbers snap to 0 or 100, and grades are cut, never rounded up.
 - **404 page** carries its own styles and full links, because it can be served from any depth.
+
+## Constellations, months timeline, Follow the beat (Dec 28, 2026)
+- **Every chemical structure is a constellation** (owner's decision): thin lines and glowing points, never shaded balls and never colored atoms. Home hero (`home.js`), period cards (`mol_svg`), Drug of the day,
+  drug cards and flashcards (`mol3d.js`) all share the look.
+- **Home timeline** (owner picked it from three): January to April side by side, one slim bar per class. A bar gets its period's color once the lecture is posted; exams are named and wider; the next class's date is
+  blue. Pointing at a bar still changes the drug above it.
+- **Follow the beat** is its own lesson in the EKG trainer (`#/beat`, `js/follow.js`, words and timing in `js/follow-model.js`): heart, strip and six steps at the same instant, eight rhythms, slow to real time, and
+  a six-question check. It is in the menu, on the trainer's home, in the simulator, in units 1, 3 and 6 of the path, and first on the sketch page. A step a beat never went through is crossed out.
+  `tools/check_follow.mjs` compares every step with the heart and the strip (part of `npm run check`).

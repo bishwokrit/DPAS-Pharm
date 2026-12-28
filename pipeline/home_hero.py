@@ -1,5 +1,5 @@
-"""The home page's centerpiece (weekly courses): each posted period's signature drug as a real 3D molecule, and the semester drawn as a
-drug-level curve, one dose per class on its true date. site_src/assets/home.js turns the molecule and marks today."""
+"""The home page's centerpiece (weekly courses): each posted period's signature drug as a constellation of its real 3D structure, and the semester laid out
+month by month, one bar per class. site_src/assets/home.js turns the constellation and marks the next class."""
 import html
 import json
 import math
@@ -9,8 +9,7 @@ from build_site import DOCS
 from sem import WORK, SHARED, UNIT
 
 COLORS = ["#0a84ff", "#ff9f0a", "#5e5ce6", "#bf5af2", "#ff375f", "#1fa8bf", "#34c759", "#e5383b", "#8a6cf0", "#c08a2d", "#ff7a45", "#d6336c", "#12a594"]
-ATOM = {"C": "var(--at-c)", "O": "#ff453a", "N": "#3b82f6", "S": "#f5b800", "F": "#30c25a", "Cl": "#30c25a", "Br": "#a5432a", "I": "#8944ab", "P": "#ff8a1f"}
-HALF = 7.0  # days: one dose a week with a one-week half-life settles at a steady level after about five doses
+BIG = 1.5  # an exam bar, next to a class bar of 1
 
 
 def stars(built):
@@ -52,7 +51,7 @@ def best_side(mol):
 
 
 def mol_svg(mol):
-    """A still picture of the molecule for a card: shaded balls and sticks, far ones first."""
+    """A still constellation of the molecule for a card: hairlines and stars, far ones dimmer (same look as home.js and mol3d.js)."""
     ay, ax = best_side(mol)
     cy, sy, cx, sx = math.cos(ay), math.sin(ay), math.cos(ax), math.sin(ax)
     P = []
@@ -62,58 +61,44 @@ def mol_svg(mol):
     mx, my = ((max(p[i] for p in P) + min(p[i] for p in P)) / 2 for i in (1, 2))
     k = 50 / (max(math.hypot(p[1] - mx, p[2] - my) for p in P) + .6)
     X = lambda p: (50 + (p[1] - mx) * k, 50 - (p[2] - my) * k)
-    parts = [((P[i][3] + P[j][3]) / 2 - .3, '<path d="M{:.1f} {:.1f}L{:.1f} {:.1f}"/>'.format(*X(P[i]), *X(P[j]))) for i, j, *_ in mol["b"]]
-    for p in P:
-        x, y = X(p)
-        r = k * (.44 if p[0] == "C" else .52)
-        parts.append((p[3], f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{ATOM.get(p[0], "#8e8e93")}"/><circle cx="{x - r * .3:.1f}" cy="{y - r * .34:.1f}" r="{r * .34:.1f}" fill="#fff" fill-opacity=".45"/>'))
-    return (f'<svg class="pd-mol" viewBox="-2 -2 104 104" aria-hidden="true"><g stroke="var(--at-b)" stroke-width="{k * .24:.1f}" stroke-linecap="round">'
-            + "".join(s for _, s in sorted(parts, key=lambda t: t[0])).replace("<circle", '<circle stroke="none"') + "</g></svg>")
+    lo, hi = min(p[3] for p in P), max(p[3] for p in P)
+    depth = lambda z: .4 + .6 * (z - lo) / ((hi - lo) or 1)
+    bonds = "".join('<path d="M{:.1f} {:.1f}L{:.1f} {:.1f}" stroke-opacity="{:.2f}"/>'.format(*X(P[i]), *X(P[j]), .5 * depth((P[i][3] + P[j][3]) / 2)) for i, j, *_ in mol["b"])
+    dots = "".join('<circle cx="{:.1f}" cy="{:.1f}" r="{}" fill-opacity="{:.2f}"/>'.format(*X(p), 1.9 if p[0] == "C" else 3.1, depth(p[3])) for p in sorted(P, key=lambda p: p[3]))
+    return f'<svg class="pd-mol" viewBox="-6 -6 112 112" aria-hidden="true"><g stroke="currentColor" stroke-width="1">{bonds}</g><g fill="currentColor">{dots}</g></svg>'
 
 
 RING = '<svg class="pd-mol pd-ring" viewBox="0 0 104 104" aria-hidden="true"><path d="M52 14 85 33v38L52 90 19 71V33z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>'
 
 
-def curve(syl):
-    """The semester as a drug level over time. Returns (svg, stops); x is the true date, every class is one dose."""
-    doses = sorted(date.fromisoformat(l["date"]).toordinal() for l in syl["lectures"])
-    big = [e for e in syl["exams"] if e.get("kind") != "quiz"]
-    a, z = doses[0], max([doses[-1], *(date.fromisoformat(e["date"]).toordinal() for e in big)])
-    lo, hi = a - 1.0, z + 2.4
-    ke, ka = math.log(2) / HALF, 7.0
-    level = lambda t: sum(math.exp(-ke * (t - d)) - math.exp(-ka * (t - d)) for d in doses if t > d)
-    ts = [lo + (hi - lo) * i / 1500 for i in range(1501)]
-    top = max(map(level, ts))
-    x, y = (lambda t: (t - lo) / (hi - lo) * 100), (lambda t: 100 - level(t) / top * 88)
-    line = "M" + "L".join(f"{x(t):.2f} {y(t):.2f}" for t in ts)
-    svg = lambda c: f'<svg class="hs-curve {c}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="{line}L100 100L0 100Z"/><path class="ln" d="{line}"/></svg>'
-    return svg("later") + svg("done"), lambda d, dose: (x(d + (.55 if dose else 0)), y(d + (.55 if dose else 0))), (lo, hi)
-
-
 def hero(syl, built):
     S = stars(built)
-    svg, at, (lo, hi) = curve(syl)
     stops = []
     for i, l in enumerate(syl["lectures"]):
-        d = date.fromisoformat(l["date"])
-        stops.append({"d": l["date"], "k": str(l["unit"]), "x": at(d.toordinal(), 1), "name": syl["units"][str(l["unit"])], "href": f'{l["id"]}/index.html' if l["id"] in built else "syllabus/index.html#schedule",
-                      "c": COLORS[i % len(COLORS)], "paint": paint(i), "star": S.get(l["id"]), "ready": l["id"] in built, "tag": f'{UNIT} {l["unit"]}'})
+        stops.append({"d": l["date"], "k": str(l["unit"]), "name": syl["units"][str(l["unit"])], "href": f'{l["id"]}/index.html' if l["id"] in built else "syllabus/index.html#schedule",
+                      "c": COLORS[i % len(COLORS)], "star": S.get(l["id"]), "ready": l["id"] in built, "tag": f'{UNIT} {l["unit"]}'})
     for e in syl["exams"]:
         if e.get("kind") != "quiz":
             name, _, cover = e["label"].partition(" (")
-            d = date.fromisoformat(e["date"])
-            stops.append({"d": e["date"], "k": name.split()[-1][0], "x": at(d.toordinal(), 0), "name": name, "href": "syllabus/index.html#schedule", "c": "", "star": None, "ready": False, "tag": cover.rstrip(")"), "big": name.split()[-1]})
+            stops.append({"d": e["date"], "k": name.split()[-1], "name": name, "href": "syllabus/index.html#schedule", "c": "", "star": None, "ready": False, "tag": cover.rstrip(")"), "big": True})
     stops.sort(key=lambda s: s["d"])
-    pips = ""
-    for i, s in enumerate(stops):
-        when = date.fromisoformat(s["d"]).strftime("%b %-d")
-        pips += (f'<a class="hs-stop{" big" if s.get("big") else "" if s["ready"] else " wait"}" href="{s["href"]}" data-i="{i}" data-d="{s["d"]}" style="--x:{s["x"][0]:.2f}%;--y:{s["x"][1]:.1f}%{";" + s["paint"] if s["ready"] else ""}"'
-                 f' aria-label="{html.escape(s["tag"] + ": " + s["name"] if not s.get("big") else s["name"])}, {when}{"" if s["ready"] or s.get("big") else ", not posted yet"}"><b>{s["k"]}</b><em>{"<i>" + s["big"] + "</i>" if s.get("big") else ""}{when}</em></a>')
-    data = [{"d": s["d"], "name": s["name"], "tag": s["tag"], "href": s["href"], "c": s["c"] or "#0a84ff", "big": bool(s.get("big")), **({"star": s["star"]} if s["star"] else {})} for s in stops]
     first = next((s for s in stops if s["star"]), None)
     if not first:
         return ""
+    months = []  # [month name, width, bars]: an exam's bar is wider because its name is spelled out
+    for i, s in enumerate(stops):
+        day = date.fromisoformat(s["d"])
+        month, when, big = day.strftime("%B"), day.strftime("%b %-d"), bool(s.get("big"))
+        if not months or months[-1][0] != month:
+            months.append([month, 0, ""])
+        months[-1][1] += BIG if big else 1
+        hue = "" if big else f' style="--c:{s["c"]}"'
+        label = f'{s["name"] if big else s["tag"] + ": " + s["name"]}, {when}{"" if s["ready"] or big else ", not posted yet"}'
+        months[-1][2] += (f'<a class="hs-stop{" big" if big else "" if s["ready"] else " wait"}" href="{s["href"]}" data-d="{s["d"]}"{hue}'
+                          f' aria-label="{html.escape(label)}"><b>{s["k"]}</b><em>{when}</em></a>')
+    track = "".join(f'<div class="hs-month" style="flex-grow:{w}"><p>{m}</p><div>{bars}</div></div>' for m, w, bars in months)
+    data = [{"d": s["d"], "name": s["name"], "tag": s["tag"], "c": s["c"] or "#0a84ff", "big": bool(s.get("big")), **({"star": s["star"]} if s["star"] else {})} for s in stops]
     return (f'<div class="hs-stage" id="hs-stage" style="--c:{first["c"]}"><canvas id="hs-mol" role="img" aria-label="3D structure of {html.escape(first["star"]["drug"])}"></canvas>'
             f'<div class="hs-cap" id="hs-cap" aria-live="polite"></div></div>'
-            f'<nav class="hs-track" id="hs-track" aria-label="The semester, one dose a week"><div class="hs-plot">{svg}{pips}<span class="hs-today" hidden><i>Today</i></span><p class="hs-note">One dose a week<br>builds to steady state.</p></div></nav>'
-            f'<script type="application/json" id="hs-data">{json.dumps({"stops": data, "lo": lo - date(1970, 1, 1).toordinal(), "hi": hi - date(1970, 1, 1).toordinal()}, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>')
+            f'<nav class="hs-track" id="hs-track" aria-label="The semester, month by month"><div class="hs-months">{track}</div></nav>'
+            f'<script type="application/json" id="hs-data">{json.dumps({"stops": data}, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>')

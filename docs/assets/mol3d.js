@@ -19,9 +19,9 @@ window.dpasMol3d = function (host, scroller, mol, opts = {}) {
       return { el, i, x: S / 2 + x1 * k * s, y: S / 2 - y1 * k * s, z: z2, s }; });
     g.clearRect(0, 0, S, S);
     const depth = (z) => 0.3 + 0.7 * ((z / R + 1) / 2);  // far stars dim, like distance
-    g.lineWidth = 0.6;
+    g.lineWidth = dark ? 0.7 : 0.9;
     for (const [i, j] of mol.b) { const A = P[i], B = P[j];
-      g.strokeStyle = `rgba(${ink},${0.3 * depth((A.z + B.z) / 2)})`; g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(B.x, B.y); g.stroke(); }
+      g.strokeStyle = `rgba(${ink},${(dark ? 0.36 : 0.5) * depth((A.z + B.z) / 2)})`; g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(B.x, B.y); g.stroke(); }
     for (const p of P.sort((a, b) => a.z - b.z)) {
       // heteroatoms (O, N, S…) are the brighter stars; carbons the faint ones
       const d = depth(p.z), tw = 0.82 + 0.18 * Math.sin(t * 3 + p.i * 1.7), r = (p.el === "C" ? 1.2 : 1.9) * p.s, halo = r * 4.5;

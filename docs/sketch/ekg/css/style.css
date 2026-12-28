@@ -764,3 +764,21 @@ p a:not(.btn):not(.chip), li a:not(.btn):not(.chip), .muted a:not(.btn):not(.chi
 .beat-say { margin: 6px 0 0; min-height: 1.5em; font-size: 15.5px; line-height: 1.5; color: #dcebff; text-wrap: pretty; }
 .beat-say.over { margin: 0; padding: 0 16px 12px; min-height: 5.2em; font-size: 14.5px; } .beat-say[hidden] { display: none; }
 @media (max-width: 1200px) { .beat-say { min-height: 3em; } } @media (max-width: 700px) { .beat-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---- "Follow the beat" (js/follow.js), and its rail on the home page and in the simulator ---- */
+.beat-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; } .beat-top h2 { margin: 0; font-size: 21px; letter-spacing: -0.015em; color: #fff; }
+.beat.over { padding-bottom: 12px; } .beat.over .beat-steps span span { display: none; } .beat.over .beat-steps i { margin: 0; } .beat.over .beat-say { margin-top: 10px; min-height: 4.5em; font-size: 14.5px; } .beat-say b { color: #ffd57a; } .beat[hidden] { display: none; } .sim-heart .follow { order: -1; flex: 1 0 100%; padding: 10px; font-size: 14px; border-radius: 10px; }
+.holo .chip.follow { color: #231700; background: #ffc64d; border-color: #ffc64d; } .holo .chip.follow:hover { background: #ffd57a; } .holo .chip.follow.on { color: #ffd57a; background: rgba(255, 198, 77, 0.14); border-color: #ffc64d; }
+.fb .re-ch a { padding: 8px 12px; }
+.fb-stage { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 14px; } .fb-heart { display: flex; flex-direction: column; height: clamp(440px, 56vh, 760px); } .fb-heart .heart-host { flex: 1; min-height: 0; }
+.fb-side { display: flex; flex-direction: column; gap: 14px; min-height: 0; } .fb-strip { position: relative; flex: 1; min-height: 190px; } .re-strip.fb-strip canvas { height: 100%; position: absolute; inset: 0; cursor: ew-resize; touch-action: pan-y; }
+.fb-say { padding: 18px 22px; } .fb-say.stop .fb-k { color: var(--red); }
+.fb-say .fb-k { min-height: 0; font-size: 14.5px; font-weight: 600; color: var(--muted); margin: 0 0 4px; font-variant-numeric: tabular-nums; } .fb-say h2 { font-size: clamp(23px, 1.9vw, 30px); } .fb-say p { min-height: 0; }
+.fb-say #fbp { min-height: 3em; } .fb-say dl { margin: 12px 0 0; display: grid; gap: 8px; } .fb-say dl div { display: grid; grid-template-columns: 112px 1fr; gap: 12px; } .fb-say dt { font-size: 14px; font-weight: 600; color: var(--muted); line-height: 1.6; } .fb-say dd { margin: 0; font-size: 15.5px; line-height: 1.45; min-height: 2.9em; text-wrap: pretty; }
+.fb-rail { margin-top: 14px; gap: 10px; } .fb-rail button { font-size: 15px; padding: 10px 0 6px; color: var(--muted); border-radius: 6px; } .fb-rail button:hover, .fb-rail .on { color: var(--ink); } .fb-rail button:disabled { opacity: 0.4; cursor: default; }
+.fb-rail i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #f0a818 0 0) no-repeat 0 0 / calc(var(--p, 0) * 100%) 100%, var(--line-2); } .fb-rail .stop i { background: linear-gradient(90deg, #d6453d 0 0) no-repeat 0 0 / calc(var(--p, 0) * 100%) 100%, var(--line-2); }
+.fb-ctl { margin: 12px 0 0; } .fb-cover { position: absolute; z-index: 5; inset: 0; margin: 0; display: grid; place-items: center; text-align: center; font-size: 17px; font-weight: 600; } .fb-cover[hidden] { display: none; } .fb-heart .fb-cover { background: #061226; color: #a9c3e2; } .fb-strip .fb-cover { background: var(--panel-2); color: var(--muted); }
+.fb-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; } .fb-opts .opt { margin: 0; } .fb-say .feedback { margin: 0 0 12px; font-size: 15.5px; }
+@media (max-width: 900px) { .fb-stage { grid-template-columns: minmax(0, 1fr); } .fb-heart { height: 420px; } .fb-strip { min-height: 170px; } .fb .re-ch { flex-wrap: nowrap; overflow-x: auto; } .fb .re-ch a { white-space: nowrap; } .fb-ctl { flex-wrap: wrap; } }
+@media (max-width: 700px) { .fb-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fb-opts { grid-template-columns: 1fr; } .fb-say dl div { grid-template-columns: 1fr; gap: 0; } }
+.fb-rail .skip span { text-decoration: line-through; }

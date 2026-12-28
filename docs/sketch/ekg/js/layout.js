@@ -4,6 +4,7 @@ import * as store from './store.js';
 
 export const TOOLS = [
   { id: 'path', href: '#/path', name: 'Path', d: 'Ten units in order, from the P wave to the 12-lead', g: 'Learn' },
+  { id: 'beat', href: '#/beat', name: 'Follow the beat', d: 'One beat in slow motion: heart, strip and six steps', g: 'Learn' },
   { id: 'learn', href: '#/learn', name: 'Explainers', d: 'One idea in 20 seconds, on the strip and the heart', g: 'Learn' },
   { id: 'reentry', href: '#/reentry', name: 'Re-entry', d: 'Watch a loop start, run and stop, one step at a time', g: 'Learn' },
   { id: 'effects', href: '#/effects', name: 'Potassium & drugs', d: 'Drag a slider and watch the strip and the heart change', g: 'Learn' },
@@ -26,12 +27,12 @@ export const TOOLS = [
 ];
 export const SECTIONS = [['road', 'Learning path'], ['qotd', 'Question of the day'], ['numbers', 'My numbers'], ['skills', 'Practice tools'], ['keep', 'Sheets to keep']];
 export const PRESETS = {
-  path: { name: 'Clean path', d: 'What is next, and nothing else', first: 'path', pins: ['path', 'practice', 'twelve', 'explore'], home: ['road', 'qotd'] },
+  path: { name: 'Clean path', d: 'What is next, and nothing else', first: 'path', pins: ['path', 'beat', 'practice', 'twelve', 'explore'], home: ['road', 'qotd'] },
   practice: { name: 'Practice first', d: 'Straight to questions', first: 'practice', pins: ['practice', 'daily', 'cases', 'twelve', 'progress'], home: ['numbers', 'qotd', 'skills'] },
-  all: { name: 'Everything', d: 'Every tool in view', first: 'path', pins: ['path', 'learn', 'axis', 'practice', 'twelve', 'explore', 'cases', 'sheets', 'progress'], home: ['road', 'qotd', 'numbers', 'skills', 'keep'] },
+  all: { name: 'Everything', d: 'Every tool in view', first: 'path', pins: ['path', 'beat', 'learn', 'axis', 'practice', 'twelve', 'explore', 'cases', 'sheets', 'progress'], home: ['road', 'qotd', 'numbers', 'skills', 'keep'] },
 };
-const MAX_PINS = 9;
-export function layout() { const s = store.get().settings.layout, p = PRESETS[s?.preset] || PRESETS.path; return { preset: s?.preset || 'path', first: p.first, pins: s?.pins || p.pins, home: s?.home || p.home }; }
+const MAX_PINS = 10, WAS = { path: 'path,practice,twelve,explore', all: 'path,learn,axis,practice,twelve,explore,cases,sheets,progress' }; // menus saved before "Follow the beat" existed, never edited: they get it too
+export function layout() { const s = store.get().settings.layout, p = PRESETS[s?.preset] || PRESETS.path; return { preset: s?.preset || 'path', first: p.first, pins: s?.pins && s.pins.join() !== WAS[s.preset] ? s.pins : p.pins, home: s?.home || p.home }; }
 const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
 export const isPreset = () => { const l = layout(), p = PRESETS[l.preset]; return same(l.pins, p.pins) && same(l.home, p.home); };
 function save(x) { const l = layout(); store.setSetting('layout', { preset: l.preset, pins: l.pins, home: l.home, ...x }); }

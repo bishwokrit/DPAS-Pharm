@@ -116,12 +116,12 @@ def build_kahoots():
 # own explainers, cases and cheat sheets, never from anywhere else.
 EKG = [
     ("learn", "Learn", [
+        ("beat", "Follow the beat", "One beat in slow motion: the heart, the strip and six steps, in eight rhythms."),
         ("path", "Learning path", "Ten units from the P wave to the 12-lead: watch, try it, then a short check."),
         ("learn", "Quick explainers", "One idea in about 20 seconds: the strip and the heart move together."),
         ("axis", "Leads & electrodes", "Where the ten stickers go on a real chest, and what each lead sees."),
         ("explore", "Simulator", "47 rhythms and real recordings. Slow them down, freeze them, step through a beat."),
-        ("calipers", "Caliper drill", "Measure PR, QRS and QT until it is quick."),
-        ("sheets/normals", "Normal values", "The intervals to know and how to measure them, on one page.")]),
+        ("calipers", "Caliper drill", "Measure PR, QRS and QT until it is quick.")]),
     ("practice", "Practice", [
         ("practice", "Endless practice", "An ECG, the numbers a machine prints, four choices. Then the next one."),
         ("daily", "Daily 10", "Ten questions a day. What you miss comes back until it sticks."),
@@ -172,9 +172,9 @@ def ekg_section(drug_names):
     return f"""<section class="section sx-sec" id="ekg"><div class="wrap">
 <div class="ek-hero"><div class="ek-text"><p class="kicker">EKG trainer</p><h2>See every beat from the inside out.</h2>
 <p>Read ECG after ECG with the numbers a real machine prints. Then watch the same beat cross a real human heart you can turn and look inside.</p>
-<div class="btns"><a class="btn" href="ekg/index.html#/practice">Practice ECGs</a><a class="btn ghost" href="ekg/index.html#/daily" id="ek-go">Today’s Daily 10</a><a class="btn ghost" href="ekg/index.html#/path">Learning path</a></div>
+<div class="btns"><a class="btn" href="ekg/index.html#/beat">Follow the beat</a><a class="btn ghost" href="ekg/index.html#/practice">Practice ECGs</a><a class="btn ghost" href="ekg/index.html#/daily" id="ek-go">Today’s Daily 10</a></div>
 <p class="small muted" id="ek-stat"></p></div>
-<a class="ek-pic" href="ekg/index.html#/home" aria-label="Open the EKG trainer"><img src="ekg/assets/heart3d.webp" alt="A 3D human heart with a gold impulse running down the bundle branches" width="900" height="900" loading="lazy"></a></div>
+<a class="ek-pic" href="ekg/index.html#/beat" aria-label="Follow the beat in the EKG trainer"><img src="ekg/assets/heart3d.webp" alt="A 3D human heart with a gold impulse running down the bundle branches" width="900" height="900" loading="lazy"></a></div>
 <p class="small muted ek-credit">Heart model adapted from BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC Attribution-Share Alike 2.1 Japan</a>.</p>
 <div class="ek-tabs" role="tablist" aria-label="EKG trainer">{tabs}</div>{panes}</div></section>"""
 
