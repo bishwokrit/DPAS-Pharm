@@ -89,6 +89,11 @@ Never weaken a gate to make it pass. Fix the content. `audit_skip` / `READING_SK
 - Use the owner's API key: AI chat runs on each student's own key, in their browser.
 - Put model names in commits.
 
+## Visit counter
+`site.json` holds the owner's GoatCounter site code (`visit_counter`; empty = no counter anywhere). The numbers are for the owner only: never show them
+on the site, and students never need an account. It never runs on Sketch mode, the EKG trainer or last semester. The privacy page and the "Count my visits"
+switch follow `site.json` by themselves; set `UPDATED` in `pipeline/pages_legal.py` the day it goes on. `tests/visits.mjs` proves what is sent.
+
 ## Site design
 `REDESIGN.md` is the running log of the design overhaul: what is done, what is next, and the rules of the road. Read it
 before changing layout, motion or diagrams, and update it when you finish.

@@ -73,7 +73,7 @@ def main():
     import tempfile
     jobs = [(f"{s['name']}: content", [sys.executable, __file__, "--content"], {"DPAS_SEM": s["id"]})
             for s in ALL if (ROOT / s["work"] / "syllabus.json").exists()]
-    jobs += [(f"website: {t}", ["node", str(ROOT / "tests" / t)], {}) for t in ("pages.mjs", "ai.mjs", "a11y.mjs", "qc.mjs")]
+    jobs += [(f"website: {t}", ["node", str(ROOT / "tests" / t)], {}) for t in ("pages.mjs", "ai.mjs", "a11y.mjs", "qc.mjs", "visits.mjs")]
     running = []
     for name, cmd, env in jobs:
         f = tempfile.TemporaryFile("w+")

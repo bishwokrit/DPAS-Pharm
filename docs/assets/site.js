@@ -156,6 +156,7 @@
           <div class="set-row"><span>Text size</span>${seg("text", [["s", "A"], ["m", "A"], ["l", "A"], ["xl", "A"]], prefs.text || "m")}</div></div>
         <div class="set-g"><div class="set-l">Comfort</div>${tog("motion", "Animations", prefs.motion !== "off")}${tog("glow", "Background glow", prefs.glow !== "off")}${tog("density", "Compact spacing", prefs.density === "compact")}</div>
         <div class="set-g"><div class="set-l">Show on pages</div>${tog("sk", "Sidekick button", prefs.sk !== "off")}${tog("cites", "Slide & page citations", prefs.cites !== "off")}${tog("prog", "Reading progress bar", prefs.prog !== "off")}${tog("ftimer", "Timer in Focus mode", prefs.ftimer === "on")}</div>
+        ${root.dataset.visits ? `<div class="set-g"><div class="set-l">Privacy</div>${tog("visits", "Count my visits (no names)", prefs.visits !== "off")}</div>` : ""}
         <div class="set-g"><div class="set-l">Your progress</div><div class="set-data"><button data-backup>Back up</button><button data-restore>Restore</button><button data-reset class="lg-hold" title="Erases this semester’s scores, misses, notes and grades on this device. Back up first."><span class="lg-hold-fill"></span><span class="lg-hold-t">Hold to reset</span></button></div>
           <div class="set-bk">${(() => { const t = store.get("bk:last", null); if (!t) return "Not backed up yet on this device"; const d = Math.floor((Date.now() - t) / 864e5); return `Last backup: ${d === 0 ? "today" : d === 1 ? "yesterday" : d + " days ago"}`; })()}</div></div>
         <div class="set-foot">Saved only in this browser · <kbd>/</kbd> Sidekick · <kbd>Esc</kbd> close</div>`;
@@ -164,7 +165,7 @@
         draw();
       }));
       pop.querySelectorAll("[data-acc]").forEach((b) => b.onclick = () => { setPref("accent", b.dataset.acc, "blue"); draw(); });
-      const OFF = { motion: "off", glow: "off", sk: "off", cites: "off", prog: "off" };
+      const OFF = { motion: "off", glow: "off", sk: "off", cites: "off", prog: "off", visits: "off" };
       pop.querySelectorAll("[data-t]").forEach((c) => c.onchange = () => {
         const k = c.dataset.t;
         if (k === "density") setPref(k, c.checked ? "compact" : "normal", "normal");
@@ -853,4 +854,17 @@
     t.classList.add("stack");
   });
   fit(); mq.addEventListener("change", fit); document.addEventListener("toggle", fit, true);
+})();
+
+// visit counter (GoatCounter; the code is in site.json, off when empty): one count per page opened. Sends the page's address and title and, for a
+// link from another website, that site's name. No cookies, nothing about scores or answers. Off on this computer's test copy, for robots, when the
+// browser asks not to be tracked, and when "Count my visits" is off in Settings
+(function () {
+  const R = document.documentElement, code = R.dataset.visits; if (!code || R.dataset.pvisits === "off") return;
+  if (!/\.github\.io$/.test(location.hostname) || navigator.webdriver || window !== window.top) return;
+  if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+  const q = new URLSearchParams({ p: location.pathname.replace(/index\.html$/, ""), t: document.title, rnd: Math.random().toString(36).slice(2, 7) });
+  try { const h = new URL(document.referrer).hostname; if (h !== location.hostname) q.set("r", `https://${h}`); } catch (e) { /* opened directly */ }
+  const send = () => navigator.sendBeacon?.(`https://${code}.goatcounter.com/count?${q}`);
+  document.visibilityState === "prerender" || document.hidden ? document.addEventListener("visibilitychange", send, { once: true }) : send();
 })();

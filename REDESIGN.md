@@ -247,3 +247,8 @@ From the owner's list of 17 polish tips. New work keeps to these; `tests/qc.mjs`
 9. **Highlights** reach a little past the words. 10. **Design system:** tokens only. 11. **Focus ring** on every control. 12. **Nothing scrolls sideways:** strips wrap, wide tables
 turn into cards on phones (`table.stack`). 13. **Small text** is 12 px or more and never thin. 14. **Urgency in words** ("Due tomorrow", "under 5 min left"), color second.
 15. **Full screens in `svh`.** 16. **Shadows** use `rgb(var(--shade) / …)`, never black. 17. **Quote marks hang** (`.hang`, added by `page()`).
+
+## Sketch lock and visit counter (Dec 28, 2026)
+- The Sketch page has one lock: a small padlock pill at the end of the section bar, where Focus sits on other pages. Other pages keep the padlock icon.
+- Buttons and fields use the site's typeface everywhere (some fell back to the browser's own).
+- A visit counter without cookies or names is built in but off until its code is in `site.json`. Settings then shows "Count my visits".

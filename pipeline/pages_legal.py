@@ -3,18 +3,28 @@ medical disclaimer, academic honesty, AI notice, independence and trademarks, co
 and how to report a problem. Every footer links here. Written in plain words; not a substitute for a lawyer's review."""
 import html
 
-from build_site import DOCS, SITE_NAME, page
+from build_site import DOCS, SITE_NAME, VISITS, page
 
 # Where reports go. A public GitHub issue needs a (free) GitHub account; swap this for a form link any time.
 REPORT_URL = "https://github.com/bishwokrit/DPAS-Pharm/issues/new"
-UPDATED = "December 27, 2026"
+UPDATED = "December 27, 2026"  # set to the day the visit counter goes on (site.json), or any day these pages change
+
+# The privacy promise follows the switch in site.json: with the visit counter on, the page says exactly what is counted.
+PRIVACY_TOP = """<p><strong>The short version: we don't collect anything about you.</strong></p>""" if not VISITS else (
+    """<p><strong>The short version: we don't know who you are. We only count visits, without names.</strong></p>""")
+PRIVACY_TRACK = """<li><strong>No cookies, no analytics, no ads, no trackers.</strong> Nothing on this site reports what you do to anyone.</li>""" if not VISITS else (
+    """<li><strong>No cookies, no ads, and nothing that follows you around the web.</strong></li>
+<li><strong>A visit counter, without names.</strong> We use GoatCounter to see how many visits each page gets. It counts the page, the date and hour,
+the type of browser and device system, the browser's language, the country or region, and the website that linked here, if any. Your internet address is used for a moment to tell
+visits apart and isn't saved by the counter. Your scores, answers, searches, notes and grades are never sent.</li>
+<li><strong>You can turn it off.</strong> Settings (the gear) → <em>Count my visits</em>. It is also off if your browser asks sites not to track you.
+GoatCounter's <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">privacy page</a> has the details.</li>""")
 
 SECTIONS = [
-    ("privacy", "Privacy", """
-<p><strong>The short version: we don't collect anything about you.</strong></p>
+    ("privacy", "Privacy", PRIVACY_TOP + """
 <ul>
 <li><strong>No accounts, no sign-up, no email list.</strong></li>
-<li><strong>No cookies, no analytics, no ads, no trackers.</strong> Nothing on this site reports what you do to anyone.</li>
+""" + PRIVACY_TRACK + """
 <li><strong>Your progress stays in your own browser</strong> (quiz scores, misses, flashcards, grades you type into the calculator,
 settings). It never leaves your device unless you choose <em>Back up</em>, which saves a file to your own computer.</li>
 <li><strong>AI chat (Sidekick) is optional</strong> and uses <em>your own</em> Anthropic API key. Your key and your questions go
@@ -125,7 +135,7 @@ def legal_page():
     secs = "".join(f'<section class="lg-sec" id="{k}" aria-labelledby="{k}-h"><h2 id="{k}-h">{html.escape(t)}</h2>{body}</section>' for k, t, body in SECTIONS)
     body = f"""<header class="hero wrap"><p class="eyebrow appear">The fine print, in plain words</p>
 <h1 class="appear" style="--d:.05s">Privacy, terms and disclaimers</h1>
-<p class="lede appear" style="--d:.1s">Short version: free and student-made, for studying only, not medical advice, nothing about you is collected, and the course is always the official source.</p>
+<p class="lede appear" style="--d:.1s">Short version: free and student-made, for studying only, not medical advice, {"visits are counted without names" if VISITS else "nothing about you is collected"}, and the course is always the official source.</p>
 <p class="small muted">Last updated {UPDATED}</p></header>
 <section class="section" style="border-top:0;padding-top:0"><div class="wrap lg-wrap">
 <nav class="lg-toc" aria-label="On this page">{toc}</nav>

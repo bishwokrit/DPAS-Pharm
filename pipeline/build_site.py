@@ -43,6 +43,9 @@ SECURITY_META = ('<meta http-equiv="Content-Security-Policy" content="default-sr
                  'style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\' data:; '
                  'connect-src \'self\' https://api.anthropic.com; media-src \'self\' blob:; object-src \'none\'; base-uri \'none\'; form-action \'none\'">'
                  '<meta name="referrer" content="no-referrer">')
+# The visit counter (site.json): off when empty. Never on Sketch mode or the EKG trainer (they use SECURITY_META as is, so the browser itself blocks it).
+VISITS = re.sub(r"[^a-z0-9-]", "", json.loads((ROOT / "site.json").read_text()).get("visit_counter", "").lower())
+SECURITY_COUNTED = SECURITY_META.replace("https://api.anthropic.com", f"https://api.anthropic.com https://{VISITS}.goatcounter.com") if VISITS else SECURITY_META
 
 
 # ---------------------------------------------------------------- helpers
@@ -218,12 +221,12 @@ def page(title, body, depth=0, nav_links="", sidekick=False, active="", subtitle
     up = "../" * depth
     body = _HANG.sub(_hang, body)
     return f"""<!doctype html>
-<html lang="en" data-root="{up}" data-sem="{SEM["id"]}" data-sem-name="{html.escape(SEM["name"])}" data-course="{html.escape(COURSE)}" data-unit="{UNIT}" data-sk="{"lecture" if sidekick else "global"}">
+<html lang="en" data-root="{up}" data-sem="{SEM["id"]}" data-sem-name="{html.escape(SEM["name"])}" data-course="{html.escape(COURSE)}" data-unit="{UNIT}" data-sk="{"lecture" if sidekick else "global"}"{f' data-visits="{VISITS}"' if VISITS and active != "sketch" else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-{SECURITY_META}
+{SECURITY_META if active == "sketch" else SECURITY_COUNTED}
 <title>{html.escape(title)}</title>
 {share_meta(title, desc or ABOUT, active, img)}
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0c12" media="(prefers-color-scheme: dark)">
