@@ -151,7 +151,7 @@ def archive_banner(up):
             f'<a href="{up}{TO_SITE_ROOT}{cur["path"]}index.html">Go to {html.escape(cur["name"])} →</a></div></aside>')
 
 
-def nav_html(up, active="", nav_links="", subtitle=""):
+def nav_html(up, active="", nav_links="", subtitle="", toc=""):
     """Two-level bar: a calm global nav (4 destinations + search + theme), and — only when a page has
     sections — a slim local bar under it with that page's own links."""
     # Study (learn) · Drugs (reference) · Prepare (every way to test yourself, Anki included) · Insight (adaptive, yours) · Syllabus
@@ -159,7 +159,7 @@ def nav_html(up, active="", nav_links="", subtitle=""):
             ("Insight", f"{up}review/index.html", "review"), ("Syllabus", f"{up}syllabus/index.html", "syllabus")]
     links = "".join(f'<a href="{href}"{" aria-current=page" if key == active else ""}>{label}</a>' for label, href, key in main)
     sub = (f'<div class="subnav"><div class="subnav-in"><span class="subnav-title">{html.escape(subtitle)}</span>'
-           f'<div class="nav-links">{nav_links}</div><span class="subnav-tools"></span></div></div>') if nav_links else ""
+           f'{toc}<div class="nav-links">{nav_links}</div><span class="subnav-tools"></span></div></div>') if nav_links else ""
     tab_ic = {"study": "book", "practice": "check", "drugs": "pill", "anki": "card", "review": "chart", "syllabus": "calendar"}
     tabbar = '<nav class="tabbar" aria-label="Sections">' + "".join(
         f'<a href="{href}"{" aria-current=page" if key == active else ""}><span data-ic="{tab_ic[key]}"></span>{label}</a>' for label, href, key in main) + "</nav>"
@@ -190,7 +190,7 @@ def _exam_week():
 EXAM_WEEK = _exam_week()
 
 
-def page(title, body, depth=0, nav_links="", sidekick=False, active="", subtitle=""):
+def page(title, body, depth=0, nav_links="", sidekick=False, active="", subtitle="", toc=""):
     up = "../" * depth
     return f"""<!doctype html>
 <html lang="en" data-root="{up}" data-sem="{SEM["id"]}" data-sem-name="{html.escape(SEM["name"])}" data-course="{html.escape(COURSE)}" data-unit="{UNIT}" data-sk="{"lecture" if sidekick else "global"}">
@@ -208,7 +208,7 @@ def page(title, body, depth=0, nav_links="", sidekick=False, active="", subtitle
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-{nav_html(up, active, nav_links, subtitle)}
+{nav_html(up, active, nav_links, subtitle, toc)}
 {archive_banner(up)}
 <main id="main" tabindex="-1">
 {body}
@@ -265,9 +265,8 @@ def deeper_html(d):
         return ""
     pages = f"pp. {d['first']}–{d['last']}"
     return (f'<div class="deeper noprint"><button class="deeper-btn" data-page="{d["first"]}" data-offset="{TB_META["pdf_page_offset"]}" '
-            f'data-am="{TB_META["accessmedicine"]}" data-label="Katzung Ch. {d["chapter"]}, {pages}">'
-            f'<span class="deeper-ic">📖</span><span><strong>Go deeper</strong> · Katzung Ch. {d["chapter"]}, {pages}'
-            f'<span class="deeper-why">{html.escape(d["why"])}</span></span></button></div>')
+            f'data-am="{TB_META["accessmedicine"]}" data-label="Katzung Ch. {d["chapter"]}, {pages}" '
+            f'title="{html.escape(d["why"], quote=True)}">Katzung {pages}</button></div>')
 
 
 # ---------------------------------------------------------------- study guide
@@ -315,7 +314,7 @@ def part_html(c, cl, n, lec_dir, pending):
     kind = "Topic" if cl.get("template") == "concept" else "Drug class"
     empty = "Not covered in slides · textbook pending" if pending else "Not covered in materials"
     callout_keys = {"clinical": ("clin", "Clinical"), "traps": ("trap", "Trap"), "pearls": ("why", "Clinical pearl / why")}
-    cards, n_all, n_tb, n_hy, jumps, pid = [], 0, 0, 0, [], slug(cl["name"])
+    cards, n_tb, jumps, pid = [], 0, [], slug(cl["name"])
     for key, label in secs.items():
         if key in callout_keys:
             continue
@@ -324,7 +323,7 @@ def part_html(c, cl, n, lec_dir, pending):
             continue
         body = f"<ul>{''.join(fact(f) for f in facts)}</ul>" if facts else f'<p class="empty">{empty}</p>'
         ntb = sum(1 for f in facts if f.get("tb"))
-        n_all += len(facts); n_tb += ntb; n_hy += sum(1 for f in facts if "**" in f["text"] and not f.get("tb"))
+        n_tb += ntb
         # one labelled row per field (the same shape as a drug card): the label stays in view while its facts scroll
         if facts:
             jumps.append((f"{pid}-{key}", label, len(facts)))
@@ -336,16 +335,15 @@ def part_html(c, cl, n, lec_dir, pending):
     hy = callout("hy", "High-yield · know this cold", [fact(f) for f in cl.get("high_yield", [])])
     extra = [(f"{pid}-figs", f"Figures", len(cl.get("figures", []))), (f"{pid}-tables", "Compare tables", len(cl.get("comparisons", [])))]
     jump = "".join(f'<a href="#{i}">{html.escape(l)}<span>{n}</span></a>' for i, l, n in jumps + [e for e in extra if e[2]])
+    objs = f'<span class="rd-objs">Objectives {" · ".join(cl["objectives"])}</span>' if cl.get("objectives") else ""
     out = [f'<section class="section part-start part-sec" id="{pid}" style="--pc:var(--p{(n - 1) % 6})"><div class="wrap">',
-           f'<div class="part"><span class="pnum">{n}</span>Part {n} · {kind}<span class="rd-time">about {max(1, round(words / 180))} min read</span></div><h2>{md(cl["name"])}</h2>',
-           '<div class="chips">' + "".join(f'<span class="chip">{o}</span>' for o in cl.get("objectives", [])) + "</div>",
+           f'<div class="part"><span class="pnum">{n}</span>Part {n} · {kind}<span class="rd-time">about {max(1, round(words / 180))} min read</span>{objs}</div><h2>{md(cl["name"])}</h2>',
            hy,
-           f'<nav class="rd-jump noprint" aria-label="Jump within part {n}">{jump}</nav>' if jump else "",
-           deeper_html(cl.get("deeper")),
-           (f'<div class="rd-bar noprint"><span class="rd-sum">{n_all} facts · {n_all - n_tb} from the lecture{f" · {n_tb} textbook-only" if n_tb else ""} · {n_hy} high-yield</span>'
+           ('<div class="rd-bar noprint">' + (f'<nav class="rd-jump" aria-label="Jump within part {n}">{jump}</nav>' if jump else "<span></span>")
+            + '<div class="rd-tools">' + deeper_html(cl.get("deeper")) +
             '<span class="seg rd-depth" role="group" aria-label="How much to show"><button type="button" data-depth="all" aria-pressed="true">Everything</button>'
             + ('<button type="button" data-depth="core" aria-pressed="false">Lecture only</button>' if n_tb else "")
-            + '<button type="button" data-depth="hy" aria-pressed="false">High-yield</button></span></div>'),
+            + '<button type="button" data-depth="hy" aria-pressed="false">High-yield</button></span></div></div>'),
            f'<div class="rd">{"".join(cards)}</div>']
     for key, (cls, label) in callout_keys.items():
         if key in secs:
@@ -372,6 +370,10 @@ def part_html(c, cl, n, lec_dir, pending):
     mnems = [f"<li>{md(h['text'])}{cite(h.get('src', ''))}</li>" for h in cl.get("hooks", []) if h["kind"] == "mnemonic"]
     pair = len(whys) == 1 and len(mnems) == 1  # one line each: side by side, not two half-empty bars
     out.append(('<div class="co-pair">' if pair else "") + callout("why", "Why it happens", whys) + callout("mnem", "Mnemonic (memory aid)", mnems) + ("</div>" if pair else ""))
+    nxt = c["classes"][n] if n < len(c["classes"]) else None
+    go = (f'<a class="pe-next" href="#{slug(nxt["name"])}"><span>Next · Part {n + 1}</span><b>{html.escape(nxt["name"])}</b></a>' if nxt else
+          '<a class="pe-next" href="#cram"><span>Next</span><b>Cram sheet</b></a>')
+    out.append(f'<div class="part-end noprint"><button type="button" class="btn ghost" data-part-quiz="{html.escape(cl["name"], quote=True)}">Practice this part<span></span></button>{go}</div>')
     out.append("</div></section>")
     return "".join(out)
 
@@ -419,26 +421,25 @@ def guide_page(lec, c, slides, lec_dir, files):
     total = sum(p[1] for p in plan)
     find = part_finder(c)
     anchors = {cl["name"]: (i, slug(cl["name"])) for i, cl in enumerate(c["classes"], 1)}
-    nav = "".join(f'<a href="#{a}"{f' title="{html.escape(n)}"' if n else ""}>{t}</a>' for a, t, n in [("plan", "Plan", ""), ("summary", "Summary", ""), ("objectives", "Objectives", "")] +
-                  [(slug(cl["name"]), f"Part {i}", cl["name"]) for i, cl in enumerate(c["classes"], 1)] + [("cram", "Cram sheet", ""), ("selftest", "Self-test", ""), ("checklist", "Checklist", "")])
+    nav = '<a href="#cram">Cram sheet</a><a href="#selftest">Self-test</a><a href="#checklist">Checklist</a>'
+    row = lambda a, t, n="": f'<a href="#{a}"><span>{n}</span>{html.escape(t)}</a>'
+    toc = ('<div class="toc noprint"><button type="button" class="toc-step" data-step="-1" aria-label="Previous part" title="Previous part">‹</button>'
+           '<details class="toc-dd"><summary title="Contents"><span class="vh">Contents: </span><span class="toc-now">Contents</span><i aria-hidden="true"></i></summary><nav class="toc-menu" aria-label="Contents" data-lenis-prevent>'
+           + row("summary", "The whole lecture in brief") + row("plan", "Study plan and notes") + "".join(row(slug(cl["name"]), cl["name"], i) for i, cl in enumerate(c["classes"], 1))
+           + row("cram", "Cram sheet") + row("selftest", "Self-test") + row("checklist", "Objectives checklist") + '</nav></details>'
+           '<button type="button" class="toc-step" data-step="1" aria-label="Next part" title="Next part">›</button></div>')
     dl = "".join(f'<a class="btn {"" if i == 0 else "ghost"}" href="{href}">{label}</a>' for i, (label, href) in enumerate(files))
     body = [f'<header class="hero wrap duo gd-hero"><div class="duo-l"><p class="eyebrow">{when_line(lec)} · {html.escape(c["lecture"].get("date", ""))}</p>',
             f'<h1>{md(c["lecture"]["title"])}</h1>',
             f'<p class="lede">{len(c["classes"])} parts · every fact cited to its slide or textbook page. About {total} minutes of focused study.</p>',
             f'<div class="btns noprint">{dl}</div></div>'
             '<nav class="duo-r gd-toc noprint" aria-label="Parts of this lecture"><h2>In this lecture</h2><ol>' + "".join(f'<li><a href="#{slug(cl["name"])}"><span>{i}</span>{html.escape(cl["name"])}</a></li>' for i, cl in enumerate(c["classes"], 1)) + "</ol></nav></header>"]
-    # plan
-    body.append('<section class="section" id="plan"><div class="wrap"><h2>Study plan</h2><div class="plan">' +
-                "".join(f'<a class="card link-card" href="#{a}"><div class="mins">{m}<span class="small muted"> min</span></div><h3 style="margin:6px 0 4px">{t} <span class="go">→</span></h3><div class="small muted">{d}</div></a>' for t, m, d, a in plan) +
-                "</div>" + '<div class="misses-box noprint" id="misses" hidden></div>' + ('<p class="small muted" style="margin-top:14px">Textbook not added yet — this guide is built from the slides and study guide only.</p>' if pending else "") +
-                '<div class="callout why" style="margin-top:18px"><div class="label">How to read this guide</div><ul>'
-                '<li><strong>Bold</strong> = emphasized on the lecture slides</li>'
-                '<li><span class="tag tb">TB</span>textbook only '  + ('</li>' if PRIVATE else ' · <span class="tag sg">SG</span>course study guide only</li>') +
-                '<li><span class="cite">S12</span> = slide 12 '  + ('' if PRIVATE else '· <span class="cite">S12 (notes)</span> = speaker notes · <span class="cite">SG U1-R3</span> = study guide item ') + '· <span class="cite">p. 17</span> = Katzung page</li>'
-                '<li>Open <strong>Sidekick</strong> (bottom right) to search, listen, drill flashcards, quiz, or chat about this lecture</li></ul></div></div></section>')
     # summary
     body.append('<section class="section" id="summary"><div class="wrap"><h2>The whole lecture in ' + _count(len(g.get("summary", []))) + ' points</h2><ol class="summary sum-two">' +
                 "".join(f"<li>{md(s['text'])}{cite(s['src'])} {jump(find(s['src']), 'Part ' + str(find(s['src'])[0]) + ' →' if find(s['src']) else '')}</li>" for s in g.get("summary", [])) + "</ol></div></section>")
+    # before you start: the five steps in one strip, then what most readers need once, folded
+    fold = lambda i, t, sub, inner: f'<details class="fold" id="{i}"><summary><b>{t}</b><span>{sub}</span><i aria-hidden="true"></i></summary><div class="fold-in">{inner}</div></details>'
+    folds = []
     # objectives
     rows = []
     for o in c["objectives"]:
@@ -448,14 +449,23 @@ def guide_page(lec, c, slides, lec_dir, files):
                  ['<span class="ob-parts"><span>Parts</span>' + "".join(f'<a href="#{anchors[cl["name"]][1]}" title="{html.escape(cl["name"])}" aria-label="Part {anchors[cl["name"]][0]}: {html.escape(cl["name"])}">{anchors[cl["name"]][0]}</a>' for cl in on) + "</span>"])
         note = f'<div class="small" style="color:var(--warn)">⚠ {html.escape(o["thin_note"])}</div>' if o.get("thin_note") else ""
         rows.append(f'<tr><td>{o["id"]}</td><td>{md(o["text"])}{note}</td><td class="small covered">{"<br>".join(where) or "—"}</td></tr>')
-    body.append('<section class="section" id="objectives"><div class="wrap"><h2>Learning objectives</h2><p class="muted">' + ('P = this period\'s objectives from the syllabus · G = the course\'s general objectives.' if TAG else 'IO = syllabus unit objective · SO = this session\'s objectives slide.') + '</p>'
+    obj_html = ('<p class="muted">' + ('P = this period\'s objectives from the syllabus · G = the course\'s general objectives.' if TAG else 'IO = syllabus unit objective · SO = this session\'s objectives slide.') + '</p>'
                 '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Objective</th><th>Covered in</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
+    folds.append(fold("objectives", "Learning objectives", f'{len(c["objectives"])}, each linked to its parts', obj_html))
     if c.get("about"):
-        body.append(callout("why", "About this lecture", [fact(f) for f in c["about"]]))
+        folds.append(fold("about", "About this lecture", "Reading, sections and abbreviations", f'<ul>{"".join(fact(f) for f in c["about"])}</ul>'))
     disc = g.get("discrepancies", [])
-    body.append(callout("disc", "Slide discrepancies", [f"<li>{md(d['text'])}{cite(d.get('src', ''))}</li>" for d in disc]) if disc else
-                '<p class="small muted">Slide discrepancies: none found.</p>')
-    body.append("</div></section>")
+    if disc:
+        folds.append(fold("differences", "Where the sources disagree", f'{len(disc)} {"place" if len(disc) == 1 else "places"} the slides and textbook differ', "<ul>" + "".join(f"<li>{md(d['text'])}{cite(d.get('src', ''))}</li>" for d in disc) + "</ul>"))
+    folds.append(fold("legend", "How to read this guide", "Bold, tags and citations", '<ul>'
+                '<li><strong>Bold</strong> = emphasized on the lecture slides</li>'
+                '<li><span class="tag tb">TB</span>textbook only ' + ('</li>' if PRIVATE else ' · <span class="tag sg">SG</span>course study guide only</li>') +
+                '<li><span class="cite">S12</span> = slide 12 ' + ('' if PRIVATE else '· <span class="cite">S12 (notes)</span> = speaker notes · <span class="cite">SG U1-R3</span> = study guide item ') + '· <span class="cite">p. 17</span> = Katzung page</li>'
+                '<li>Open <strong>Sidekick</strong> (bottom right) to search, listen, drill flashcards, quiz, or chat about this lecture</li></ul>'))
+    body.append('<section class="section" id="plan"><div class="wrap"><h2>Study plan</h2><ol class="plan">' +
+                "".join(f'<li><a href="#{a}" title="{html.escape(d)}"><span class="mins">{m} min</span><b>{t}</b></a></li>' for t, m, d, a in plan) +
+                "</ol>" + '<div class="misses-box noprint" id="misses" hidden></div>' + ('<p class="small muted" style="margin-top:14px">Textbook not added yet — this guide is built from the slides and study guide only.</p>' if pending else "") +
+                f'<div class="folds">{"".join(folds)}</div></div></section>')
     # parts
     for i, cl in enumerate(c["classes"], 1):
         body.append(part_html(c, cl, i, lec_dir, pending))
@@ -487,7 +497,7 @@ def guide_page(lec, c, slides, lec_dir, files):
                         " ".join(jump(anchors[cl["name"]], f"Part {anchors[cl['name']][0]} →") for cl in c["classes"] if o["id"] in cl.get("objectives", [])) +
                         "</span></label>" for o in c["objectives"]) +
                 "</div></section>")
-    return page(f"{lid} · {c['lecture']['title']}", "".join(body), depth=1, nav_links=nav, sidekick=True, active="study",
+    return page(f"{lid} · {c['lecture']['title']}", "".join(body), depth=1, nav_links=nav, toc=toc, sidekick=True, active="study",
                 subtitle=f"{lid} · {when_line(lec).split(' · ')[-1]}")
 
 
@@ -500,6 +510,7 @@ const pw = (() => {{ try {{ return require('playwright'); }} catch {{ return req
   const b = await pw.chromium.launch(exe ? {{ executablePath: exe }} : {{}});
   const p = await b.newPage();
   await p.goto('file://{html_path}', {{ waitUntil: 'load' }});
+  await p.evaluate(() => document.querySelectorAll('main details').forEach((d) => (d.open = true)));
   await p.emulateMedia({{ media: 'print', colorScheme: 'light' }});
   await p.pdf({{ path: '{pdf_path}', format: 'Letter', printBackground: true, margin: {{ top: '0.6in', bottom: '0.6in', left: '0.6in', right: '0.6in' }},
     displayHeaderFooter: true, headerTemplate: '<span></span>',
@@ -577,7 +588,8 @@ def main(pdf=True):
         upcoming_site()
         return
     syl = json.loads((WORK / "syllabus.json").read_text())
-    built = {}
+    from concurrent.futures import ThreadPoolExecutor
+    built, printing, printers = {}, {}, ThreadPoolExecutor(3)
     for lec in syl["lectures"]:
         lid = lec["id"]
         resolved = WORK / lid / "content.resolved.json"
@@ -600,7 +612,7 @@ def main(pdf=True):
         (lec_dir / "kb.json").write_text(json.dumps(knowledge_base(c, slides, n_img), ensure_ascii=False))
         (lec_dir / "index.html").write_text(wording(guide_page(lec, c, slides, lec_dir, files)))
         if pdf:
-            make_pdf(lec_dir / "index.html", lec_dir / pdf_name)
+            printing[lid] = printers.submit(make_pdf, lec_dir / "index.html", lec_dir / pdf_name)
         n_q = sum(len(cl.get("questions", [])) for cl in c["classes"]) + len(lecture_checks.extract(slides))
         built[lid] = {"title": c["lecture"]["title"], "teaser": c.get("guide", {}).get("teaser", ""), "objs": ",".join(o["id"] for o in c["objectives"]),
                       "cards": len(c.get("guide", {}).get("cram", [])), "qs": len(quiz_items(c, slides)),
@@ -608,7 +620,7 @@ def main(pdf=True):
                       "links": [("Study guide", f"{lid}/index.html"), ("PDF", f"{lid}/{pdf_name}"), ("Deck", f"{lid}/" + next((n for l, n in files if l.startswith("Slide")), ""))],
                       "date": lec["date"], "unit": lec["unit"], "session": lec["session"], "pdf": f"{lid}/{pdf_name}",
                       "deck": f"{lid}/" + next((n for l, n in files if l.startswith("Slide")), ""),
-                      "pdf_pages": _count_pages(lec_dir / pdf_name), "deck_slides": _count_slides(lec_dir, files),
+                      "deck_slides": _count_slides(lec_dir, files),
                       "readings": ", ".join(r["chapter"] for r in lec.get("readings", [])),
                       "parts": [(i, cl["name"], slug(cl["name"])) for i, cl in enumerate(c["classes"], 1)],
                       "hy": [(i, slug(cl["name"]), cl["high_yield"][0]["text"]) for i, cl in enumerate(c["classes"], 1) if cl.get("high_yield")],
@@ -619,6 +631,9 @@ def main(pdf=True):
                                   for cl in c["classes"] for fig in cl.get("figures", []) if not fig.get("tb")],
                       "figure_href": next((f"{lid}/index.html#{slug(cl['name'])}" for cl in c["classes"] for fig in cl.get("figures", []) if not fig.get("tb")), f"{lid}/index.html")}
         print(f"  site: {lid} study guide" + (" + PDF" if pdf else ""))
+    for lid, b in built.items():  # wait for each PDF, then count its pages for the home page
+        printing[lid].result() if lid in printing else None
+        b["pdf_pages"] = _count_pages(DOCS / b["pdf"])
     exams = []
     for ex_dir in sorted((DOCS / "exams").glob("*/meta.json")) if (DOCS / "exams").exists() else []:
         exams.append(json.loads(ex_dir.read_text()))

@@ -225,3 +225,15 @@ Walked the site as a new student (Mon Feb 8, 2027) at 1440 and 1920 px, light an
 - **Follow the beat** is its own lesson in the EKG trainer (`#/beat`, `js/follow.js`, words and timing in `js/follow-model.js`): heart, strip and six steps at the same instant, eight rhythms, slow to real time, and
   a six-question check. It is in the menu, on the trainer's home, in the simulator, in units 1, 3 and 6 of the path, and first on the sketch page. A step a beat never went through is crossed out.
   `tools/check_follow.mjs` compares every step with the heart and the strip (part of `npm run check`).
+
+## Clean-up and easier use (Dec 28, 2026)
+A pass over every main page as a student would use it: say things once, put the teaching first, hide what is empty.
+- **Study guides:** the six points come first. The bar at the top holds a contents menu with the real part names (`.toc`), arrows to the part before or
+  after, and the part you are in. The study plan is one strip. Objectives, "about", source differences and the legend are folded (`.fold`); a jump
+  into a fold opens it, and printing opens them all. Each part has one toolbar, and ends with "Practice this part" and a link to the next one.
+- **Drugs:** the search bar stays on screen, with one tap to any period (`.dx-jump`). Card counts show only when sorting by them.
+- **Insight:** a student with no answers yet sees only what works on day one (`body.rv-fresh`); the rest appears with the first answer.
+- **Prepare:** each later period is one bar of five links. **Syllabus:** objectives sit inside their week (no second list).
+- **Sketch mode:** the three games share one section with tabs (`#h2h`, `#jeo`, `#kahoot` still work as links).
+- **Everywhere:** a lighter footer (every legal line kept), and the welcome note leaves by itself.
+- **Build:** PDFs print three at a time and the Drug of the day step no longer rescans every drug, so a full build takes about 20 seconds.

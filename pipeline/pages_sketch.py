@@ -201,20 +201,22 @@ def sketch_page(page, SITE_NAME):
            "lectures": [{"id": l["id"], "unit": l["unit"], "date": l["date"], "title": json.loads((DOCS / l["id"] / "kb.json").read_text())["title"]} for l in syl["lectures"] if l["id"] in built],
            "quizzes": [p.parent.name for p in sorted((DOCS / "exams").glob("*/quiz.json"))]}
     cfg_json = json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/")
-    sec = lambda i, kick, h, inner="": f'<section class="section sx-sec" id="{i}"><div class="wrap"><p class="kicker">{kick}</p><h2>{h}</h2>{inner}<div id="{i}-app"></div></div></section>'
+    gtabs = "".join(f'<button type="button" role="tab" id="gmt-{k}" aria-controls="{k}" aria-selected="{"true" if k == "h2h" else "false"}"{"" if k == "h2h" else " tabindex=-1"}>{t}</button>' for k, t in (("h2h", "Head-to-head"), ("jeo", "Jeopardy"), ("kahoot", "Kahoot")))
     # the trainer's own daily question, in a frame so its styles and scripts stay apart from the site's
     QOTD = '<section class="section sx-sec" id="qotd"><div class="wrap"><p class="kicker">One strip, one try</p><h2>Question of the day</h2><iframe id="qotd-frame" class="qotd-frame" title="ECG question of the day" data-src="ekg/index.html?embed#/today"></iframe></div></section>'
-    nav = ('<a href="#ekg">EKG trainer</a><a href="#qotd">Question of the day</a>' if has_ekg else "") + '<a href="#h2h">Head-to-head</a><a href="#kahoot">Kahoot</a><a href="#jeo">Jeopardy</a>'
+    nav = ('<a href="#ekg">EKG trainer</a><a href="#qotd">Question of the day</a>' if has_ekg else "") + '<a href="#games">Games</a>'
     body = f"""<header class="hero wrap sx-hero"><div><p class="eyebrow">Sketch</p><h1>Sketch mode</h1>
 <p class="lede">EKGs from the inside out, one question a day, and games for study night.</p></div>
 <button class="btn ghost small" id="sx-lock" type="button">Lock Sketch mode</button></header>
 {ekg_section({d["name"] for d in DR.DRUGS}) if has_ekg else ""}
 {QOTD if has_ekg else ""}
-{sec("h2h", "Games · Head-to-head", "2–4 players, one screen, your rules")}
-<section class="section sx-sec" id="kahoot"><div class="wrap"><p class="kicker">Games · Kahoot</p><h2>A deck for every lecture</h2>
+<section class="section sx-sec" id="games"><div class="wrap"><p class="kicker">Games</p><h2>Study night</h2>
+<div class="ek-tabs" id="gm-tabs" role="tablist" aria-label="Games">{gtabs}</div>
+<div role="tabpanel" id="h2h" aria-labelledby="gmt-h2h"><p class="sx-how">2–4 players on one screen. Pick the lectures and the rules.</p><div id="h2h-app"></div></div>
+<div role="tabpanel" id="kahoot" aria-labelledby="gmt-kahoot" hidden>
 <p class="sx-how">In Kahoot: <b>Create</b> → <b>Kahoot</b> → <b>Add question</b> → <b>Import spreadsheet</b>, then drop in a deck. Each deck holds that lecture's practice-exam and self-test questions, then quick-fire flashcard rounds.</p>
-<div class="sx-units">{cards}</div><h3 class="sx-h3">Game-night builder</h3><div id="kahoot-app"></div></div></section>
-{sec("jeo", "Games · Jeopardy", "Your board, your categories, your rules")}
+<div class="sx-units">{cards}</div><h3 class="sx-h3">Game-night builder</h3><div id="kahoot-app"></div></div>
+<div role="tabpanel" id="jeo" aria-labelledby="gmt-jeo" hidden><p class="sx-how">Two teams or more. Choose the lectures, the categories and the size of the board.</p><div id="jeo-app"></div></div></div></section>
 <script type="application/json" id="sketch-data">{cfg_json}</script>
 <script>if(!(function(){{try{{return JSON.parse(localStorage.getItem("sketch"))}}catch(e){{}}}})())location.replace("../index.html");
 document.getElementById("sx-lock").onclick=function(){{window.dpasSketchLock?window.dpasSketchLock():(localStorage.removeItem("sketch"),location.href="../index.html")}};</script>

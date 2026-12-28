@@ -120,9 +120,14 @@
     if (metaTb !== showTb) { metaTb = showTb; DR.forEach((d) => (T.get(d.name).el.querySelector(".dx-meta").textContent = metaOf(d))); }
     DR.forEach((d) => { const el = T.get(d.name).el, off = !show.has(d.name); if (el.hidden !== off) el.hidden = off; });
     H.forEach((h, g) => { const c = n.get(g) || 0; h.hidden = !c; h.lastChild.textContent = c; });
+    // one tap to any group (course order only); the badge on each card repeats the heading, so it shows only in the other orders
+    grid.dataset.sort = sort;
+    $("dx-jump").hidden = sort !== "unit" || n.size < 2;
+    $("dx-jump").innerHTML = sort === "unit" ? [...H].filter(([g]) => n.get(g)).map(([g], i) => `<button type="button" data-g="${esc(g)}">${esc(g.replace(/^From /, ""))}<span>${n.get(g)}</span></button>`).join("") : "";
     paintPicks();
     $("dx-empty").hidden = show.size > 0;
   }
+  $("dx-jump").addEventListener("click", (e) => { const b = e.target.closest("button"), h = b && H.get(b.dataset.g); if (h) window.dpasGo(h); });
   function paintPicks() {
     grid.querySelectorAll(".dx-pick.on").forEach((x) => { x.classList.remove("on"); x.textContent = "+"; });
     picked.forEach((name) => { const x = T.get(name)?.el.querySelector(".dx-pick"); if (x) { x.classList.add("on"); x.textContent = "✓"; } });
@@ -162,7 +167,7 @@
   }
   function togglePick(name) {
     picked = picked.includes(name) ? picked.filter((n) => n !== name) : [...picked, name].slice(-2);
-    const b = $("dx-cmp"); b.disabled = picked.length < 2; b.textContent = `Compare (${picked.length}/2)`;
+    $("dx-cmp").hidden = picked.length < 2;
     paintTray(); paintPicks();
   }
   $("dx-cmp").addEventListener("click", () => compare());

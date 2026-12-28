@@ -244,6 +244,8 @@
     $("rv-panel").querySelectorAll(".bm-x").forEach((b) => b.onclick = () => { store.set("bm:q", store.get("bm:q", []).filter((y) => y.k !== b.dataset.k)); render(); });
     $("rv-panel").querySelector("[data-go]")?.addEventListener("click", () => A("misses").click());
     $("rv-panel").querySelector("[data-drill]")?.addEventListener("click", () => drill(shuffle(cards)));
+    // a brand-new student sees what works on day one; the charts that need answers arrive with the first ones
+    document.body.classList.toggle("rv-fresh", !LOGS().length && !pool.some((q) => status(q) !== "new" || flagged(q)) && !saved.length && !notes.length && !cards.length);
     insight();
   }
 

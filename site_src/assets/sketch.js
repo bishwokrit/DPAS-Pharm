@@ -54,17 +54,22 @@
     gone.observe(document.body, { childList: true });
   }
 
-  // ---------------------------------------------------------------- EKG trainer: sub-tabs, and today's status from the trainer's own saved progress
-  (function ekg() {
-    const box = document.querySelector(".ek-tabs");
-    if (!box) return;
-    const tabs = [...box.querySelectorAll("[role=tab]")];
+  // tab rows (EKG trainer, games): arrow keys move, the last tab is remembered, and a link to a game opens its tab
+  document.querySelectorAll(".ek-tabs").forEach((box) => {
+    const tabs = [...box.querySelectorAll("[role=tab]")], key = box.id === "gm-tabs" ? "sk:gametab" : "sk:ekgtab";
     const show = (t, focus) => {
       tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; });
-      store.set("sk:ekgtab", t.id); if (focus) t.focus();
+      store.set(key, t.id); if (focus) t.focus();
     };
     tabs.forEach((t, i) => { t.onclick = () => show(t); t.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); } }; });
-    const last = tabs.find((t) => t.id === store.get("sk:ekgtab", "")); if (last) show(last);
+    const byHash = () => tabs.find((t) => `#${t.getAttribute("aria-controls")}` === location.hash);
+    const last = byHash() || tabs.find((t) => t.id === store.get(key, "")); if (last) show(last);
+    addEventListener("hashchange", () => { const t = byHash(); if (t) show(t); });
+  });
+
+  // ---------------------------------------------------------------- EKG trainer: today's status from the trainer's own saved progress
+  (function ekg() {
+    if (!document.getElementById("ekg")) return;
     const s = (() => { try { return JSON.parse((window.dpasRaw || localStorage)[window.dpasRaw ? "get" : "getItem"]("ekg-mastery-v1")); } catch { return null; } })();
     if (!s || !s.attempts?.length) return;
     const day = Math.floor((now - now.getTimezoneOffset() * 60000) / 864e5), due = Object.values(s.srs || {}).filter((x) => x.due <= day).length;

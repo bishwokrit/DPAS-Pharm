@@ -191,7 +191,7 @@ def practice_page(syl, built, exams_built):
     body = f"""<header class="hero wrap duo"><div class="duo-l"><p class="eyebrow appear">Prepare</p><h1 class="appear" style="--d:.05s">Pull it out of memory. That's how it sticks.</h1>
 <p class="lede appear pr-quote" id="pr-quote" style="--d:.12s" tabindex="0"><span class="pr-t">{html.escape(LINES[0]["t"])}</span><span class="pr-by">{html.escape(LINES[0].get("by", ""))}</span></p>
 <script type="application/json" id="pr-lines">{json.dumps(LINES, ensure_ascii=False)}</script>
-<nav class="jumpbar appear" style="--d:.18s"><a href="#quiz">Quiz prep</a><a href="#tools">Tools</a><a href="#pr-units">By unit</a><a href="#final">{"Everything so far" if WEEKLY and not FINAL_PREP else "Final prep"}</a></nav></div>
+{'' if WEEKLY else '<nav class="jumpbar appear" style="--d:.18s"><a href="#quiz">Quiz prep</a><a href="#tools">Tools</a><a href="#pr-units">By unit</a><a href="#final">Final prep</a></nav>'}</div>
 <div class="duo-r" id="today"><div class="dotd appear" id="dotd" hidden></div></div></header>
 {exam_week(syl, built, up="../")}
 <section class="section" id="quiz"><div class="wrap"><p class="kicker">Quiz prep</p><h2>Rehearse the in-class quiz</h2><div id="qp-app"></div></div></section>
@@ -412,7 +412,6 @@ def now_section(syl, built, sched):
         due_html = "".join(f'<li><span class="small muted">{date.fromisoformat(x["date"]).strftime("%a %b %-d")}</span> {html.escape(x["label"].split(" · ")[0])}</li>' for x in due)
         if ex:
             due_html += f'<li><span class="small muted">{date.fromisoformat(ex["date"]).strftime("%a %b %-d")}</span> <strong>{html.escape(ex["label"])}</strong></li>'
-        chips = "".join(f'<a class="topic-chip" href="{lid}/index.html#{a}"><span>{i}</span>{html.escape(n)}</a>' for i, n, a in b["parts"])
         hy = "".join(f'<li><a href="{lid}/index.html#{a}">{md(t)}</a></li>' for i, a, t in b["hy"][:4])
         # every hands-on figure of the lecture, one at a time; site.js rotates them after 2 minutes without a touch
         figs = b.get("figures") or ([{"img": b["figure"], "title": b["figure_title"], "viz": b.get("figure_viz") or f'data-viz="{re.sub(r"_1$", "", b["figure"].rsplit("/", 1)[-1].rsplit(".", 1)[0])}"', "href": b["figure_href"]}] if b["figure"] else [])
@@ -441,7 +440,6 @@ def now_section(syl, built, sched):
       <a class="tk" href="{b['deck']}" download><span class="tk-ic" data-ic="card"></span><span class="tk-t"><strong>Slide deck</strong><small>PowerPoint{f" · {b['deck_slides']} slides" if b.get('deck_slides') else ""} · study offline</small></span><span class="tk-go" aria-hidden="true">›</span></a>
       <a class="tk" href="{lid}/index.html#cram"><span class="tk-ic" data-ic="check"></span><span class="tk-t"><strong>Cram sheet</strong><small>{b['cards']} rows · {"hide the answers, quiz yourself" if WEEKLY else "the last look before the exam"}</small></span><span class="tk-go" aria-hidden="true">›</span></a>
 </div>
-<nav class="card now-toc" aria-label="Parts of this lecture"><h3>In this lecture</h3><div class="topic-chips" style="--r3:{-(-len(b["parts"]) // 3)};--r2:{-(-len(b["parts"]) // 2)}">{chips}</div></nav>
 </article>""")
     return f'<section class="section now-sec" id="now"><div class="wrap">{"".join(panels)}</div></section>'
 
@@ -472,6 +470,16 @@ def syllabus_page(syl, sched, built):
         n = re.search(r"\d+", it["label"].split(" · ")[0])
         n = n.group(0) if n else ""
         return {"exam": f"Exam {n}" if n and not it["label"].startswith("Midterm") else "Midterm", "final": "Final", "quiz": f"Quiz {n}", "db": f"DB {n}", "case": f"Case {n}", "checkpoint": f"CP {n}"}[it["kind"]]
+    def week_more(lec, its):  # weekly course: that period's objectives (or the exam's practice) sit in its own week, not in a second list
+        if not WEEKLY:
+            return ""
+        big = next((x for x in its if x["kind"] in ("exam", "final")), None)
+        if big:
+            mid = big["kind"] == "exam"
+            links = "".join(f'<a class="btn ghost small" href="../exams/{s_}/index.html">{t}</a>' for s_, t in (("midterm", "Practice exam"), ("midterm2", "Practice exam 2")) if mid and (DOCS / "exams" / s_).exists())
+            return f'<div class="wk-more"><div class="btns">{links}</div></div>' if links else ""
+        objs = "".join(f'<li><b>{o["id"]}</b> {html.escape(o["text"])}</li>' for o in (lec or {}).get("objectives", []))
+        return f'<div class="wk-more"><h4>Objectives</h4><ul>{objs}</ul></div>' if objs else ""
     wk_html = []
     for wn, (monday, its) in enumerate(weeks.items(), 1):
         friday = date.fromordinal(monday.toordinal() + 4)
@@ -488,7 +496,9 @@ def syllabus_page(syl, sched, built):
                 if it["kind"] == "class":
                     t = html.escape(it["label"])
                     if it.get("lec") in built:
-                        t = f'<a href="../{it["lec"]}/index.html">{t}</a>'
+                        t = f'<a href="../{it["lec"]}/index.html">{"Open the study guide →" if WEEKLY else t}</a>'
+                    elif WEEKLY and it.get("lec"):
+                        t = "Study guide not posted yet"
                     lines.append(f'<div class="wk-class" data-kind="class">{t}</div>')
                 else:
                     title, _, detail = it["label"].partition(" · ")
@@ -503,7 +513,7 @@ def syllabus_page(syl, sched, built):
         span = f'{monday.strftime("%b %-d")} – {friday.strftime("%b %-d") if friday.month != monday.month else friday.strftime("%-d")}'
         wk_html.append(f'<details class="wk sch-week" data-week="{monday.isoformat()}" data-end="{date.fromordinal(monday.toordinal() + 6).isoformat()}">'
                        f'<summary><span class="wk-when"><b>{when(its[0]["date"]) if WEEKLY else span}</b><span>{f"Week {len(wk_html) + 1}" if WEEKLY else f"{len(due)} due" if due else "No class" if all(it["label"].startswith("No class") for it in its) else "Classes only"}</span></span>{topic}<span class="wk-tags">{chips_}</span><span class="wk-chev" aria-hidden="true"></span></summary>'
-                       f'<div class="wk-body">{"".join(rows)}</div></details>')
+                       f'<div class="wk-body">{"".join(rows)}{week_more(lec, its)}</div></details>')
     kinds = {it["kind"] for it in items} | {"all"}
     chips = "".join(f'<button class="sch-chip{" on" if k == "all" else ""}" data-filter="{k}">{lbl}</button>'
                     for k, lbl in [("all", "All"), ("exam", "Exams"), ("quiz", "Quizzes"), ("db", "Discussions"), ("case", "Cases"), ("checkpoint", "Bonus"), ("class", "Classes")] if k in kinds)
@@ -616,7 +626,7 @@ a.addEventListener("click",function(e){{var w=document.querySelector('.sch-week[
 <section class="section" id="final"><div class="wrap"><p class="kicker">The final</p><h2>What you need on the final</h2>
 <div id="finalapp"></div></div></section>
 {class_sec}
-<section class="section" id="units"><div class="wrap"><p class="kicker">{UNIT}s</p><h2>Readings &amp; objectives</h2><div class="grid two rd-cards">{"".join(units)}</div></div></section>
+{"" if WEEKLY else f'''<section class="section" id="units"><div class="wrap"><p class="kicker">{UNIT}s</p><h2>Readings &amp; objectives</h2><div class="grid two rd-cards">{"".join(units)}</div></div></section>'''}
 <section class="section" id="outcomes"><div class="wrap"><p class="kicker">Outcomes</p><h2>Course goal &amp; outcomes</h2>
 <div class="oc-split"><div class="card oc-goal"><h3>The goal</h3><p>{html.escape(syl.get("goal") or "By the end of this course, students will integrate foundational pharmacologic principles with therapeutic reasoning to select, evaluate, and communicate safe, effective, evidence-based pharmacotherapy for common conditions encountered in clinical practice.")}</p>
 <h3>Textbook</h3><p>Katzung's Basic and Clinical Pharmacology, 16th ed. (Vanderah, 2025). Required. <a href="https://accessmedicine.mhmedical.com/book.aspx?bookid=3382" target="_blank" rel="noopener">AccessMedicine</a></p>
@@ -624,7 +634,7 @@ a.addEventListener("click",function(e){{var w=document.querySelector('.sch-week[
 <ol class="summary">{"".join(f"<li>{html.escape(o)}</li>" for o in syl.get("outcomes") or OUTCOMES)}</ol></div>
 {f'<h3 style="margin-top:28px">Policies (summary)</h3><ul class="small">{"".join(f"<li>{html.escape(x)}</li>" for x in policies)}</ul>' if policies else ""}</div></section>
 <script src="../assets/grades.js"></script>{'<script src="../assets/classstats.js"></script>' if has_stats else ""}"""
-    nav = ("" if SEM["status"] == "archive" else '<a href="#next">Coming up</a>') + '<a href="#schedule">Schedule</a><a href="#grading">Grading</a><a href="#calc">Calculator</a>' + ('<a href="#class">Class stats</a>' if has_stats else "") + '<a href="#units">Units</a><a href="#outcomes">Outcomes</a>'
+    nav = ("" if SEM["status"] == "archive" else '<a href="#next">Coming up</a>') + '<a href="#schedule">Schedule</a><a href="#grading">Grading</a><a href="#calc">Calculator</a>' + ('<a href="#class">Class stats</a>' if has_stats else "") + '' + ("" if WEEKLY else '<a href="#units">Units</a>') + '<a href="#outcomes">Outcomes</a>'
     return page(f"Syllabus · {SITE_NAME}", bar_heads(body) if WEEKLY else body, depth=1, nav_links=nav, active="syllabus", subtitle="Syllabus")
 
 

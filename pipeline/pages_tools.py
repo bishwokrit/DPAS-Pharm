@@ -97,7 +97,7 @@ def search_index(syl, sched, built, exams):
     for d in sched["due"]:
         out.append({"t": f"{d['label']} — {date.fromisoformat(d['date']).strftime('%a, %b %-d')}", "g": "Schedule", "u": "syllabus/index.html#schedule"})
     for u, r in sched["readings"].items():
-        out.append({"t": f"{UNIT} {u} reading: {r}", "g": "Syllabus", "u": "syllabus/index.html#units"})
+        out.append({"t": f"{UNIT} {u} reading: {r}", "g": "Syllabus", "u": "syllabus/index.html#" + ("schedule" if TAG else "units")})
     for r in sched["grading"]["rules"]:
         out.append({"t": r, "g": "Syllabus · rules", "u": "syllabus/index.html#grading"})
     return out
@@ -129,8 +129,9 @@ def review_page(syl, built, exams):
 <section class="section barred rv-sec" id="patterns"><div class="wrap">{head("Patterns", "How you remember, and how you miss", "Drawn from your own answers. Each chart opens once there is enough to be worth reading.")}
 <div class="mem-grid" id="mem"></div><div id="pat"></div><h3 class="rv-h3">Weakest topics</h3><div id="topics"></div></div></section>
 <section class="section barred rv-sec" id="saved"><div class="wrap">{head("Saved", "Your collections")}
-<div class="seg rv-tabs" id="rv-tabs"></div><div class="rv-panel" id="rv-panel"></div>
-<details class="sci" id="science"><summary>Research behind this page</summary><ul>{sci}</ul></details></div></section>
+<div class="seg rv-tabs" id="rv-tabs"></div><div class="rv-panel" id="rv-panel"></div></div></section>
+<div class="wrap rv-new" id="rv-new"><p><b>The rest of this page is waiting for you.</b> Answer your first questions and it adds your streak, weekly trend, repeat mix-ups, weakest topics and saved questions.</p></div>
+<div class="wrap"><details class="sci" id="science"><summary>Research behind this page</summary><ul>{sci}</ul></details></div>
 <script type="application/json" id="review-data">{cfg}</script>
 <script src="../assets/review.js"></script>"""
     return page(f"Insight · {SITE_NAME}", body, depth=1, active="review", subtitle="Insight", nav_links='<a href="#practice">Next</a><a href="#progress">Progress</a><a href="#coverage">Map</a><a href="#patterns">Patterns</a><a href="#saved">Saved</a>')
@@ -176,10 +177,11 @@ def drugs_page(built, exams):
 <h1 class="appear" style="--d:.05s">Every drug, <span class="accent-text">one place.</span></h1>
 <p class="lede appear" style="--d:.12s">{sum(1 for d in data if any(not f.get("tb") for f in d["facts"]))} drugs from the lectures, each fact cited and every mention linked back to its lecture. Textbook-only drugs and facts are one switch away under Filter.</p></header>
 <section class="section" style="border-top:0;padding-top:0"><div class="wrap">
-<div class="dx-bar"><div class="dx-search">{SEARCH_ICON}<input id="dx-q" type="search" placeholder="Search drugs, classes, or facts…" autocomplete="off"></div>
+<div class="dx-top"><div class="dx-bar"><div class="dx-search">{SEARCH_ICON}<input id="dx-q" type="search" placeholder="Search drugs, classes, or facts…" autocomplete="off"></div>
 <div class="dx-tools"><button class="btn ghost small dx-filter" id="dx-filter" aria-expanded="false" aria-controls="dx-tags-wrap"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Filter</button><span id="dx-active"></span><label class="dx-sort"><span>Sort</span><select id="dx-sort" aria-label="Sort drugs">
 <option value="unit">Unit (course order)</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="class">Drug class</option>
-<option value="mentions">Most mentioned in lectures</option><option value="complete">Most complete card</option></select></label><a class="btn ghost small" id="dx-drill" href="flashcards.html">Flashcards</a><button class="btn ghost small" id="dx-cmp" disabled>Compare (0/2)</button></div></div>
+<option value="mentions">Most mentioned in lectures</option><option value="complete">Most complete card</option></select></label><a class="btn ghost small" id="dx-drill" href="flashcards.html">Flashcards</a><button class="btn ghost small" id="dx-cmp" hidden>Compare</button></div></div>
+<nav class="dx-jump" id="dx-jump" aria-label="Jump to a group"></nav></div>
 <div class="dx-tags-wrap" id="dx-tags-wrap"><div class="dx-tags-in"><div class="dx-opts"><label class="dx-check" title="Only drugs named in the course's Units 1–6 Cumulative Study Guide &amp; Worksheet"><input type="checkbox" id="dx-sgonly"><span>Study-guide drugs only <em id="dx-sgn"></em></span></label><label class="dx-check" title="Off: only drugs and facts from the lecture slides. On: also the drugs and facts that come only from the assigned textbook reading."><input type="checkbox" id="dx-tbonly"><span>Include textbook drugs &amp; facts <em id="dx-tbn"></em></span></label></div><div class="dx-tags" id="dx-tags"><button class="sch-chip on" data-tag="">All</button>{"".join(f'<button class="sch-chip" data-tag="{html.escape(t)}">{html.escape(t)}</button>' for t in tags)}</div></div></div>
 <div class="dx-grid" id="dx-grid"></div><p class="muted" id="dx-empty" hidden>No drugs match. It may be <strong>not covered in materials</strong> yet.</p>
 </div></section>
@@ -206,6 +208,9 @@ def dotd_data(built, exams, data):
             bank.append({**x, "link": {**x["link"], "href": x["link"]["href"].replace("../../", "")} if x.get("link") else None})
     pool = [d for d in data if d["mentions"]]
     generic = re.compile(r"first-pass|renal|CYP|P-glycoprotein|protein-bound|narrow|therapeutic index|prodrug|subcutaneous|inhal|sublingual|\bVd\b|half-life|generic name|the lecture", re.I)
+    named = re.compile(r"\b(" + "|".join(x["pattern"] for x in data) + r")\b", re.I)
+    pats = {o["name"]: re.compile(r"\b(" + o["pattern"] + r")\b", re.I) for o in pool}
+    plain = {o["name"]: [f for f in o["facts"] if len(f["text"]) < 160 and not generic.search(f["text"]) and not named.search(f["text"])] for o in pool}  # facts that name no drug
     out = []
     for d in pool:
         pat = re.compile(r"\b(" + d["pattern"] + r")\b", re.I)
@@ -219,7 +224,7 @@ def dotd_data(built, exams, data):
             if len(text) < 40 or "_____" in text[:1] or generic.search(f["text"]):
                 continue
             # distractors: drugs that share none of its tags (so the fact can't also be true of them) and aren't named in it
-            safe = [o for o in others if not set(o["tags"]) & set(d["tags"]) and not re.search(r"\b(" + o["pattern"] + r")\b", f["text"], re.I)] or others
+            safe = [o for o in others if not set(o["tags"]) & set(d["tags"]) and not pats[o["name"]].search(f["text"])] or others
             opts = sorted([d["name"], *sorted((o["name"] for o in safe), key=lambda n: h(d["name"] + n + str(i)))[:3]], key=lambda n: h(n + f["text"]))
             made.append({"id": f"dotd:{slug(d['name'])}:f{i}", "stem": f"Which drug fits this fact? “{text}”", "options": dict(zip("ABCD", opts)),
                          "answer": "ABCD"[opts.index(d["name"])], "why": f"{d['name']}: {f['text'].replace('**', '')}", "src": f["src"], "topic": "Drug of the day"})
@@ -230,8 +235,7 @@ def dotd_data(built, exams, data):
                 made.append({"id": f"dotd:{slug(d['name'])}:cls", "stem": f"Which class does {d['name']} belong to?", "options": dict(zip("ABCD", opts)),
                              "answer": "ABCD"[opts.index(d["cls"])], "why": f"{d['name']} is a {d['cls']}.", "src": d.get("cls_src", ""), "topic": "Drug of the day"})
         # "which statement is true of it?": its own fact against other drugs' facts that name no drug and share no tag
-        foreign = [(o, f) for o in others if not set(o["tags"]) & set(d["tags"]) for f in o["facts"]
-                   if not re.search(r"\b(" + "|".join(x["pattern"] for x in data) + r")\b", f["text"], re.I) and len(f["text"]) < 160 and not generic.search(f["text"])]
+        foreign = [(o, f) for o in others if not set(o["tags"]) & set(d["tags"]) for f in plain[o["name"]]]
         for i, f in enumerate(d["facts"]):
             if len(made) >= 4 or len(foreign) < 3 or len(f["text"]) > 160:
                 break

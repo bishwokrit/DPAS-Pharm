@@ -30,11 +30,14 @@
   // aims once) ends up screens away on a long guide. This hops close, glides the rest, and keeps the heading in place until the page settles.
   let jumpRun = 0;
   const jumpTop = (el) => {
-    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 72, box = el.getBoundingClientRect();
+    const pad = Math.max(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 72, parseFloat(getComputedStyle(el).scrollMarginTop) || 0), box = el.getBoundingClientRect();
     const head = el.matches("section, header") ? [...el.querySelectorAll(".part, .kicker, h1, h2, h3")].find((h) => h.offsetHeight) : null, h = head?.getBoundingClientRect();
     return h && h.top - box.top < 260 ? h.top - pad - 28 : box.top - pad;  // a section's own padding is not worth a third of the screen
   };
+  const unfold = (el) => { for (let d = el.closest("details"); d; d = d.parentElement?.closest("details")) if (!d.matches(".toc-dd, .sem-dd")) d.open = true; };
+  addEventListener("beforeprint", () => document.querySelectorAll("main .fold").forEach((d) => (d.open = true)));
   window.dpasGo = (el, center) => {
+    unfold(el);
     const run = ++jumpRun, lens = window.dpasLenis, still = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.pmotion === "off";
     const want = () => { const r = el.getBoundingClientRect(); return Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, scrollY + (center ? r.top - Math.max(130, (innerHeight - r.height) / 2) : jumpTop(el)))); };
     const to = (y) => (lens ? lens.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: "instant" }));
@@ -51,7 +54,7 @@
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const id = decodeURIComponent(a.getAttribute("href").slice(1)), el = id && document.getElementById(id); if (!el) return;
-    e.preventDefault(); const old = location.href; if (location.hash.slice(1) !== id) { history.pushState(null, "", `#${id}`); dispatchEvent(new HashChangeEvent("hashchange", { oldURL: old, newURL: location.href })); }
+    e.preventDefault(); unfold(el); const old = location.href; if (location.hash.slice(1) !== id) { history.pushState(null, "", `#${id}`); dispatchEvent(new HashChangeEvent("hashchange", { oldURL: old, newURL: location.href })); }
     dpasGo(el); if (!el.matches("a, button, input, summary, [tabindex]")) el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true });
   });
   if (location.hash.length > 1) addEventListener("load", () => { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el && scrollY < jumpTop(el) + scrollY + 4000) dpasGo(el); });
@@ -68,6 +71,12 @@
       const hide = () => { t.classList.remove("on"); setTimeout(() => t.remove(), 300); };
       // "Got it" hides it for this visit (the welcome strip: for good); "Don't remind me again" hides it for good on this device
       t.querySelector("[data-ok]").onclick = () => { if (strip) store.set(key, true); try { sessionStorage.setItem(key, "1"); } catch { /* blocked */ } hide(); };
+      // the welcome strip leaves by itself: after 12 seconds, or once you start reading
+      if (strip) {
+        const ok = t.querySelector("[data-ok]"), from = scrollY, off = () => { removeEventListener("scroll", moved); clearTimeout(timer); if (t.isConnected && !t.matches(":hover, :focus-within")) ok.click(); };
+        const moved = () => { if (Math.abs(scrollY - from) > 300) off(); }, timer = setTimeout(off, 12000);
+        addEventListener("scroll", moved, { passive: true });
+      }
       t.querySelector("[data-never]")?.addEventListener("click", () => { store.set(key, true); hide(); });
       t.querySelector("[data-open-set]")?.addEventListener("click", () => { document.querySelector(".set-btn")?.click(); });
     }, delay);
@@ -108,7 +117,7 @@
   }
 
   // semester menu: closes on a click elsewhere or Esc
-  document.querySelectorAll(".sem-dd").forEach((m) => {
+  document.querySelectorAll(".sem-dd, .toc-dd").forEach((m) => {
     addEventListener("pointerdown", (e) => { if (m.open && !m.contains(e.target)) m.open = false; });
     m.addEventListener("keydown", (e) => { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } });
   });
@@ -269,6 +278,29 @@
       }
     }), { rootMargin: "-45% 0px -50% 0px" });
     byId.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+  }
+
+  // study guide: the contents menu names the part you are in; the arrows step to the one before or after
+  const toc = document.querySelector(".toc");
+  if (toc) {
+    const dd = toc.querySelector(".toc-dd"), rows = [...toc.querySelectorAll(".toc-menu a")], parts = rows.filter((a) => a.querySelector("span").textContent).length;
+    const secs = rows.map((a) => document.getElementById(a.getAttribute("href").slice(1))).map((el, i) => ({ a: rows[i], el })).filter((x) => x.el).sort((x, y) => (x.el.compareDocumentPosition(y.el) & 4 ? -1 : 1));
+    let at = -1, tick = false;
+    const [prev, next] = toc.querySelectorAll(".toc-step");
+    const paint = () => {
+      tick = false; const y = innerHeight * 0.4; let i = -1;
+      secs.forEach((x, k) => { if (x.el.getBoundingClientRect().top <= y) i = k; });
+      if (i === at && at !== -1) return; at = i;
+      const cur = secs[i]?.a, n = cur?.querySelector("span").textContent;
+      rows.forEach((a) => (a === cur ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+      toc.querySelector(".toc-now").innerHTML = cur ? (n ? `<small>Part ${n} of ${parts}</small>` : "") + `<b>${cur.lastChild.textContent.replace(/[&<]/g, (c) => (c === "&" ? "&amp;" : "&lt;"))}</b>` : "<b>Contents</b>";
+      prev.disabled = i <= 0; next.disabled = i >= secs.length - 1;
+    };
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
+    [prev, next].forEach((b) => b.addEventListener("click", () => secs[Math.max(0, at) + (at < 0 ? 0 : +b.dataset.step)]?.a.click()));
+    rows.forEach((a) => a.addEventListener("click", () => (dd.open = false)));
+    dd.addEventListener("toggle", () => { if (dd.open) toc.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" }); });
+    paint();
   }
 
   // Textbook: open your own Katzung PDF at a printed page (the file stays on this device), or AccessMedicine.
@@ -504,6 +536,13 @@
     if (!qdata || !window.dpasQuiz) return;
     window.dpasQuiz.setup(qdata.items, { title: "Self-test", missed: store.get(missKey, []), onAnswer: (q, L, ok) => record(q.id, ok) });
   }));
+
+  document.querySelectorAll("[data-part-quiz]").forEach((b) => {
+    const items = (qdata?.items || []).filter((x) => x.topic === b.dataset.partQuiz);
+    if (!items.length) { b.remove(); return; }
+    b.querySelector("span").textContent = `${items.length} question${items.length === 1 ? "" : "s"}`;
+    b.addEventListener("click", () => window.dpasQuiz?.start(items, { title: b.dataset.partQuiz, onAnswer: (q, L, ok) => record(q.id, ok) }));
+  });
 
   if (qdata && new URLSearchParams(location.search).get("quiz")) {  // ?quiz=1 from the home page
     addEventListener("load", () => window.dpasQuiz?.setup(qdata.items, { title: "Self-test", missed: store.get(missKey, []), onAnswer: (q, L, ok) => record(q.id, ok) }));

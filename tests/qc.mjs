@@ -77,6 +77,27 @@ try {
   for (const id of ["act", "stats", "cover", "fade", "pat", "streak"]) if (!(await p.locator("#" + id).innerHTML()).trim()) add(tag, `Insight section #${id} is empty`);
   await p.goto(base + A + "index.html"); await p.waitForTimeout(1200);
   if (await p.locator("#dotd[hidden]").count()) add(tag, "Drug of the day did not appear");
+  // the current semester's own controls: contents menu, folded notes, part practice, drug groups, game tabs, a quiet Insight for new students
+  await p.goto(base + "L01/index.html"); await p.waitForTimeout(700);
+  await p.locator(".toc-dd summary").click(); await p.locator(".toc-menu a").nth(3).click(); await p.waitForTimeout(1300);
+  if (!/Part 2 of/.test(await p.locator(".toc-now").innerText())) add(tag, "contents menu does not name the part it jumped to");
+  await p.locator('.toc-step[data-step="1"]').click(); await p.waitForTimeout(1300);
+  if (!/Part 3 of/.test(await p.locator(".toc-now").innerText())) add(tag, "next-part arrow did not move on");
+  await p.evaluate(() => dpasGo(document.getElementById("objectives"))); await p.waitForTimeout(300);
+  if (!(await p.locator("#objectives[open]").count())) add(tag, "a jump into a folded note did not open it");
+  await p.locator("[data-part-quiz]").first().click(); await p.waitForTimeout(500);
+  if (!(await p.locator(".qm").count())) add(tag, "part practice did not start");
+  await p.goto(base + "drugs/index.html"); await p.waitForTimeout(700);
+  await p.locator(".dx-jump button").nth(2).click(); await p.waitForTimeout(1500);
+  const gap = await p.evaluate(() => document.querySelectorAll(".dx-group")[2].getBoundingClientRect().top - document.querySelector(".dx-top").getBoundingClientRect().bottom);
+  if (gap < 0 || gap > 200) add(tag, `drug group heading lands ${Math.round(gap)} px from the toolbar`);
+  await p.goto(base + "review/index.html"); await p.waitForTimeout(1200);
+  if (!(await p.locator("body.rv-fresh").count()) || !(await p.locator("#rv-new").isVisible())) add(tag, "Insight shows empty charts to a new student");
+  await p.evaluate(() => localStorage.setItem("act:log", JSON.stringify([{ k: "x", t: Date.now(), ok: 1, s: 20 }]))); await p.reload(); await p.waitForTimeout(1200);
+  if (!(await p.locator("#progress").isVisible()) || !(await p.locator("#saved").isVisible())) add(tag, "Insight stays trimmed after the first answer");
+  await p.evaluate(() => { localStorage.setItem("p2:sketch", "true"); localStorage.setItem("sketch", "true"); });
+  await p.goto(base + "sketch/index.html#jeo"); await p.waitForTimeout(1200);
+  if (!(await p.locator("#jeo").isVisible()) || (await p.locator("#h2h").isVisible())) add(tag, "a link to Jeopardy did not open its tab");
 } catch (e) { add(tag, "interaction failed: " + e.message.split("\n")[0]); }
 
 await b.close(); srv.close();
