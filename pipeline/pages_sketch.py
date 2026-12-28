@@ -206,8 +206,7 @@ def sketch_page(page, SITE_NAME):
     QOTD = '<section class="section sx-sec" id="qotd"><div class="wrap"><p class="kicker">One strip, one try</p><h2>Question of the day</h2><iframe id="qotd-frame" class="qotd-frame" title="ECG question of the day" data-src="ekg/index.html?embed#/today"></iframe></div></section>'
     nav = ('<a href="#ekg">EKG trainer</a><a href="#qotd">Question of the day</a>' if has_ekg else "") + '<a href="#games">Games</a>'
     body = f"""<header class="hero wrap sx-hero"><div><p class="eyebrow">Sketch</p><h1>Sketch mode</h1>
-<p class="lede">EKGs from the inside out, one question a day, and games for study night.</p></div>
-<button class="btn ghost small" id="sx-lock" type="button">Lock Sketch mode</button></header>
+<p class="lede">EKGs from the inside out, one question a day, and games for study night.</p></div></header>
 {ekg_section({d["name"] for d in DR.DRUGS}) if has_ekg else ""}
 {QOTD if has_ekg else ""}
 <section class="section sx-sec" id="games"><div class="wrap"><p class="kicker">Games</p><h2>Study night</h2>
@@ -218,8 +217,7 @@ def sketch_page(page, SITE_NAME):
 <div class="sx-units">{cards}</div><h3 class="sx-h3">Game-night builder</h3><div id="kahoot-app"></div></div>
 <div role="tabpanel" id="jeo" aria-labelledby="gmt-jeo" hidden><p class="sx-how">Two teams or more. Choose the lectures, the categories and the size of the board.</p><div id="jeo-app"></div></div></div></section>
 <script type="application/json" id="sketch-data">{cfg_json}</script>
-<script>if(!(function(){{try{{return JSON.parse(localStorage.getItem("sketch"))}}catch(e){{}}}})())location.replace("../index.html");
-document.getElementById("sx-lock").onclick=function(){{window.dpasSketchLock?window.dpasSketchLock():(localStorage.removeItem("sketch"),location.href="../index.html")}};</script>
+<script>if(!(function(){{try{{return JSON.parse(localStorage.getItem("sketch"))}}catch(e){{}}}})())location.replace("../index.html");</script>
 <script src="../assets/sketch.js"></script>"""
     out = DOCS / "sketch"
     out.mkdir(exist_ok=True)

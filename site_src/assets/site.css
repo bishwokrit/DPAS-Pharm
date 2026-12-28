@@ -3485,3 +3485,10 @@ kbd, code, input[name="key"] { font-variant-numeric: slashed-zero; } input[name=
   table.stack :is(td, th) { display: block; border: 0; padding: 0; min-width: 0; width: auto; text-align: left; } table.stack :is(td, th):first-child { font-weight: 650; font-size: 16px; }
   table.stack td[data-l]:not(:empty)::before { content: attr(data-l); display: block; font-size: 12.5px; font-weight: 600; color: var(--text-2); margin-bottom: 1px; }
 }
+/* Sketch page: the lock lives at the end of the section bar, in the same pill as Focus */
+.sx-lockbtn.pill { display: inline-flex; align-items: center; gap: 6px; width: auto; height: 28px; padding: 0 12px 0 9px; border: 1px solid var(--hair); border-radius: 980px; font: 600 12.5px var(--font); white-space: nowrap; }
+.sx-lockbtn.pill svg { width: 15px; height: 15px; stroke-width: 1.9; } .sx-lockbtn.pill:disabled { opacity: .5; }
+.ek-credit { max-width: none; } .sx-hero { padding-bottom: 28px; } .sx-hero > div { flex: 1; } .sx-hero .lede { max-width: none; }
+@media (max-width: 760px) { .sx-lockbtn.pill { width: 30px; padding: 0; justify-content: center; } .sx-lockbtn.pill span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+/* buttons and fields use the site's typeface, not the browser's own */
+:where(button, input, select, textarea) { font-family: inherit; }

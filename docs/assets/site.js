@@ -726,12 +726,12 @@
     const href = `${root}sketch/index.html`, cur = here ? ' aria-current="page"' : "";
     document.querySelector(".nav-main")?.insertAdjacentHTML("beforeend", `<a class="nav-sketch${fresh ? " new" : ""}" href="${href}"${cur}>Sketch</a>`);
     document.querySelector(".tabbar")?.insertAdjacentHTML("beforeend", `<a class="nav-sketch" href="${href}"${cur}><span>${window.dpasIcon("highlight", 22)}</span>Sketch</a>`);
-    // a lock button beside settings, only while Sketch mode is on
-    const tools = document.querySelector(".nav-tools"), gear = tools?.querySelector(".set-btn");
+    // one lock at a time: on the Sketch page a labeled pill at the end of the section bar (where Focus sits elsewhere); on every other page a small padlock beside settings
+    const bar = here && document.querySelector(".subnav-tools"), tools = bar || document.querySelector(".nav-tools"), gear = !bar && tools?.querySelector(".set-btn");
     if (tools && !tools.querySelector(".sx-lockbtn")) {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "sx-lockbtn" + (fresh ? " new" : ""); b.title = "Lock Sketch mode"; b.setAttribute("aria-label", "Lock Sketch mode");
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path class="shackle" d="M8 11V7.5a4 4 0 0 1 7.6-1.7"/></svg>';
+      b.type = "button"; b.className = "sx-lockbtn" + (bar ? " pill" : "") + (fresh ? " new" : ""); b.title = "Lock Sketch mode"; b.setAttribute("aria-label", "Lock Sketch mode");
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path class="shackle" d="M8 11V7.5a4 4 0 0 1 7.6-1.7"/></svg>' + (bar ? "<span>Lock</span>" : "");
       b.onclick = () => { b.disabled = true; lock(); };
       gear ? tools.insertBefore(b, gear) : tools.append(b);
     }

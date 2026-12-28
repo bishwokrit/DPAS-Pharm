@@ -103,6 +103,7 @@ try {
   const og = await p.getAttribute('meta[property="og:image"]', "content"), pic = og && await p.request.get(base + og.split("/DPAS-Pharm/")[1]);
   if (!pic || pic.status() !== 200) add(tag, "link preview picture is missing");
   await p.goto(base + "sketch/index.html"); if (await p.locator('meta[property^="og:"], meta[name="description"]').count()) add(tag, "sketch mode announces itself in link previews");
+  await p.waitForTimeout(500); if ((await p.locator(".sx-lockbtn").count()) !== 1 || !(await p.locator(".subnav-tools .sx-lockbtn").isVisible())) add(tag, "the Sketch page needs exactly one lock, in the section bar");
   await p.goto(base + "drugs/index.html"); await p.locator("#dx-q").focus();
   if ((await p.evaluate(() => getComputedStyle(document.querySelector(".dx-search")).outlineStyle)) === "none") add(tag, "drug search has no focus ring");
   await p.setViewportSize({ width: 390, height: 844 });
