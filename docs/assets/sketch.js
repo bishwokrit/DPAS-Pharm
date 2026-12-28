@@ -248,7 +248,7 @@
           o.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => lockIn(b.dataset.k)));
           if (cfg.timer) {  // the turn timer: running out counts as no answer
             left = cfg.timer; const c = o.querySelector("[data-clock]"); c.textContent = `${left}s`;
-            tick = setInterval(() => { left--; c.textContent = `${left}s`; c.classList.toggle("warn", left <= 5); if (left <= 0) lockIn(null); }, 1000);
+            tick = setInterval(() => { left--; c.textContent = left <= 5 ? `${left}s · hurry` : `${left}s`; c.classList.toggle("warn", left <= 5); if (left <= 0) lockIn(null); }, 1000);
           }
         } else o.querySelector("[data-next]").onclick = next;
       }
@@ -434,7 +434,7 @@
         o.querySelectorAll("[data-k]:not([disabled])").forEach((b) => (b.onclick = () => answer(b.dataset.k)));
         o.querySelector("[data-pass]").onclick = () => answer(null);
         if (cfg.timer) { let left = cfg.timer; const c = o.querySelector("[data-clock]"); c.textContent = `${left}s`;
-          tick = setInterval(() => { left--; c.textContent = `${left}s`; c.classList.toggle("warn", left <= 5); if (left <= 0) answer(null); }, 1000); }
+          tick = setInterval(() => { left--; c.textContent = left <= 5 ? `${left}s · hurry` : `${left}s`; c.classList.toggle("warn", left <= 5); if (left <= 0) answer(null); }, 1000); }
       }
       function answer(k) {
         stop();

@@ -219,7 +219,7 @@
       up.innerHTML = next.length ? next.map((d, i) => {
         const l = T.left(d.date, d.label), [t, ...rest] = d.label.split(" · "), tm = T.timeOf(d.label);
         return `<div class="card up k-${d.kind} appear in${l.soon ? " soon" : ""}" style="--d:${i * 0.06}s"><div class="up-days"><strong>${l.n}</strong><span>${l.unit}</span></div>
-          <div><div class="small muted">${new Date(d.date + "T00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}${tm ? " · " + tm : ""}</div><div class="up-title">${t}</div>${rest.length ? `<div class="small muted">${rest.join(" · ")}</div>` : ""}</div></div>`;
+          <div><div class="small muted">${new Date(d.date + "T00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}${tm ? " · " + tm : ""}</div><div class="up-title">${t}${l.word ? ` <em class="up-word">${l.word}</em>` : ""}</div>${rest.length ? `<div class="small muted">${rest.join(" · ")}</div>` : ""}</div></div>`;
       }).join("") : '<p class="muted">Nothing left — the course is done.</p>';
     };
     paintUp();

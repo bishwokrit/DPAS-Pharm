@@ -201,7 +201,7 @@ def practice_page(syl, built, exams_built):
 <section class="section" id="final"><div class="wrap"><p class="kicker">Cumulative</p><h2>{"Keep it all fresh" if WEEKLY and not FINAL_PREP else "Final prep"}</h2><div class="bento bento-2">{final_prep}{final_tile("../")}{final_exam_tile("../") if FINAL_PREP else midterm_tile("../") + midterm_tile("../", True)}</div></div></section>
 <script type="application/json" id="practice-data">{upnext}</script>
 <script src="../assets/mol3d.js"></script><script src="../assets/dotd.js"></script><script src="../assets/quizprep.js"></script>"""
-    return page(f"Prepare · {SITE_NAME}", split_heads(body), depth=1, active="practice")
+    return page(f"Prepare · {SITE_NAME}", split_heads(body), depth=1, active="practice", desc="Quizzes, timed practice exams, recaps and flashcards for every period, with the why behind each answer.")
 
 
 # Final week on the home page: headline (two lines) and the line under it. Shown only from three weeks before the final until it ends.
@@ -635,6 +635,6 @@ a.addEventListener("click",function(e){{var w=document.querySelector('.sch-week[
 {f'<h3 style="margin-top:28px">Policies (summary)</h3><ul class="small">{"".join(f"<li>{html.escape(x)}</li>" for x in policies)}</ul>' if policies else ""}</div></section>
 <script src="../assets/grades.js"></script>{'<script src="../assets/classstats.js"></script>' if has_stats else ""}"""
     nav = ("" if SEM["status"] == "archive" else '<a href="#next">Coming up</a>') + '<a href="#schedule">Schedule</a><a href="#grading">Grading</a><a href="#calc">Calculator</a>' + ('<a href="#class">Class stats</a>' if has_stats else "") + '' + ("" if WEEKLY else '<a href="#units">Units</a>') + '<a href="#outcomes">Outcomes</a>'
-    return page(f"Syllabus · {SITE_NAME}", bar_heads(body) if WEEKLY else body, depth=1, nav_links=nav, active="syllabus", subtitle="Syllabus")
+    return page(f"Syllabus · {SITE_NAME}", bar_heads(body) if WEEKLY else body, depth=1, nav_links=nav, active="syllabus", subtitle="Syllabus", desc="The schedule week by week, what is due next, and a calculator for where your grade stands.")
 
 

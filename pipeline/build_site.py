@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import lecture_checks
+import previews
 import slide_images
 from PIL import Image
 from content import sections_for
@@ -190,8 +191,32 @@ def _exam_week():
 EXAM_WEEK = _exam_week()
 
 
-def page(title, body, depth=0, nav_links="", sidekick=False, active="", subtitle="", toc=""):
+SITE_URL = "https://bishwokrit.github.io/DPAS-Pharm/"  # link previews need full addresses
+ABOUT = f"{COURSE}, made easier: study guides, interactive diagrams, practice quizzes and drug cards. Every fact cited."
+_HANG = re.compile(r'<(td|li|h3|p|blockquote)((?: [^>]*)?)>(?=(?:<strong>)?“)')
+
+
+def _hang(m):
+    """Text that opens with a quote mark: the mark hangs in the margin so the words line up (.hang in site.css)."""
+    tag, at = m.groups()
+    return f'<{tag}{at.replace(chr(34), chr(34) + "hang ", 1) if at.startswith(" class=") else chr(32) + "class=" + chr(34) + "hang" + chr(34) + at}>'
+
+
+def share_meta(title, desc, active, img):
+    """What a pasted link shows. Sketch mode stays unannounced: no description, no picture."""
+    if active == "sketch":
+        return ""
+    e = lambda s: html.escape(s, quote=True)
+    pic = SITE_URL + "assets/preview/" + (img or previews.card("site", COURSE, "Study smarter. Remember longer.", "Study guides, interactive diagrams, practice quizzes and drug cards.", _star("L01")))
+    return (f'<meta name="description" content="{e(desc)}">\n<meta property="og:type" content="website"><meta property="og:site_name" content="{e(SITE_NAME)}">'
+            f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">\n'
+            f'<meta property="og:image" content="{pic}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(title)}">'
+            '<meta name="twitter:card" content="summary_large_image">')
+
+
+def page(title, body, depth=0, nav_links="", sidekick=False, active="", subtitle="", toc="", desc="", img=""):
     up = "../" * depth
+    body = _HANG.sub(_hang, body)
     return f"""<!doctype html>
 <html lang="en" data-root="{up}" data-sem="{SEM["id"]}" data-sem-name="{html.escape(SEM["name"])}" data-course="{html.escape(COURSE)}" data-unit="{UNIT}" data-sk="{"lecture" if sidekick else "global"}">
 <head>
@@ -200,6 +225,8 @@ def page(title, body, depth=0, nav_links="", sidekick=False, active="", subtitle
 <meta name="robots" content="noindex">
 {SECURITY_META}
 <title>{html.escape(title)}</title>
+{share_meta(title, desc or ABOUT, active, img)}
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0c12" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="icon" type="image/svg+xml" href="{up}assets/logo-mark.svg">
 {STORE_SHIM}
@@ -412,6 +439,19 @@ def question_html(stem, options, answer, why_correct, src, whys=None, label="", 
             f'{md(why_correct)}{cite(src)}{why_list}{"<div>" + jump(review, f"Review Part {review[0]} →") + "</div>" if review else ""}</div></div></div>')
 
 
+def _star(lid):
+    """The lecture's signature drug structure (home_stars.json picks it), for the preview picture."""
+    f = WORK / "home_stars.json"
+    return json.loads((SHARED / "mol3d.json").read_text()).get(json.loads(f.read_text()).get(lid, "")) if f.exists() else None
+
+
+def lecture_share(lec, c):
+    """Description and preview picture for one lecture's study guide."""
+    n = len(c["classes"]); t = c["lecture"]["title"]
+    line = wording(f"{n} short parts, interactive diagrams, a self-test and a review sheet.")
+    return {"desc": wording(f"{t} study guide: ") + line + " Every fact cited.", "img": previews.card(lec["id"], when_line(lec).split(" · ")[-1] + " study guide", t, line, _star(lec["id"]))}
+
+
 def guide_page(lec, c, slides, lec_dir, files):
     lid = lec["id"]
     pending = c.get("textbook_status") != "included"
@@ -498,7 +538,7 @@ def guide_page(lec, c, slides, lec_dir, files):
                         "</span></label>" for o in c["objectives"]) +
                 "</div></section>")
     return page(f"{lid} · {c['lecture']['title']}", "".join(body), depth=1, nav_links=nav, toc=toc, sidekick=True, active="study",
-                subtitle=f"{lid} · {when_line(lec).split(' · ')[-1]}")
+                subtitle=f"{lid} · {when_line(lec).split(' · ')[-1]}", **lecture_share(lec, c))
 
 
 def make_pdf(html_path, pdf_path):
@@ -674,6 +714,8 @@ def main(pdf=True):
     legal_pages()
     print(f"  site: home page ({len(built)} lectures, {len(exams)} practice exams) -> docs/")
     from pages_sketch import sketch_page
+    shutil.rmtree(DOCS / "assets" / "preview", ignore_errors=True)  # the link pictures are drawn while the pages are written
+    shutil.copytree(SRC / "assets" / "preview", DOCS / "assets" / "preview")
     sketch_page(page, SITE_NAME)
     if UNIT != "Unit":  # the site's own copy: "unit" -> "period" on this semester's pages and scripts
         for f in [p for p in DOCS.rglob("*") if p.suffix in (".html", ".js") and p.is_file() and "vendor" not in p.parts and "ekg" not in p.parts and not _other_semester(p)]:  # the EKG trainer keeps its own words

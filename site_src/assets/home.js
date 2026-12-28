@@ -40,9 +40,9 @@
     const depth = (q) => 0.3 + 0.7 * Math.min(1, Math.max(0, (q / rad + 1) / 2)), u = Math.min(W, H) / 260, tick = still() ? 0 : ts / 1000; // far stars dim, like distance
     const bonds = (from && k < 0.45 ? F : !from || k > 0.55 ? T : { b: [] }).b, bs = from ? Math.abs(k - 0.5) * 2 : 1;
     g.lineWidth = Math.max(0.8, 0.62 * u);
-    for (const [i, j] of bonds) { const a = P[i], b = P[j]; g.strokeStyle = `rgba(${ink},${(dark ? 0.42 : 0.46) * depth((a.z + b.z) / 2) * bs * dim})`; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); }
+    for (const [i, j] of bonds) { const a = P[i], b = P[j]; g.strokeStyle = `rgba(${ink},${(dark ? 0.42 : 0.46) * depth((a.z + b.z) / 2) * bs})`; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); }
     P.forEach((q, i) => { // oxygen, nitrogen and the rest are the brighter stars; carbons the faint ones
-      const c = q.el === "C", d = depth(q.z) * q.s * dim, tw = 0.84 + 0.16 * Math.sin(tick * 1.3 + i * 1.7), r = (c ? 1.25 : 2.1) * u * q.p * (0.5 + 0.5 * q.s), h = r * (c ? 5 : 6.5); if (d < 0.02) return;
+      const c = q.el === "C", d = depth(q.z) * q.s, tw = 0.84 + 0.16 * Math.sin(tick * 1.3 + i * 1.7), r = (c ? 1.25 : 2.1) * u * q.p * (0.5 + 0.5 * q.s), h = r * (c ? 5 : 6.5); if (d < 0.02) return;
       g.globalAlpha = d * tw * (dark ? 1 : 0.7); g.drawImage(halo, q.x - h, q.y - h, h * 2, h * 2);
       g.globalAlpha = 1; g.fillStyle = `rgba(${ink},${0.95 * d * tw})`; g.beginPath(); g.arc(q.x, q.y, r, 0, 7); g.fill();
     });
@@ -50,7 +50,7 @@
   function frame(ts) {
     raf = 0; const dt = Math.min(50, ts - (last || ts)) / 1000; last = ts; const calm = still();
     if (!drag) { yaw += (calm ? 0 : 0.32 * dt) + vy * dt; vy *= Math.exp(-dt * 2.2); tilt += (-0.32 - tilt) * (1 - Math.exp(-dt * 0.9)); }
-    if (calm && from) t0 = -1e9; dim += (dimTo - dim) * (calm ? 1 : 1 - Math.exp(-dt * 7)); draw(ts);
+    if (calm && from) t0 = -1e9; dim += (dimTo - dim) * (calm ? 1 : 1 - Math.exp(-dt * 7)); cv.style.opacity = dim.toFixed(3); draw(ts);
     if (seen && !document.hidden && (!calm || drag || from || Math.abs(vy) > 0.02)) raf = requestAnimationFrame(frame);
   }
   const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };

@@ -102,7 +102,8 @@
       if (t) {
         t.textContent = fmt(Math.max(0, left));
         const pace = (st.i + 1) * (opts.secondsPer || 60) - elapsed();  // ahead (+) or behind (−) pace for this question
-        t.classList.toggle("warn", left < 300 || pace < 0);
+        const say = left < 60 ? "last minute" : left < 300 ? "under 5 min left" : pace < 0 ? "behind pace" : "";
+        t.classList.toggle("warn", !!say); if (say) t.insertAdjacentHTML("beforeend", `<small>${say}</small>`);
       }
       if (left <= 0) finish(true);
     }

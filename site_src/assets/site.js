@@ -453,8 +453,8 @@
       const due = D.due.find((d) => ahead(d.date, d.label) && !["exam", "final"].includes(d.kind));
       const out = [];
       if (D.first && days(D.first.date) >= 0) { const n = days(D.first.date); out.push(card(`${D.first.id}/index.html`, n || "✓", n === 1 ? "day" : n ? "days" : "today", "First class", D.first.title, fmt(D.first.date), "var(--accent)")); }
-      if (due) { const l = T.left(due.date, due.label), tm = due.label.split(" · ")[1]; out.push(card("syllabus/index.html#schedule", l.n, l.unit, "Next deadline", due.label.split(" · ")[0], `${fmt(due.date)} · ${/\d:\d{2}/.test(tm || "") ? tm : T.timeOf(due.label)}`, "var(--warn)")); }
-      if (ex) { const l = T.left(ex.date, ex.time); out.push(card(ex.unit ? `cram/u${ex.unit}/index.html` : document.getElementById("exam-week") && document.documentElement.matches(".cram-time") ? "#exam-week" : D.finalPrep === false ? "review/index.html?scope=all" : "cram/final/index.html", l.n, l.unit, "Next exam", ex.label, `${fmt(ex.date)} · ${ex.time}`, "var(--bad)")); }
+      if (due) { const l = T.left(due.date, due.label), tm = due.label.split(" · ")[1]; out.push(card("syllabus/index.html#schedule", l.n, l.unit, l.word ? `Due ${l.word.toLowerCase()}` : "Next deadline", due.label.split(" · ")[0], `${fmt(due.date)} · ${/\d:\d{2}/.test(tm || "") ? tm : T.timeOf(due.label)}`, "var(--warn)")); }
+      if (ex) { const l = T.left(ex.date, ex.time); out.push(card(ex.unit ? `cram/u${ex.unit}/index.html` : document.getElementById("exam-week") && document.documentElement.matches(".cram-time") ? "#exam-week" : D.finalPrep === false ? "review/index.html?scope=all" : "cram/final/index.html", l.n, l.unit, l.word ? `Exam ${l.word.toLowerCase()}` : "Next exam", ex.label, `${fmt(ex.date)} · ${ex.time}`, "var(--bad)")); }
       const done = dl[ymd(now)];
       out.push(card("review/index.html", done ? "✓" : "10", done ? "done" : "questions", "Today", done ? `Daily 10: ${done.score}/${done.of}` : "Daily 10", streak ? `${streak}-day streak — keep it going` : "A quick, weighted daily set", "var(--good)"));
       hu.innerHTML = out.join("");
@@ -840,4 +840,17 @@
     a.target = "_blank"; a.rel = "noopener noreferrer";
     if (!a.querySelector(".sr-only")) { a.classList.add("ext-link"); a.insertAdjacentHTML("beforeend", '<span class="sr-only"> (opens an outside site)</span>'); }
   });
+})();
+
+// phones: a table wider than the screen turns into one card per row, each value under its column's name, so nothing scrolls sideways
+(function () {
+  const mq = matchMedia("(max-width: 760px)");
+  const fit = () => document.querySelectorAll("main .table-wrap > table:not(.ek-table)").forEach((t) => {
+    if (!mq.matches) { t.classList.remove("stack"); return; }
+    if (t.classList.contains("stack") || !t.clientWidth || t.scrollWidth - t.parentElement.clientWidth < 2) return;
+    const heads = [...(t.tHead?.rows[0]?.cells || [])].map((c) => c.textContent.trim()); if (heads.length < 2) return;
+    t.setAttribute("role", "table"); [...t.tBodies].forEach((b) => { b.setAttribute("role", "rowgroup"); [...b.rows].forEach((r) => { r.setAttribute("role", "row"); [...r.cells].forEach((c, i) => { c.setAttribute("role", i ? "cell" : "rowheader"); if (i && heads[i]) c.dataset.l = heads[i]; }); }); });
+    t.classList.add("stack");
+  });
+  fit(); mq.addEventListener("change", fit); document.addEventListener("toggle", fit, true);
 })();

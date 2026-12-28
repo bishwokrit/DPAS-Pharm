@@ -23,10 +23,11 @@
     const t = at(date, text), ms = t - now;
     if (ms <= 0) return { n: "✓", unit: "past", text: "past", past: true };
     const days = Math.round((new Date(date + "T00:00") - new Date(ymd(now) + "T00:00")) / 864e5);
-    if (days > 0) return { n: days, unit: days === 1 ? "day" : "days", text: days === 1 ? "tomorrow" : `in ${days} days` };
-    if (ms < 36e5) { const n = Math.max(1, Math.ceil(ms / 6e4)); return { n, unit: "min", text: `in ${n} min`, soon: true }; }
+    if (days > 0) return { n: days, unit: days === 1 ? "day" : "days", text: days === 1 ? "tomorrow" : `in ${days} days`, word: days === 1 ? "Tomorrow" : "" };
+    if (/in class|posted/i.test(text || "") && !/\d:\d{2}/.test(text)) return { n: 0, unit: "days", text: "today", soon: true, word: "Today" };  // in class, hour not posted: no made-up countdown
+    if (ms < 36e5) { const n = Math.max(1, Math.ceil(ms / 6e4)); return { n, unit: "min", text: `today, in ${n} min`, soon: true, word: "Today" }; }
     const n = Math.floor(ms / 36e5);
-    return { n, unit: "hr", text: `in ${n} hr`, soon: true };
+    return { n, unit: "hr", text: `today, in ${n} hr`, soon: true, word: "Today" };
   }
   // "11:59 pm ET" for take-home work; in-class items already carry their own time
   const timeOf = (text) => (/\d:\d{2}/.test(text || "") ? "" : /in class|midterm|final/i.test(text || "") ? "in class" : "11:59 pm ET");

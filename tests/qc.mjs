@@ -98,6 +98,19 @@ try {
   await p.evaluate(() => { localStorage.setItem("p2:sketch", "true"); localStorage.setItem("sketch", "true"); });
   await p.goto(base + "sketch/index.html#jeo"); await p.waitForTimeout(1200);
   if (!(await p.locator("#jeo").isVisible()) || (await p.locator("#h2h").isVisible())) add(tag, "a link to Jeopardy did not open its tab");
+  // finishing touches: link previews exist (and sketch mode has none), the search ring shows, phones never scroll a strip sideways
+  await p.goto(base + "L01/index.html");
+  const og = await p.getAttribute('meta[property="og:image"]', "content"), pic = og && await p.request.get(base + og.split("/DPAS-Pharm/")[1]);
+  if (!pic || pic.status() !== 200) add(tag, "link preview picture is missing");
+  await p.goto(base + "sketch/index.html"); if (await p.locator('meta[property^="og:"], meta[name="description"]').count()) add(tag, "sketch mode announces itself in link previews");
+  await p.goto(base + "drugs/index.html"); await p.locator("#dx-q").focus();
+  if ((await p.evaluate(() => getComputedStyle(document.querySelector(".dx-search")).outlineStyle)) === "none") add(tag, "drug search has no focus ring");
+  await p.setViewportSize({ width: 390, height: 844 });
+  for (const u of ["index.html", "L01/index.html", "L04/index.html", "drugs/index.html", "syllabus/index.html", "sketch/index.html"]) {
+    await p.goto(base + u); await p.waitForTimeout(900);
+    const s = await p.evaluate(() => [...document.querySelectorAll("header *, main *")].filter((e) => /auto|scroll/.test(getComputedStyle(e).overflowX) && e.clientWidth && e.scrollWidth - e.clientWidth > 2).map((e) => e.className || e.tagName));
+    if (s.length) add(tag, `${u} on a phone scrolls sideways: ${[...new Set(s)].slice(0, 4).join(", ")}`);
+  }
 } catch (e) { add(tag, "interaction failed: " + e.message.split("\n")[0]); }
 
 await b.close(); srv.close();

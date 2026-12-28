@@ -237,3 +237,13 @@ A pass over every main page as a student would use it: say things once, put the 
 - **Sketch mode:** the three games share one section with tabs (`#h2h`, `#jeo`, `#kahoot` still work as links).
 - **Everywhere:** a lighter footer (every legal line kept), and the welcome note leaves by itself.
 - **Build:** PDFs print three at a time and the Drug of the day step no longer rescans every drug, so a full build takes about 20 seconds.
+
+## Finishing touches checked before every publish (Dec 28, 2026)
+From the owner's list of 17 polish tips. New work keeps to these; `tests/qc.mjs` checks the ones a machine can see.
+1. **Few edges:** blocks share the left edges of the row above or below (`.qp`, `.dotd`, `.bar-head` line up with the cards near them).
+2. **Link previews:** `share_meta` + `pipeline/previews.py` (one picture per lecture, drawn once). Sketch mode and the EKG trainer get none, so they stay hidden.
+3. **Motion** runs on every screen refresh. 4. **Neutrals** lean the same blue; no plain grays. 5. **Buttons** stay on one line (`.wide` drops the extra words on phones).
+6. **Fades** ease out over several stops. 7. **Slashed zeros** in keys, codes and EKG read-outs. 8. **Overlaps fade as one picture** (group or canvas opacity, never part by part).
+9. **Highlights** reach a little past the words. 10. **Design system:** tokens only. 11. **Focus ring** on every control. 12. **Nothing scrolls sideways:** strips wrap, wide tables
+turn into cards on phones (`table.stack`). 13. **Small text** is 12 px or more and never thin. 14. **Urgency in words** ("Due tomorrow", "under 5 min left"), color second.
+15. **Full screens in `svh`.** 16. **Shadows** use `rgb(var(--shade) / …)`, never black. 17. **Quote marks hang** (`.hang`, added by `page()`).

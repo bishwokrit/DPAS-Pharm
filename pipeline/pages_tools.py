@@ -120,7 +120,7 @@ def review_page(syl, built, exams):
 <div class="rv-scope seg" id="rv-scope" role="group" aria-label="What to review"></div><p class="rv-scope-sub" id="rv-scope-sub"></p></div>
 <div class="in-card"><div class="in-top"><h2>What you will still know</h2><div class="rv-count" id="rv-count" hidden></div></div>
 <div class="in-fc" id="in-fc"></div><div class="in-key" id="in-key"></div><p class="in-note" id="in-note"></p></div></header>
-<section class="section barred rv-sec" id="practice"><div class="wrap">{head("Next", "What to study next", "Ranked by what one short session adds by the date above. The black tick is where a part lands if you leave it alone.")}
+<section class="section barred rv-sec" id="practice"><div class="wrap">{head("Next", "What to study next", "Ranked by what one short session adds by the date above. The tick is where a part lands if you leave it alone.")}
 <div class="nx-grid"><ol class="nx" id="next"></ol><div class="nx-side"><div class="goal" id="goal"></div><div class="refill" id="refill"></div></div></div>
 <div class="rv-acts" id="act"></div></div></section>
 <section class="section barred rv-sec" id="progress"><div class="wrap">{head("Progress", "How you&#x27;re doing", "Every answer on the site counts: self-tests, quizzes, flash sessions.", '<button type="button" class="btn ghost small" id="csv" hidden>Download my data</button>')}
@@ -188,7 +188,7 @@ def drugs_page(built, exams):
 <aside class="dx-sheet" id="dx-sheet" aria-label="Drug details" hidden><div class="dx-sheet-in" id="dx-sheet-in"></div></aside><div class="dx-scrim" id="dx-scrim" hidden></div>
 <script type="application/json" id="drug-data">{cfg}</script>
 <script src="../assets/mol3d.js"></script><script src="../assets/drugs.js"></script>"""
-    return page(f"Drug index · {SITE_NAME}", body, depth=1, active="drugs")
+    return page(f"Drug index · {SITE_NAME}", body, depth=1, active="drugs", desc="Every drug from the lectures on one page: class, mechanism, uses, adverse effects and interactions, each fact cited.")
 
 
 

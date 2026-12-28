@@ -232,7 +232,7 @@
         <h2 class="fc-h">1 · Drugs <span class="fc-n">${ds.length} of ${DR.length}</span></h2>
         <div class="fc-lab">${esc(UW)}</div><div class="fc-chips">${chip(!S.units.length, 'data-unit=""', "All")}${units.map(([u, name]) => chip(S.units.includes(+u), `data-unit="${u}"`, `${+u ? `${u} · ` : ""}${esc(name)}`)).join("")}</div>
         <div class="fc-lab">Lecture</div><div class="fc-chips">${chip(!S.lids.length, 'data-lid=""', "All")}${lecs.map((l) => chip(S.lids.includes(l.id), `data-lid="${l.id}"`, esc(l.id), l.title)).join("")}</div>
-        <details class="fc-det"${S.tags.length ? " open" : ""}><summary>Class / system${S.tags.length ? ` · ${S.tags.length} picked` : ""}</summary><div class="fc-chips">${chip(!S.tags.length, 'data-tag=""', "All")}${tags.map((t) => chip(S.tags.includes(t), `data-tag="${esc(t)}"`, esc(t))).join("")}</div></details>
+        <details class="fc-det"${S.tags.length ? " open" : ""}><summary>Class / system${S.tags.length ? ` · ${S.tags.length} picked` : ""}</summary><div class="fc-chips">${chip(!S.tags.length, 'data-tag=""', "All")}${tags.map((t) => chip(S.tags.includes(t), `data-tag="${esc(t)}"`, esc(t).replace(/( \(.*\).*)$/, '<span class="wide">$1</span>'), t)).join("")}</div></details>
         <div class="fc-row"><input type="search" id="fc-q" placeholder="Search a drug or class…" value="${esc(S.q)}" aria-label="Search drugs"></div>
         ${HAS_SG ? `<label class="dx-check"><input type="checkbox" data-opt="sgOnly"${S.sgOnly ? " checked" : ""}><span>Study-guide drugs only</span></label>` : ""}
         <label class="dx-check"><input type="checkbox" data-opt="tbDrugs"${S.tbDrugs ? " checked" : ""}><span>Include textbook-only drugs</span></label>

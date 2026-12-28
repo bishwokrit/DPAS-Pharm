@@ -206,12 +206,12 @@
       <section class="ak-step"><div class="ak-sh"><span class="ak-n">2</span><div><h2 class="ak-h">How deep</h2><p>Pick a level, then fine-tune the sources.</p></div></div>
         <div class="ak-depth">${DEPTH.map(([d, t, s]) => `<button class="${S.depth === d ? "on" : ""}" data-depth="${d}"><strong>${t}</strong><span>${s}</span><i class="ak-bars">${"<b></b>".repeat(d)}${"<b class=off></b>".repeat(3 - d)}</i></button>`).join("")}</div>
         <div class="ak-srcs">${SRC.map(([k, t, s, lv]) => { const off = lv > S.depth; return `<button class="ak-src${S.src[k] && !off ? " on" : ""}" data-src="${k}" ${off ? "disabled title=\"Raise the depth to include\"" : ""}>${chk(S.src[k] && !off)}<span><strong>${t}</strong><small>${s} · ${countSrc(k)}</small></span></button>`; }).join("")}</div>
-        <button class="ak-tog${S.tb ? " on" : ""}" data-tb>${chk(S.tb)}Include textbook-only detail (marked TB in the guides)</button></section>
+        <button class="ak-tog${S.tb ? " on" : ""}" data-tb>${chk(S.tb)}Include textbook-only detail<span class="wide"> (marked TB in the guides)</span></button></section>
 
       <section class="ak-step"><div class="ak-sh"><span class="ak-n">3</span><div><h2 class="ak-h">Card styles</h2><p>Each fact becomes the best style you allow, in this order.</p></div></div>
         <div class="ak-types">${TYPES.map(([k, t, s, ex]) => `<button class="ak-type${S.types.includes(k) ? " on" : ""}" data-type="${k}">${chk(S.types.includes(k))}<span><strong>${t}</strong><small>${s}</small><em class="ak-ex">${ex}</em></span></button>`).join("")}</div>
-        <div class="ak-row"><button class="ak-tog${S.tidy ? " on" : ""}" data-tidy>${chk(S.tidy)}Tidy cards: one fact each (recommended)</button></div>
-        <div class="ak-row"><button class="ak-tog${S.every ? " on" : ""}" data-every>${chk(S.every)}Make every allowed style for each fact (more cards)</button>
+        <div class="ak-row"><button class="ak-tog${S.tidy ? " on" : ""}" data-tidy>${chk(S.tidy)}Tidy cards: one fact each<span class="wide"> (recommended)</span></button></div>
+        <div class="ak-row"><button class="ak-tog${S.every ? " on" : ""}" data-every>${chk(S.every)}Make every allowed style<span class="wide"> for each fact (more cards)</span></button>
         <div class="seg ak-seg" data-k="clozeMode"><button data-v="separate" class="${S.clozeMode === "separate" ? "on" : ""}">Cloze: one card per blank</button><button data-v="together" class="${S.clozeMode === "together" ? "on" : ""}">All blanks on one card</button></div></div></section>
 
       <section class="ak-step"><div class="ak-sh"><span class="ak-n">4</span><div><h2 class="ak-h">On the back, and how it's filed</h2><p>Context makes cards stick; tags make them findable.</p></div></div>
