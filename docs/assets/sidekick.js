@@ -3,10 +3,14 @@
 // Optional AI chat calls Claude with the student's OWN API key, kept only in this browser.
 const SDK_URL = new URL("vendor/anthropic-sdk.mjs", import.meta.url).href; // official SDK, bundled by pipeline/build_vendor.mjs
 const MODELS = [
-  ["claude-opus-5-5", "Claude Opus 5.5 — best answers"],
+  ["claude-opus-5-6", "Claude Opus 5.6 — best answers"],
   ["claude-sonnet-5-5", "Claude Sonnet 5.5 — faster, cheaper"],
   ["claude-haiku-5-5", "Claude Haiku 5.5 — fastest, cheapest"],
 ];
+
+// the chosen model; a choice saved before a model was replaced moves to the current first one
+const getModel = () => { const m = store.get("sk:model", MODELS[0][0]); return MODELS.some(([id]) => id === m) ? m : MODELS[0][0]; };
+const effortFor = (model) => (model === "claude-opus-5-6" ? "medium" : "low");
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -50,7 +54,12 @@ const ROOT = document.documentElement.dataset.root || "", GLOBAL = document.docu
 // ---------------------------------------------------------------- search (BM25 over cited chunks)
 const STOP = new Set("a an and are as at be by can do does for from has have how i in is it its of on or that the this to was what when which who why will with you your vs versus".split(" "));
 const stem = (w) => w.replace(/(ations?|ization|ments?|ness|ically|ical|ally|ing|ed|ies|es|s|ly)$/, "") || w;
-const terms = (s) => plain(s).toLowerCase().normalize("NFKC").match(/[a-z0-9₀-₉]+/g)?.filter((w) => !STOP.has(w)).map(stem) || [];
+// the way students write it → the way the guides write it (applied to both, so either finds the other)
+const SAME = [[/\bmaois?\b/gi, "mao inhibitor"], [/\bmonoamine oxidase\b/gi, "mao"], [/\bbenzos?\b/gi, "benzodiazepine"], [/\bTCAs?\b/gi, "tricyclic"], [/\bnarcan\b/gi, "naloxone"], [/\bRLS\b/g, "restless legs"], [/\bPD\b/g, "parkinson disease"], [/\bGAD\b/g, "generalized anxiety"],
+  [/\bNMS\b/g, "neuroleptic malignant syndrome"], [/\bEPS\b/g, "extrapyramidal"], [/\bOUD\b/g, "opioid use disorder"], [/\bAUD\b/g, "alcohol use disorder"], [/\bHTN\b|\bhigh blood pressure\b/gi, "hypertension"], [/\bBPH\b/g, "benign prostatic hyperplasia"], [/\bTB\b/g, "tuberculosis"], [/\bOCD\b/g, "obsessive-compulsive"],
+  [/\bethanol\b/gi, "alcohol"], [/\bcontracepti(ves?|ons?)\b/gi, "contraception"], [/\bbirth control( pills?)?\b|\bOCPs?\b|\boral contraceptives?\b/gi, "contraception"], [/\bgingival hyperplasia\b|\bgum overgrowth\b/gi, "gingival overgrowth"], [/\brenal\b/gi, "kidney"], [/\bhepatic\b/gi, "liver"], [/\basthma attacks?\b/gi, "acute asthma"], [/\bsuicid(e|al) thoughts\b/gi, "suicidality"], [/\bsleep(ing)? (aid|pill|med)s?\b/gi, "insomnia"]];
+const alike = (t) => SAME.reduce((x, [re, to]) => x.replace(re, to), String(t));
+const terms = (raw) => { const s = alike(raw); return plain(s).toLowerCase().normalize("NFKC").match(/[a-z0-9₀-₉]+/g)?.filter((w) => !STOP.has(w)).map(stem) || []; };
 let index, indexAll = null, allSources = "";
 function makeIndex(chunks) {
   const docs = chunks.map((c) => terms(c.text + " " + c.where));
@@ -60,7 +69,8 @@ function makeIndex(chunks) {
   return { docs, df, avg, N: docs.length, chunks };
 }
 function buildIndex() { index = makeIndex(kb.chunks.map((c) => ({ ...c, lid: c.lid || kb.lecture }))); }
-function search(q, k = 6, idx = index) {
+const search = (q, k = 6, idx = index) => scored(q, idx).slice(0, k).map(([, c]) => c);
+function scored(q, idx = index, boost = () => 1) {
   const qt = [...new Set(terms(q))];
   if (!qt.length) return [];
   const { docs, df, avg, N } = idx;
@@ -72,8 +82,8 @@ function search(q, k = 6, idx = index) {
       const idf = Math.log(1 + (N - (df.get(t) || 0) + 0.5) / ((df.get(t) || 0) + 0.5));
       s += idf * (tf * 2.2) / (tf + 1.2 * (0.25 + 0.75 * d.length / avg));
     }
-    return [s, i];
-  }).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).slice(0, k).map(([, i]) => idx.chunks[i]);
+    return [s && s * boost(idx.chunks[i]), idx.chunks[i]];
+  }).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]);
 }
 // Every lecture at once (for cumulative review): loads the other lectures' cited chunks on first use
 async function ensureAll() {
@@ -133,64 +143,272 @@ function show(id, arg) {
     sub.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
   }
   if (id !== "listen" && id !== "pod") speechSynthesis?.cancel();
+  body.classList.toggle("chat", id === "ask");
   ({ ask: askTab, pod: podTab, listen: listenTab, cards: cardsTab, quiz: quizTab, map: mapTab, brief: briefTab, faq: faqTab, notes: notesTab, source: sourceView, explain: explainFree, card: newCard, compare: compareView })[id](arg);
-  body.scrollTop = 0;
+  if (id !== "ask") body.scrollTop = 0;
 }
 
-// ---------------------------------------------------------------- Ask: search + optional AI chat
-const chat = { history: [], busy: false };
+// ---------------------------------------------------------------- Ask: one conversation, with or without AI
+// No key: the answer is put together from the cited facts of the study guides (nothing is generated, so nothing can be made up).
+// With the student's own key: Claude answers from the same guides. Both share one thread; free turns are never sent to Claude.
+const chat = { history: [], busy: false, drugs: [], q: "" };
 let scope = GLOBAL ? "all" : store.get("sk:scope", "this");
+function toLatest() { const m = [...body.querySelectorAll(".sk-msg.me")].pop(); if (m) body.scrollTo({ top: m.offsetTop - body.offsetTop - 14, behavior: "smooth" }); }
 function askTab(prefill) {
-  const key = getKey();
-  body.innerHTML = `<form class="sk-ask"><input name="q" placeholder="${GLOBAL ? "Ask anything: a drug, a topic, a due date, where something is…" : "Ask about this lecture…"}" autocomplete="off" value="${esc(prefill || "")}"><button class="btn">Ask</button></form>
-    <div class="sk-ai-line small">${key ? `AI chat <strong>on</strong> · ${esc(MODELS.find((m) => m[0] === store.get("sk:model", MODELS[0][0]))?.[1].split(" —")[0])} · <a href="#" data-ai>settings</a>${chat.history.length ? ' · <a href="#" data-clear>new chat</a>' : ""}`
-      : `Searching your study materials. <a href="#" data-ai>Turn on AI chat</a> (optional, uses your own Claude API key).`}</div>
+  const key = getKey(), fresh = !chat.history.length;
+  const sugg = GLOBAL ? ["When is the next quiz?", "What do I need on the final?", "Compare lorazepam and diazepam", "Quiz me"] : ["Quiz me"];
+  body.innerHTML = `<div class="sk-ai-line small"><span class="sk-mode${key ? " on" : ""}">${key ? `AI chat on · ${esc(MODELS.find((m) => m[0] === getModel())?.[1].split(" —")[0])}` : "Answers from your study guides"}</span><span><a href="#" data-ai>${key ? "Settings" : "Turn on AI chat"}</a>${fresh ? "" : ' · <a href="#" data-clear>New chat</a>'}</span></div>
     ${!GLOBAL && (kb.lectures || []).length > 1 ? `<div class="sk-scope small"><button data-scope="this" class="${scope === "this" ? "on" : ""}">This lecture</button><button data-scope="all" class="${scope === "all" ? "on" : ""}">All lectures (${kb.lectures.length})</button></div>` : ""}
-    ${chat.history.length ? "" : GLOBAL ? `<p class="sk-tip small">Ask about any lecture, drug, or due date, or where to find something on the site.</p><div class="sk-sugg">${["When is the next exam?", "Where is the grade calculator?", "Explain first-pass effect", "Which drugs have a narrow therapeutic index?"].map((x) => `<button data-sugg>${x}</button>`).join("")}</div>` : '<p class="sk-tip small">Tip: <strong>highlight any text</strong> in the guide to Explain it, see its Source slide or textbook page, get quizzed, make a flashcard, or save it to Notes.</p>'}
-    <div class="sk-thread"></div><div class="sk-results"></div>`;
+    <div class="sk-thread" role="log" aria-live="polite">${fresh ? `<div class="sk-msg ai"><strong>What are you working on?</strong><br>${GLOBAL ? "Ask about a drug, a topic, your grade or a due date." : "Ask me anything from this lecture. You can also highlight text in the guide."}${key ? "" : " I answer from your study guides, with the slide or page for every fact."}</div><div class="sk-sugg">${sugg.map((x) => `<button data-sugg>${esc(x)}</button>`).join("")}</div>` : ""}</div>
+    <form class="sk-ask"><input name="q" aria-label="Your question" placeholder="${fresh ? (GLOBAL ? "Ask a question…" : "Ask about this lecture…") : "Ask a follow-up…"}" autocomplete="off"><button class="btn">Ask</button></form>`;
   const form = body.querySelector("form");
   body.querySelector("[data-ai]").addEventListener("click", (e) => { e.preventDefault(); aiSettings(); });
-  body.querySelector("[data-clear]")?.addEventListener("click", (e) => { e.preventDefault(); chat.history = []; askTab(); });
-  body.querySelectorAll("[data-scope]").forEach((b) => b.addEventListener("click", () => { scope = b.dataset.scope; store.set("sk:scope", scope); chat.history = []; askTab(); }));
-  body.querySelectorAll("[data-sugg]").forEach((b) => b.addEventListener("click", () => ask(b.textContent)));
-  renderThread();
-  form.addEventListener("submit", (e) => { e.preventDefault(); const q = form.q.value.trim(); if (q) ask(q); form.q.value = ""; });
+  body.querySelector("[data-clear]")?.addEventListener("click", (e) => { e.preventDefault(); if (chat.busy) return; Object.assign(chat, { history: [], drugs: [], q: "" }); askTab(); });
+  body.querySelectorAll("[data-scope]").forEach((b) => b.addEventListener("click", () => { if (chat.busy) return; scope = b.dataset.scope; store.set("sk:scope", scope); Object.assign(chat, { history: [], drugs: [], q: "" }); askTab(); }));
+  body.querySelectorAll("[data-sugg]").forEach((b) => { b.onclick = () => ask(b.textContent); });
+  if (!fresh) { renderThread(); toLatest(); }
+  else if (!GLOBAL) allDrugs().then((l) => {  // starters built from the drugs this lecture talks about most
+    const text = kb.chunks.map((c) => c.text).join(" "), box = body.querySelector(".sk-sugg"), n = (d) => text.split(d.re).length;
+    const [a, b] = l.filter((d) => d.now && d.facts.some((f) => /Mechanism/.test(f.where)) && d.re.test(text)).sort((x, y) => n(y) - n(x));
+    if (!box || !a) return;
+    box.insertAdjacentHTML("afterbegin", [`How does ${a.name.toLowerCase()} work?`, b && `Compare ${a.name.toLowerCase()} and ${b.name.toLowerCase()}`].filter(Boolean).map((x) => `<button data-sugg>${esc(x)}</button>`).join(""));
+    box.querySelectorAll("[data-sugg]").forEach((e) => { e.onclick = () => ask(e.textContent); });
+  });
+  form.addEventListener("submit", (e) => { e.preventDefault(); const q = form.q.value.trim(); if (!q || chat.busy) return; form.q.value = ""; ask(q); });
   if (prefill) ask(prefill);
   else form.q.focus();
 }
 function renderThread() {
   const t = body.querySelector(".sk-thread");
   if (!t) return;
-  t.innerHTML = chat.history.map((m) => m.role === "user" ? `<div class="sk-msg me">${esc(m.label || m.content)}</div>`
-    : `<div class="sk-msg ai">${flagCites(links(md(m.content)), m.bad || []).replace(/\n/g, "<br>")}${m.bad?.length ? `<div class="cite-warn">⚠ ${m.bad.length} citation${m.bad.length > 1 ? "s" : ""} couldn't be matched to the course materials. Treat ${m.bad.length > 1 ? "those points" : "that point"} as unverified and check the slide or page.</div>` : ""}</div>`).join("") +
-    (chat.history.length && !chat.busy ? `<div class="sk-follow">${FOLLOW.map(([l]) => `<button data-f="${l}">${l}</button>`).join("")}</div>` : "");
-  t.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => aiAnswer(FOLLOW.find(([l]) => l === b.dataset.f)[1], b.dataset.f)));
+  const last = chat.history[chat.history.length - 1];
+  t.innerHTML = chat.history.map((m, i) => m.role === "user" ? `<div class="sk-msg me">${esc(m.label || m.content)}</div>`
+    : m.quiz ? quizHTML(m, i)
+    : m.free ? `<div class="sk-msg ai">${m.html}</div>`
+    : `<div class="sk-msg ai">${lines(flagCites(links(md(m.content)), m.bad || []))}${m.bad?.length ? `<div class="cite-warn">⚠ ${m.bad.length} citation${m.bad.length > 1 ? "s" : ""} couldn't be matched to the course materials. Treat ${m.bad.length > 1 ? "those points" : "that point"} as unverified and check the slide or page.</div>` : ""}${m.more || ""}</div>`).join("") +
+    (last?.role === "assistant" && !chat.busy ? `<div class="sk-follow">${(last.free ? last.chips || [] : FOLLOW.map(([l]) => l)).map((l) => `<button data-f="${esc(l)}">${esc(l)}</button>`).join("")}</div>` : "");
+  t.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { const f = !last.free && FOLLOW.find(([l]) => l === b.dataset.f); f ? aiAnswer(f[1], f[0]) : ask(b.dataset.f); }));
+  t.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => { const m = chat.history[+b.dataset.m]; m.pick = b.dataset.pick; const y = body.scrollTop; renderThread(); body.scrollTop = y; }));
+  const ph = body.querySelector(".sk-ask input"); if (ph && chat.history.length) ph.placeholder = "Ask a follow-up…";
+  wireGo(t);
 }
 async function ask(q) {
+  if (chat.busy) return;
+  if (getKey()) return aiAnswer(q);
+  chat.busy = true;
+  chat.history.push({ role: "user", content: q, free: true });
+  let turn;
+  try { turn = await freeAnswer(q); } catch (e) { console.error("Sidekick:", e); turn = { html: "Something went wrong while I looked that up. Try asking again.", chips: [] }; }
+  chat.history.push({ role: "assistant", content: "", free: true, ...turn });
+  chat.busy = false;
+  renderThread(); toLatest();
+}
+
+// Claude's "- " lines become a real list
+const lines = (h) => h.split("\n").reduce((o, l) => { const li = l.match(/^\s*[-•*] +(.*)$/); if (li) { if (o.at(-1)?.ul) o.at(-1).ul.push(li[1]); else o.push({ ul: [li[1]] }); } else if (l.trim()) o.push(l); return o; }, []).map((x) => (x.ul ? `<ul>${x.ul.map((i) => `<li>${i}</li>`).join("")}</ul>` : `<p>${x}</p>`)).join("");
+// what kind of fact a question asks for → where the guides keep it
+const FIELDS = [
+  ["Interactions", /interact|combin|taken? with|\bmix|together|\bwith an?\b|\bdrink|alcohol (with|and|while|on)\b/i, /Drug interactions/],
+  ["Contraindications", /contraindicat|\bavoid|\bsafe\b|unsafe|should ?n[o’']t|pregnan|who can.?t/i, /Contraindications|cannot forget/],
+  ["Side effects", /side.?effect|adverse|toxic|danger|boxed|black.?box|\bcauses?\b|\brisks?\b|reaction|problem/i, /Adverse effects/],
+  ["Monitoring", /monitor|\blabs?\b|\blevels?\b|check (for|before|first)|what (do|should) (i|you) check/i, /Monitoring|cannot forget/],
+  ["Mechanism", /mechanism|\bmoa\b|how (does|do|is|are) (?!i\b|we\b|you\b)|\bworks?\b/i, /Mechanism of action|How it works/],
+  ["Uses", /used? (for|to)|\btreats?\b|treatment|indicat|\buses\b|first.?(line|choice)|(which|what) (drug|med)|best (drug|treatment|choice)|instead|alternative/i, /Indications|Clinical relevance|→ drug|patient\?/],
+  ["Kinetics", /half.?life|kinetic|metaboli|onset|duration|excret|absor|clearance|how long/i, /Pharmacokinetics/],
+  ["Memory aid", /mnemonic|remember|memor/i, /Mnemonic/],
+  ["Exam traps", /\btraps?\b|trick|mistake|confus/i, /Exam traps/],
+];
+const WHAT = /Class$|Prototype|Key definitions/;
+// plain "why…", "how…" and "what is…" questions still point at a kind of fact
+const fieldsFor = (p) => { const f = FIELDS.filter(([, re]) => re.test(p)); return f.length ? f : /^\s*(why|how come)\b/i.test(p) ? [["Mechanism", /./, /Mechanism of action|How it works/]] : /\b(what('| i|’)?s|what are|tell me about|define|explain|overview)\b/i.test(p) ? [["What it is", /./, /Class$|Prototype|Key definitions|How it works|Mechanism of action/]] : []; };
+const BETTER = /prefer|lowest|safer|instead|first.?(choice|line)|\bfits?\b|starts? with|\bchoose\b/i, WORSE = /alternative|selected|off-label|add-on|adjunct/i;
+const ASKS_BEST = /first.?(line|choice)|\bbest\b|prefer|drug of choice|start with/i;
+// words that say how to answer, not what about: they never decide whether the guides cover a question
+const GENERIC = new Set(terms("affect affects give given take taking taken start started wait long can cant explain tell me about more know give need should could would use uses used instead problem problems cause causes work works mechanism side effect effects adverse interaction interactions contraindication contraindications monitoring monitor drug drugs medication medicine medications list main important best first line choice treat treatment patient patients people get make mean means define difference different compare between mnemonic remember trap traps avoid safe happens happen like then also just really please help understand kinetics whats there any some all most common summary summarize overview quick"));
+const NAMED = /[.*+?^${}()|[\]\\]/g;
+// drug cards: every fact with its source; this semester's facts replace last semester's in the same section
+const SEC = { moa: "Mechanism of action", ind: "Indications", contra: "Contraindications", ae: "Adverse effects", ix: "Drug interactions", pt: "Patient factors", extra: "Good to know" };
+let drugList;
+const allDrugs = async () => (drugList ||= await fetch(`${ROOT}drugs/cards.json${VER ? "?v=" + VER : ""}`).then((r) => r.json()).then((l) => l.map(([name, aliases, cls, tags, now, facts]) => {
+  const abbr = cls.match(/\(([A-Z][A-Za-z0-9-]{2,7})\)/)?.[1], fresh = new Set(facts.filter((f) => f[2].startsWith("P2 ")).map((f) => f[0]));
+  return { name, cls, now, abbr, re: new RegExp(`\\b(${[...new Set([name, name.replace(/ \(.*/, ""), ...aliases])].filter((n) => n.length > 2).map((n) => n.replace(NAMED, "\\$&")).join("|")})(?![a-z]{2})`, "i"),
+    facts: facts.filter((f) => !f[2].startsWith("P1 ") || !fresh.has(f[0])).map(([sec, text, src, tb]) => ({ text, src: src.replace(/\bP2 /g, "").replace(/\bP1 /g, "Pharm 1 "), tb: !!tb, where: `Drug card · ${SEC[sec] || sec} · ${tags.join(" ")}`, card: name, lid: "", anchor: "" })) };
+})).catch(() => { drugList = null; return []; }));
+async function findDrugs(q) {
+  const at = (d) => q.search(d.re), l = (await allDrugs()).filter((d) => at(d) >= 0).sort((a, b) => at(a) - at(b) || b.name.length - a.name.length);
+  return l.filter((d, i) => !l.slice(0, i).some((x) => at(x) === at(d) || x.name.toLowerCase().includes(d.name.toLowerCase()) || (x.re.source === d.re.source))).slice(0, 3);
+}
+// "which drug for…" also looks at what each card is for; only drugs these lectures teach
+const pools = {};
+async function pool(idx) {
+  const k = scope === "all" ? "all" : "this"; if (pools[k]) return pools[k];
+  const text = idx.chunks.map((c) => c.text).join(" ");
+  return (pools[k] = makeIndex([...idx.chunks, ...(await allDrugs()).filter((d) => d.now && d.re.test(text)).flatMap((d) => d.facts.filter((f) => /Indications|Mechanism/.test(f.where)).map((f) => ({ ...f, text: `**${d.name}:** ${f.text}`, where: `${f.where} · ${d.cls}` })))]));
+}
+// table rows read as a line: "Receptor · Triptan: … · Ergot: …" → only the columns the question is about
+function rowText(c, words) {
+  const seg = c.text.split(" · "); if (seg.length < 2 || !seg.slice(1).every((x) => /^[^:]{2,40}: /.test(x))) return c.text;
+  const kv = seg.slice(1).map((x) => [x.slice(0, x.indexOf(": ")), x.slice(x.indexOf(": ") + 2)]).filter(([, v]) => v !== "—" || seg.length === 2);
+  const n = kv.map(([k]) => terms(k).filter((w) => words?.includes(w)).length), top = Math.max(0, ...n), cols = top && !/: /.test(seg[0]) ? kv.filter((_, i) => n[i] === top) : kv, head = seg[0].replace(/^[^:]{2,24}: /, "");
+  if (kv.length === 1 && head !== seg[0]) return `${seg[0]}. ${kv[0][0]}: ${kv[0][1]}`;  // two columns: keep both headings, or the row loses its meaning
+  return cols.length === 1 ? `**${head}:** ${cols[0][1]}` : `**${head}.** ${cols.map(([k, v]) => `${k}: ${v}`).join(". ")}`;
+}
+const fieldOf = (c) => FIELDS.find(([, , w]) => w.test(c.where))?.[0] || (WHAT.test(c.where) ? "What it is" : "");
+const src3 = (s) => { const p = String(s || "").split("; "); return p.length > 3 ? p.slice(0, 3).join("; ") + ` +${p.length - 3}` : s; };
+let about = [];  // the words of the question being answered
+let lastRow = "";
+const rowOf = (h) => { const t = String(h.where).split(" · ").pop(), was = lastRow; lastRow = t; return t !== was && rowText(h, about) !== h.text && !fieldOf(h) ? `<span class="muted">${esc(t)}${/[?]$/.test(t) ? "" : ":"}</span> ` : ""; };
+const factHTML = (h, label) => `${label ? `<b class="sk-k">${esc(label)}</b> ` : ""}${tags(h)}${rowOf(h)}${md(rowText(h, about))} ${cite(src3(h.src))}`;
+const openLink = (h) => h.card ? `<a class="small" href="${esc(ROOT)}drugs/index.html#${encodeURIComponent(h.card)}">${esc(h.card)}: full drug card →</a>` : `<a class="small" href="${esc(hitLink(h))}" data-go="${esc(h.anchor)}">${h.lid && h.lid !== kb.lecture ? `Read this in ${esc(h.lid)}` : "Read this part"} →</a>`;
+function distinct(list, n) {
+  const out = [], sets = [];
+  for (const c of list) {
+    const t = new Set(terms(c.text));
+    const twin = sets.findIndex((s) => [...t].filter((w) => s.has(w)).length / Math.min(t.size, s.size) > 0.7);
+    if (twin >= 0) { if (c.card && /^\*\*/.test(c.text) && !out[twin].card && !out[twin].text.includes(":")) out[twin] = c; else if (out[twin].card && !c.card && t.size > sets[twin].size * 1.4) { out[twin] = c; sets[twin] = t; } continue; }  // the copy that names its drug, or says more, wins
+    out.push(c); sets.push(t); if (out.length === n) break;
+  }
+  return out;
+}
+// the best facts for one question. One drug: its own card and every lecture line that names it. No drug: the whole pool.
+function facts(p, idx, d, fields, alt) {
+  const wants = fields.map(([, , w]) => w), isKind = (c) => wants.some((w) => w.test(c.where)), idf = (w) => Math.log(1 + idx.N / (1 + (idx.df.get(w) || 0)));
+  const all = [...new Set(terms(p))].filter((w) => !GENERIC.has(w)), own = d ? all.filter((w) => !d.re.test(w)) : all, sum = own.reduce((n, w) => n + idf(w), 0) || 1;
+  const cov = (c, where) => { const t = terms(where ? `${c.text} ${c.where}` : c.text); return own.filter((w) => t.some((x) => x === w || (w.length > 4 && x.startsWith(w)))).reduce((n, w) => n + idf(w), 0) / sum; };
+  const best = ASKS_BEST.test(p);
+  let out; const wide = (c) => !c.card || /Indications/.test(c.where);
+  if (!d) {
+    // the lecture that teaches the topic outranks one that mentions it in passing
+    const per = {}; own.forEach((w) => { const n = {}; idx.docs.forEach((t, i) => { const l = idx.chunks[i].lid; if (l && t.includes(w)) n[l] = (n[l] || 0) + 1; }); Object.entries(n).forEach(([l, x]) => { per[l] = (per[l] || 0) + x * idf(w); }); });
+    const home = Math.max(1, ...Object.values(per));
+    out = scored(own.length ? own.join(" ") : p, idx, (c) => (c.lid ? 0.35 + 0.65 * (per[c.lid] || 0) / home : 1) * (isKind(c) ? 1.8 : 1) * (c.tb ? 0.8 : 1) * (c.card ? 0.65 : 1) * (c.text.includes(" · ") ? 0.75 : 1) * ((alt || best) && BETTER.test(c.text) ? 2.5 : 1) * (best && WORSE.test(c.text) ? 0.3 : 1)).slice(0, 80).map(([n, c]) => [n * (0.3 + cov(c, wide(c))), c, cov(c, wide(c))]);
+  } else {
+    const named = (c) => c.card === d.name || d.re.test(c.text) || (d.abbr && new RegExp(`^\\W*${d.abbr}\\b`).test(c.text));
+    out = [...idx.chunks.filter((c) => !c.card && named(c)), ...d.facts].map((c) => {
+      const v = cov(c), at = c.text.replace(/\*/g, "").search(d.re);
+      return [(isKind(c) ? 5 : 0) + 6 * v + (isKind(c) || v ? (c.card || at === 0 ? 1.5 : 0) - (c.tb ? 0.6 : 0) : 0), c, v];
+    }).filter(([n]) => n > 1);
+  }
+  // when some facts speak to the question's own words, drop the ones that don't
+  const most = Math.max(0, ...out.map((x) => x[2]));
+  return out.filter((x) => x[2] >= most * 0.6).sort((a, b) => b[0] - a[0]);
+}
+async function related(q) {
+  const idx = scope === "all" ? await ensureAll() : index, hits = distinct(search(q, 10, idx), 4);
+  return hits.length ? `<details class="sk-more"><summary>Where this is in your guides</summary><ul>${hits.map((h) => `<li>${factHTML(h)} ${openLink(h)}</li>`).join("")}</ul></details>` : "";
+}
+const pageLink = (u, t) => `<a href="${esc(ROOT + u)}">${esc(t)} →</a>`;
+const day = (d) => new Date(d + "T00:00").toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+// dates, grades and "where is…": answered from the syllabus and the site map
+async function courseAnswer(q) {
+  const g = GLOBAL ? kb : await fetch(`${ROOT}sidekick.json${VER ? "?v=" + VER : ""}`).then((r) => r.json()).catch(() => null);
+  if (!g) return null;
+  const course = g.course || "", line = (k) => course.match(new RegExp(`^${k}: (.*)$`, "m"))?.[1] || "";
+  if (/\b(grades?|gpa|weights?|percent|syllabus says|pass (the )?(class|course))\b|need on (the|my) (final|midterm|quiz)|get an? [abc]\b/i.test(q)) {
+    const fin = (g.pages || []).find((p) => /#final$/.test(p.u)), calc = (g.pages || []).find((p) => /#calc$/.test(p.u));
+    return { html: `That depends on your scores so far. Enter them in the calculator and it shows exactly what you need.<ul><li><b class="sk-k">Weights</b> ${esc(line("GRADING"))}</li><li><b class="sk-k">Scale</b> ${esc(line("SCALE"))}</li></ul>${/draft/i.test(line("NOTE")) ? '<p class="small muted">The syllabus still marks these weights as a draft, so check them with the course.</p>' : ""}${[/final/i.test(q) && fin, calc].filter(Boolean).map((p) => pageLink(p.u, p.t)).join("<br>")}`, chips: ["When is the midterm?", "When is the final?"] };
+  }
+  const asksWhen = /\b(when|what (day|date)|due|deadline|next (quiz|exam|class|test|lecture)|upcoming|coming up)\b/i.test(q);
+  if (asksWhen) {
+    const now = new Date().toLocaleDateString("en-CA"), kind = /quiz/i.test(q) ? /quiz/i : /midterm/i.test(q) ? /exam — midterm/i : /final/i.test(q) ? /final —/i : /exam|test/i.test(q) ? /(exam|final) —/i : /class|lecture|period/i.test(q) ? /class —/i : null;
+    let cal = course.split("\n").filter((l) => /^\d{4}-/.test(l) && (!kind || kind.test(l)));
+    const num = q.match(/\b(?:quiz|period)\s*(\d+)/i)?.[1], rest = terms(q).filter((w) => !GENERIC.has(w) && !/^(quiz|exam|class|test|next|due|date|day|midterm|final|lecture|period|upcom|com|\d+)/.test(w));
+    if (num) cal = course.split("\n").filter((l) => /^\d{4}-/.test(l) && new RegExp(`\\b${/quiz/i.test(q) ? "Quiz" : "Period"} ${num}\\b(?!\\))`).test(l));
+    else if (rest.length) cal = cal.filter((l) => rest.some((w) => terms(l).includes(w)));
+    const up = cal.filter((l) => l.slice(0, 10) >= now);
+    if (up.length || cal.length) {
+      const [d, ...r] = (up[0] || cal[cal.length - 1]).split(": "), left = Math.round((new Date(d + "T00:00") - new Date(now + "T00:00")) / 864e5);
+      const what = r.join(": ").replace(/^\w+ — /, "").replace(/ \(note:.*/, "").split(" · ");
+      return { html: `<strong>${esc(what[0])}</strong> is on <strong>${day(d)}</strong>${left > 1 ? `, ${left} days from now` : left === 1 ? ", tomorrow" : left === 0 ? ", today" : " (already past)"}.${what[1] ? ` ${esc(what.slice(1).join(", ").replace(/^./, (x) => x.toUpperCase()))}.` : ""}${!num && up[1] ? `<ul>${up.slice(1, 3).map((l) => { const [e, ...x] = l.split(": "); return `<li>Then ${day(e)}: ${esc(x.join(": ").replace(/^\w+ — /, "").replace(/ \(note:.*/, "").split(" · ")[0])}</li>`; }).join("")}</ul>` : "<br>"}${pageLink("syllabus/index.html#schedule", "See the schedule")}`, chips: ["What do I need on the final?", "Quiz me"] };
+    }
+  }
+  if (/\bwhere\b|\bfind\b|\bopen\b|\blink\b|take me to|calculator|show me the/i.test(q)) {
+    const qt = new Set(terms(q)), p = (g.pages || []).map((x) => [terms(x.t).filter((w) => qt.has(w)).length, x]).filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, x]) => x);
+    if (p.length) return { html: `${p.length > 1 ? "These look right:" : "Here it is:"}<br>${p.map((x) => pageLink(x.u, x.t)).join("<br>")}`, chips: [] };
+  }
+  return null;
+}
+const quizPool = () => kb.quiz.filter((x) => x.options && x.whys);
+function quizTurn(q, drugs) {
+  const about = terms(`${drugs.map((d) => d.name).join(" ")} ${q}`).filter((w) => !GENERIC.has(w) && w !== "quiz" && w !== "question"), used = new Set(chat.history.filter((m) => m.quiz).map((m) => m.quiz.stem));
+  const fits = quizPool().filter((x) => !used.has(x.stem)).map((x) => { const t = new Set(terms(x.stem + " " + Object.values(x.options).join(" ") + " " + x.topic)); return [about.filter((w) => t.has(w)).length, x]; });
+  const best = Math.max(0, ...fits.map(([n]) => n)), pick = shuffle(fits.filter(([n]) => n === best))[0]?.[1];
+  return pick ? { quiz: pick, chips: ["Another question"] } : { html: "You’ve seen every question I have here. The Practice tab has the full quizzes.", chips: [] };
+}
+function quizHTML(m, i) {
+  const q = m.quiz, done = !!m.pick, ok = m.pick === q.answer;
+  return `<div class="sk-msg ai"><div class="small muted">${esc(q.topic)}</div><div>${md(q.stem)}</div><div class="sk-opts">${Object.entries(q.options).map(([k, v]) => `<button data-pick="${k}" data-m="${i}" ${done ? "disabled" : ""} class="${done && k === q.answer ? "ok" : done && k === m.pick ? "no" : ""}"><b>${k}</b><span>${esc(v)}</span></button>`).join("")}</div>${done ? `<div class="sk-verdict"><strong>${ok ? "Right." : `Not quite. It’s ${q.answer}.`}</strong> ${md(q.why)}${!ok && q.whys[m.pick] ? `<br><b class="sk-k">Why not ${m.pick}</b> ${md(q.whys[m.pick])}` : ""}</div>` : ""}</div>`;
+}
+const AI_HINT = '<p class="small muted">I can only use facts that are in your guides. For a full back-and-forth, turn on AI chat above.</p>';
+async function freeAnswer(q) {
+  if (/^\s*(hi|hey|hello|yo|thanks|thank you|thx|ok|okay|cool|great)\b[\s!.]*$/i.test(q)) return { html: /than|thx/i.test(q) ? "Anytime. What’s next?" : "Hey! Ask me about a drug, a topic or a due date, or say “quiz me”.", chips: ["Quiz me", "When is the next quiz?"] };
   const idx = scope === "all" ? await ensureAll() : index;
-  const hits = search(q, scope === "all" ? 8 : 6, idx);
-  const qt = new Set(terms(q));
-  // site pages and calendar lines, ranked by how many of the question's words they share ("next" = upcoming only)
-  const need = Math.min(2, qt.size), rank = (t) => terms(t).filter((w) => qt.has(w)).length;
-  const pages = GLOBAL ? (kb.pages || []).map((p) => [rank(p.t), p]).filter(([n]) => n >= need).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, p]) => p) : [];
-  const today = new Date().toISOString().slice(0, 10), next = /\b(next|upcoming|coming|soon)\b/i.test(q);
-  let cal = GLOBAL ? (kb.course || "").split("\n").filter((l) => /^\d{4}-/.test(l) && (!next || l.slice(0, 10) >= today)).map((l) => [rank(l), l]).filter(([n]) => n >= need) : [];
-  const top = cal.reduce((m, [n]) => Math.max(m, n), 0);
-  cal = cal.filter(([n]) => n === top).map(([, l]) => l).slice(0, next ? 1 : 4);
-  // one best answer up top, chosen by what kind of question it is
-  const when = /\b(when|date|due|deadline|what day)\b/i.test(q), where = /\b(where|find|open|page|link|calculator)\b/i.test(q);
-  const fmt = (l) => { const [d, ...r] = l.split(": "); return `<strong>${new Date(d + "T00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</strong> · ${esc(r.join(": "))}`; };
-  const best = when && cal[0] ? `<div class="sk-best"><div class="small muted">From the syllabus</div><div>${fmt(cal[0])}</div></div>`
-    : where && pages[0] ? `<a class="sk-best" href="${esc(ROOT + pages[0].u)}"><div class="small muted">On this site</div><div><strong>${esc(pages[0].t)}</strong> →</div></a>`
-    : hits[0] ? `<div class="sk-best"><div class="small muted">${esc(hits[0].where)}</div><div>${tags(hits[0])}${md(hits[0].text)}${cite(hits[0].src)}</div><a href="${esc(hitLink(hits[0]))}" data-go="${esc(hits[0].anchor)}" class="small">Open →</a></div>` : "";
-  body.querySelector(".sk-results").innerHTML = best + `<details class="sk-more"${best ? "" : " open"}><summary>More matches</summary>` + (pages.length ? `<h4>On this site</h4>${pages.map((p) => `<a class="sk-page" href="${esc(ROOT + p.u)}">${esc(p.t)} →</a>`).join("")}` : "")
-    + (cal.length ? `<h4>From the syllabus calendar</h4><ul class="sk-cal">${cal.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : "")
-    + `<h4>From your study materials${scope === "all" ? " · all lectures" : ""}</h4>` + (hits.length ? hits.map((h) =>
-    `<div class="sk-hit"><div class="small muted">${esc(h.where)}</div><div>${tags(h)}${md(h.text)}${cite(h.src)}</div>
-     <a href="${esc(hitLink(h))}" data-go="${esc(h.anchor)}" class="small">${h.lid !== kb.lecture ? `Open in ${esc(h.lid)} →` : "Go to section →"}</a></div>`).join("")
-    : `<p class="muted">Nothing matched. Try different words (e.g., a drug name or term) — or it may be <strong>not covered in materials</strong>.</p>`) + "</details>";
-  wireGo(body);
-  if (getKey()) aiAnswer(q);
+  const named = await findDrugs(q);
+  if (q === "Try all lectures") { scope = "all"; store.set("sk:scope", "all"); body.querySelectorAll("[data-scope]").forEach((b) => b.classList.toggle("on", b.dataset.scope === "all")); return freeAnswer(chat.q); }
+  if (/\bquiz me\b|another question|ask me (a|one)|test me/i.test(q)) return quizTurn(/another question/i.test(q) ? chat.q : q, named.length ? named : chat.drugs);
+  const course = !named.length && await courseAnswer(q);
+  if (course) return course;
+  // a question with two parts gets two answers
+  const parts = q.split(/\?\s+(?=\S)|,?\s+and\s+(?=(?:what|which|how|why|when|who|is|does|do|should|can)\b)/i).map((x) => x.trim()).filter((x) => terms(x).length || FIELDS.some(([, re]) => re.test(x))).slice(0, 3);
+  if (!parts.length) return { html: "Tell me a little more: which drug or topic?", chips: ["Quiz me"] };
+  lastRow = "";
+  const blocks = [], misses = [], seen = [], wide = await pool(idx); let prev = "", used = [];
+  for (const p of parts) {
+    let d = await findDrugs(p);
+    const words = alike(p).match(/[\w’'-]+/g) || [], fields = fieldsFor(p), alt = /instead|alternative|switch|replace/i.test(p);
+    // what the question is about, once the "how to answer" words are gone
+    const subj = [...new Set(words.filter((w) => !FIELDS.some(([, re]) => re.test(w))).flatMap(terms).filter((w) => !GENERIC.has(w)))];
+    // "it", "and in pregnancy?", "side effects?" → the drug we were just talking about
+    if (!d.length && (/\b(it|its|they|them|this (drug|one)|that (drug|one))\b/i.test(p) || (fields.length && !subj.length))) d = used.length ? used : chat.drugs;
+    about = alt ? [] : terms(`${p} ${d.map((x) => x.name).join(" ")}`);
+    if (d.length > 1 && (fields.some(([l]) => /Interactions|Contraindications/.test(l)) || /\b(can|could|ok|okay|safe|take|taking|give|giving|use)\b.*\b(with|and)\b/i.test(p)) && !/\bor\b|\bvs\b|versus|compare/i.test(p)) { blocks.push(pairAnswer(d[0], d[1], idx)); prev = p; continue; }
+    if (d.length > 1 && parts.length === 1 && !/^\s*(why|how)\b/i.test(p)) { const c = compareTurn(d.slice(0, 2), idx); if (c) { chat.drugs = d; chat.q = q; return c; } }
+    if (d.length) used = d;
+    const one = d.length === 1 && !alt ? d[0] : null;
+    if (one && fields.every(([l]) => l === "What it is") && words.length < 7 && !subj.some((w) => !terms(one.name).includes(w) && !one.re.test(w))) { blocks.push(overview(one, idx)); prev = p; continue; }  // just a drug's name: the whole picture
+    const query = `${p} ${alt ? prev : ""} ${d.length > 1 ? d.map((x) => x.name).join(" ") : ""}`;
+    const ranked = facts(query, wide, one, fields, alt).filter(([, c]) => !seen.includes(c.text)), top = ranked[0]?.[0] || 0;
+    const keep = distinct(ranked.filter(([s]) => s >= top * (one ? 0.55 : 0.45)).map(([, c]) => c), alt ? 3 : 5);
+    const idf = (w) => Math.log(1 + wide.N / (1 + (wide.df.get(w) || 0))), hit = subj.filter((w) => (one && one.re.test(w)) || (one && terms(one.name).includes(w)) || keep.slice(0, 3).some((c) => terms(`${c.text} ${c.where}`).some((x) => x === w || (w.length > 3 && x.startsWith(w)))));
+    const cover = subj.length ? hit.reduce((n, w) => n + idf(w), 0) / subj.reduce((n, w) => n + idf(w), 0) : one || alt ? 1 : 0;
+    if (!keep.length || cover < 0.5) { misses.push([p, one ? keep.slice(0, 1) : [], one]); prev = p; continue; }
+    if (one && keep.length < 2 && /^\s*why\b/i.test(p)) { const m = kindFact(one, /Mechanism of action/, idx); if (m && m !== keep[0]) keep.push(m); }
+    keep.forEach((c) => seen.push(c.text));
+    // a fact of the kind that was asked for leads; the rest support it
+    const asked = (c) => fields.some(([, , w]) => w.test(c.where)), lead = (!alt && !ASKS_BEST.test(p) && keep.find(asked)) || keep[0], rest = keep.filter((c) => c !== lead), kind = fieldOf(lead);
+    const note = one && FIELDS.some(([, re]) => re.test(p)) && !asked(lead) ? `<p class="small muted">Your guides don’t list this for ${esc(one.name)} by name. The closest facts:</p>` : "";
+    blocks.push(`${parts.length > 1 ? `<div class="sk-part">${esc(p.replace(/[?.]$/, "").replace(/^./, (x) => x.toUpperCase()))}</div>` : ""}${note}<div class="sk-lead">${factHTML(lead, lead.card && lead.text.length < 40 ? kind : "")}</div>${rest.length ? `<ul>${rest.map((c) => `<li>${factHTML(c, fieldOf(c) === kind ? "" : fieldOf(c))}</li>`).join("")}</ul>` : ""}${openLink(lead)}`);
+    prev = p;
+  }
+  chat.drugs = used; chat.q = q;
+  const missed = misses.map(([p, near, d]) => `<p>${blocks.length ? `I couldn’t find “${esc(p.replace(/[?.]$/, ""))}” in ${scope === "all" ? "your guides" : "this lecture"}.` : `I couldn’t find that in ${scope === "all" ? "your study guides" : "this lecture’s guide"}. It may be worded differently there, so try a drug name or a simpler phrase.`}</p>${near.length ? `<p class="small muted">The closest thing I have:</p><div>${factHTML(near[0])}</div>${openLink(near[0])}` : d ? openLink({ card: d.name }) : ""}`).join("");
+  const one = used.length === 1 && blocks.length ? used[0] : null, done = FIELDS.filter(([, re]) => re.test(q)).map(([l]) => l);
+  const chips = one ? [...["Mechanism", "Side effects", "Contraindications", "Interactions"].filter((l) => !done.includes(l) && one.facts.some((c) => FIELDS.find(([x]) => x === l)[2].test(c.where))).slice(0, 3).map((l) => `${one.name}: ${l.toLowerCase()}`), "Quiz me"] : ["Quiz me"];
+  if (misses.length && !blocks.length && scope !== "all") chips.unshift("Try all lectures");
+  return { html: blocks.join("") + missed + (misses.length ? AI_HINT : ""), chips };
+}
+// "can I give X with Y": facts from either drug's side that name the other drug or its class
+const VAGUE = new Set(terms("inhibitor inhibitors agonist antagonist receptor selective nonselective oral acid short acting long blocker combination medication drug pain anxiety depression acute chronic mood ion stabilizer agent first second generation rescue inhaled other"));
+function pairAnswer(a, b, idx) {
+  const find = (x, y) => { const cls = terms(y.cls).filter((w) => !VAGUE.has(w) && w.length > 2 && !/^\d/.test(w)); return [...x.facts, ...idx.chunks.filter((c) => c.text.replace(/\*/g, "").search(x.re) === 0 || (x.abbr && new RegExp(`^\\W*${x.abbr}\\b`).test(c.text)))].filter((c) => /interactions|Contraindications/i.test(c.where) && (y.re.test(c.text) || terms(c.text).some((w) => cls.includes(w)))); };
+  const hits = distinct([...find(a, b), ...find(b, a)], 4), li = (l) => `<ul>${l.map((c) => `<li>${c.card ? `<b>${esc(c.card)}</b> ` : ""}${factHTML(c)}</li>`).join("")}</ul>`, links = `${openLink({ card: a.name })}<br>${openLink({ card: b.name })}`;
+  if (hits.length) return `<strong>${esc(a.name)} with ${esc(b.name)}</strong>${li(hits)}${links}`;
+  const each = [a, b].map((d) => kindFact(d, /Drug interactions/, idx)).filter(Boolean), both = each.length === 2 && [["serotonergic medications", /serotonergic/i], ["other depressants", /depressants/i]].find(([, re]) => each.every((c) => re.test(c.text)))?.[0];
+  return `<p>I don’t see a line in your guides that names ${esc(a.name)} and ${esc(b.name)} together. That doesn’t mean the pair is safe.${both ? ` Both of their interaction lists mention <strong>${both}</strong>.` : ""}</p>${each.length ? `<p class="small muted">What each one interacts with:</p>${li(each)}` : ""}${links}`;
+}
+const KINDS = [["Mechanism", /Mechanism of action/], ["Uses", /Indications/], ["Side effects", /Adverse effects/], ["Contraindications", /Contraindications/], ["Interactions", /Drug interactions/], ["Monitoring", /Monitoring/], ["Know", /Patient factors/]];
+// one line per kind of fact: the drug's card first, a lecture line that opens with its name if the card has none
+const kindFact = (d, re, idx) => d.facts.filter((c) => re.test(c.where)).sort((a, b) => a.tb - b.tb)[0] || idx.chunks.filter((c) => re.test(c.where) && c.text.replace(/\*/g, "").search(d.re) === 0).sort((a, b) => a.text.length - b.text.length)[0];
+function overview(d, idx) {
+  const rows = KINDS.map(([l, re]) => [l, kindFact(d, re, idx)]).filter(([, c], i, a) => c && distinct([...a.slice(0, i).map((x) => x[1]).filter(Boolean), c], 99).includes(c)), part = idx.chunks.find((c) => c.text.replace(/\*/g, "").search(d.re) === 0 && c.anchor);
+  return `<strong>${esc(d.name)}</strong><div>${esc(d.cls)}.</div><ul>${rows.map(([l, c]) => `<li>${factHTML(c, l)}</li>`).join("")}</ul>${part ? openLink(part) + "<br>" : ""}${openLink({ card: d.name })}`;
+}
+function compareTurn([a, b], idx) {
+  const rows = KINDS.map(([l, re]) => [l, kindFact(a, re, idx), kindFact(b, re, idx)]).filter(([, x, y]) => x || y);
+  if (!rows.some(([, x]) => x) || !rows.some(([, , y]) => y)) return null;
+  const both = distinct(idx.chunks.filter((c) => a.re.test(c.text) && b.re.test(c.text) && c.text.split(" · ").length < 3).sort((x, y) => (/effective longer|unlike|instead|than/i.test(y.text) ? 1 : 0) - (/effective longer|unlike|instead|than/i.test(x.text) ? 1 : 0)), 2);
+  const cell = (c, d) => `<div><b>${esc(d.name)}</b> ${c ? factHTML(c) : '<span class="muted">nothing listed</span>'}</div>`;
+  return { html: `<strong>${esc(a.name)} or ${esc(b.name)}</strong>${both.length ? `<ul>${both.map((c) => `<li>${factHTML(c)}</li>`).join("")}</ul>` : ""}<div class="sk-vs">${rows.map(([l, x, y]) => `<div><b class="sk-k">${l}</b>${x && y && x.text === y.text ? `<div>Both: ${factHTML(x)}</div>` : cell(x, a) + cell(y, b)}</div>`).join("")}</div>`, chips: [a.name, b.name, "Quiz me"] };
 }
 async function loadSource() {
   if (!sourceText && kb.source) sourceText = await fetch(kb.source).then((r) => r.text()).catch(() => "");
@@ -213,10 +431,11 @@ async function aiAnswer(q, label) {
   chat.history.push({ role: "user", content: q, label });
   renderThread();
   const t = body.querySelector(".sk-thread");
+  t.querySelector(".sk-follow")?.remove();
   const out = document.createElement("div");
   out.className = "sk-msg ai";
   out.innerHTML = '<span class="shimmer">Thinking…</span><div class="skel-lines" aria-hidden="true"><i></i><i></i><i></i></div>';
-  t.append(out);
+  t.append(out); toLatest();
   let text = "";
   try {
     Anthropic ||= (await import(SDK_URL)).default;
@@ -226,24 +445,24 @@ async function aiAnswer(q, label) {
     spendGuard();
     const client = new Anthropic({ apiKey: key, authToken: null, baseURL: "https://api.anthropic.com", dangerouslyAllowBrowser: true });
     const source = scope === "all" ? await loadAllSources() : await loadSource();
-    const model = store.get("sk:model", MODELS[0][0]);
+    const model = getModel();
     const stream = client.beta.messages.stream({
       model,
-      max_tokens: 4000,
+      max_tokens: 8000,  // room for thinking, which counts toward the limit
       ...(model === "claude-haiku-5-5" ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }),
-      output_config: { effort: "low" },
+      output_config: { effort: effortFor(model) },
       system: [
         ...(GLOBAL ? [{ type: "text", text: `You are also this study site's guide. When asked where something is, or when a page would help, link it in markdown using these site paths exactly, e.g. [Grade calculator](syllabus/index.html#calc). Use the course calendar for dates and the grading info for grade questions; today is ${new Date().toDateString()}.\nSITE PAGES:\n${(kb.pages || []).map((p) => `- ${p.t}: ${p.u}`).join("\n")}\n\n${kb.course || ""}` }] : []),
-        { type: "text", text: "You are Sidekick, a tutor for a physician assistant student in clinical pharmacology who is preparing for course exams and the PANCE and is short on time.\n\nRules:\n- Answer only from the source below. Cite every fact the way the source does, e.g. (S12), (S12 notes), (p. 17), (SG U1-R3). If the source does not cover something, say \"Not covered in materials\", then point to the closest thing it does cover. Never fill a gap from outside knowledge.\n- Lead with the direct answer in one sentence, then up to 5 short bullets. Use **bold** for the single most testable point.\n- Explain a mechanism as a chain: target, what changes, the clinical effect, then the adverse effect the same mechanism predicts.\n- For \"X vs Y\" questions, give only the 2 to 4 features that tell them apart, one per bullet.\n- When asked to quiz, ask one PANCE-style question (options A to E) at a time and wait. After the reply, say whether it was right, why the correct option is right, and why the chosen wrong option was tempting, in two or three lines.\n- Plain language, no filler, no praise." },
+        { type: "text", text: "You are Sidekick, a tutor for a physician assistant student in clinical pharmacology who is preparing for course exams and the PANCE and is short on time.\n\nRules:\n- Answer only from the source below. Cite every fact the way the source does, e.g. (S12), (S12 notes), (p. 17), (SG U1-R3). If the source does not cover something, say \"Not covered in materials\", then point to the closest thing it does cover. Never fill a gap from outside knowledge.\n- Talk with the student like a tutor, not a search tool. Answer the question itself: explain and connect the facts, and don't just list or quote matching lines. Use what was said earlier, so \"it\" or \"that one\" means the drug or topic you were discussing. If a question could mean two things, answer the likelier one and say which you took.\n- Lead with the direct answer in one sentence, then short bullets, one idea each. Use **bold** for the single most testable point.\n- Answer every part of the question. Keep each point tight, but never shorten the answer by leaving out something the question needs, above all a boxed warning, contraindication or interaction. If you leave out anything else relevant, end with one line that names it, so the student can ask.\n- An answer is at most 200 words, unless the student asks for more depth.\n- When you're given a maximum word or character count, by the user or in these instructions, aim for about 70% of it, because your replies come out longer than you estimate. When you edit the user's own text or write a piece for a form or application, stay just under the limit instead. A limit given with one request covers only that reply, and one set for the whole conversation holds for later replies until the user asks for something longer. Go over a limit rather than leave out safety information.\n- Explain a mechanism as a chain: target, what changes, the clinical effect, then the adverse effect the same mechanism predicts.\n- For \"X vs Y\" questions, give only the 2 to 4 features that tell them apart, one per bullet.\n- When asked to quiz, ask one PANCE-style question (options A to E) at a time and wait. After the reply, say whether it was right, why the correct option is right, and why the chosen wrong option was tempting, in two or three lines.\n- Plain language, no filler, no praise." },
         { type: "text", text: scope === "all" ? `COURSE SOURCES (every lecture so far):\n\n${source}` : `LECTURE SOURCE (${kb.title}):\n\n${source}`, cache_control: { type: "ephemeral" } },
       ],
-      messages: chat.history.map(({ role, content }) => ({ role, content })),
+      messages: chat.history.filter((m) => !m.free).map(({ role, content }) => ({ role, content })),
     });
-    stream.on("text", (d) => { text += d; out.innerHTML = md(text).replace(/\n/g, "<br>"); });
+    stream.on("text", (d) => { text += d; out.innerHTML = lines(md(text)); });
     const msg = await stream.finalMessage();
     if (msg.stop_reason === "refusal") text = text || "Claude declined to answer this one. Try rephrasing the question.";
     if (msg.stop_reason === "max_tokens") text += "\n\n(Answer cut off — ask me to continue.)";
-    chat.history.push({ role: "assistant", content: text, bad: checkCites(text, source) });
+    chat.history.push({ role: "assistant", content: text, bad: checkCites(text, source), more: label ? "" : await related(q) });
     chat.busy = false;
     renderThread();
   } catch (err) {
@@ -255,6 +474,7 @@ async function aiAnswer(q, label) {
       : /SPEND_GUARD_DAY/.test(err?.message) ? "Daily safety limit reached (150 AI requests from this browser). It resets over the next 24 hours; it protects your API bill."
       : is("AuthenticationError") ? "Your API key was rejected — check it in settings."
       : is("RateLimitError") ? "Rate limited — wait a moment and try again."
+      : /retention/i.test(err?.message) ? RETENTION
       : is("PermissionDeniedError") || is("NotFoundError") ? "This key can't use that model — try another model in settings."
       : is("APIConnectionError") || !Anthropic ? "Couldn't reach Claude — check your connection."
       : `Something went wrong (${esc(err?.message || err)}).`;
@@ -264,9 +484,10 @@ async function aiAnswer(q, label) {
   }
 }
 function aiSettings() {
-  const key = getKey(), model = store.get("sk:model", MODELS[0][0]);
+  body.classList.remove("chat");
+  const key = getKey(), model = getModel();
   body.innerHTML = `<h3>AI chat (optional)</h3>
-    <p class="small">Chat with Claude about <strong>this lecture only</strong>. It answers from the same cited source this page is built from, and says "Not covered in materials" otherwise.</p>
+    <p class="small">A real back-and-forth with Claude about your lectures. It answers from the same cited study guides, and says "Not covered in materials" otherwise.</p>
     <div class="callout why small"><div class="label">How it works</div><ul>
       <li>Uses <strong>your own</strong> Anthropic API key (create one at console.anthropic.com → API keys). Any usage is billed to <strong>your</strong> Anthropic account — never to the person who shared this site.</li>
       <li>This site has no key of its own and no server: your key is saved only in this browser and sent only to Anthropic. Nobody else can see or use it, and it gives you no access to anyone else's Claude account.</li>
@@ -275,16 +496,17 @@ function aiSettings() {
     <label class="sk-field">API key<input type="password" name="key" placeholder="sk-ant-…" value="${esc(key)}" autocomplete="off"></label>
     <label class="sk-check"><input type="checkbox" name="sess" ${(() => { try { return sessionStorage.getItem("sk:key") ? "checked" : ""; } catch { return ""; } })()}> Forget my key when I close this tab</label>
     <label class="sk-field">Model<select name="model" aria-label="Model">${MODELS.map(([id, l]) => `<option value="${id}" ${id === model ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+    <p class="small muted">Opus 5.6 needs an Anthropic account that allows 30-day data retention. If yours doesn’t, pick Sonnet or Haiku.</p>
     <div class="btns"><button class="btn" data-save>Save</button>${key ? '<button class="btn ghost" data-forget>Forget key</button>' : ""}<button class="btn ghost" data-back>Back</button></div>`;
   body.querySelector("[data-save]").addEventListener("click", () => {
     const k = body.querySelector("[name=key]").value.trim();
     if (k && !/^sk-ant-/.test(k)) { alert("That doesn't look like an Anthropic API key (it should start with sk-ant-)."); return; }
     setKey(k, body.querySelector("[name=sess]").checked);
     store.set("sk:model", body.querySelector("[name=model]").value);
-    askTab();
+    show("ask");
   });
-  body.querySelector("[data-forget]")?.addEventListener("click", () => { setKey(""); chat.history = []; askTab(); });
-  body.querySelector("[data-back]").addEventListener("click", () => askTab());
+  body.querySelector("[data-forget]")?.addEventListener("click", () => { setKey(""); chat.history = []; show("ask"); });
+  body.querySelector("[data-back]").addEventListener("click", () => show("ask"));
 }
 
 // ---------------------------------------------------------------- Listen: audio overview read aloud
@@ -342,7 +564,8 @@ Rules:
 - Audience: PA students preparing for course exams and the PANCE. Prioritize high-yield, testable points, common traps, and clinical reasoning.
 - Teach for retention: frequent active-recall questions (pose the question, the listener gets a pause, then the answer), brief recaps, contrasts between look-alike concepts, and an occasional short patient vignette.
 - Two hosts: ${HOSTS.A} (lead host, asks sharp questions) and ${HOSTS.B} (clinician-educator, explains). Warm, natural, concise, never fluffy. No sound effects, no music cues.
-- Every factual line carries its citation in a separate "src" field (e.g. "L01 S26", "p. 72", "SG U1-R7"), never spoken aloud.`;
+- Every factual line carries its citation in a separate "src" field (e.g. "L01 S26", "p. 72", "SG U1-R7"), never spoken aloud.
+- When you're given a maximum word or character count, by the user or in these instructions, aim for about 70% of it, because your replies come out longer than you estimate. When you edit the user's own text or write a piece for a form or application, stay just under the limit instead. A limit given with one request covers only that reply, and one set for the whole conversation holds for later replies until the user asks for something longer. Go over a limit rather than leave out safety information.`;
 const podState = { step: "setup", sel: null, qs: null, answers: {}, outline: null, ep: null };
 let podDrugs = null, podParts = null;
 
@@ -352,6 +575,7 @@ const POD_SCHEMA = {
   outline: S_({ title: { type: "string" }, segments: { type: "array", items: S_({ title: { type: "string" }, points: { type: "array", items: { type: "string" } }, recall: { type: "integer" } }) } }),
   episode: S_({ title: { type: "string" }, script: { type: "array", items: S_({ who: { type: "string", enum: ["A", "B"] }, kind: { type: "string", enum: ["talk", "recall", "answer", "vignette"] }, say: { type: "string" }, src: { type: "string" }, pause: { type: "integer" } }) } }),
 };
+const RETENTION = "Opus 5.6 needs an Anthropic account that allows 30-day data retention, and this one doesn’t. Pick another model in settings.";
 // Spend guard for the student's own key: a runaway click or loop can't run up their bill.
 // At most 8 AI requests a minute and 150 a day from this browser (counted here, before anything is sent).
 const AI_LIMIT = { perMin: 8, perDay: 150 };
@@ -367,20 +591,20 @@ async function claudeJSON(system, user, maxTokens, onProgress, schema) {
   if (!/^sk-ant-/.test(key)) throw new Error("No personal API key saved");
     spendGuard();
   const client = new Anthropic({ apiKey: key, authToken: null, baseURL: "https://api.anthropic.com", dangerouslyAllowBrowser: true });
-  const model = store.get("sk:model", MODELS[0][0]);
+  const model = getModel();
   const stream = client.beta.messages.stream({
     model, max_tokens: maxTokens,
     ...(model === "claude-haiku-5-5" ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }),
-    output_config: { effort: "low", ...(schema ? { format: { type: "json_schema", schema } } : {}) },  // structured output: the reply is guaranteed to match the schema
+    output_config: { effort: effortFor(model), ...(schema ? { format: { type: "json_schema", schema } } : {}) },  // structured output: matches the schema unless stop_reason says otherwise (checked below)
     system, messages: [{ role: "user", content: user }],
   });
   let text = "";
   stream.on("text", (d) => { text += d; onProgress?.(text); });
   const msg = await stream.finalMessage();
   if (msg.stop_reason === "refusal") throw new Error("Claude declined this request — try different topics.");
-  const m = text.match(/\{[\s\S]*\}/);
-  if (!m) throw new Error(msg.stop_reason === "max_tokens" ? "The episode ran too long — pick a shorter length." : "Couldn't read the AI's reply — try again.");
-  return JSON.parse(m[0]);
+  if (msg.stop_reason === "max_tokens") throw new Error("The episode ran too long — pick a shorter length.");
+  if (msg.stop_reason === "schema_enforcement_failed") throw new Error("Claude couldn't finish that one properly, so nothing was saved. Try again.");
+  try { return JSON.parse(text.match(/\{[\s\S]*\}/)[0]); } catch { throw new Error("Couldn't read the AI's reply — try again."); }
 }
 async function podSources(scopeAll) {
   scopeAll ||= GLOBAL;
@@ -398,7 +622,7 @@ async function podChoices(scopeAll) {
   return { parts, drugs, misses: [...new Set(misses)] };
 }
 const chipsHTML = (name, list, on = []) => `<div class="pod-chips">${list.map((v) => `<label class="pod-chip"><input type="checkbox" name="${name}" value="${esc(v)}" ${on.includes(v) ? "checked" : ""}><span>${esc(v)}</span></label>`).join("")}</div>`;
-const podErr = (e) => /No personal API key/.test(e?.message) ? 'The podcast writer uses your own Anthropic API key. <a href="#" data-keyset>Add it in settings</a>.'
+const podErr = (e) => /retention/i.test(e?.message) ? RETENTION : /No personal API key/.test(e?.message) ? 'The podcast writer uses your own Anthropic API key. <a href="#" data-keyset>Add it in settings</a>.'
   : /SPEND_GUARD/.test(e?.message) ? "Safety limit reached for now (it protects your API bill). Try again in a minute." : esc(e?.message || e);
 
 async function podTab() {
@@ -440,7 +664,7 @@ async function podTab() {
 - Topics: ${sel.parts.join("; ") || "(none picked)"}
 - Drugs: ${sel.drugs.join(", ") || "(none picked)"}
 - Student's note: ${sel.extra || "(none)"}
-- Length: about ${sel.minutes} minutes (~${sel.minutes * 150} spoken words)
+- Length: at most ${sel.minutes} minutes, pauses included (at most ${sel.minutes * 150} spoken words)
 - Vignettes: ${sel.vig ? "yes, a few short ones" : "no"}; active-recall pauses: ${sel.recall ? "yes, often" : "only a couple"}
 - Topics this student has missed in self-tests: ${sel.miss && sel.misses.length ? sel.misses.join("; ") : "(not used)"}`;
   if (st.step === "coach") {
@@ -449,7 +673,7 @@ async function podTab() {
       if (!st.qs) { const r = await claudeJSON(await podSources(sel.scopeAll), `${selText}
 
 Before writing anything, coach the student toward the most useful episode. Ask 2 or 3 short questions that clarify what they need (e.g. depth, which comparisons confuse them, exam vs. first-pass learning, which drug details matter most). Each question gets 2-4 suggested answers grounded in the sources. If they picked something the sources don't cover, one question should point that out and offer covered alternatives.
-Return JSON: {"note": "one encouraging sentence on their choice", "questions": [{"q": "...", "options": ["...", "..."]}]}`, 3000, null, POD_SCHEMA.coach); if (!r.questions?.length) throw new Error("The AI didn't return questions — try again."); st.qs = r; }
+Return JSON: {"note": "one encouraging sentence on their choice", "questions": [{"q": "...", "options": ["...", "..."]}]}`, 8000, null, POD_SCHEMA.coach); if (!r.questions?.length) throw new Error("The AI didn't return questions — try again."); st.qs = r; }
     } catch (e) { body.querySelector("#pod-q").innerHTML = `<p style="color:var(--bad)">${podErr(e)}</p><button class="btn ghost" data-back>← Back</button>`; podWire(); return; }
     const q = st.qs;
     body.querySelector("#pod-q").innerHTML = `<p>${esc(q.note || "")}</p>${q.questions.map((x, i) => `<div class="pod-qq"><div class="pod-qt">${esc(x.q)}</div><div class="pod-chips">${x.options.map((o) => `<label class="pod-chip"><input type="radio" name="q${i}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}</div>
@@ -470,7 +694,7 @@ Return JSON: {"note": "one encouraging sentence on their choice", "questions": [
 Student's answers to your coaching questions:
 ${answers || "(none)"}${st.revise ? `\nStudent's change request for the outline: ${st.revise}` : ""}
 
-Propose the episode outline. Return only JSON: {"title": "short episode title", "segments": [{"title": "...", "points": ["high-yield point to cover", "..."], "recall": 1}]} — 3 to 6 segments sized for ${sel.minutes} minutes, an opening hook and a final rapid-fire recall round included.`, 4000, null, POD_SCHEMA.outline);
+Propose the episode outline. Return only JSON: {"title": "short episode title", "segments": [{"title": "...", "points": ["high-yield point to cover", "..."], "recall": 1}]} — 3 to 6 segments sized for ${sel.minutes} minutes, an opening hook and a final rapid-fire recall round included.`, 8000, null, POD_SCHEMA.outline);
     } catch (e) { body.querySelector("#pod-o").innerHTML = `<p style="color:var(--bad)">${podErr(e)}</p><button class="btn ghost" data-back>← Back</button>`; podWire(); return; }
     const o = st.outline;
     body.querySelector("#pod-o").innerHTML = `<h3 class="pod-title">${esc(o.title)}</h3><ol class="pod-outline">${o.segments.map((g) => `<li><strong>${esc(g.title)}</strong><ul>${g.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></li>`).join("")}</ol>
@@ -490,14 +714,14 @@ Coaching answers:
 ${answers || "(none)"}
 Approved outline: ${JSON.stringify(st.outline)}
 
-Write the full episode (~${sel.minutes * 150} spoken words). Lines alternate naturally between the hosts. Kinds:
+Write the full episode, at most ${sel.minutes * 150} spoken words. Cover every point in the approved outline: keep each one tight instead of dropping it. Lines alternate naturally between the hosts. Kinds:
 - "talk": normal dialogue.
 - "recall": a host poses a question to the LISTENER (end with something like "Pause and answer."), with "pause" seconds (5-10) before the answer.
 - "answer": the reveal right after a recall line.
 - "vignette": a short patient case (age, complaint, drug) that sets up a question.
 Open with one short line noting the episode is built from the course study guides and assigned textbook pages. End with a rapid-fire recall round and a one-line takeaway.
 Return only JSON: {"title": "...", "script": [{"who": "A"|"B", "kind": "talk"|"recall"|"answer"|"vignette", "say": "spoken text", "src": "citation or empty", "pause": 0}]}`,
-        Math.min(16000, 1500 + sel.minutes * 600), (t) => { const n = body.querySelector("#pod-n"); if (n) n.textContent = `${(t.match(/"say":/g) || []).length} lines written…`; }, POD_SCHEMA.episode);
+        32000, (t) => { const n = body.querySelector("#pod-n"); if (n) n.textContent = `${(t.match(/"say":/g) || []).length} lines written…`; }, POD_SCHEMA.episode);
       // flag any line whose citation isn't in the sources it was written from
       const srcText = sel.scopeAll || GLOBAL ? await loadAllSources() : await loadSource();
       ep.script.forEach((l) => { if (l.src && checkCites(l.src, srcText).length) l.unverified = true; });
@@ -698,7 +922,7 @@ function selectionContext() {
   clone.querySelectorAll(".cite, .tag, .jump").forEach((x) => x.remove());
   const blockText = clone.textContent.replace(/\s+/g, " ").trim();
   let guessed = false;
-  if (!src) { const hit = search(text + " " + blockText, 1)[0]; if (hit) { src = hit.src; guessed = true; } }
+  if (!src && index) { const hit = search(text + " " + blockText, 1)[0]; if (hit) { src = hit.src; guessed = true; } }
   return { text, blockText: blockText.slice(0, 700), src, guessed, anchor: section?.id || "", where: section?.querySelector("h2")?.textContent || kb?.title, rect: sel.getRangeAt(0).getBoundingClientRect() };
 }
 let bar, ctx;
@@ -713,7 +937,7 @@ function showBar() {
     bar.innerHTML = [["explain", "sparkle", "Explain"], ["source", "pin", "Source"], ["quiz", "help", "Quiz me"], ["compare", "compare", "Compare"], ["card", "card", "Card"], ["save", "highlight", "Save"], ["copy", "copy", "Copy"]]
       .map(([a, i, l]) => `<button data-act="${a}" title="${l}"><span>${window.dpasIcon?.(i, 15) || ""}</span>${l}</button>`).join("");
     bar.addEventListener("mousedown", (e) => e.preventDefault());  // keep the selection while clicking
-    bar.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b && ctx) { const c = ctx; ensureKb().then(() => act(b.dataset.act, c)); hideBar(); } });
+    bar.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b && ctx) { const c = ctx; ensureKb().then(() => { if (!c.src) { const hit = search(c.text + " " + c.blockText, 1)[0]; if (hit) { c.src = hit.src; c.guessed = true; } } act(b.dataset.act, c); }); hideBar(); } });
     document.body.append(bar);
   }
   const r = ctx.rect, w = bar.offsetWidth || 420;
@@ -766,7 +990,7 @@ function act(a, c) {
 
 // Explain without AI: the full fact, its source, and the closest related facts
 function explainFree(c) {
-  if (!c) { askTab(); return; }
+  if (!c) { show("ask"); return; }
   const related = search(c.text + " " + c.blockText, 7).filter((h) => !c.blockText.includes(plain(h.text).slice(0, 40))).slice(0, 5);
   body.innerHTML = `<h4>You highlighted</h4><blockquote class="sk-quote">${esc(c.text)}</blockquote>
     <h4>In context</h4><div class="sk-hit"><div class="small muted">${esc(c.where)}</div>${esc(c.blockText)}${cite(c.src)}</div>
@@ -780,7 +1004,7 @@ function explainFree(c) {
 
 // Source: the actual slide image(s), speaker notes, textbook page, study-guide item
 function sourceView(c) {
-  if (!c) { askTab(); return; }
+  if (!c) { show("ask"); return; }
   const r = refsOf(c.src);
   const slides = r.slides.slice(0, 4).map((n) => {
     const s = kb.slides[n] || {};
@@ -907,7 +1131,7 @@ document.addEventListener("click", (e) => {
 // Compare: highlight one thing, then another → side by side from every lecture (and a Claude table if AI is on)
 let cmpA = null;
 async function compareView(pair) {
-  if (!pair) { askTab(); return; }
+  if (!pair) { show("ask"); return; }
   const { a, b } = pair;
   body.innerHTML = '<p class="muted">Gathering facts from every lecture…</p>';
   const idx = await ensureAll();

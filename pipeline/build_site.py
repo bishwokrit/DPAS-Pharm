@@ -700,6 +700,9 @@ def main(pdf=True):
     sys.path.insert(0, str(SHARED))
     import drugs as _DR  # names only, for Sidekick's podcast topic picker
     (DOCS / "drugs" / "names.json").write_text(json.dumps([{"name": d["name"], "aliases": d["aliases"], "cls": d["cls"]} for d in _DR.DRUGS], ensure_ascii=False))
+    # the cards themselves, compact, for Sidekick's answers: [name, aliases, class, tags, this semester?, [[section, text, source, textbook?]…]]
+    (DOCS / "drugs" / "cards.json").write_text(json.dumps([[d["name"], d["aliases"], d["cls"], d["tags"], int(bool(d["unit"])),
+        [[f["sec"], f["text"], f["src"], int(bool(f.get("tb")))] for f in d["facts"]]] for d in _DR.DRUGS], ensure_ascii=False, separators=(",", ":")))
     (DOCS / "review").mkdir(exist_ok=True)
     (DOCS / "review" / "index.html").write_text(review_page(syl, built, exams))
     (DOCS / "index.html").write_text(home_page(syl, built, exams))

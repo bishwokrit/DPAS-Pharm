@@ -252,3 +252,12 @@ turn into cards on phones (`table.stack`). 13. **Small text** is 12 px or more a
 - The Sketch page has one lock: a small padlock pill at the end of the section bar, where Focus sits on other pages. Other pages keep the padlock icon.
 - Buttons and fields use the site's typeface everywhere (some fell back to the browser's own).
 - A visit counter without cookies or names is built in but off until its code is in `site.json`. Settings then shows "Count my visits".
+
+## Sidekick answers like an assistant (Dec 30, 2026)
+- **Ask is one conversation.** Question bubbles, answers under them, the question box pinned at the bottom, follow-up chips, "quiz me" inside the chat.
+- **Without an AI key** it puts an answer together from the guides and drug cards (`docs/drugs/cards.json`): right drug, right kind of fact, two-part questions, "it", comparisons,
+  "can I take X with Y", grades and dates. Every fact keeps its source and nothing is generated. When it finds nothing it says it *couldn't find* it, never that it isn't there.
+  Students' shorthand (MAOI, TCA, birth control…) is in `SAME`; add to it when a question fails. Table rows with two columns keep both headings, or they can read backwards.
+- **With the student's own key** Claude answers; answers built from the guides are never sent along. Instructions follow the owner's three confirmed problems only: act like a tutor, stay short (200 words), leave nothing important out.
+- `tests/qc.mjs` asks it eight real questions on every run; `tests/ai.mjs` now tests this semester's Sidekick as well as the archive's.
+- With Sidekick open, a lecture's title and its contents card stack instead of overlapping.

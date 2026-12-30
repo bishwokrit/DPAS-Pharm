@@ -78,6 +78,11 @@ try {
   await p.goto(base + A + "index.html"); await p.waitForTimeout(1200);
   if (await p.locator("#dotd[hidden]").count()) add(tag, "Drug of the day did not appear");
   // the current semester's own controls: contents menu, folded notes, part practice, drug groups, game tabs, a quiet Insight for new students
+  // Sidekick without an AI key answers questions, it doesn't just list matches; and it never claims a warning isn't there
+  const say = async (page, qs) => { await p.goto(base + page); await p.waitForTimeout(500); if (!(await p.locator(".sk-panel.open").count())) await p.keyboard.press("/"); await p.waitForSelector(".sk-ask input"); for (const [q, want] of qs) { await p.fill(".sk-ask input", q); await p.press(".sk-ask input", "Enter"); await p.waitForTimeout(900); const a = await p.locator(".sk-msg.ai").last().innerText(); if (!want.every((w) => w.test(a))) add(tag, `Sidekick: “${q}” → ${a.slice(0, 120).replace(/\n/g, " ")}`); } };
+  await say("L05/index.html", [["Why does valproate cause problems in pregnancy, and what would I use instead?", [/contraindicated/, /Lamotrigine/i]], ["what interacts with it", [/amotrigine exposure increases/]]]);
+  await say("index.html", [["What do I need on the final to get an A", [/90%/, /calculator/i]], ["can I give an MAOI with an SSRI", [/no monoamine oxidase/]], ["how do I treat opioid overdose", [/^Naloxone/]], ["what reverses benzodiazepines", [/^Flumazenil/, /Does not reverse: Barbiturates/]], ["can you take lithium with ibuprofen", [/NSAIDs/]], ["who won the super bowl", [/couldn’t find/]]]);
+  await p.evaluate(() => localStorage.setItem("sk:open", "false"));
   await p.goto(base + "L01/index.html"); await p.waitForTimeout(700);
   await p.locator(".toc-dd summary").click(); await p.locator(".toc-menu a").nth(3).click(); await p.waitForTimeout(1300);
   if (!/Part 2 of/.test(await p.locator(".toc-now").innerText())) add(tag, "contents menu does not name the part it jumped to");
