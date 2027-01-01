@@ -261,3 +261,4 @@ turn into cards on phones (`table.stack`). 13. **Small text** is 12 px or more a
 - **With the student's own key** Claude answers; answers built from the guides are never sent along. Instructions follow the owner's three confirmed problems only: act like a tutor, stay short (200 words), leave nothing important out.
 - `tests/qc.mjs` asks it eight real questions on every run; `tests/ai.mjs` now tests this semester's Sidekick as well as the archive's.
 - With Sidekick open, a lecture's title and its contents card stack instead of overlapping.
+- **Boxed warnings** (Periods 1–7): a red line at the top of Adverse Effects on the drug card, a "Boxed warning" tag for the filter, and one open table per recap page (drugs that share a warning sit on one row). The recap's drug rows keep the everyday side effects.

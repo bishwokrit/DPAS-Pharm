@@ -93,8 +93,22 @@ def cram_page(u, syl, built, exams_built):
     cell = lambda fs: "".join(f'<div class="cr-dc">{"<span class=\'tag tb\'>TB</span>" if f.get("tb") else ""}{md(f["text"])}{cite(f["src"])}</div>' for f in fs) or '<span class="muted">—</span>'
     order = lambda d: min([lids.index(m) for f in d["facts"] for m in lids if m in lectures_in(f.get("src", ""))] or [99])
     dl = sorted([d for d in _DR.DRUGS if any(own(f) for f in d["facts"])], key=order)
+    # boxed warnings get their own short table (one row per warning, the drugs that share it together), so the drug rows keep the everyday effects
+    is_box = lambda f: f["text"].startswith("Boxed warning")
+    boxes = {}
+    for d in dl if WEEKLY else []:
+        for f in d["facts"]:
+            if is_box(f) and not f.get("tb"):
+                m = _re.match(r"Boxed warning(?: \(([^)]*)\))?: (.*)", f["text"], _re.S)
+                boxes.setdefault(m[2], []).append((d["name"], m[1], f["src"]))
+    seen = {n for v in boxes.values() for n, _, _ in v}
+    brows = "".join(f'<tr><td><strong>{", ".join(html.escape(n) + (f" <span class=\'muted\'>({html.escape(q)})</span>" if q else "") for n, q, _ in v)}</strong></td>'
+                    f'<td>{md(t[:1].upper() + t[1:])}{cite("; ".join(dict.fromkeys(x for _, _, sr in v for x in sr.split("; ") if not lectures_in(x) or lectures_in(x) & set(lids))))}</td></tr>' for t, v in boxes.items())
+    box_html = (f'<details class="cr-more" id="boxed" open><summary>Boxed warnings<span class="cr-n">{len(seen)} drugs</span></summary><div class="cr-more-in"><div class="table-wrap" tabindex="0" role="region" aria-label="Boxed warnings">'
+                f'<table class="cr-box"><thead><tr><th>Drug</th><th>Boxed warning</th></tr></thead><tbody>{brows}</tbody></table></div></div></details>') if brows else ""
+    watch = lambda d: ([f for f in d["facts"] if f["sec"] == "ae" and own(f) and not f.get("tb") and not (WEEKLY and is_box(f))] or first(d, "ae"))[:2]
     drows = "".join(f'<tr><td><strong>{html.escape(d["name"])}</strong><div class="cr-dcls">{html.escape(d.get("cls", ""))}</div></td>'
-                    f'<td>{cell(mech(d))}</td><td>{cell(first(d, "ind"))}</td><td>{cell(first(d, "ae", 2))}</td><td>{cell(first(d, "contra") + first(d, "ix"))}</td></tr>' for d in dl)
+                    f'<td>{cell(mech(d))}</td><td>{cell(first(d, "ind"))}</td><td>{cell(watch(d))}</td><td>{cell(first(d, "contra") + first(d, "ix"))}</td></tr>' for d in dl)
     drugs_html = (f'<div class="table-wrap cr-dg" tabindex="0" role="region" aria-label="Every drug at a glance"><table class="cr-dt"><thead><tr><th>Drug</th><th>How it works</th><th>Use</th><th>Watch for</th><th>Avoid · interactions</th></tr></thead>'
                   f'<tbody>{drows}</tbody></table></div>') if dl else ""
     # 7. every diagram from the unit's lectures, interactive, in lecture order (the same figures the study guides show)
@@ -175,7 +189,7 @@ def cram_page(u, syl, built, exams_built):
 <section class="section" id="drugs"><div class="wrap"><p class="kicker">4 · Every drug at a glance</p><h2>{len(dl)} drugs, one row each</h2>
 <p class="muted">Straight from each drug card, only what this unit's lectures teach. Cover everything right of the name and recall it; open a drug's full card in <a href="{up}drugs/index.html">Drugs</a>.</p>
 <div class="cr-bar noprint"><button class="btn ghost" id="cr-dhide">Cover the answers</button></div>
-{drugs_html}</div></section>
+{drugs_html}{box_html}</div></section>
 <section class="section" id="apart"><div class="wrap"><p class="kicker">5 · Tell them apart</p><h2>Discriminator tables</h2>
 <p class="muted">The tables from each part, the fastest way to separate look-alike drugs. Open the ones you are shaky on.</p>
 <div class="cr-apart">{"".join(apart)}</div></div></section>

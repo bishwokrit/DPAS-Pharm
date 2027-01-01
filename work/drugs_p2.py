@@ -38,6 +38,25 @@ def merge(drugs, sections):
             drugs.append(d)
         for n in [d["name"], *d["aliases"]]:
             by.setdefault(n.lower(), d)
+    for names, texts, src in reversed(BOXED):  # reversed: each goes to the front, so the table below reads in order
+        for n in names:
+            d = by[n.lower()]  # a name without a card is a mistake: stop the build
+            tb = "P2 L" not in src and all(f["tb"] for f in d["facts"])  # a textbook-only drug stays behind the textbook switch
+            d["facts"][:0] = [{"text": ("Boxed warning " if t[0] == "(" else "Boxed warning: ") + t, "src": src, "tb": tb, "sec": "ae"} for t in texts]
+            d["tags"] = list(dict.fromkeys([*d["tags"], "Boxed warning"]))
+    for d in drugs:  # last semester's cards name their boxed warnings in the text: give them the tag, so the filter finds them all
+        if d["name"] != "Methimazole" and any(re.search(r"\bBoxed\b|boxed warning|\(boxed\)", f["text"]) for f in d["facts"]):
+            d["tags"] = list(dict.fromkeys([*d["tags"], "Boxed warning"]))
+
+
+BOXED = []
+
+
+def boxed(names, *texts, lec="", label=False):
+    """Boxed warnings for cards that already exist, from the course's student drug study guide (each one checked against
+    the FDA label: see the review notes in the private repo). `lec`: the lectures that teach the drug. `label`: some or all of
+    the wording comes from the FDA label itself (owner's decision); with no `lec`, the guide does not mark the drug at all."""
+    BOXED.append((names, texts, "; ".join([f"P2 {x} drug guide" for x in lec.split()] + ["FDA label"] * label)))
 
 
 # ================================================================ Period 1 · L01: Pulmonary
@@ -133,9 +152,9 @@ def _ltra(pt, ix, ae):
             "pt": [("Less effective than inhaled corticosteroids for most persistent asthma.", S(21)), *pt]}
 
 
-card(1, "Montelukast", "Leukotriene receptor antagonist", S(20), ["Asthma", "Leukotriene", "Boxed warning", "Oral"], _ltra(
+card(1, "Montelukast", "Leukotriene receptor antagonist", S(20), ["Asthma", "Leukotriene", "Oral"], _ltra(
      [("Discontinue for new neuropsychiatric symptoms.", S(21)), ("Once daily; approved from 12 months of age; no liver monitoring.", "p. 373; p. 374")],
-     [], [("Serious neuropsychiatric effects; headache.", S(21)), ("Boxed warning (2020): serious neuropsychiatric events, including suicidality.", "p. 374")]))
+     [], [("Serious neuropsychiatric effects; headache.", S(21))]))
 card(1, "Zafirlukast", "Leukotriene receptor antagonist", S(20), ["Asthma", "Leukotriene", "Oral"], _ltra(
      [], [("Metabolism interactions; do a warfarin interaction review.", S(21))], [("Headache; liver effects vary.", S(21))]))
 card(1, "Zileuton", "5-lipoxygenase inhibitor", S(22), ["Asthma", "Leukotriene", "Hepatotoxic", "Oral"], {
@@ -248,6 +267,15 @@ card(1, "Nicotine replacement", "Nicotine replacement therapy (NRT)", S(57), ["T
      "pt": [("Combine a long-acting patch with a short-acting form; continue the patch after a smoking lapse.", S(58))],
      "extra": [("Patch (transdermal), gum and lozenge (buccal), oral inhaler, nasal spray.", S(57))]},
      aliases=["Nicotine patch", "Nicotine gum", "Nicotine lozenge", "NRT"])
+# the two nicotine forms the study guide lists by name; the shared facts stay on "Nicotine replacement"
+for _n, _rt, _al in (("Nicotine oral inhaler", "Inhaled through a mouthpiece", "Nicotine inhaler"), ("Nicotine nasal spray", "Sprayed into the nose", "Nicotine spray")):
+    card(1, _n, "Nicotine replacement therapy (NRT), short-acting", S(57, 58), ["Tobacco cessation"], {
+         "moa": [("Replaces nicotine with controlled exposure and reduces withdrawal.", S(57))],
+         "ind": [("Tobacco cessation.", S(57))],
+         "ae": [("Nausea, hiccups, local irritation, palpitations.", S(58))],
+         "ix": [("Continued nicotine or tobacco exposure adds toxicity.", S(58))],
+         "pt": [("Short-acting: pair with a long-acting patch to cover breakthrough cravings.", S(58)), ("Continue the patch after a smoking lapse.", S(58))],
+         "extra": [(_rt + ".", S(57))]}, aliases=[_al])
 card(1, "Varenicline", "Partial nicotinic receptor agonist", S(59), ["Tobacco cessation", "Renal dosing"], {
      "moa": [("Partially activates alpha-4 beta-2 nicotinic acetylcholine receptors and reduces nicotine reinforcement.", S(59))],
      "ind": [("Tobacco cessation.", S(59))],
@@ -517,7 +545,6 @@ card(3, "Fomepizole", "Alcohol dehydrogenase inhibitor", "p. 424", ["Antidote", 
 
 # ================================================================ Period 4: psychiatric
 LEC = "L04"
-_SUI = ("Boxed warning: suicidal thoughts in patients younger than 25.", "p. 574")
 _BIPO = ("Screen for bipolar disorder first; avoid antidepressant monotherapy in bipolar I disorder.", S(6, 25))
 _DEP = ["Antidepressant", "Depression"]
 _SSRI = "Selective serotonin reuptake inhibitor (SSRI)"
@@ -530,38 +557,38 @@ for _n, _pt, _ix in (
     card(4, _n, _SSRI, S(7), [*_DEP, "Anxiety"], {
          "moa": [("Blocks the serotonin transporter and increases serotonin signaling.", S(7))],
          "ind": [("Depressive, anxiety, obsessive-compulsive, trauma-related, and selected other disorders (oral).", S(7))], "contra": [("Monoamine oxidase inhibitors.", S(8))],
-         "ae": [_SUI, ("Gastrointestinal effects, sexual dysfunction, activation or insomnia, hyponatremia, bleeding risk.", S(8))],
+         "ae": [("Gastrointestinal effects, sexual dysfunction, activation or insomnia, hyponatremia, bleeding risk.", S(8))],
          "ix": [("Other serotonergic medications: serotonin syndrome.", S(8, 22)), *_ix], "pt": [*_pt, ("Clinical benefit is delayed.", S(8)), _BIPO]})
 for _n, _pt in (("Venlafaxine", [("Prominent discontinuation symptoms.", S(10))]), ("Desvenlafaxine", []), ("Duloxetine", [("Consider liver and kidney disease.", S(10))]), ("Levomilnacipran", [("Lower the dose with strong 3A4 inhibitors.", "p. 576")])):
     card(4, _n, "Serotonin-norepinephrine reuptake inhibitor (SNRI)", S(9), [*_DEP, "Anxiety", "Pain"], {
          "moa": [("Blocks serotonin and norepinephrine transporters.", S(9))], "ind": [("Depressive and anxiety disorders; selected pain indications (oral).", S(9))], "contra": [("Monoamine oxidase inhibitors.", S(10) + "; p. 576")],
-         "ae": [_SUI, ("Nausea, sexual dysfunction, activation, blood-pressure increase, discontinuation symptoms.", S(10))], "ix": [("Serotonergic medications; metabolism interactions vary.", S(10))],
+         "ae": [("Nausea, sexual dysfunction, activation, blood-pressure increase, discontinuation symptoms.", S(10))], "ix": [("Serotonergic medications; metabolism interactions vary.", S(10))],
          "pt": [("Monitor blood pressure.", S(10)), *_pt, _BIPO]})
 for _n, _low in (("Amitriptyline", 0), ("Nortriptyline", 1), ("Imipramine", 0), ("Clomipramine", 0), ("Desipramine", 1)):
     card(4, _n, "Tricyclic antidepressant", S(11), [*_DEP, "Pain", "Migraine"], {
          "moa": [("Blocks serotonin and norepinephrine transporters, plus muscarinic, histamine, alpha-1, and cardiac sodium-channel effects.", S(11))],
          "ind": [("Depression and selected pain, migraine, obsessive-compulsive, sleep, and enuresis uses (oral).", S(11))], "contra": [("Monoamine oxidase inhibitors.", S(12))],
-         "ae": [_SUI, ("Anticholinergic effects, sedation, orthostasis, weight gain, cardiac conduction toxicity, seizure.", S(12))],
+         "ae": [("Anticholinergic effects, sedation, orthostasis, weight gain, cardiac conduction toxicity, seizure.", S(12))],
          "ix": [("Other anticholinergic, sedative, or cardiac-risk medications.", S(12)), ("Strong 2D6 inhibitors raise the level.", "p. 576")],
          "pt": [("Overdose can be lethal; sodium bicarbonate is used in treatment.", S(12) + "; p. 576"), ("Less anticholinergic burden than the tertiary amines." if _low else "Tertiary amine: more anticholinergic burden.", S(12))]})
 for _n, _r in (("Phenelzine", "Oral."), ("Tranylcypromine", "Oral."), ("Selegiline", "Transdermal for depression.")):
     card(4, _n, "Monoamine oxidase inhibitor", S(13), _DEP, {
          "moa": [("Inhibits monoamine oxidase: less breakdown of serotonin, norepinephrine, and dopamine.", S(13))], "ind": [("Selected treatment-resistant or atypical depressive disorders.", S(13))],
-         "contra": [("Most other antidepressants.", S(14))], "ae": [_SUI, ("Hypertensive crisis, serotonin syndrome, orthostasis, weight gain, sexual dysfunction, sleep disturbance.", S(14))],
+         "contra": [("Most other antidepressants.", S(14))], "ae": [("Hypertensive crisis, serotonin syndrome, orthostasis, weight gain, sexual dysfunction, sleep disturbance.", S(14))],
          "ix": [("Serotonergic medications, sympathomimetics, and tyramine-containing foods.", S(14))],
          "pt": [("Washout: 2 weeks from most serotonergic drugs, 5 weeks from fluoxetine.", "p. 577")], "extra": [(_r, S(13))]})
 card(4, "Bupropion", "Norepinephrine-dopamine reuptake inhibitor", S(15), [*_DEP, "Tobacco cessation"], {
      "moa": [("Inhibits norepinephrine and dopamine reuptake.", S(15))], "ind": [("Depression, seasonal affective disorder, and tobacco cessation (oral).", S(15))],
      "contra": [("Seizure disorders, current or prior anorexia or bulimia, and abrupt alcohol or sedative/antiepileptic withdrawal.", S(16))],
-     "ae": [_SUI, ("Insomnia, activation, dry mouth, hypertension, seizure risk.", S(16))], "ix": [("Monoamine oxidase inhibitors, other bupropion products, drugs that lower the seizure threshold.", S(16))],
+     "ae": [("Insomnia, activation, dry mouth, hypertension, seizure risk.", S(16))], "ix": [("Monoamine oxidase inhibitors, other bupropion products, drugs that lower the seizure threshold.", S(16))],
      "pt": [("Lower sexual adverse-effect burden.", S(16))]})
 card(4, "Mirtazapine", "Noradrenergic and specific serotonergic antidepressant", S(17), _DEP, {
      "moa": [("Blocks presynaptic alpha-2 receptors and selected serotonin and histamine receptors.", S(17))], "ind": [("Depression, especially with insomnia or low appetite (oral).", S(17))],
-     "ae": [_SUI, ("Sedation, increased appetite, weight gain, dry mouth.", S(18))], "ix": [("Other central depressants add sedation.", S(18))], "pt": [("Monitor weight and metabolic consequences.", S(18))]})
+     "ae": [("Sedation, increased appetite, weight gain, dry mouth.", S(18))], "ix": [("Other central depressants add sedation.", S(18))], "pt": [("Monitor weight and metabolic consequences.", S(18))]})
 for _n, _ind, _pt in (("Trazodone", "Depression; insomnia (oral).", [("Orthostasis and priapism.", S(20)), ("The sleep dose is often below the antidepressant dose.", S(20))]), ("Vortioxetine", "Depression (oral).", []), ("Vilazodone", "Depression (oral).", [])):
     card(4, _n, "Serotonin modulator", S(19), [*_DEP, *(["Insomnia"] if _n == "Trazodone" else [])], {
          "moa": [("Combines serotonin-reuptake effects with its own serotonin-receptor actions.", S(19))], "ind": [(_ind, S(19))],
-         "ae": [_SUI, ("Gastrointestinal effects, dizziness; sexual effects vary.", S(20))], "ix": [("Other serotonergic medications; metabolism interactions.", S(20))], "pt": _pt})
+         "ae": [("Gastrointestinal effects, dizziness; sexual effects vary.", S(20))], "ix": [("Other serotonergic medications; metabolism interactions.", S(20))], "pt": _pt})
 card(4, "Lithium", "Mood-stabilizing ion", S(29), ["Bipolar disorder"], {
      "moa": [("Alters intracellular signaling and second-messenger pathways; the mechanism is multifactorial.", S(29))], "ind": [("Acute mania, maintenance, and selected bipolar depression or augmentation (oral).", S(29))],
      "contra": [("Sick sinus syndrome.", "p. 554")], "ae": [("Tremor, gastrointestinal effects, polyuria, hypothyroidism, hyperparathyroidism, kidney effects.", S(30)), ("Toxicity: vomiting and coarse tremor, then ataxia and confusion, then seizures and coma.", S(28))],
@@ -764,6 +791,10 @@ for _n in ("Aripiprazole", "Risperidone"):
 card(6, "Interferon beta", "Injectable disease-modifying therapy", S(45), ["Multiple sclerosis"], {
      "moa": [("Alters immune signaling.", S(45))], "ind": [("Relapsing forms of multiple sclerosis (subcutaneous, intramuscular).", S(45))], "ae": [("Flu-like symptoms, liver and blood effects, injection reactions.", S(46))],
      "ix": [("Other immune-modifying therapy increases infection burden.", S(46))], "pt": [("Monitor blood counts, liver tests, mood.", S(46))]})
+card(6, "Peginterferon beta-1a", "Injectable disease-modifying therapy (interferon beta)", "P2 L06 S45; drug guide", ["Multiple sclerosis"], {
+     "moa": [("Alters immune signaling.", S(45))], "ind": [("Relapsing forms of multiple sclerosis (subcutaneous, intramuscular).", S(45) + "; drug guide")],
+     "ae": [("Flu-like symptoms, liver and blood effects, injection reactions.", S(46))],
+     "ix": [("Other immune-modifying therapy increases infection burden.", S(46))], "pt": [("Monitor blood counts, liver tests, mood, and disease activity.", S(46))]})
 card(6, "Glatiramer", "Injectable disease-modifying therapy", S(45), ["Multiple sclerosis"], {
      "moa": [("Modifies antigen-specific immune responses.", S(45))], "ind": [("Relapsing forms of multiple sclerosis (injection).", S(45))], "ae": [("Injection reactions, immediate post-injection reaction, anaphylaxis.", S(46))],
      "ix": [("Other immune-modifying therapy increases infection burden.", S(46))], "pt": [("Monitor injection reactions and disease activity.", S(46))]}, ["Glatiramer acetate"])
@@ -848,3 +879,88 @@ for _n, _i, _al in (("Ketamine", "Anesthesia; off-label depression or pain treat
          "ix": [("Other central depressants and sympathomimetics.", S(52))], "pt": [("Severe agitation may require sedation and medical monitoring.", S(52))]}, _al)
 card(7, "Methylnaltrexone", "Peripheral mu opioid receptor antagonist", "p. 602", ["Constipation"], {"moa": [("Blocks opioid receptors in the gut; does not cross the blood-brain barrier.", "p. 602")], "ind": [("Opioid-induced constipation.", "p. 602")]})
 card(7, "Nalmefene", "Opioid receptor antagonist", "p. 601", ["Opioid overdose"], {"moa": [("Pure opioid antagonist.", "p. 601")], "ind": [("Opioid overdose; half-life 8–10 hours, longer than naloxone.", "p. 601")]})
+
+
+# ================================================================ Boxed warnings (student drug study guide, Periods 1-7)
+# ---- Period 1
+boxed(["Salmeterol"], "used alone in asthma, without an inhaled corticosteroid, it raises the risk of asthma-related death.", lec="L01")
+boxed(["Montelukast"], "serious neuropsychiatric events, including suicidal thoughts and behavior.", lec="L01")
+boxed(["Omalizumab"], "anaphylaxis after any dose, even after long-term use. Start in a health care setting and observe.", lec="L01")
+boxed(["Reslizumab"], "anaphylaxis with infusion. Observe patients and be ready to treat it.", lec="L01")
+boxed(["Isoniazid"], "severe, sometimes fatal hepatitis. Risk rises with age and daily alcohol use; monitor for liver symptoms.", lec="L01")
+# ---- Period 2
+boxed(["Midodrine"], "marked supine hypertension. Use only when severely impaired despite standard care.", lec="L02")
+# metoprolol is left out on purpose: the study guide lists it, but its FDA label no longer boxes the abrupt-stop warning
+boxed(["Atenolol"], "stopping abruptly can cause severe angina, myocardial infarction, and ventricular arrhythmias.", lec="L02")
+boxed(["Nadolol"], "stopping abruptly can worsen angina and cause myocardial infarction. Taper over 1–2 weeks.", lec="L02")
+boxed(["Timolol"], "(oral): stopping abruptly can worsen angina and cause myocardial infarction. Taper over 1–2 weeks.", lec="L02")
+# ---- Period 3
+_BZ_BOX = ("deep sedation, respiratory depression, coma, and death with opioids; abuse, misuse, and addiction; "
+           "dependence, with life-threatening withdrawal (seizures) if stopped abruptly.",)
+boxed(["Alprazolam", "Clonazepam", "Temazepam", "Triazolam", "Chlordiazepoxide", "Oxazepam"], *_BZ_BOX, lec="L03")
+boxed(["Lorazepam", "Diazepam"], *_BZ_BOX, lec="L03 L05")
+boxed(["Midazolam"], "respiratory depression and arrest, especially with rapid injection; in neonates, severe hypotension and seizures.", *_BZ_BOX, lec="L03 L05")
+boxed(["Flumazenil"], "seizures, especially with long-term benzodiazepine use or serious tricyclic overdose.", lec="L03")
+boxed(["Zolpidem", "Zaleplon", "Eszopiclone"], "complex sleep behaviors (sleep-walking, sleep-driving) can cause serious injury or death. Stop if one occurs.", lec="L03")
+boxed(["Disulfiram"], "never give to someone intoxicated with alcohol or without their full knowledge.", lec="L03")
+# ---- Period 4
+_SUI = "increased suicidal thoughts and behavior in children, adolescents, and young adults (under 25)."
+_DEM = "increased mortality in older adults with dementia-related psychosis."
+_ABU = "abuse, misuse, and addiction can lead to overdose and death."
+boxed(["Fluoxetine", "Sertraline", "Escitalopram", "Citalopram", "Paroxetine", "Fluvoxamine", "Venlafaxine", "Desvenlafaxine", "Duloxetine", "Levomilnacipran",
+       "Amitriptyline", "Nortriptyline", "Imipramine", "Clomipramine", "Desipramine", "Phenelzine", "Mirtazapine", "Trazodone", "Vortioxetine", "Vilazodone"], _SUI, lec="L04")
+boxed(["Bupropion"], _SUI, lec="L01 L04")
+boxed(["Selegiline"], "(skin patch, for depression): " + _SUI + " Never under age 12.", lec="L04", label=True)
+boxed(["Tranylcypromine"], _SUI, "hypertensive crisis with tyramine-rich foods or interacting drugs.", lec="L04")
+boxed(["Lithium"], "toxicity occurs close to therapeutic levels. Monitor serum levels.", lec="L04")
+boxed(["Haloperidol", "Fluphenazine", "Chlorpromazine", "Perphenazine", "Olanzapine", "Ziprasidone", "Paliperidone"], _DEM, lec="L04")
+boxed(["Risperidone"], _DEM, lec="L04 L06")
+boxed(["Quetiapine", "Lurasidone", "Brexpiprazole", "Cariprazine"], _DEM, _SUI, lec="L04")
+boxed(["Aripiprazole"], _DEM, _SUI, lec="L04 L06")
+boxed(["Clozapine"], "severe neutropenia; orthostatic hypotension, bradycardia, and syncope; seizures; myocarditis, pericarditis, and cardiomyopathy.", _DEM, lec="L04", label=True)
+boxed(["Methylphenidate", "Dexmethylphenidate", "Mixed amphetamine salts", "Dextroamphetamine", "Lisdexamfetamine"], _ABU, lec="L04")
+boxed(["Amphetamine", "Methamphetamine"], _ABU, lec="L07")
+boxed(["Atomoxetine"], "increased suicidal thoughts in children and adolescents.", lec="L04")
+boxed(["Viloxazine"], "suicidal thoughts and behavior.", lec="L04")
+# ---- Period 5
+boxed(["Phenytoin"], "(intravenous): rapid infusion can cause severe hypotension and arrhythmias.", lec="L05")
+boxed(["Fosphenytoin"], "rapid infusion can cause severe hypotension and arrhythmias.", lec="L05")
+boxed(["Carbamazepine"], "serious skin reactions (SJS/TEN), strongly linked to HLA-B*1502 in patients of Asian ancestry.", "aplastic anemia and agranulocytosis.", lec="L05")
+boxed(["Valproate"], "liver failure, sometimes fatal: highest risk under age 2 and in mitochondrial disease.",
+      "fetal harm (neural tube defects, other major malformations, lower IQ); pancreatitis, sometimes fatal.", lec="L05")
+boxed(["Lamotrigine"], "serious rash, including Stevens-Johnson syndrome. Risk rises with valproate, a high starting dose, or fast titration.", lec="L05")
+boxed(["Perampanel"], "serious psychiatric and behavioral reactions: hostility, aggression, homicidal ideation. Reduce the dose or stop.", lec="L05")
+boxed(["Dihydroergotamine", "Ergotamine"], "with strong CYP3A4 inhibitors (protease inhibitors, macrolides): vasospasm with cerebral or limb ischemia.", lec="L05")
+# ---- Period 6
+boxed(["Tolcapone"], "potentially fatal acute liver failure. Use only if other add-on drugs fail; monitor liver tests.", lec="L06")
+boxed(["Tetrabenazine", "Deutetrabenazine", "Valbenazine"], "depression and suicidality in patients with Huntington disease.", lec="L06")
+boxed(["Glatiramer"], "life-threatening anaphylaxis, from the first dose to years later. Stop and seek care at once.", lec="L06")
+# ---- Period 7
+_OP_BOX = ("addiction, abuse, and misuse; life-threatening respiratory depression, worse with benzodiazepines or other CNS depressants; "
+           "accidental ingestion; neonatal opioid withdrawal syndrome.")
+_KIDS = "ultra-rapid CYP2D6 metabolism has caused deaths in children: never under 12, or under 18 after tonsil or adenoid surgery."
+_OP_3A4 = _OP_BOX[:-1] + "; CYP3A4 inhibitors raise its level."
+boxed(["Morphine", "Hydromorphone", "Tapentadol"], _OP_BOX, lec="L07")
+boxed(["Oxycodone", "Hydrocodone"], _OP_3A4, lec="L07")
+boxed(["Fentanyl"], _OP_3A4.replace("ingestion", "exposure"), "(patch): heat on the patch raises absorption and has caused fatal overdose.", lec="L07")
+boxed(["Methadone"], "life-threatening QT prolongation.", _OP_BOX, "for opioid use disorder, dispensed only through authorized programs.", lec="L07")
+boxed(["Tramadol"], _OP_BOX, _KIDS, "CYP3A4 and CYP2D6 interactions change its level.", lec="L07", label=True)
+boxed(["Buprenorphine"], "(extended-release injection): serious harm or death if given intravenously; restricted program only.",
+      "(pain patch, buccal film): the same opioid warnings as full agonists. Sublingual products for opioid use disorder have no boxed warning.", lec="L07")
+boxed(["Cocaine"], "high potential for abuse and dependence.", lec="L07")
+
+# ---------------- boxed on the FDA label, not marked in the study guide (owner asked for them to be added, January 2027)
+boxed(["Moxifloxacin"], "tendinitis and tendon rupture, peripheral neuropathy, and CNS effects that can be permanent; worsens myasthenia gravis.", label=True)
+boxed(["Tobramycin"], "(injection): kidney injury, irreversible hearing and balance loss, and fetal harm.", label=True)
+boxed(["Methacholine"], "severe bronchoconstriction, even at the lowest dose. Never use when baseline FEV1 is low (under 60% predicted).", label=True)
+boxed(["Phenobarbital"], "(Sezaby injection, for newborns): deep sedation, respiratory depression, and death with opioids; dependence and withdrawal.", label=True)
+boxed(["Vigabatrin"], "permanent vision loss, at any dose and any time. Test vision at baseline and at least every 3 months.", label=True)
+boxed(["Felbamate"], "aplastic anemia and acute liver failure. Only for severe epilepsy when the benefit outweighs the risk.", label=True)
+boxed(["Natalizumab"], "progressive multifocal leukoencephalopathy (PML), a usually fatal or disabling brain infection. Stop at the first sign; restricted program.", label=True)
+boxed(["Alemtuzumab"], "serious autoimmunity, infusion reactions, stroke, and malignancies. Restricted program.", label=True)
+boxed(["Teriflunomide"], "liver injury, including liver failure; fetal harm. Check liver tests and exclude pregnancy before starting.", label=True)
+boxed(["Cladribine"], "(oral): malignancies and fetal harm. Contraindicated with current cancer or pregnancy.", label=True)
+boxed(["Codeine"], _OP_BOX, _KIDS, label=True)
+boxed(["Meperidine"], _OP_3A4, "never with, or within 14 days of, an MAO inhibitor.", label=True)
+boxed(["Pimavanserin"], _DEM, label=True)
+boxed(["Botulinum toxin"], "toxin effect can spread from the injection site: weakness, trouble swallowing or breathing, even death. Risk is greatest in children treated for spasticity.", label=True)

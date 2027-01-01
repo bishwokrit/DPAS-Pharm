@@ -40,7 +40,7 @@ def textbook():
     facts = []
     sys.path.insert(0, str(SHARED))
     import drugs
-    facts += [(d["name"], f["text"], f["src"]) for d in drugs.DRUGS for f in d["facts"] if f["tb"]]
+    facts += [(d["name"], f["text"], f["src"]) for d in drugs.DRUGS for f in d["facts"] if f["tb"] and f["src"] != "FDA label"]  # a label has no textbook page; those were checked against the label itself
     for f in sorted((WORK).glob("L*/textbook_L*.py")):
         facts += [(f.parent.name, t, p) for t, p in re.findall(r'["\']([^"\']{25,400}?)["\'],\s*["\'](p\. ?\d+(?:[;,–-] ?p?\.? ?\d+)*)["\']', f.read_text())]
     bad = 0

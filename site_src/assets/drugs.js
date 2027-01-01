@@ -7,7 +7,7 @@
   const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const cite = (s) => (s ? ` <span class="cite">${esc(s)}</span>` : "");
-  const tb = (f) => (f.tb ? '<span class="tag tb">TB</span>' : "");
+  const tb = (f) => (f.tb && f.src !== "FDA label" ? '<span class="tag tb">TB</span>' : "");
   const $ = (id) => document.getElementById(id);
   let tag = "", q = "", picked = [];
   // every card has the same fields, in this order (work/drugs.py SECTIONS)
@@ -28,7 +28,7 @@
   const NONE = '<p class="dx-none">Not covered in the lectures or assigned reading yet.</p>';
   const clsLine = (d) => (d.cls === "Not covered in materials" ? '<span class="muted">Not covered in our course sources</span>' : `${esc(d.cls)}${cite(d.cls_src)}`);
   const secFacts = (d, k) => d.facts.filter((f) => (f.sec || "extra") === k && (showTb || !f.tb));  // textbook facts only when "Include textbook" is on
-  const lis = (fs) => (fs.length ? `<ul>${fs.map((f) => `<li>${tb(f)}${md(f.text)}${cite(f.src)}</li>`).join("")}</ul>` : NONE);
+  const lis = (fs) => (fs.length ? `<ul>${fs.map((f) => `<li>${tb(f)}${md(f.text).replace(/^Boxed warning( \([^)]*\))?:/, '<strong class="dx-boxed">$&</strong>')}${cite(f.src)}</li>`).join("")}</ul>` : NONE);
   // the drug card: generic name (and brand names) · class · then each field
   const card = (d) => `<dl class="dx-card">
       <div class="dx-row"><dt>Generic name</dt><dd><strong>${esc(d.name)}</strong>${d.aliases.filter((a) => /^[A-Z]/.test(a) && a !== d.name && !/^NAPQI$/.test(a)).length ? ` <span class="muted">(${d.aliases.filter((a) => /^[A-Z]/.test(a) && !/^NAPQI$/.test(a)).map(esc).join(", ")})</span>` : ""}</dd></div>
@@ -239,8 +239,8 @@
       <div class="dx-tags-mini" style="margin:12px 0 4px">${d.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</div>
       <div class="dx-acts"><button class="btn small" data-quiz>Quiz me on ${esc(d.name)}</button><a class="btn ghost small dx-utd" href="${esc(d.utd)}" target="_blank" rel="noopener noreferrer" title="Opens UpToDate in a new tab (needs your school or personal subscription)">UpToDate ↗</a><select data-vs aria-label="Compare with another drug"><option value="">Compare with…</option>${DR.filter((x) => x.name !== d.name).map((x) => `<option>${esc(x.name)}</option>`).join("")}</select></div>
       <h4>Drug card</h4><div class="dx-facts">${card(d)}</div>
-      <h4>In your lectures (${d.n_mentions})</h4>${d.mentions.length ? `<ul class="dx-ment">${d.mentions.filter((m) => showTb || !m.tb).map((m) => `<li><span class="small muted">${esc(m.lid)} · ${esc(m.where)}</span><div>${m.tb ? '<span class="tag tb">TB</span>' : ""}${md(m.text)}${cite(m.src)}</div><a class="jump" href="${esc(m.href)}">Open →</a></li>`).join("")}</ul>` : '<p class="muted small">Only in the assigned reading so far.</p>'}
-      <p class="small muted" style="margin-top:16px">Every field comes from the lecture slides or the assigned textbook pages (<span class="tag tb">TB</span> = textbook only). Fields fill in as later units teach the drug.</p><p class="dx-med"><strong>For studying only, not medical advice.</strong> Doses and warnings here are simplified for the exam; confirm with current official prescribing information before any clinical use. <a href="../legal/index.html#medical">Medical disclaimer</a></p>`, from);
+      <h4>In your lectures (${d.n_mentions})</h4>${d.mentions.length ? `<ul class="dx-ment">${d.mentions.filter((m) => showTb || !m.tb).map((m) => `<li><span class="small muted">${esc(m.lid)} · ${esc(m.where)}</span><div>${m.tb ? '<span class="tag tb">TB</span>' : ""}${md(m.text)}${cite(m.src)}</div><a class="jump" href="${esc(m.href)}">Open →</a></li>`).join("")}</ul>` : `<p class="muted small">${!tbOnly(d) ? "No study guide mentions it by name yet." : "Only in the assigned reading so far."}</p>`}
+      <p class="small muted" style="margin-top:16px">Every field comes from the lecture slides, the course drug guide, or the assigned textbook pages (<span class="tag tb">TB</span> = textbook only). Pharmacology 2 boxed warnings were checked against FDA labels in January 2027. Fields fill in as later units teach the drug.</p><p class="dx-med"><strong>For studying only, not medical advice.</strong> Doses and warnings here are simplified for the exam; confirm with current official prescribing information before any clinical use. <a href="../legal/index.html#medical">Medical disclaimer</a></p>`, from);
     const s = $("dx-sheet-in");
     setTimeout(() => window.dpasMolData?.("../").then((M) => { if (!$("dx-sheet").hidden && M[d.name] && s.querySelector("h2")?.textContent === d.name && !molKill) molKill = window.dpasMol3d($("dx-sheet"), $("dx-sheet"), M[d.name], { size: innerWidth < 700 ? 180 : 260 }); }), calm ? 0 : 660);
     // Sketch mode only: the EKG trainer pages that show this drug at work

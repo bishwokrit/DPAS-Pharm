@@ -29,6 +29,9 @@ browser; settings, AI key, drug library and drug flashcards are shared). Lecture
   `tools/check_reentry.mjs` checks the re-entry lesson (all part of `npm run check`).
 - Pharm 2 drug cards go in `work/drugs_p2.py` (set `LEC = "L05"`, then `card(period, name, …)`; `S(8, 9)` cites the slides).
   They join the shared library only when Pharm 2 is built; Pharm 1 citations then read `P1 L01 …`.
+- **Boxed warnings** live in the `boxed([...])` table at the end of `work/drugs_p2.py` (from the course drug guide, each one checked against the current FDA label;
+  `label=True` marks wording that comes from the label). The red line on the card, the tag and the recap page's "Boxed warnings" table follow by themselves. When the guide
+  and the label disagree, follow the label and tell the owner (metoprolol: no longer boxed).
 - Pharm 2 author files use the helpers in `semesters/pharm2/work/authoring.py` (copy the shape of `L04/`: `names_`, `author_`,
   `guide_`, `textbook_L04.py`). Diagrams are `"type": "pathway"` (`"chart": True` for ladders and decision charts), named
   `P2L04_*.png`; `pipeline/draw_pathways.py` draws the still pictures (delete a png to redraw it).
